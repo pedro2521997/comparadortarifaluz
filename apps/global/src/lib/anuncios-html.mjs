@@ -35,7 +35,8 @@ export function anuncioHtml(tipo, o = {}) {
         : tipo === "multiplex"
           ? 'data-ad-format="autorelaxed"'
           : 'data-ad-format="auto" data-full-width-responsive="true"';
-    return `<div class="anuncio anuncio--${tipo}"><span class="anuncio__l">Publicidad</span><ins class="adsbygoogle" style="display:block${tipo === "articulo" ? ";text-align:center" : ""}" data-ad-client="${config.cliente}" data-ad-slot="${slot}" ${formato}></ins></div>`;
+    // La etiqueta se escribe por CSS en el idioma de la página (Base.astro: «Anzeige», «Publicité»…).
+    return `<div class="anuncio anuncio--${tipo}"><span class="anuncio__l anuncio__l--idioma"></span><ins class="adsbygoogle" style="display:block${tipo === "articulo" ? ";text-align:center" : ""}" data-ad-client="${config.cliente}" data-ad-slot="${slot}" ${formato}></ins></div>`;
   }
   if (verHuecos(o.dev)) {
     const nombres = { horizontal: "horizontal", articulo: "dentro del artículo", lateral: "lateral", multiplex: "contenido recomendado" };

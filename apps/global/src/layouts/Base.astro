@@ -358,3 +358,20 @@ const paisesMenu = PAISES.filter((p) => PAISES_CON_DATOS.includes(p) || p.cc ===
     border-bottom-color: #ea580c;
   }
 </style>
+
+<style is:global>
+  /* Etiqueta de los anuncios en el idioma de la página (lib/anuncios-html.mjs). */
+  .anuncio__l--idioma::before {
+    content: "Advertisement";
+  }
+  :lang(es) .anuncio__l--idioma::before { content: "Publicidad"; }
+  :lang(de) .anuncio__l--idioma::before { content: "Anzeige"; }
+  :lang(fr) .anuncio__l--idioma::before { content: "Publicité"; }
+  :lang(it) .anuncio__l--idioma::before { content: "Pubblicità"; }
+  :lang(pt) .anuncio__l--idioma::before { content: "Publicidade"; }
+  :lang(nl) .anuncio__l--idioma::before { content: "Advertentie"; }
+  :lang(sv) .anuncio__l--idioma::before { content: "Annons"; }
+  :lang(nb) .anuncio__l--idioma::before { content: "Annonse"; }
+  :lang(da) .anuncio__l--idioma::before { content: "Annonce"; }
+  :lang(fi) .anuncio__l--idioma::before { content: "Mainos"; }
+</style>
