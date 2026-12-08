@@ -1,7 +1,7 @@
 ---
 // Bajo el gráfico de un día: precio por tramos del día y preguntas frecuentes con el dato de ese día.
 // Texto propio de cada fecha (lo que Google necesita para posicionar «precio luz 26 octubre 2026»).
-// En «hoy» y «mañana» se oculta en el navegador si la página es de un build de otro día (data-dia-fijo).
+// En «hoy» y «mañana», si la página es de un build de otro día, el navegador indica de qué día son los datos (data-dia-fijo).
 import type { InfoDia } from "../lib/dia";
 import { preguntasDia } from "../lib/dia";
 import { ekwh, hh } from "../lib/formato";

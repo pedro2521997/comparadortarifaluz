@@ -180,7 +180,7 @@ const datosCliente = JSON.stringify({ zona: m.zona.id, tz: m.pais.tz, modo: pag,
 </Base>
 
 <script>
-  import { bloque, noPublicado, hoyEn, horaEn, sumarDias, fechaLocal } from "../lib/bloque";
+  import { bloque, hoyEn, horaEn, sumarDias, fechaLocal } from "../lib/bloque";
 
   const raiz = document.querySelector<HTMLElement>(".precio-dia");
   if (raiz) {
@@ -190,19 +190,20 @@ const datosCliente = JSON.stringify({ zona: m.zona.id, tz: m.pais.tz, modo: pag,
       const objetivo = g.modo === "hoy" ? hoy : sumarDias(hoy, 1);
       const ahora = g.modo === "hoy" ? horaEn(g.tz) : null;
       const contenido = raiz.querySelector<HTMLElement>("[data-contenido]")!;
-      const pintar = (precios: (number | null)[] | null) => {
-        contenido.innerHTML = precios ? bloque(g.f, objetivo, precios, ahora) : noPublicado(g.f.lang);
-      };
-      if (raiz.dataset.fecha === objetivo) {
-        // Mismo día que el build: solo se marca la hora actual.
-        if (ahora !== null) fetch(`/data/${g.zona}/${objetivo}.json`).then((r) => (r.ok ? r.json() : null)).then((d) => d && pintar(d.precios)).catch(() => {});
+      // Nunca se quita contenido: Google ejecuta este código más tarde, a veces otro día, y antes veía una página
+      // casi vacía (textos ocultos y «aún no publicado»). Solo se pone el precio nuevo si llega.
+      if (raiz.dataset.fecha === objetivo && ahora === null) {
+        /* mismo día y sin hora que marcar: nada que hacer */
       } else {
-        for (const el of document.querySelectorAll<HTMLElement>("[data-dia-fijo]")) el.hidden = true;
-        for (const el of document.querySelectorAll<HTMLElement>("[data-fecha-texto]")) el.textContent = fechaLocal(objetivo, g.f.locale);
         fetch(`/data/${g.zona}/${objetivo}.json`)
           .then((r) => (r.ok ? r.json() : null))
-          .then((d) => pintar(d ? d.precios : null))
-          .catch(() => pintar(null));
+          .then((d) => {
+            if (!d?.precios) return;
+            contenido.innerHTML = bloque(g.f, objetivo, d.precios, ahora);
+            if (raiz.dataset.fecha !== objetivo) for (const el of document.querySelectorAll<HTMLElement>("[data-fecha-texto]")) el.textContent = fechaLocal(objetivo, g.f.locale);
+            raiz.dataset.fecha = objetivo;
+          })
+          .catch(() => {});
       }
     }
   }

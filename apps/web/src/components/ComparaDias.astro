@@ -1,7 +1,7 @@
 ---
 // Tabla por tramos con varios días en columnas (semana pasada, ayer, hoy, mañana…) y una frase con el
 // cambio. Solo en las páginas en vivo: la página de cada fecha no la lleva, así no repiten contenido.
-// Se oculta en el navegador si la página es de un build de otro día (data-dia-fijo).
+// Si la página es de un build de otro día, el navegador indica de qué día son los datos (data-dia-fijo).
 import type { Comparacion } from "../lib/dia-vivo";
 import { TRAMOS } from "../lib/dia";
 import { ekwh, hh } from "../lib/formato";
