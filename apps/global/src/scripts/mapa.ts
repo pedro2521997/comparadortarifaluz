@@ -48,7 +48,12 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
   const formRuta = $<HTMLFormElement>("[data-ruta]");
   const origen = $<HTMLInputElement>("[data-origen]");
   const destino = $<HTMLInputElement>("[data-destino]");
-  const desvio = $<HTMLSelectElement>("[data-desvio]");
+  const desvioEl = $<HTMLFieldSetElement>("[data-desvio]");
+  const kmOtra = $<HTMLButtonElement>("[data-km-otra]");
+  const kmCaja = $<HTMLLabelElement>("[data-km-caja]");
+  const kmInput = $<HTMLInputElement>("[data-km-input]");
+  const panel = $<HTMLElement>("[data-panel]");
+  const asa = $<HTMLButtonElement>("[data-asa]");
   const quitar = $<HTMLButtonElement>("[data-quitar]");
   const trayecto = $<HTMLSpanElement>("[data-trayecto]");
   const alternativas = $<HTMLDivElement>("[data-alternativas]");
@@ -81,6 +86,18 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
   const nEst = (n: number) => (n === 1 ? T.estaciones[0] : T.estaciones[1].replace("{n}", nf0.format(n)));
   const rellenar = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
   const movil = () => matchMedia("(max-width: 860px)").matches;
+
+  /** Distancia máxima de la gasolinera a la carretera (km). Las gasolineras del corredor se calculan una vez con
+   *  CORREDOR_MAX km y luego solo se filtran: cambiar de distancia es instantáneo y cada opción enseña cuántas hay. */
+  const CORREDOR_MAX = 10;
+  let kmDesvio = 2;
+  try {
+    const v = Number(localStorage.getItem("mapa-desvio"));
+    if (v > 0 && v <= 30) kmDesvio = v;
+  } catch {
+    /* sin almacenamiento */
+  }
+  const kmTexto = (v: number) => `${new Intl.NumberFormat(cfg.locale, { maximumFractionDigits: 1 }).format(v)} km`;
 
   let comb = cfg.inicial;
   try {
@@ -152,8 +169,13 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
   let ref: { c: [number, number]; tipo: "yo" | "lugar" | "centro"; nombre?: string } | null = null;
   /** Ruta elegida: kilómetros, gasolineras cerca (distancia y punto kilométrico), salida y destino [lon, lat]. */
   let ruta: { km: number; en: Map<number, { d: number; km: number }>; a: [number, number]; b: [number, number]; v?: { c: [number, number]; km: number } } | null = null;
-  /** Las rutas que propone OSRM (la primera es la más rápida) y cuál se ha elegido. */
-  let rutas: { coords: [number, number][]; km: number; min: number }[] = [];
+  /** Gasolineras a menos de `radio` km de una ruta (con su distancia y punto kilométrico). */
+  type Corredor = Map<number, { d: number; km: number }>;
+  /** Las rutas posibles: las de OSRM (la primera, la más rápida) y las que pasan por otra localidad (`via`). */
+  interface Ruta { coords: [number, number][]; km: number; min: number; via?: string; todas?: Corredor; radio?: number }
+  let rutas: Ruta[] = [];
+  /** Cada cálculo de ruta tiene su número: las alternativas que lleguen tarde de un cálculo anterior se descartan. */
+  let generacion = 0;
   let rutaElegida = 0;
   /** Parada intermedia de la ruta, si se ha puesto. */
   let paradaRuta: [number, number] | null = null;
@@ -424,7 +446,7 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
             btn.addEventListener("click", () => {
               mapa.flyTo({ center: [f[1], f[0]], zoom: Math.max(mapa.getZoom(), 14.5) });
               abrir(i);
-              if (raiz.classList.contains("mapa--app") && movil()) raiz.classList.add("mapa--plegado");
+              if (raiz.classList.contains("mapa--app") && movil()) hoja("min");
             });
             li.append(btn);
             return li;
@@ -438,6 +460,7 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
     if (!datos) return;
     raiz.querySelectorAll<HTMLButtonElement>("[data-modo]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.modo === modo)));
     formRuta.hidden = modo !== "ruta";
+    desvioEl.hidden = modo !== "ruta";
     ordenRutaEl.hidden = !(modo === "ruta" && ruta);
     resumen.textContent = "";
     if (modo === "baratas") {
@@ -461,7 +484,8 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
       if (!ruta) return lista.replaceChildren();
       const en = visibles.filter(({ i }) => ruta!.en.has(i)).map(({ i, p }) => ({ i, p, ...ruta!.en.get(i)! }));
       const barata = [...en].sort((a, c) => a.p - c.p || a.km - c.km)[0];
-      resumen.textContent = rellenar(A.rutaResumen, { km: `${nf0.format(Math.round(ruta.km))} km`, n: nEst(en.length), d: desvio.selectedOptions[0]?.textContent ?? "" });
+      resumen.textContent = rellenar(A.rutaResumen, { km: `${nf0.format(Math.round(ruta.km))} km`, n: nEst(en.length), d: kmTexto(kmDesvio) });
+      contarDesvios();
       const orden = ordenRuta === "precio" ? en.sort((a, c) => a.p - c.p || a.km - c.km) : en.sort((a, c) => a.km - c.km);
       raiz.querySelectorAll<HTMLButtonElement>("[data-orden-ruta]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ordenRuta === ordenRuta)));
       pintarLista(
@@ -553,12 +577,16 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
 
   raiz.querySelectorAll<HTMLButtonElement>("[data-modo]").forEach((b) =>
     b.addEventListener("click", () => {
-      raiz.classList.remove("mapa--plegado");
+      if (movil()) entrarApp();
+      if (hojaActual() === "min") hoja("media");
       const m = b.dataset.modo as Modo;
       if (m === "cerca") return cerca(false);
       modo = m;
       listar();
-      if (m === "ruta" && !ruta) destino.focus({ preventScroll: true });
+      if (m === "ruta" && !ruta) {
+        if (movil()) hoja("max");
+        destino.focus({ preventScroll: true });
+      }
     }),
   );
   raiz.querySelectorAll<HTMLButtonElement>("[data-orden-ruta]").forEach((b) =>
@@ -567,7 +595,7 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
       listar();
     }),
   );
-  $<HTMLButtonElement>("[data-plegar]").addEventListener("click", () => raiz.classList.toggle("mapa--plegado"));
+  $<HTMLButtonElement>("[data-plegar]").addEventListener("click", () => hoja(hojaActual() === "min" ? "media" : "min"));
 
   // ---------------- Más cercanas ----------------
 
@@ -629,17 +657,19 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
 
   /** Encuadra cuando la lista ya ha cambiado de alto (en el móvil, la hoja de abajo encoge el mapa). */
   function encuadrar(b: maplibregl.LngLatBoundsLike, o: maplibregl.FitBoundsOptions) {
+    // En el móvil a pantalla completa la hoja de abajo cambia de alto con una transición: se espera a que acabe.
+    const espera = raiz.classList.contains("mapa--app") && movil() && !matchMedia("(prefers-reduced-motion: reduce)").matches ? 360 : 0;
     requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
+      setTimeout(() => {
         mapa.resize();
         mapa.fitBounds(b, o);
-      }),
+      }, espera),
     );
   }
 
   $<HTMLButtonElement>("[data-cerca]").addEventListener("click", () => {
     if (movil()) entrarApp();
-    raiz.classList.remove("mapa--plegado");
+    if (hojaActual() === "min") hoja("media");
     cerca(true);
   });
 
@@ -897,22 +927,24 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
       }
       const b = await punto(d);
       paradaRuta = v ? await punto(v) : null;
-      // Hasta tres rutas: la más rápida y dos alternativas, si OSRM las encuentra (con parada solo hay una).
-      const puntos = [a, ...(paradaRuta ? [paradaRuta] : []), b].map((p) => p.map((x) => x.toFixed(5)).join(",")).join(";");
-      const r = await fetch(`${OSRM}${puntos}?overview=full&geometries=geojson&alternatives=${paradaRuta ? "false" : "3"}`, { signal: AbortSignal.timeout(20000) });
-      const j = (await r.json()) as { code: string; routes?: { distance: number; duration: number; geometry: { coordinates: [number, number][] } }[] };
-      if (!r.ok || j.code !== "Ok" || !j.routes?.length) throw new Error(j.code);
-      rutas = j.routes.slice(0, 3).map((x) => ({ coords: x.geometry.coordinates, km: x.distance / 1000, min: x.duration / 60 }));
+      const gen = ++generacion;
+      // La más rápida y las alternativas que encuentre OSRM (con parada solo hay una); después, en segundo plano,
+      // las que pasan por localidades a un lado y otro del trayecto.
+      rutas = (await pedirRuta([a, ...(paradaRuta ? [paradaRuta] : []), b], !paradaRuta)).slice(0, 3);
+      if (movil()) hoja("media");
       const todas = rutas.flatMap((x) => x.coords);
       const caja = todas.reduce((bb, c) => bb.extend(c), new maplibregl.LngLatBounds(todas[0], todas[0]));
       encuadrar(caja, { padding: movil() ? 30 : 50 });
       trayecto.textContent = [origen.value || A.miUbicacion, ...(paradaRuta ? [parada.value] : []), destino.value].join(" → ");
       formRuta.classList.add("mapa__ruta--hecha");
-      // Si la hoja de abajo estaba plegada, se despliega para que se vean las rutas y la lista.
-      raiz.classList.remove("mapa--plegado");
+      // La hoja de abajo se queda a media altura: se ven la ruta en el mapa, las alternativas y la lista.
       modo = "ruta";
       usarRuta(0, a, b);
-      if (movil()) (document.activeElement as HTMLElement | null)?.blur();
+      if (movil()) {
+        (document.activeElement as HTMLElement | null)?.blur();
+        hoja("media");
+      }
+      if (!paradaRuta) buscarAlternativas(a, b, gen);
     } catch {
       resumen.textContent = "";
       aviso(A.rutaError);
@@ -926,11 +958,8 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
     const rt = rutas[k];
     if (!rt || !a || !b) return;
     rutaElegida = k;
-    ruta = { km: rt.km, en: corredor(rt.coords, Number(desvio.value), rt.km), a, b, ...(paradaRuta ? { v: { c: paradaRuta, km: kmEnRuta(rt, paradaRuta) } } : {}) };
-    (mapa.getSource("ruta") as maplibregl.GeoJSONSource).setData({
-      type: "FeatureCollection",
-      features: rutas.map((x, n) => ({ type: "Feature", properties: { k: n, sel: n === k ? 1 : 0 }, geometry: { type: "LineString", coordinates: x.coords } })),
-    });
+    ruta = { km: rt.km, en: filtrar(corredorDe(rt), kmDesvio), a, b, ...(paradaRuta ? { v: { c: paradaRuta, km: kmEnRuta(rt, paradaRuta) } } : {}) };
+    pintarRutas();
     pintarAlternativas();
     popup?.remove();
     actualizarFuente();
@@ -966,22 +995,120 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
     return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`;
   };
 
-  /** Botones para cambiar de ruta (solo si hay más de una). */
-  function pintarAlternativas() {
-    alternativas.hidden = rutas.length < 2;
-    alternativas.replaceChildren(
-      ...rutas.map((x, n) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.setAttribute("aria-pressed", String(n === rutaElegida));
-        b.innerHTML = `<strong>${esc(duracion(x.min))}</strong> <span>${esc(nf0.format(Math.round(x.km)))} km${n === 0 ? ` · ${esc(A.rapida)}` : ""}</span>`;
-        b.addEventListener("click", () => usarRuta(n));
-        return b;
-      }),
-    );
+  /** Corredor de una ruta, calculado una vez (con el radio mayor que haga falta) y guardado. */
+  function corredorDe(rt: Ruta): Corredor {
+    const radio = Math.max(CORREDOR_MAX, kmDesvio);
+    if (!rt.todas || (rt.radio ?? 0) < radio) {
+      rt.todas = corredor(rt.coords, radio, rt.km);
+      rt.radio = radio;
+    }
+    return rt.todas;
+  }
+  const filtrar = (todas: Corredor, max: number): Corredor => new Map([...todas].filter(([, x]) => x.d <= max));
+
+  /** Gasolineras con el carburante elegido a menos de `max` km de una ruta, y la más barata. */
+  function enRuta(rt: Ruta, max: number) {
+    let n = 0;
+    let min = Infinity;
+    for (const [i, x] of corredorDe(rt)) {
+      const p = precioDe.get(i);
+      if (p == null || x.d > max) continue;
+      n++;
+      if (p < min) min = p;
+    }
+    return { n, min };
+  }
+
+  function pintarRutas() {
+    (mapa.getSource("ruta") as maplibregl.GeoJSONSource).setData({
+      type: "FeatureCollection",
+      features: rutas.map((x, n) => ({ type: "Feature", properties: { k: n, sel: n === rutaElegida ? 1 : 0 }, geometry: { type: "LineString", coordinates: x.coords } })),
+    });
+  }
+
+  /** Tarjetas para cambiar de ruta (solo si hay más de una), de la más rápida a la más lenta. */
+  function pintarAlternativas(buscando = false) {
+    alternativas.hidden = rutas.length < 2 && !buscando;
+    const rapida = Math.min(...rutas.map((x) => x.min));
+    const orden = rutas.map((x, n) => ({ x, n })).sort((a, b) => a.x.min - b.x.min);
+    const tarjetas: HTMLElement[] = orden.map(({ x, n }) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(n === rutaElegida));
+      const mas = Math.round(x.min - rapida);
+      const { n: cuantas, min } = enRuta(x, kmDesvio);
+      const km = `${nf0.format(Math.round(x.km))} km`;
+      const nombre = x.min === rapida ? `${A.rapida} · ${km}` : x.via ? `${rellenar(A.via, { l: x.via })} · ${km}` : km;
+      b.innerHTML =
+        `<span class="alt__linea" aria-hidden="true"></span>` +
+        `<span class="alt__tiempo"><strong>${esc(duracion(x.min))}</strong>${mas > 0 ? ` <em>+${esc(duracion(mas))}</em>` : ""}</span>` +
+        `<span class="alt__nombre">${esc(nombre)}</span>` +
+        `<span class="alt__datos">${esc(nEst(cuantas))}${cuantas ? ` · ${esc(rellenar(A.desdePrecio, { p: euros(min) }))}` : ""}</span>`;
+      b.addEventListener("click", () => usarRuta(n));
+      return b;
+    });
+    if (buscando) tarjetas.push(Object.assign(document.createElement("p"), { className: "alt__buscando", textContent: A.buscandoAlt }));
+    alternativas.replaceChildren(...tarjetas);
+  }
+
+  /** Pide a OSRM una ruta por esos puntos (y sus alternativas, si `alternativas`). */
+  async function pedirRuta(puntos: [number, number][], alternativas = false): Promise<Ruta[]> {
+    const q = puntos.map((p) => p.map((x) => x.toFixed(5)).join(",")).join(";");
+    const r = await fetch(`${OSRM}${q}?overview=full&geometries=geojson&alternatives=${alternativas ? "3" : "false"}`, { signal: AbortSignal.timeout(20000) });
+    const j = (await r.json()) as { code: string; routes?: { distance: number; duration: number; geometry: { coordinates: [number, number][] } }[] };
+    if (!r.ok || j.code !== "Ok" || !j.routes?.length) throw new Error(j.code);
+    return j.routes.map((x) => ({ coords: x.geometry.coordinates, km: x.distance / 1000, min: x.duration / 60 }));
+  }
+
+  /**
+   * Localidades con gasolineras a un lado y otro del trayecto, por las que puede tener sentido pasar: en el tramo
+   * central (20–80 %) y separadas de la línea recta entre el 8 y el 30 % de su longitud. Se prefieren las más
+   * grandes y cercanas, que suelen estar en carreteras principales (Madrid → Sevilla por Mérida o por Córdoba).
+   */
+  function candidatosVia(a: [number, number], b: [number, number]) {
+    const kx = 111.32 * Math.cos((((a[1] + b[1]) / 2) * Math.PI) / 180);
+    const ky = 110.574;
+    const dx = (b[0] - a[0]) * kx;
+    const dy = (b[1] - a[1]) * ky;
+    const L = Math.hypot(dx, dy);
+    if (L < 40) return [];
+    const lados: Record<string, { s: number; l: Lugar }[]> = { izq: [], der: [] };
+    for (const l of lugares) {
+      if (l.n < 4) continue;
+      const c = centro(l);
+      const x = (c[0] - a[0]) * kx;
+      const y = (c[1] - a[1]) * ky;
+      const t = (x * dx + y * dy) / (L * L);
+      const perp = (x * -dy + y * dx) / L;
+      if (t < 0.2 || t > 0.8 || Math.abs(perp) < 0.08 * L || Math.abs(perp) > 0.3 * L) continue;
+      lados[perp > 0 ? "izq" : "der"].push({ s: l.n / (1 + Math.abs(perp) / (0.1 * L)), l });
+    }
+    return Object.values(lados).flatMap((c) => c.sort((x, y) => y.s - x.s).slice(0, 2).map((x) => x.l));
+  }
+
+  async function buscarAlternativas(a: [number, number], b: [number, number], gen: number) {
+    const cands = candidatosVia(a, b);
+    if (!cands.length || rutas.length >= 4) return;
+    pintarAlternativas(true);
+    const hechas = await Promise.allSettled(cands.map((l) => pedirRuta([a, centro(l), b]).then((r) => ({ ...r[0], via: l.nombre }))));
+    if (gen !== generacion || !ruta) return;
+    const rapida = Math.min(...rutas.map((x) => x.min));
+    const nuevas = hechas
+      .flatMap((h) => (h.status === "fulfilled" ? [h.value] : []))
+      // Solo las que no alargan demasiado el viaje y no son casi la misma que otra.
+      .filter((x) => x.min <= rapida * 1.35)
+      .sort((x, y) => x.min - y.min);
+    for (const x of nuevas) {
+      if (rutas.length >= 4) break;
+      if (rutas.some((o) => Math.abs(o.km - x.km) / o.km < 0.02 && Math.abs(o.min - x.min) / o.min < 0.03)) continue;
+      rutas.push(x);
+    }
+    pintarRutas();
+    pintarAlternativas();
   }
 
   quitar.addEventListener("click", () => {
+    generacion++;
     ruta = null;
     rutas = [];
     paradaRuta = null;
@@ -999,10 +1126,71 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
     formRuta.classList.remove("mapa__ruta--hecha");
     destino.focus({ preventScroll: true });
   });
-  // Cambiar cuánto se está dispuesto a desviarse no cambia la ruta: solo qué gasolineras quedan en ella.
-  desvio.addEventListener("change", () => {
+  // ---------------- Distancia máxima a la carretera ----------------
+  // Cambiarla no cambia la ruta: solo qué gasolineras quedan en ella (sin volver a calcular nada).
+
+  const botonesKm = [...desvioEl.querySelectorAll<HTMLButtonElement>("[data-km]")];
+  const fijos = botonesKm.map((b) => Number(b.dataset.km));
+
+  function marcarDesvio() {
+    const propio = !fijos.includes(kmDesvio);
+    botonesKm.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.km) === kmDesvio)));
+    kmOtra.setAttribute("aria-pressed", String(propio));
+    kmOtra.textContent = propio ? kmTexto(kmDesvio) : A.otra;
+  }
+
+  function ponerDesvio(v: number) {
+    kmDesvio = Math.round(v * 10) / 10;
+    try {
+      localStorage.setItem("mapa-desvio", String(kmDesvio));
+    } catch {
+      /* nada */
+    }
+    marcarDesvio();
     if (ruta) usarRuta(rutaElegida);
+  }
+
+  /** Cuántas gasolineras hay en la ruta elegida con cada distancia (en los botones). */
+  function contarDesvios() {
+    const rt = rutas[rutaElegida];
+    if (!rt) return;
+    botonesKm.forEach((b) => {
+      const n = enRuta(rt, Number(b.dataset.km)).n;
+      b.querySelector("[data-n]")!.textContent = nf0.format(n);
+    });
+  }
+
+  botonesKm.forEach((b) =>
+    b.addEventListener("click", () => {
+      kmCaja.hidden = true;
+      kmOtra.setAttribute("aria-expanded", "false");
+      ponerDesvio(Number(b.dataset.km));
+    }),
+  );
+  kmOtra.addEventListener("click", () => {
+    const abrir = kmCaja.hidden;
+    kmCaja.hidden = !abrir;
+    kmOtra.setAttribute("aria-expanded", String(abrir));
+    if (abrir) {
+      kmInput.value = fijos.includes(kmDesvio) ? "" : String(kmDesvio);
+      kmInput.focus();
+    }
   });
+  let kmEspera: number | undefined;
+  kmInput.addEventListener("input", () => {
+    clearTimeout(kmEspera);
+    kmEspera = window.setTimeout(() => {
+      const v = parseFloat(kmInput.value.replace(",", "."));
+      if (v >= 0.1 && v <= 30) ponerDesvio(v);
+    }, 350);
+  });
+  kmInput.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      kmInput.blur();
+    }
+  });
+  marcarDesvio();
 
   /**
    * Gasolineras a menos de `maxKm` (en línea recta) de la ruta, con su distancia a la carretera y el punto
@@ -1055,6 +1243,70 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
     return en;
   }
 
+  // ---------------- Hoja de la lista (móvil a pantalla completa) ----------------
+  // Tres alturas: plegada (solo las pestañas), a media pantalla y casi entera (para escribir la ruta con el
+  // teclado abierto). Se cambia arrastrando el asa o tocándola.
+
+  type Hoja = "min" | "media" | "max";
+  function hojaActual(): Hoja {
+    return raiz.classList.contains("mapa--plegado") ? "min" : raiz.classList.contains("mapa--hoja-max") ? "max" : "media";
+  }
+  function hoja(h: Hoja) {
+    raiz.classList.toggle("mapa--plegado", h === "min");
+    raiz.classList.toggle("mapa--hoja-max", h === "max");
+    asa.setAttribute("aria-expanded", String(h !== "min"));
+  }
+  // Al escribir la salida o el destino en el móvil, la hoja sube: los campos quedan arriba y el teclado no los tapa.
+  for (const input of [origen, destino, parada]) {
+    input.addEventListener("focus", () => {
+      if (raiz.classList.contains("mapa--app") && movil()) hoja("max");
+    });
+  }
+  asa.addEventListener("pointerdown", (ev) => {
+    if (!(raiz.classList.contains("mapa--app") && movil())) return;
+    const y0 = ev.clientY;
+    const h0 = panel.getBoundingClientRect().height;
+    let movido = false;
+    try {
+      asa.setPointerCapture(ev.pointerId);
+    } catch {
+      /* sin captura: el arrastre sigue funcionando mientras el dedo esté sobre el asa */
+    }
+    const mover = (e: PointerEvent) => {
+      const dy = e.clientY - y0;
+      if (!movido && Math.abs(dy) < 6) return;
+      movido = true;
+      raiz.classList.add("mapa--arrastrando");
+      panel.style.height = `${Math.min(Math.max(h0 - dy, 96), innerHeight - 120)}px`;
+    };
+    const soltar = () => {
+      asa.removeEventListener("pointermove", mover);
+      asa.removeEventListener("pointerup", soltar);
+      asa.removeEventListener("pointercancel", soltar);
+      const h = panel.getBoundingClientRect().height;
+      raiz.classList.remove("mapa--arrastrando");
+      panel.style.height = "";
+      if (!movido) return hoja(hojaActual() === "min" ? "media" : hojaActual() === "media" ? "max" : "media");
+      hoja(h < innerHeight * 0.26 ? "min" : h > innerHeight * 0.6 ? "max" : "media");
+    };
+    asa.addEventListener("pointermove", mover);
+    asa.addEventListener("pointerup", soltar);
+    asa.addEventListener("pointercancel", soltar);
+  });
+  asa.addEventListener("keydown", (ev) => {
+    if (ev.key === "ArrowUp") hoja(hojaActual() === "min" ? "media" : "max");
+    else if (ev.key === "ArrowDown") hoja(hojaActual() === "max" ? "media" : "min");
+    else return;
+    ev.preventDefault();
+  });
+  // En el móvil, empezar a buscar abre el mapa a pantalla completa (como una aplicación de mapas).
+  buscar.addEventListener("focus", () => {
+    if (movil() && !raiz.classList.contains("mapa--app")) {
+      entrarApp();
+      requestAnimationFrame(() => buscar.focus({ preventScroll: true }));
+    }
+  });
+
   // ---------------- Pantalla completa (modo aplicación) ----------------
 
   // En iPhone, «overflow: hidden» no impide que la página de detrás se desplace: el dedo movía la página
@@ -1083,7 +1335,7 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
 
   function salirApp(desdeHistorial = false) {
     if (!raiz.classList.contains("mapa--app")) return;
-    raiz.classList.remove("mapa--app", "mapa--plegado");
+    raiz.classList.remove("mapa--app", "mapa--plegado", "mapa--hoja-max");
     document.documentElement.classList.remove("mapa-abierto");
     bloquearPagina(false);
     mapa.cooperativeGestures.enable();

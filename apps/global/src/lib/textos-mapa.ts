@@ -107,6 +107,17 @@ export interface TextosApp {
   anadirParada: string;
   por: string;
   paradaPh: string;
+  /** Distancia a la carretera elegida a mano («Otra») */
+  otra: string;
+  distKm: string;
+  /** Mientras se buscan rutas por otras localidades */
+  buscandoAlt: string;
+  /** Ruta alternativa que pasa por una localidad: «por Mérida» */
+  via: (lugar: string) => string;
+  /** «desde 1,459 €» (la gasolinera más barata de esa ruta) */
+  desdePrecio: (precio: string) => string;
+  /** Asa de la hoja de la lista en el móvil */
+  asa: string;
 }
 
 export const TEXTOS_M: Partial<Record<Idioma, TextosMapa>> = {
@@ -198,6 +209,12 @@ export const TEXTOS_M: Partial<Record<Idioma, TextosMapa>> = {
       anadirParada: "Añadir parada",
       por: "Por",
       paradaPh: "Localidad por la que pasar",
+      otra: "Otra",
+      distKm: "Distancia en km",
+      buscandoAlt: "Buscando rutas alternativas…",
+      via: (l) => `por ${l}`,
+      desdePrecio: (p) => `desde ${p}`,
+      asa: "Cambiar el tamaño de la lista",
     },
   },
   de: {
@@ -288,6 +305,12 @@ export const TEXTOS_M: Partial<Record<Idioma, TextosMapa>> = {
       anadirParada: "Zwischenstopp hinzufügen",
       por: "Über",
       paradaPh: "Ort, über den die Route führt",
+      otra: "Andere",
+      distKm: "Entfernung in km",
+      buscandoAlt: "Suche Alternativrouten …",
+      via: (l) => `über ${l}`,
+      desdePrecio: (p) => `ab ${p}`,
+      asa: "Größe der Liste ändern",
     },
   },
   fr: {
@@ -378,6 +401,12 @@ export const TEXTOS_M: Partial<Record<Idioma, TextosMapa>> = {
       anadirParada: "Ajouter une étape",
       por: "Via",
       paradaPh: "Ville par laquelle passer",
+      otra: "Autre",
+      distKm: "Distance en km",
+      buscandoAlt: "Recherche d'itinéraires alternatifs…",
+      via: (l) => `par ${l}`,
+      desdePrecio: (p) => `dès ${p}`,
+      asa: "Changer la taille de la liste",
     },
   },
   it: {
@@ -468,6 +497,12 @@ export const TEXTOS_M: Partial<Record<Idioma, TextosMapa>> = {
       anadirParada: "Aggiungi una tappa",
       por: "Via",
       paradaPh: "Località da cui passare",
+      otra: "Altra",
+      distKm: "Distanza in km",
+      buscandoAlt: "Cerco percorsi alternativi…",
+      via: (l) => `via ${l}`,
+      desdePrecio: (p) => `da ${p}`,
+      asa: "Cambia la dimensione dell'elenco",
     },
   },
   nl: {
@@ -558,6 +593,12 @@ export const TEXTOS_M: Partial<Record<Idioma, TextosMapa>> = {
       anadirParada: "Tussenstop toevoegen",
       por: "Via",
       paradaPh: "Plaats om langs te rijden",
+      otra: "Anders",
+      distKm: "Afstand in km",
+      buscandoAlt: "Alternatieve routes zoeken…",
+      via: (l) => `via ${l}`,
+      desdePrecio: (p) => `vanaf ${p}`,
+      asa: "Grootte van de lijst wijzigen",
     },
   },
   pt: {
@@ -648,6 +689,12 @@ export const TEXTOS_M: Partial<Record<Idioma, TextosMapa>> = {
       anadirParada: "Adicionar paragem",
       por: "Por",
       paradaPh: "Localidade por onde passar",
+      otra: "Outra",
+      distKm: "Distância em km",
+      buscandoAlt: "A procurar rotas alternativas…",
+      via: (l) => `por ${l}`,
+      desdePrecio: (p) => `desde ${p}`,
+      asa: "Mudar o tamanho da lista",
     },
   },
   sv: {
@@ -738,6 +785,12 @@ export const TEXTOS_M: Partial<Record<Idioma, TextosMapa>> = {
       anadirParada: "Lägg till stopp",
       por: "Via",
       paradaPh: "Ort att åka via",
+      otra: "Annan",
+      distKm: "Avstånd i km",
+      buscandoAlt: "Söker alternativa rutter …",
+      via: (l) => `via ${l}`,
+      desdePrecio: (p) => `från ${p}`,
+      asa: "Ändra listans storlek",
     },
   },
   da: {
@@ -828,6 +881,12 @@ export const TEXTOS_M: Partial<Record<Idioma, TextosMapa>> = {
       anadirParada: "Tilføj stop",
       por: "Via",
       paradaPh: "By at køre via",
+      otra: "Anden",
+      distKm: "Afstand i km",
+      buscandoAlt: "Søger alternative ruter …",
+      via: (l) => `via ${l}`,
+      desdePrecio: (p) => `fra ${p}`,
+      asa: "Skift listens størrelse",
     },
   },
   fi: {
@@ -918,6 +977,12 @@ export const TEXTOS_M: Partial<Record<Idioma, TextosMapa>> = {
       anadirParada: "Lisää välipysähdys",
       por: "Kautta",
       paradaPh: "Paikkakunta, jonka kautta ajetaan",
+      otra: "Muu",
+      distKm: "Etäisyys kilometreinä",
+      buscandoAlt: "Haetaan vaihtoehtoisia reittejä…",
+      via: (l) => `${l} kautta`,
+      desdePrecio: (p) => `alk. ${p}`,
+      asa: "Muuta listan kokoa",
     },
   },
 };
