@@ -70,6 +70,7 @@ const serie = [...todos].reverse();
             <div class="stat"><span class="stat__label">{T.diaMasCaro}</span><span class="stat__value" style="font-size:26px">{valor(f, x.caro.media)}</span><span class="stat__sub">{enlaceDia(x.caro.fecha) ? <a href={enlaceDia(x.caro.fecha)}>{fechaLocal(x.caro.fecha, m.pais.locale)}</a> : fechaLocal(x.caro.fecha, m.pais.locale)}</span></div>
             <div class="stat"><span class="stat__label">{anterior ? T.vsMesAnterior : T.vsAnoAnterior}</span><span class="stat__value" style="font-size:26px">{anterior ? cambio(x.media, anterior.media) : anoAntes ? cambio(x.media, anoAntes.media) : "—"}</span><span class="stat__sub">{anterior ? `${nm(anterior)}${sep}${valor(f, anterior.media)}` : ""}{anoAntes ? ` · ${T.vsAnoAnterior}${sep}${valor(f, anoAntes.media)}` : ""}</span></div>
           </div>
+          <Anuncio tipo="horizontal" />
           <div>
             <h2 style="font-size:22px;margin-bottom:12px">{T.perfilT}</h2>
             <Fragment set:html={graficaLineas([{ nombre: nm(x), valores: x.perfil }], { etiquetas: Array.from({ length: 24 }, (_, h) => L.reloj(h)), formato: (v) => valor(f, v).replace(/[\s\u00a0].*$/, ""), resumen: `${T.perfilT}, ${nm(x)}` })} />

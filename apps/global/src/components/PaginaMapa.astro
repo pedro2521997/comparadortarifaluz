@@ -1113,8 +1113,41 @@ const tituloProvincias = z ? z.T.regionesT : "Gasolineras baratas por provincia"
     :global(.hero-ilus) {
       display: none;
     }
+    /* A pantalla completa, toda la hoja se desplaza (no solo la lista): con la ruta, las distancias y las
+       alternativas arriba, la lista se quedaba en dos filas y no se llegaba al final. El asa y las pestañas
+       se quedan fijas arriba, y al final hay margen para que la barra de Safari no tape la última gasolinera. */
+    .mapa--app .mapa__panel {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 88px);
+    }
+    .mapa--app.mapa--plegado .mapa__panel {
+      overflow: hidden;
+      padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    }
     .mapa--app .mapa__panel ol {
       max-height: none;
+      overflow: visible;
+      flex: none;
+    }
+    .mapa--app .mapa__asa {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--color-sheet-white, #fff);
+    }
+    .mapa--app .mapa__pestanas {
+      position: sticky;
+      top: 26px;
+      z-index: 3;
+      box-shadow: 0 6px 8px -6px rgba(16, 67, 54, 0.25);
+    }
+    /* Avisos («no hemos podido saber dónde estás»…) arriba del mapa: abajo los tapaba la hoja de la lista. */
+    .mapa--app .mapa__estado {
+      top: 12px;
+      bottom: auto;
+      right: 56px;
     }
     .mapa--app .mapa__plegar {
       display: block;

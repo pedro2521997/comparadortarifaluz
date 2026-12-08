@@ -79,6 +79,7 @@ const schema = [
         <div class="stat"><span class="stat__label">La más cara</span><span class="stat__value">{eurL(s.max).replace(" €/l", "")}<small> €/l</small></span><span class="stat__sub">{caro.mun} ({nombresProv[caro.prov]})</span></div>
         <div class="stat"><span class="stat__label">Provincia más barata</span><span class="stat__value" style="font-size:24px">{provs[0].p.nombre}</span><span class="stat__sub">media {eurL(provs[0].s!.media)}</span></div>
       </div>
+      <Anuncio tipo="horizontal" />
       <div>
         <h2 style="font-size:24px;margin-bottom:12px">Las gasolineras con {articulo} más barat{articulo.startsWith("la") ? "a" : "o"} de España hoy</h2>
         <TablaEstaciones estaciones={top} productos={prods} municipio provincias={nombresProv} caption={`Gasolineras más baratas de España: ${PRODUCTOS[k].nombre}`} />
@@ -131,6 +132,8 @@ const schema = [
       </section>
     )
   }
+
+  <Anuncio tipo="horizontal" seccion />
 
   <section class="section section--white section--tight">
     <div class="wrap wrap--narrow">

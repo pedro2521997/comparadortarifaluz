@@ -1,4 +1,5 @@
 ---
+import { anuncioHtml } from "../../../lib/anuncios-html.mjs";
 import IlusHero from "../../../components/IlusHero.astro";
 import { ilusGuia } from "../../../lib/textos-visual";
 // Una guía en su idioma, con hreflang a sus traducciones y las demás guías del mismo idioma.
@@ -28,6 +29,12 @@ const schema = {
   mainEntityOfPage: new URL(urlGuia(g), SITIO.url).href,
 };
 const esquemas = g.faq?.length ? [schema, esquemaFaq(g.faq)] : schema;
+/** Un anuncio dentro del artículo, antes del segundo apartado, si el artículo tiene al menos tres. */
+function conAnuncio(h: string) {
+  const cortes = [...h.matchAll(/<h2[\s>]/g)].map((m) => m.index!);
+  const ad = anuncioHtml("articulo", { dev: import.meta.env.DEV });
+  return cortes.length >= 3 && ad ? h.slice(0, cortes[1]) + ad + h.slice(cortes[1]) : h;
+}
 ---
 
 <Base titulo={g.titulo.length <= 70 ? g.titulo : g.titulo.split(/[?:]/)[0] + (g.titulo.includes("?") ? "?" : "")} descripcion={g.resumen.slice(0, 158)} lang={g.lang} locale={p.locale} schema={esquemas} alternativas={traducciones(g)}>
@@ -42,7 +49,7 @@ const esquemas = g.faq?.length ? [schema, esquemaFaq(g.faq)] : schema;
   <section class="section section--white section--tight">
     <div class="wrap wrap--narrow">
       {g.respuesta && <p class="g-respuesta">{g.respuesta}</p>}
-      <article class="prose" set:html={html} />
+      <article class="prose" set:html={conAnuncio(html)} />
       {g.herramienta && <p style="margin-top:24px"><a class="btn btn--mint" href={g.herramienta.href}>{g.herramienta.texto}</a></p>}
       {
         g.faq?.length && (
