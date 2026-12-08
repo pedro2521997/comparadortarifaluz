@@ -53,6 +53,8 @@ export interface InfoTarifa {
   limitaciones?: string | null;
   potencia_max_kw?: number | null;
   consumo_max_kwh?: number | null;
+  /** Consumo anual mínimo para poder contratarla (ofertas partidas por tramos de consumo). */
+  consumo_min_kwh?: number | null;
   revision?: string | null;
   condiciones_revision?: string | null;
   contratacion?: { internet: boolean; telefono: boolean; oficina: boolean };

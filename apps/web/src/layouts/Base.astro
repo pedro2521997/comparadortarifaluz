@@ -16,6 +16,8 @@ interface Props {
   /** JSON-LD opcional */
   schema?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  /** Canónica si no es la propia página: el día de hoy y el de mañana apuntan a «precio de la luz hoy / mañana». */
+  canonica?: string;
   /** Anuncio antes del pie (no en legales ni en el 404) */
   anuncioFinal?: boolean;
   /** Ruta de migas de pan para los datos estructurados: [["Guías", "/guias/"], ["Título"]] */
@@ -27,7 +29,7 @@ interface Props {
   /** «Hoy» de la página, si no es el día del build (versiones del día siguiente). */
   hoy?: string;
 }
-const { titulo, descripcion = SITIO.descripcion, schema, noindex = false, anuncioFinal = true, migas, alternativas = [], ruta: rutaPublica, hoy = hoyMadrid() } = Astro.props;
+const { titulo, descripcion = SITIO.descripcion, schema, noindex = false, canonica, anuncioFinal = true, migas, alternativas = [], ruta: rutaPublica, hoy = hoyMadrid() } = Astro.props;
 const adsense = codigoAdsense();
 // Datos estructurados comunes: la web y, si hay, las migas de pan (ayudan a Google y a los buscadores con IA).
 const esquemas = [
@@ -54,7 +56,7 @@ const esquemas = [
       }]
     : []),
 ];
-const canonical = new URL(rutaPublica ?? Astro.url.pathname, SITIO.url).href;
+const canonical = new URL(canonica ?? rutaPublica ?? Astro.url.pathname, SITIO.url).href;
 // Los títulos largos ya dicen lo que importa: la marca solo se añade si cabe (unos 60 caracteres en Google).
 const tituloCompleto = titulo.includes(SITIO.nombre) || titulo.length > 42 ? titulo : `${titulo} | ${SITIO.nombre}`;
 const ruta = rutaPublica ?? Astro.url.pathname;

@@ -262,6 +262,7 @@ function condiciones(t: Tarifa): string {
   if (i.limitaciones) li.push(`<strong>Para quién:</strong> ${esc(i.limitaciones)}.`);
   if (i.potencia_max_kw) li.push(`<strong>Potencia máxima:</strong> ${num(i.potencia_max_kw)} kW.`);
   if (i.consumo_max_kwh && i.consumo_max_kwh < 50000) li.push(`<strong>Consumo máximo:</strong> ${num(i.consumo_max_kwh)} kWh al año.`);
+  if (i.consumo_min_kwh) li.push(`<strong>Consumo mínimo:</strong> ${num(i.consumo_min_kwh)} kWh al año.`);
   if (i.revision) li.push(`<strong>Revisión de precios:</strong> ${esc(i.revision)}.`);
   if (i.contratacion) {
     const c = [i.contratacion.internet && "internet", i.contratacion.telefono && "teléfono", i.contratacion.oficina && "oficina"].filter(Boolean);

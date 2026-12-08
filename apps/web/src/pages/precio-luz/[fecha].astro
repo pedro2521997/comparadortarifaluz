@@ -25,9 +25,13 @@ const anterior = sumarDias(dia.fecha, -1);
 const siguiente = sumarDias(dia.fecha, 1);
 const schema = [esquemaDia(i, new URL(`/precio-luz/${dia.fecha}/`, SITIO.url).href), esquemaFaq(preguntasDia(i))];
 const enVivo = i.etiqueta === "hoy" ? "/precio-luz-hoy/" : i.etiqueta === "mañana" ? "/precio-luz-manana/" : i.etiqueta === "ayer" ? "/precio-luz-ayer/" : null;
+// El día de hoy y el de mañana tienen el mismo precio que «precio de la luz hoy / mañana»: Google tenía que
+// elegir entre dos páginas casi iguales y dejaba sin indexar la de hoy. Mientras dura, la canónica es la
+// página en vivo; cuando el día pasa, el build diario le devuelve su propia canónica.
+const canonica = i.etiqueta === "hoy" || i.etiqueta === "mañana" ? enVivo! : undefined;
 ---
 
-<Base noindex={!diaIndexable(dia.fecha)} titulo={tituloDia(i, "archivo")} descripcion={descripcionDia(i, "archivo")} schema={schema} migas={[["Precio de la luz", "/precio-luz/"], [fechaCorta(dia.fecha)]]}>
+<Base noindex={!diaIndexable(dia.fecha)} canonica={canonica} titulo={tituloDia(i, "archivo")} descripcion={descripcionDia(i, "archivo")} schema={schema} migas={[["Precio de la luz", "/precio-luz/"], [fechaCorta(dia.fecha)]]}>
   <section class="hero hero--compacto">
     <div class="wrap">
       <p class="breadcrumbs"><a href="/precio-luz/">Archivo de precios</a> / {fechaCorta(dia.fecha)}</p>

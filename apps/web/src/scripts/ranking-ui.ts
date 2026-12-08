@@ -61,6 +61,7 @@ export function montarRanking(raiz: HTMLElement, entrada: EntradaRanking) {
     if (t.tipo === "pvpc" && potMax > 10) return false;
     const anual = (kwhTotal() / Math.max(1, new Set(e.lecturas.map((l) => l.fecha)).size)) * 365;
     if (i.consumo_max_kwh && anual > i.consumo_max_kwh) return false;
+    if (i.consumo_min_kwh && anual < i.consumo_min_kwh) return false;
     return true;
   }
 

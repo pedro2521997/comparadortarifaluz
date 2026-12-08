@@ -63,6 +63,14 @@ const consulta = (id, p1, p2, c) =>
   });
 
 const r6 = (n) => Math.round(n * 1e6) / 1e6;
+/** «Oferta hasta 5 MWh/año» / «Oferta desde 5 MWh/año» (en infoAdicional): límites de consumo de la oferta. */
+function tramoConsumo(texto) {
+  const t = String(texto ?? "");
+  const kwh = (m) => Math.round(Number(m[1].replace(",", ".")) * 1000);
+  const hasta = /hasta\s+([\d.,]+)\s*MWh/i.exec(t);
+  const desde = /desde\s+([\d.,]+)\s*MWh/i.exec(t);
+  return { max: hasta ? kwh(hasta) : null, min: desde ? kwh(desde) : null };
+}
 const brutas = [];
 const tarifas = [];
 const descartadas = [];
@@ -96,6 +104,7 @@ for (const o of lista.values()) {
     const unico = Math.abs(e[0] - e[1]) < 1e-5 && Math.abs(e[1] - e[2]) < 1e-5;
     const servicio = servicioObligatorio(c.serviciosObligatorios);
     const promo = Math.round(((o.importeSegundoAnio ?? 0) - (o.importePrimerAnio ?? 0)) * 100) / 100;
+    const tramo = tramoConsumo(c.infoAdicional);
     tarifas.push({
       id: `cnmc-${o.id}`,
       comercializadora: o.comercializadora,
@@ -124,7 +133,8 @@ for (const o of lista.values()) {
         validez: c.periodoValidez ?? null,
         limitaciones: c.limitaciones ?? o.validez ?? null,
         potencia_max_kw: c.potenciaMaximaElectricidad ?? null,
-        consumo_max_kwh: c.consumoMaximoElectricidad ?? null,
+        consumo_max_kwh: tramo.max ?? c.consumoMaximoElectricidad ?? null,
+        consumo_min_kwh: tramo.min ?? (c.consumoMinimoElectricidad || null),
         revision: c.periocidadRevisionPrecios ?? null,
         condiciones_revision: c.condicionesRevisionPrecios ? String(c.condicionesRevisionPrecios).slice(0, 500) : null,
         contratacion: { internet: Boolean(c.ofertaInternet), telefono: Boolean(c.ofertaTel), oficina: Boolean(c.ofertaOficina) },
@@ -139,6 +149,24 @@ for (const o of lista.values()) {
   }
 }
 console.log();
+
+// Ofertas con el mismo nombre (la misma tarifa partida por consumo anual): se les añade el tramo al nombre
+// para que cada una tenga su propia ficha y no choquen las direcciones /tarifas/<marca>-<nombre>/.
+{
+  const grupos = new Map();
+  for (const t of tarifas) {
+    const k = `${t.comercializadora}|${t.nombre}`;
+    grupos.set(k, [...(grupos.get(k) ?? []), t]);
+  }
+  const miles = (n) => n.toLocaleString("es-ES");
+  for (const g of grupos.values()) {
+    if (g.length < 2) continue;
+    for (const t of g) {
+      const { consumo_min_kwh: min, consumo_max_kwh: max } = t.info;
+      t.nombre += min && min > 0 ? ` (desde ${miles(min)} kWh/año)` : max && max < 50000 ? ` (hasta ${miles(max)} kWh/año)` : ` (oferta ${t.info.cnmc_id})`;
+    }
+  }
+}
 
 // ---------- 3. Guardar ----------
 const dir = new URL("../data/cnmc/", import.meta.url);
