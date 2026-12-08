@@ -8,24 +8,24 @@
       "nombre": "Plan Online",
       "tipo": "fijo",
       "potencia": {
-        "p1": 0.119151,
-        "p2": 0.078055
+        "p1": 0.108192,
+        "p2": 0.108192
       },
       "energia": {
-        "p1": 0.1499,
-        "p2": 0.1499,
-        "p3": 0.1499
+        "p1": 0.1549,
+        "p2": 0.1549,
+        "p3": 0.1549
       },
       "cuota_fija_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.iberdrola.es/luz/tarifas/plan-online",
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "url_contratar": "https://www.iberdrola.es/luz/tarifas/plan-online",
       "notas": "Precio estable 12 meses, contratación y gestión online, sin permanencia.",
       "info": {
-        "validez": "Oferta válida hasta el 31/10/2026",
+        "validez": "Oferta válida hasta el 15/12/2026",
         "verde": true,
         "contratacion": {
           "internet": true,
@@ -41,24 +41,24 @@
       "nombre": "Plan Online 3 Periodos",
       "tipo": "periodos",
       "potencia": {
-        "p1": 0.091074,
-        "p2": 0.013483
+        "p1": 0.090411,
+        "p2": 0.030137
       },
       "energia": {
-        "p1": 0.217,
-        "p2": 0.162,
-        "p3": 0.129
+        "p1": 0.208952,
+        "p2": 0.153952,
+        "p3": 0.120952
       },
       "cuota_fija_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.iberdrola.es/luz/tarifas/plan-online-tres-periodos",
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "url_contratar": "https://www.iberdrola.es/luz/tarifas/plan-online-tres-periodos",
       "notas": "Periodos 2.0TD estándar. Precios para potencia contratada hasta 10 kW.",
       "info": {
-        "validez": "Oferta válida hasta el 31/10/2026",
+        "validez": "Oferta válida hasta el 15/12/2026",
         "verde": true,
         "potencia_max_kw": 10,
         "contratacion": {
@@ -75,24 +75,24 @@
       "nombre": "Plan Estable",
       "tipo": "fijo",
       "potencia": {
-        "p1": 0.109562,
-        "p2": 0.086274
+        "p1": 0.108192,
+        "p2": 0.108192
       },
       "energia": {
-        "p1": 0.187375,
-        "p2": 0.187375,
-        "p3": 0.187375
+        "p1": 0.2132,
+        "p2": 0.2132,
+        "p3": 0.2132
       },
       "cuota_fija_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.iberdrola.es/luz/tarifas/plan-estable",
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "url_contratar": "https://www.iberdrola.es/luz/tarifas/plan-estable",
-      "notas": "15 % de descuento en la energía durante 12 meses (0,159269 €/kWh).",
+      "notas": "Precio estable 5 años, sin permanencia. 15 % de descuento en la energía durante 12 meses (0,18122 €/kWh).",
       "info": {
-        "validez": "Oferta válida hasta el 31/10/2026",
+        "validez": "Oferta válida hasta el 15/12/2026",
         "verde": true,
         "descuento_energia": {
           "pct": 0.15,
@@ -107,24 +107,24 @@
       "nombre": "Plan Más Ahorro",
       "tipo": "fijo",
       "potencia": {
-        "p1": 0.109562,
-        "p2": 0.086274
+        "p1": 0.108192,
+        "p2": 0.108192
       },
       "energia": {
-        "p1": 0.1999,
-        "p2": 0.1999,
-        "p3": 0.1999
+        "p1": 0.211,
+        "p2": 0.211,
+        "p3": 0.211
       },
       "cuota_fija_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.iberdrola.es/luz/tarifas/plan-mas-ahorro",
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "url_contratar": "https://www.iberdrola.es/luz/tarifas/plan-mas-ahorro",
-      "notas": "10 % de descuento en la energía durante 12 meses (0,17991 €/kWh).",
+      "notas": "Descuento en la energía que crece cada año: 10 % los 12 primeros meses (0,1899 €/kWh), luego 15 %, 20 %… hasta el 30 %. Calculamos con el del primer año.",
       "info": {
-        "validez": "Oferta válida hasta el 31/10/2026",
+        "validez": "Oferta válida hasta el 15/12/2026",
         "verde": true,
         "descuento_energia": {
           "pct": 0.1,
@@ -139,24 +139,24 @@
       "nombre": "Plan Súper Tranquilidad",
       "tipo": "fijo",
       "potencia": {
-        "p1": 0.102712,
-        "p2": 0.102712
+        "p1": 0.108192,
+        "p2": 0.108192
       },
       "energia": {
-        "p1": 0.199875,
-        "p2": 0.199875,
-        "p3": 0.199875
+        "p1": 0.219867,
+        "p2": 0.219867,
+        "p3": 0.219867
       },
       "cuota_fija_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.iberdrola.es/luz/tarifas/plan-supertranquilidad",
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "url_contratar": "https://www.iberdrola.es/luz/tarifas/plan-supertranquilidad",
-      "notas": "Precio estable durante 10 años, sin permanencia. 15 % de descuento en la energía durante 12 meses (0,169894 €/kWh).",
+      "notas": "Precio estable durante 10 años, sin permanencia. 15 % de descuento en la energía durante 12 meses (0,186887 €/kWh); un 5 % más contratando un servicio (no incluido).",
       "info": {
-        "validez": "Oferta válida hasta el 31/10/2026",
+        "validez": "Oferta válida hasta el 15/12/2026",
         "verde": true,
         "descuento_energia": {
           "pct": 0.15,
@@ -175,20 +175,20 @@
         "p2": 0.104082
       },
       "energia": {
-        "p1": 0.2049,
-        "p2": 0.2049,
-        "p3": 0.2049
+        "p1": 0.2199,
+        "p2": 0.2199,
+        "p3": 0.2199
       },
       "cuota_fija_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.iberdrola.es/luz/tarifas/plan-estable-mi-iberdrola",
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "url_contratar": "https://www.iberdrola.es/luz/tarifas/plan-estable-mi-iberdrola",
-      "notas": "Incluye 100 € de saldo Mi Iberdrola (no descontado en el cálculo).",
+      "notas": "Precio estable 5 años. Incluye 100 € de saldo Mi Iberdrola (no descontado en el cálculo); un 5 % de descuento en la energía contratando un servicio (no incluido).",
       "info": {
-        "validez": "Oferta válida hasta el 31/10/2026",
+        "validez": "Oferta válida hasta el 15/12/2026",
         "verde": true
       }
     },
@@ -199,24 +199,24 @@
       "nombre": "Plan Ahorro Inteligente",
       "tipo": "periodos",
       "potencia": {
-        "p1": 0.109562,
-        "p2": 0.086274
+        "p1": 0.108192,
+        "p2": 0.108192
       },
       "energia": {
-        "p1": 0.282329,
-        "p2": 0.282329,
-        "p3": 0.141165
+        "p1": 0.289388,
+        "p2": 0.289388,
+        "p3": 0.144694
       },
       "cuota_fija_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.iberdrola.es/luz/tarifas/plan-ahorro-inteligente",
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "url_contratar": "https://www.iberdrola.es/luz/tarifas/plan-ahorro-inteligente",
       "notas": "Dos precios: valle y resto de horas (asimilado a punta y llano). 15 % de descuento en la energía durante 24 meses.",
       "info": {
-        "validez": "Oferta válida hasta el 31/10/2026",
+        "validez": "Oferta válida hasta el 15/12/2026",
         "verde": true,
         "descuento_energia": {
           "pct": 0.15,
@@ -231,24 +231,24 @@
       "nombre": "Plan Recarga Inteligente",
       "tipo": "fijo",
       "potencia": {
-        "p1": 0.109562,
-        "p2": 0.086274
+        "p1": 0.108192,
+        "p2": 0.108192
       },
       "energia": {
-        "p1": 0.194999,
-        "p2": 0.194999,
-        "p3": 0.194999
+        "p1": 0.214999,
+        "p2": 0.214999,
+        "p3": 0.214999
       },
       "cuota_fija_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.iberdrola.es/luz/tarifas/plan-recarga-inteligente",
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "url_contratar": "https://www.iberdrola.es/luz/tarifas/plan-recarga-inteligente",
       "notas": "Para coche eléctrico: devuelve en saldo parte de la energía de la recarga programada (hasta un 60 %). Ese saldo no se incluye en el cálculo.",
       "info": {
-        "validez": "Oferta válida hasta el 31/10/2026",
+        "validez": "Oferta válida hasta el 15/12/2026",
         "verde": true,
         "horario_propio": true
       }
@@ -264,20 +264,20 @@
         "p2": 0.061562
       },
       "energia": {
-        "p1": 0.123,
-        "p2": 0.123,
-        "p3": 0.123
+        "p1": 0.148,
+        "p2": 0.148,
+        "p3": 0.148
       },
       "cuota_fija_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.naturgy.es/hogar/luz",
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "url_contratar": "https://www.naturgy.es/hogar/luz",
-      "notas": "Precio fijo 24 horas, sin permanencia ni servicios adicionales. Promoción: 40 € en saldo Moeve gow contratando antes del 31/10/2026 (no incluida).",
+      "notas": "Precio fijo 24 horas durante 12 meses, sin permanencia ni servicios adicionales. Promoción: de 15 a 35 cts./l en saldo gow por repostaje en Moeve o Cepsa hasta el 31/12/2026 (no incluida).",
       "info": {
-        "validez": "Promoción hasta el 31/10/2026"
+        "validez": "Promoción hasta el 31/12/2026"
       }
     },
     {
@@ -291,19 +291,21 @@
         "p2": 0.061562
       },
       "energia": {
-        "p1": 0.193,
-        "p2": 0.1201,
-        "p3": 0.085
+        "p1": 0.218,
+        "p2": 0.145,
+        "p3": 0.11
       },
       "cuota_fija_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.naturgy.es/hogar/luz",
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "url_contratar": "https://www.naturgy.es/hogar/luz",
       "notas": "Tres periodos 2.0TD, sin permanencia.",
-      "info": {}
+      "info": {
+        "validez": "Promoción hasta el 31/12/2026"
+      }
     },
     {
       "id": "totalenergies-a-tu-aire-siempre",
@@ -316,15 +318,15 @@
         "p2": 0.094493
       },
       "energia": {
-        "p1": 0.1199,
-        "p2": 0.1199,
-        "p3": 0.1199
+        "p1": 0.1599,
+        "p2": 0.1599,
+        "p3": 0.1599
       },
       "cuota_fija_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.totalenergies.es/es/hogares/tarifas-luz/a-tu-aire-siempre",
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "url_contratar": "https://www.totalenergies.es/es/hogares/tarifas-luz/a-tu-aire-siempre",
       "notas": "Precio publicado para consumos inferiores a 4.000 kWh/año. 2 % de descuento en el consumo contratando el servicio FACILITA (no incluido).",
@@ -343,15 +345,15 @@
         "p2": 0.094493
       },
       "energia": {
-        "p1": 0.179901,
-        "p2": 0.111651,
-        "p3": 0.084452
+        "p1": 0.223572,
+        "p2": 0.15393,
+        "p3": 0.126176
       },
       "cuota_fija_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.totalenergies.es/es/hogares/tarifas-luz/a-tu-aire-programa-tu-ahorro",
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "url_contratar": "https://www.totalenergies.es/es/hogares/tarifas-luz/a-tu-aire-programa-tu-ahorro",
       "notas": "Tres periodos (la web no etiqueta cada precio; se asignan de más caro a más barato a punta, llano y valle). 2 % de descuento con FACILITA (no incluido).",
@@ -361,7 +363,7 @@
       "energia": null,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "origen": "manual",
       "tipo": "indexada",
@@ -399,7 +401,7 @@
       "energia": null,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "origen": "manual",
       "tipo": "indexada",
@@ -410,10 +412,10 @@
         "p1": 0.075903,
         "p2": 0.001987
       },
-      "cuota_fija_mes": 5.08,
+      "cuota_fija_mes": 6.08,
       "url_fuente": "https://ganaenergia.com/tarifas-luz/precio-mercado",
       "url_contratar": "https://ganaenergia.com/tarifas-luz/precio-mercado",
-      "notas": "Energía a precio de coste; el único beneficio de Gana es 0,167 €/día (5,08 €/mes). Potencia a coste (0,076 y 0,002 €/kW·día). Compensa excedentes a 0,06 €/kWh. El servicio de asistencia de 0,137465 €/día es aparte y no se incluye.",
+      "notas": "Energía a precio de coste; el único beneficio de Gana es 0,2 €/día (6,08 €/mes). Potencia a coste (0,076 y 0,002 €/kW·día). Compensa excedentes a 0,06 €/kWh. Devuelve 5 €/mes en carburante (no incluido). El servicio de asistencia de 0,137465 €/día es aparte y no se incluye.",
       "indexada": {
         "factor_perdidas": 1,
         "fnee": true,
@@ -437,7 +439,7 @@
       "energia": null,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "origen": "manual",
       "tipo": "indexada",
@@ -475,7 +477,7 @@
       "energia": null,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
-      "fecha_comprobacion": "2026-10-21",
+      "fecha_comprobacion": "2026-12-08",
       "comision": false,
       "origen": "manual",
       "tipo": "indexada",
