@@ -78,28 +78,42 @@ export function compactar(e) {
   };
 }
 
-const MINISTERIO = [
-  "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
-  // El Ministerio no responde a los servidores de GitHub: relevo por el Worker de la web (apps/worker).
-  "https://comparadortarifaluz.es/api/carburantes-ministerio",
-  "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
-];
+// En diciembre de 2026 el Ministerio movió el servicio a energia.serviciosmin.gob.es (el antiguo da 503) y dejó
+// de responder a conexiones de fuera de España (servidores de GitHub y Cloudflare incluidos). Por eso, además de
+// la descarga directa, está el relevo: un ordenador en España ejecuta scripts/ministerio-casa.mjs y deja la lista,
+// tal cual, en la rama `ministerio` del repositorio.
+const DIRECTO = "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/";
+const RELEVO = "https://raw.githubusercontent.com/pedro2521997/comparadortarifaluz/ministerio/ministerio.json";
 
-/** El Ministerio a veces responde con un error o con la lista vacía: se reintenta antes de rendirse. */
-async function listaMinisterio() {
-  for (let i = 1; ; i++) {
-    try {
-      // En diciembre de 2026 el Ministerio movió el servicio a energia.serviciosmin.gob.es (el antiguo da 503).
-      const r = await descargar(MINISTERIO[(i - 1) % MINISTERIO.length], { headers: { Accept: "application/json" } });
-      const j = await r.json();
-      if (j.ResultadoConsulta === "OK" && fechaMinisterio(j.Fecha) && j.ListaEESSPrecio?.length) return j;
-      throw new Error(`Ministerio: respuesta inesperada (${String(j.ResultadoConsulta ?? "").slice(0, 80)})`);
-    } catch (e) {
-      if (i >= 4) throw e;
-      console.error(`${e.message}; reintento ${i} de 3`);
-      await espera(20000 * i);
-    }
+const valida = (j) => j?.ResultadoConsulta === "OK" && fechaMinisterio(j.Fecha) && j.ListaEESSPrecio?.length > 0;
+
+/** Fecha y hora («AAAA-MM-DD HH:MM») de la lista ya guardada, para no sustituirla por una más antigua del relevo. */
+function guardada() {
+  try {
+    const { fecha, hora } = JSON.parse(readFileSync(new URL("estaciones.json", DIR), "utf8"));
+    return `${fecha} ${hora}`;
+  } catch {
+    return "";
   }
+}
+
+async function listaMinisterio() {
+  // 1) Directa, un solo intento: desde GitHub no responde y cada intento fallido cuesta minutos.
+  try {
+    const r = await fetch(DIRECTO, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(45000) });
+    const j = r.ok ? await r.json() : null;
+    if (valida(j)) return j;
+    console.error(`Ministerio directo: HTTP ${r.status}`);
+  } catch (e) {
+    console.error(`Ministerio directo: ${e.message}`);
+  }
+  // 2) Relevo desde España, si es más reciente que lo que ya hay.
+  const j = await (await descargar(RELEVO)).json();
+  if (!valida(j)) throw new Error("Relevo del Ministerio: respuesta inesperada");
+  const f = fechaMinisterio(j.Fecha);
+  if (`${f.fecha} ${f.hora}` <= guardada()) throw new Error(`Relevo del Ministerio sin datos nuevos (${f.fecha} ${f.hora})`);
+  console.log(`Ministerio: lista del relevo (${f.fecha} ${f.hora}).`);
+  return j;
 }
 
 async function espana() {

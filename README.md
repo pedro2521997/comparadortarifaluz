@@ -105,6 +105,12 @@ Para activarlos:
 3. Crea cuatro bloques de anuncios: *display* adaptable (horizontal), *in-article* (articulo), *display* vertical (lateral) y *multiplex*. Copia el `ca-pub-…` y los `data-ad-slot` en `anuncios.json` y pon `"activo": true`.
 4. Despliega: se generan `ads.txt` con tu `pub-…`, el script de AdSense y la sección de publicidad de las páginas de cookies y privacidad.
 
+## Gasolineras de España: relevo desde casa
+
+Desde diciembre de 2026 el Ministerio (`energia.serviciosmin.gob.es`) solo responde a conexiones desde España: ni GitHub Actions ni Cloudflare llegan. Una tarea programada de Windows en un ordenador en España ejecuta `node scripts/ministerio-casa.mjs` cada 3 horas, de 7 a 23 h. El script descarga la lista y la deja en la rama `ministerio` del repositorio: un único commit que se sustituye cada vez, sin tocar la carpeta de trabajo. `scripts/carburantes.mjs` intenta primero la descarga directa y, si falla, usa la de la rama si es más reciente que la que ya hay.
+
+Si el ordenador está apagado, la web sigue con la última lista y se pone al día en cuanto se enciende: la tarea arranca en cuanto puede. La tarea usa la ruta de Node de `fnm`; si cambias de versión de Node, vuelve a crearla.
+
 ## Redes sociales (publicación automática)
 
 `scripts/redes.mjs` se ejecuta en cada «Build diario» y publica sin intervención, con texto de plantilla y una imagen generada con los datos (sin IA, para que ninguna cifra sea inventada):

@@ -44,7 +44,7 @@ const fechaCorta = (f) => fechaTexto(f, { day: "numeric", month: "long" });
 const num = (v, d = 3) => v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
 const hh = (h) => String(h % 24).padStart(2, "0");
 const pct = (a, b) => ((a - b) / b) * 100;
-const flecha = (p) => (Math.abs(p) < 0.5 ? "= igual" : `${p > 0 ? "▲" : "▼"} ${num(Math.abs(p), 1)} %`);
+const flecha = (p) => (Math.abs(p) < 0.5 ? "sin cambios" : `${p > 0 ? "▲" : "▼"} ${num(Math.abs(p), 1)} %`);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** Longitud de un texto tal como la cuenta X: casi todo pesa 1, emojis y otros símbolos 2, cada enlace 23. */
@@ -86,7 +86,7 @@ export function textoLuz(fecha, precios, preciosHoy) {
     ``,
     `🟢 Más barata: ${hh(barata.inicio)}–${hh(barata.inicio + 2)} h · ${num(barata.media)} €/kWh`,
     `🔴 Más cara: ${hh(cara.inicio)}–${hh(cara.inicio + 2)} h · ${num(cara.media)} €/kWh`,
-    `📊 Media: ${num(media)} €/kWh${mediaHoy ? ` (${flecha(pct(media, mediaHoy))} frente a hoy)` : ""}`,
+    `📊 Media: ${num(media)} €/kWh${mediaHoy ? ` (${Math.abs(pct(media, mediaHoy)) < 0.5 ? "igual que hoy" : `${flecha(pct(media, mediaHoy))} frente a hoy`})` : ""}`,
   ];
   if (min < 0.08) lineas.push(``, `⚡ A las ${hh(precios.indexOf(min))} h baja a ${num(min)} €/kWh: ideal para poner lavadoras o cargar el coche.`);
   const texto = [...lineas, ``, `#PrecioLuz #PVPC`].join("\n");
@@ -147,7 +147,11 @@ export function rankingProvincias(resumen, producto, nombres) {
 export function textoCarburantes(resumen, anterior, nombres) {
   const { g95, diesel } = resumen.nacional;
   const desde = anterior ? (anterior.fecha === sumarDias(resumen.fecha, -7) ? " en 7 días" : ` desde el ${fechaCorta(anterior.fecha)}`) : "";
-  const comp = (actual, prod, txt = "") => (anterior?.nacional?.[prod] ? ` (${flecha(pct(actual, anterior.nacional[prod].media))}${txt})` : "");
+  const comp = (actual, prod, txt = "") => {
+    if (!anterior?.nacional?.[prod]) return "";
+    const p = pct(actual, anterior.nacional[prod].media);
+    return ` (${Math.abs(p) < 0.5 ? "sin cambios" : flecha(p)}${txt})`;
+  };
   const r95 = rankingProvincias(resumen, "g95", nombres);
   const rDi = rankingProvincias(resumen, "diesel", nombres);
   const lineas = [
