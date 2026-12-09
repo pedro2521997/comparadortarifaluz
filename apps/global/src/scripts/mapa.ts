@@ -1307,6 +1307,31 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
     }
   });
 
+  // ---------------- Anuncio anclado de AdSense ----------------
+  // Si AdSense pone un anuncio anclado abajo (formato de los anuncios automáticos), el mapa a pantalla completa
+  // se acorta lo que mida para que no tape la lista. No se toca el anuncio: solo se le deja su hueco.
+  function huecoAnuncio() {
+    let h = 0;
+    for (const ins of document.querySelectorAll<HTMLElement>("ins.adsbygoogle[data-anchor-status]")) {
+      if (ins.dataset.anchorStatus !== "displayed") continue;
+      const r = ins.getBoundingClientRect();
+      if (r.height > 0 && r.top > innerHeight / 2 && r.bottom >= innerHeight - 4) h = Math.max(h, Math.round(innerHeight - r.top));
+    }
+    document.documentElement.style.setProperty("--anuncio-abajo", `${h}px`);
+  }
+  const vigilados = new WeakSet<Element>();
+  const vigiaAnuncio = new MutationObserver(huecoAnuncio);
+  // El anuncio anclado lo añade AdSense directamente en <body>; luego cambia de estado y de tamaño al plegarlo.
+  new MutationObserver(() => {
+    for (const ins of document.querySelectorAll<HTMLElement>("body > ins.adsbygoogle")) {
+      if (vigilados.has(ins)) continue;
+      vigilados.add(ins);
+      vigiaAnuncio.observe(ins, { attributes: true, attributeFilter: ["data-anchor-status", "style"] });
+    }
+    huecoAnuncio();
+  }).observe(document.body, { childList: true });
+  addEventListener("resize", huecoAnuncio);
+
   // ---------------- Pantalla completa (modo aplicación) ----------------
 
   // En iPhone, «overflow: hidden» no impide que la página de detrás se desplace: el dedo movía la página

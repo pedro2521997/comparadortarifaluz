@@ -940,6 +940,9 @@ const tituloProvincias = z ? z.T.regionesT : "Gasolineras baratas por provincia"
     gap: 8px;
     height: 100vh;
     height: 100dvh;
+    /* Hueco para el anuncio anclado de abajo, si lo hay (scripts/mapa.ts → huecoAnuncio). */
+    bottom: var(--anuncio-abajo, 0px);
+    height: calc(100dvh - var(--anuncio-abajo, 0px));
   }
   .mapa--app .mapa__salir {
     display: block;
