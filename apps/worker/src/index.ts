@@ -131,6 +131,22 @@ async function cron(env: Env) {
   }
 }
 
+// ---------------- Gasolineras (relevo) ----------------
+
+/** El Ministerio no responde a los servidores de GitHub Actions (desde diciembre de 2026), pero sí a Cloudflare:
+ *  scripts/carburantes.mjs descarga la lista por aquí si la directa falla. URL fija y caché de 10 minutos,
+ *  así que no sirve de proxy para nada más. */
+async function ministerio(): Promise<Response> {
+  const r = await fetch("https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/", {
+    headers: { Accept: "application/json" },
+    cf: { cacheTtl: 600, cacheEverything: true },
+  } as RequestInit);
+  return new Response(r.body, {
+    status: r.status,
+    headers: { "Content-Type": r.headers.get("Content-Type") ?? "application/json", "Cache-Control": "public, max-age=600" },
+  });
+}
+
 // ---------------- PVGIS ----------------
 
 async function pvgis(url: URL, env: Env): Promise<Response> {
@@ -262,6 +278,7 @@ export default {
         return json({ fecha: fecha[1], precios: JSON.parse(fila.precios), fuente: fila.fuente, descargado: fila.descargado }, 200, { "Cache-Control": "public, max-age=600" });
       }
       if (url.pathname === "/api/pvgis") return await pvgis(url, env);
+      if (url.pathname === "/api/carburantes-ministerio") return await ministerio();
       if (url.pathname === "/api/contacto" && req.method === "POST") return await contacto(req, env);
       if (url.pathname.startsWith("/panel")) return await panel(req, env);
       if (url.pathname.startsWith("/api/")) return json({ error: "No encontrado" }, 404);

@@ -80,6 +80,8 @@ export function compactar(e) {
 
 const MINISTERIO = [
   "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+  // El Ministerio no responde a los servidores de GitHub: relevo por el Worker de la web (apps/worker).
+  "https://comparadortarifaluz.es/api/carburantes-ministerio",
   "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
 ];
 
