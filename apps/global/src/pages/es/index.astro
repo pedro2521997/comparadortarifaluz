@@ -4,6 +4,7 @@ import IlusHero from "../../components/IlusHero.astro";
 // El precio de la luz de España está en la web española (comparadortarifaluz.es), a la que se enlaza.
 import Base from "../../layouts/Base.astro";
 import MarcaCtl from "../../components/MarcaCtl.astro";
+import CanalTelegram from "../../../../web/src/components/CanalTelegram.astro";
 import { HAY_GASOLINERAS, ESTACIONES, FECHA, HORA, PROVINCIAS, stats, eurL } from "../../lib/gasolineras";
 import { PAISES } from "../../lib/datos";
 import { urlCalefaccion, urlEuropa } from "../../lib/carburantes";
@@ -57,6 +58,7 @@ const desc = g && d ? `Precio de la gasolina y el gasóleo hoy en España (gasol
         )
       }
     </div>
+    <div class="wrap" style="margin-top:24px"><CanalTelegram tema="gasolina" /></div>
   </section>
   <section class="section section--white section--tight">
     <div class="wrap">

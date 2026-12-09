@@ -4,6 +4,7 @@ import IlusHero from "./IlusHero.astro";
 // diaria y semanal, y comparación con Europa. La usan /precio-gasolina-hoy/, /precio-gasoil-hoy/ y /precio-glp-hoy/.
 import Base from "../layouts/Base.astro";
 import Anuncio from "./Anuncio.astro";
+import CanalTelegram from "../../../web/src/components/CanalTelegram.astro";
 import TablaEstaciones from "./TablaEstaciones.astro";
 import { esquemaFaq } from "../lib/datos";
 import { fechaMedia } from "../../../web/src/lib/formato";
@@ -85,6 +86,7 @@ const schema = [
         <TablaEstaciones estaciones={top} productos={prods} municipio provincias={nombresProv} caption={`Gasolineras más baratas de España: ${PRODUCTOS[k].nombre}`} />
         <p class="caption" style="margin-top:8px">Precios en €/litro con impuestos, comunicados por cada gasolinera al Ministerio para la Transición Ecológica ({fecha}, {HORA}). Pueden cambiar durante el día.</p>
       </div>
+      <CanalTelegram tema="gasolina" />
     </div>
   </section>
 

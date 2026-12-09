@@ -29,8 +29,8 @@ export const CARBURANTES = {
   baratas: "https://powerpricenow.com/es/gasolineras-baratas/",
 };
 
-/** PENDIENTE: crear el canal. Mientras sea null, no se enlaza. */
-export const TELEGRAM_URL: string | null = null;
+/** Canal de Telegram (lo alimenta scripts/redes.mjs desde el build diario). Con null no se enlaza en ninguna web. */
+export const TELEGRAM_URL: string | null = "https://t.me/powerpricenow";
 
 /**
  * Instalador colaborador de placas (§5). Apagado hasta tener el acuerdo: con `activo: false` no se muestra

@@ -4,6 +4,7 @@ import IlusHero from "../../../../components/IlusHero.astro";
 // y todos los municipios con su media (enlazan a la página de cada municipio).
 import Base from "../../../../layouts/Base.astro";
 import Anuncio from "../../../../components/Anuncio.astro";
+import CanalTelegram from "../../../../../../web/src/components/CanalTelegram.astro";
 import TablaEstaciones from "../../../../components/TablaEstaciones.astro";
 import { esquemaFaq } from "../../../../lib/datos";
 import { fechaMedia } from "../../../../../../web/src/lib/formato";
@@ -80,6 +81,7 @@ const titulo = g ? `Gasolineras baratas en ${p.nombre} hoy: gasolina desde ${eur
           </div>
         )
       }
+      <CanalTelegram tema="gasolina" />
     </div>
   </section>
 

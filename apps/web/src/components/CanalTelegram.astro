@@ -1,0 +1,37 @@
+---
+// Invitación al canal de Telegram (t.me/powerpricenow). Lo usan las dos webs: aquí, en las páginas de la luz;
+// en powerpricenow.com, en las de gasolina de España. El canal publica cada día y enlaza de vuelta a las webs.
+import { TELEGRAM_URL } from "../config";
+
+interface Props {
+  tema: "luz" | "gasolina";
+}
+const { tema } = Astro.props;
+const TEXTOS = {
+  luz: {
+    titulo: "El precio de la luz de mañana, cada tarde en tu móvil",
+    sub: "Un mensaje al día en Telegram con el gráfico y las horas más baratas, en cuanto lo publica Red Eléctrica. Gratis y sin registrarte.",
+  },
+  gasolina: {
+    titulo: "La gasolina y el diésel de hoy, cada día en tu móvil",
+    sub: "Un mensaje al día en Telegram con la media de España y las provincias más baratas para repostar. Gratis y sin registrarte.",
+  },
+};
+const t = TEXTOS[tema];
+---
+
+{
+  TELEGRAM_URL && (
+    <aside class="tg" aria-label="Canal de Telegram">
+      <svg class="tg__icono" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+        <circle cx="24" cy="24" r="24" fill="#229ED9" />
+        <path fill="#fff" d="M10.9 23.4c7-3 11.6-5 14-6 6.6-2.8 8-3.3 8.9-3.3.2 0 .6 0 .9.3.2.2.3.5.3.7v.9c-.4 4-2 13.6-2.9 18-.4 1.9-1.1 2.5-1.8 2.6-1.5.1-2.7-1-4.1-2-2.3-1.5-3.6-2.4-5.8-3.9-2.5-1.7-.9-2.6.6-4.1.4-.4 6.8-6.3 7-6.8 0-.1 0-.3-.1-.4-.2-.1-.4 0-.5 0-.2 0-3.8 2.4-10.8 7.1-1 .7-1.9 1-2.8 1-.9 0-2.7-.5-4-.9-1.6-.5-2.9-.8-2.8-1.7.1-.4.7-.9 1.9-1.4z" />
+      </svg>
+      <div class="tg__texto">
+        <p class="tg__titulo">{t.titulo}</p>
+        <p class="tg__sub">{t.sub}</p>
+      </div>
+      <a class="btn tg__btn" href={TELEGRAM_URL} target="_blank" rel="noopener">Unirme al canal</a>
+    </aside>
+  )
+}

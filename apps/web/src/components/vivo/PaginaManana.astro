@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import PrecioDia from "../../components/PrecioDia.astro";
 import AvisoDiario from "../../components/AvisoDiario.astro";
+import CanalTelegram from "../../components/CanalTelegram.astro";
 import ExtrasDia from "../../components/ExtrasDia.astro";
 import ComparaDias from "../../components/ComparaDias.astro";
 import PlanDia from "../../components/PlanDia.astro";
@@ -63,6 +64,7 @@ const comp = i ? compararDias([[hoy, rotulo("Hoy", hoy)], [manana, rotulo("Maña
     <div class="wrap">
       <PrecioDia fecha={manana} modo="manana" />
       {i && <p class="caption" data-dia-fijo={manana} style="margin-top:12px">Por qué la luz costará esto y cómo queda en el mes: <a href={`/precio-luz/${manana}/`}>análisis del {fechaCorta(manana)}</a>.</p>}
+      <div style="margin-top:24px"><CanalTelegram tema="luz" /></div>
     </div>
   </section>
   <Anuncio tipo="horizontal" seccion />

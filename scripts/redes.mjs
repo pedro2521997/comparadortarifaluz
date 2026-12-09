@@ -20,8 +20,12 @@ import { pathToFileURL } from "node:url";
 const DATA = new URL("../data/", import.meta.url);
 const ESTADO = new URL("redes.json", DATA);
 
-const URL_LUZ = "https://comparadortarifaluz.es/precio-luz-manana/";
-const URL_GASOLINA = "https://powerpricenow.com/es/precio-gasolina-hoy/";
+const CANAL = "https://t.me/powerpricenow";
+const LUZ = "https://comparadortarifaluz.es";
+const PPN = "https://powerpricenow.com/es";
+
+/** Marca la visita como venida de la red (Telegram no manda «referer»: sin esto no se distingue en la analítica). */
+export const conUtm = (url, red, campana) => `${url}?utm_source=${red}&utm_medium=social&utm_campaign=${campana}`;
 
 // ---------------- Fechas y formato ----------------
 
@@ -260,7 +264,8 @@ const REDES = {
   },
   bluesky: {
     activa: (e) => e.BLUESKY_USUARIO && e.BLUESKY_CLAVE,
-    async publicar({ texto, png, alt, enlace }) {
+    async publicar({ clave, texto, png, alt, enlace: limpio }) {
+      const enlace = conUtm(limpio, "bluesky", clave);
       const pds = "https://bsky.social/xrpc";
       const sesion = await pedir(`${pds}/com.atproto.server.createSession`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ identifier: process.env.BLUESKY_USUARIO, password: process.env.BLUESKY_CLAVE }) }, "Bluesky sesión");
       const auth = { Authorization: `Bearer ${sesion.accessJwt}` };
@@ -282,10 +287,15 @@ const REDES = {
   },
   telegram: {
     activa: (e) => e.TELEGRAM_BOT_TOKEN && e.TELEGRAM_CANAL,
-    async publicar({ texto, png, enlace }) {
+    async publicar({ clave, texto, png, botones }) {
+      // En Telegram las etiquetas no sirven: en su lugar, la invitación a compartir el canal. Los enlaces van en
+      // botones grandes bajo la imagen (el objetivo del canal es llevar visitas a las webs).
+      const caption = `${texto.replace(/\n*#.*$/, "")}\n\n📲 ¿Te sirve? Compártelo: ${CANAL.replace("https://", "")}`;
+      const teclado = botones.map((fila) => fila.map((b) => ({ ...b, url: conUtm(b.url, "telegram", clave) })));
       const form = new FormData();
       form.append("chat_id", process.env.TELEGRAM_CANAL);
-      form.append("caption", `${texto}\n\n${enlace}`);
+      form.append("caption", caption);
+      form.append("reply_markup", JSON.stringify({ inline_keyboard: teclado }));
       form.append("photo", new Blob([png], { type: "image/png" }), "grafico.png");
       await pedir(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendPhoto`, { method: "POST", body: form }, "Telegram");
     },
@@ -311,7 +321,13 @@ function publicacionLuz(hoy) {
     texto: textoLuz(manana, p, precios(hoy)),
     svg: imagenLuz(manana, p),
     alt: `Gráfico de barras del precio de la luz (PVPC) hora a hora del ${fechaLarga(manana)}. Lo más barato, de ${hh(barata.inicio)} a ${hh(barata.inicio + 2)} h; lo más caro, de ${hh(cara.inicio)} a ${hh(cara.inicio + 2)} h.`,
-    enlace: URL_LUZ,
+    enlace: `${LUZ}/precio-luz-manana/`,
+    // Botones bajo la imagen en Telegram, también hacia la otra web.
+    botones: [
+      [{ text: "⚡ Ver el precio hora a hora", url: `${LUZ}/precio-luz-manana/` }],
+      [{ text: "🧺 ¿Cuánto cuesta poner la lavadora?", url: `${LUZ}/cuanto-gasta/lavadora/` }],
+      [{ text: "⛽ Gasolineras más baratas hoy", url: `${PPN}/precio-gasolina-hoy/` }],
+    ],
   };
 }
 
@@ -330,7 +346,12 @@ function publicacionCarburantes(hoy) {
     texto: textoCarburantes(resumen, anterior, nombres),
     svg: imagenCarburantes(resumen, anterior, nombres),
     alt: `Precio medio en España el ${fechaLarga(hoy)}: gasolina 95 a ${num(resumen.nacional.g95.media)} €/l y diésel a ${num(resumen.nacional.diesel.media)} €/l, con las provincias más baratas y más caras.`,
-    enlace: URL_GASOLINA,
+    enlace: `${PPN}/precio-gasolina-hoy/`,
+    botones: [
+      [{ text: "⛽ Las gasolineras más baratas de España", url: `${PPN}/precio-gasolina-hoy/` }],
+      [{ text: "🗺️ Mapa: la más barata cerca de ti", url: `${PPN}/mapa-gasolineras/` }],
+      [{ text: "📍 Por provincia", url: `${PPN}/gasolineras-baratas/` }, { text: "🚚 Diésel", url: `${PPN}/precio-gasoil-hoy/` }],
+    ],
   };
 }
 
@@ -352,7 +373,7 @@ async function main() {
     mkdirSync(dir, { recursive: true });
     for (const c of candidatas.filter(Boolean)) {
       writeFileSync(`${dir}/${c.clave}.png`, await sharp(Buffer.from(c.svg)).png().toBuffer());
-      console.log(`--- ${c.clave} (${c.fecha}) · ${longitudX(c.texto)}/280 en X ---\n${c.texto}\n`);
+      console.log(`--- ${c.clave} (${c.fecha}) · ${longitudX(c.texto)}/280 en X ---\n${c.texto}\n\nBotones de Telegram:\n${c.botones.map((f) => f.map((b) => `[${b.text}] ${conUtm(b.url, "telegram", c.clave)}`).join("  ")).join("\n")}\n`);
     }
     return;
   }
