@@ -105,6 +105,25 @@ Para activarlos:
 3. Crea cuatro bloques de anuncios: *display* adaptable (horizontal), *in-article* (articulo), *display* vertical (lateral) y *multiplex*. Copia el `ca-pub-…` y los `data-ad-slot` en `anuncios.json` y pon `"activo": true`.
 4. Despliega: se generan `ads.txt` con tu `pub-…`, el script de AdSense y la sección de publicidad de las páginas de cookies y privacidad.
 
+## Redes sociales (publicación automática)
+
+`scripts/redes.mjs` se ejecuta en cada «Build diario» y publica sin intervención, con texto de plantilla y una imagen generada con los datos (sin IA, para que ninguna cifra sea inventada):
+
+- **Luz de mañana** (de 18 a 23 h de Madrid, en cuanto está el PVPC): franja más barata y más cara, media y comparación con hoy. Enlaza a `comparadortarifaluz.es/precio-luz-manana/`.
+- **Gasolina y diésel de hoy** (de 11 a 17 h): medias de España, comparación con hace una semana, y provincias más baratas y más caras (sin Canarias, Ceuta ni Melilla, que tienen otros impuestos). Enlaza a `powerpricenow.com/es/precio-gasolina-hoy/`.
+
+En X los tuits van sin enlace: X los enseña menos y, con la API de pago por uso, un tuit con URL cuesta 0,20 $ frente a 0,015 $ (unos 0,05 $ al día en total con la imagen y su texto alternativo). La web está en el perfil y en la imagen. Cada red se activa al poner sus secretos en GitHub (*Settings → Secrets and variables → Actions*); sin ellos no se publica nada:
+
+| Red | Secretos | De dónde salen |
+|---|---|---|
+| X | `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET` | developer.x.com → proyecto y app con permiso **Read and write** → *Keys and tokens* (API Key and Secret + Access Token and Secret, generados **después** de dar el permiso de escritura) |
+| Bluesky | `BLUESKY_USUARIO`, `BLUESKY_CLAVE` | usuario (`cuenta.bsky.social`) y una **contraseña de aplicación** (*Ajustes → Privacidad y seguridad → Contraseñas de aplicación*), nunca la contraseña real |
+| Telegram | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CANAL` | bot creado con @BotFather, añadido como administrador del canal; el canal como `@nombre` |
+
+Lo publicado se apunta por red en `data/redes.json`: no se repite nada y, si una red falla, se reintenta en la siguiente ejecución. Para ver qué saldría sin publicar: `node scripts/redes.mjs --simular` (deja las imágenes en `redes-prueba/`).
+
+No pongas los secretos de Telegram también en el Worker (`apps/worker`): su cron publicaría la luz otra vez en el mismo canal.
+
 ## Pendiente (no se puede cerrar sin el propietario)
 
 - **Catálogo de tarifas:** 67 tarifas oficiales de la CNMC (`npm run tarifas`, también automático los días 1 y 15 con un PR para revisar) y 12 a mano en `data/tarifas-manuales.json` (Iberdrola, Naturgy, TotalEnergies). Incluye 4 indexadas (Lucera y Gana Energía con fórmula oficial; Octopus Flexi y Plan Ahora de TotalEnergies aproximadas) calculadas hora a hora con el OMIE y los ajustes mensuales de REE (`npm run precios` guarda ambos). Faltan las tarifas planas personalizadas (Holaluz) y Pepeenergy.

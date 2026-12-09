@@ -1,0 +1,48 @@
+# Publicación manual en redes (para probar o para repetir una que falló). Lo diario va en diario.yml.
+# Actions → Publicar en redes → Run workflow → elige luz o carburantes. Si ya se publicó, no se repite.
+name: Publicar en redes
+
+on:
+  workflow_dispatch:
+    inputs:
+      que:
+        description: "Qué publicar"
+        type: choice
+        options: [carburantes, luz]
+        default: carburantes
+
+concurrency:
+  group: build-diario
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/redes.mjs --forzar ${{ inputs.que }}
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          BLUESKY_USUARIO: ${{ secrets.BLUESKY_USUARIO }}
+          BLUESKY_CLAVE: ${{ secrets.BLUESKY_CLAVE }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CANAL: ${{ secrets.TELEGRAM_CANAL }}
+      - name: Guardar lo publicado
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "comparadortarifaluz-bot"
+          git config user.email "bot@comparadortarifaluz.es"
+          git add data/redes.json
+          git diff --cached --quiet || (git commit -m "Redes: publicado ${{ inputs.que }}" && git pull --rebase -X theirs --autostash origin main && git push)

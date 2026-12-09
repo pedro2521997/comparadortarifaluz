@@ -78,11 +78,17 @@ export function compactar(e) {
   };
 }
 
+const MINISTERIO = [
+  "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+  "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+];
+
 /** El Ministerio a veces responde con un error o con la lista vacía: se reintenta antes de rendirse. */
 async function listaMinisterio() {
   for (let i = 1; ; i++) {
     try {
-      const r = await descargar("https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/", { headers: { Accept: "application/json" } });
+      // En diciembre de 2026 el Ministerio movió el servicio a energia.serviciosmin.gob.es (el antiguo da 503).
+      const r = await descargar(MINISTERIO[(i - 1) % MINISTERIO.length], { headers: { Accept: "application/json" } });
       const j = await r.json();
       if (j.ResultadoConsulta === "OK" && fechaMinisterio(j.Fecha) && j.ListaEESSPrecio?.length) return j;
       throw new Error(`Ministerio: respuesta inesperada (${String(j.ResultadoConsulta ?? "").slice(0, 80)})`);
