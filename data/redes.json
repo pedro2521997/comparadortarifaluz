@@ -4,5 +4,11 @@
  },
  "carburantes": {
   "telegram": "2026-12-10"
+ },
+ "luz-hoy": {
+  "telegramLuz": "2026-12-10"
+ },
+ "consejo": {
+  "telegramLuz": "2026-12-10"
  }
 }
