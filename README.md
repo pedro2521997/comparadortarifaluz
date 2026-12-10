@@ -128,7 +128,16 @@ En X los tuits van sin enlace: X los enseña menos y, con la API de pago por uso
 
 Lo publicado se apunta por red en `data/redes.json`: no se repite nada y, si una red falla, se reintenta en la siguiente ejecución. Para ver qué saldría sin publicar: `node scripts/redes.mjs --simular` (deja las imágenes en `redes-prueba/`).
 
-No pongas los secretos de Telegram también en el Worker (`apps/worker`): su cron publicaría la luz otra vez en el mismo canal.
+No pongas `TELEGRAM_BOT_TOKEN` ni `TELEGRAM_CANAL` en el Worker de la luz (`apps/worker`): su cron publicaría la luz otra vez en el mismo canal.
+
+## Bots de Telegram (conversación)
+
+Dos bots que responden por privado, sin IA (palabras clave y botones), y siempre con botones hacia las webs (con `utm_source=telegram&utm_medium=bot`). Lo pesado se calcula en el build; los Workers solo leen JSON estáticos.
+
+- **Bot de la luz** (`apps/worker/src/bot.ts`, webhook `comparadortarifaluz.es/api/telegram/luz`, secreto `BOT_LUZ_TOKEN`): precio de hoy y mañana con la tabla de 24 horas, «¿ahora es buen momento?», la tarifa más barata según consumo y potencia (clasificaciones precalculadas en `/datos/bot.json`), las tarifas de una compañía, cuánto cuesta usar un aparato ahora y en la mejor hora, guías y **aviso diario** con el precio de mañana (tabla D1 `bot_avisos`, lo manda el cron del Worker).
+- **Bot de gasolineras** (`apps/worker-global/src/bot.js`, webhook `powerpricenow.com/api/telegram/gasolineras`, el mismo bot del canal, `TELEGRAM_BOT_TOKEN`): con la ubicación, las más baratas a menos de 5 km (o 15) con distancia, ficha y «cómo llegar»; también por municipio, provincia o código postal, y el resumen de hoy en España. Datos en `/data/bot-es/` (teselas de medio grado, `apps/global/src/lib/bot-es.ts`).
+
+Puesta en marcha: crea el bot de la luz con @BotFather, pon su token en el secreto `BOT_LUZ_TOKEN` y lanza *Actions → Bots de Telegram → Run workflow*. Ese workflow pone los tokens en los Workers, crea la tabla y registra webhook, comandos y descripción (`scripts/bots-webhook.mjs`). Las publicaciones del canal llevan además un botón a cada bot.
 
 ## Pendiente (no se puede cerrar sin el propietario)
 

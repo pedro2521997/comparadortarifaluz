@@ -8,6 +8,7 @@
 
 import { mejorFranja, resumen } from "../../web/src/lib/grafico";
 import { ekwh, franja, fechaLarga, hoyMadrid, sumarDias } from "../../web/src/lib/formato";
+import { atender, mensajeAviso, secretoWebhook, telegram as llamarTelegram, type DatosBot, type EntornoBot } from "./bot";
 
 // Tipos mínimos de Cloudflare (sin dependencia de @cloudflare/workers-types).
 interface D1Result<T> { results: T[] }
@@ -28,6 +29,8 @@ interface Env {
   TELEGRAM_AVISOS?: string;
   PANEL_USUARIO?: string;
   PANEL_CLAVE?: string;
+  /** Bot de Telegram de la web (bot.ts). Lo pone .github/workflows/bots.yml desde los secretos de GitHub. */
+  BOT_LUZ_TOKEN?: string;
 }
 interface Ctx { waitUntil(p: Promise<unknown>): void }
 
@@ -128,6 +131,64 @@ async function cron(env: Env) {
   const fila = await env.DB.prepare("SELECT precios FROM precios WHERE fecha = ?1").bind(manana).first<{ precios: string }>();
   if (fila && (await telegram(env, env.TELEGRAM_CANAL, mensajeDiario(manana, JSON.parse(fila.precios))))) {
     await env.DB.prepare("UPDATE precios SET publicado_telegram = 1 WHERE fecha = ?1").bind(manana).run();
+  }
+}
+
+// ---------------- Bot de Telegram ----------------
+
+let datosBot: { cuando: number; datos: DatosBot } | null = null;
+
+function entornoBot(env: Env, origen: string): EntornoBot {
+  return {
+    token: env.BOT_LUZ_TOKEN!,
+    web: "https://comparadortarifaluz.es",
+    async datos() {
+      // Se guarda en memoria del Worker una hora: cambia una vez al día con el build.
+      if (!datosBot || Date.now() - datosBot.cuando > 3600e3) {
+        const r = await env.ASSETS.fetch(new Request(new URL("/datos/bot.json", origen)));
+        datosBot = { cuando: Date.now(), datos: (await r.json()) as DatosBot };
+      }
+      return datosBot.datos;
+    },
+    async precios(fecha) {
+      const fila = await env.DB.prepare("SELECT precios FROM precios WHERE fecha = ?1").bind(fecha).first<{ precios: string }>();
+      if (fila) return JSON.parse(fila.precios) as Precios;
+      const dia = fecha <= sumarDias(hoyMadrid(), 1) ? await obtenerDia(env, fecha).catch(() => null) : null;
+      if (!dia) return null;
+      await guardarDia(env, fecha, dia.precios, dia.fuente);
+      return dia.precios;
+    },
+    avisos: {
+      alta: async (chat) => void (await env.DB.prepare("INSERT INTO bot_avisos (chat, alta, ultimo) VALUES (?1, ?2, '') ON CONFLICT(chat) DO NOTHING").bind(chat, new Date().toISOString()).run()),
+      baja: async (chat) => void (await env.DB.prepare("DELETE FROM bot_avisos WHERE chat = ?1").bind(chat).run()),
+      esta: async (chat) => !!(await env.DB.prepare("SELECT 1 AS si FROM bot_avisos WHERE chat = ?1").bind(chat).first()),
+    },
+  };
+}
+
+async function webhookBot(req: Request, env: Env, ctx: Ctx): Promise<Response> {
+  if (!env.BOT_LUZ_TOKEN || req.method !== "POST") return json({ error: "No encontrado" }, 404);
+  if (req.headers.get("X-Telegram-Bot-Api-Secret-Token") !== (await secretoWebhook(env.BOT_LUZ_TOKEN))) return json({ error: "No autorizado" }, 401);
+  const update = await req.json();
+  // Telegram solo necesita el 200: la respuesta al usuario se manda aparte.
+  ctx.waitUntil(atender(entornoBot(env, req.url), update as Parameters<typeof atender>[1]).catch(() => {}));
+  return json({ ok: true });
+}
+
+/** Aviso diario del bot: precio de mañana a los suscritos. Por tandas (el Worker tiene un límite de peticiones). */
+async function avisosBot(env: Env) {
+  if (!env.BOT_LUZ_TOKEN) return;
+  const manana = sumarDias(hoyMadrid(), 1);
+  const e = entornoBot(env, "https://comparadortarifaluz.es/");
+  if (!(await env.DB.prepare("SELECT 1 AS si FROM precios WHERE fecha = ?1").bind(manana).first())) return;
+  const { results } = await env.DB.prepare("SELECT chat FROM bot_avisos WHERE ultimo < ?1 LIMIT 35").bind(manana).all<{ chat: number }>();
+  if (!results.length) return;
+  const r = await mensajeAviso(e);
+  for (const { chat } of results) {
+    const envio = await llamarTelegram(env.BOT_LUZ_TOKEN, "sendMessage", { chat_id: chat, text: r.texto, parse_mode: "HTML", link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: r.teclado } });
+    // 403: el usuario ha bloqueado el bot → se borra. Otros errores: se reintenta en el siguiente disparo.
+    if (envio.status === 403) await env.DB.prepare("DELETE FROM bot_avisos WHERE chat = ?1").bind(chat).run();
+    else if (envio.ok) await env.DB.prepare("UPDATE bot_avisos SET ultimo = ?2 WHERE chat = ?1").bind(chat, manana).run();
   }
 }
 
@@ -252,7 +313,7 @@ async function paginaViva(req: Request, url: URL, env: Env): Promise<Response | 
 // ---------------- Entrada ----------------
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(req.url);
     try {
       const fecha = url.pathname.match(/^\/api\/precios\/(\d{4}-\d{2}-\d{2})\/?$/);
@@ -261,6 +322,7 @@ export default {
         if (!fila) return json({ error: "Aún no publicado" }, 404, { "Cache-Control": "no-store" });
         return json({ fecha: fecha[1], precios: JSON.parse(fila.precios), fuente: fila.fuente, descargado: fila.descargado }, 200, { "Cache-Control": "public, max-age=600" });
       }
+      if (url.pathname === "/api/telegram/luz") return await webhookBot(req, env, ctx);
       if (url.pathname === "/api/pvgis") return await pvgis(url, env);
       if (url.pathname === "/api/contacto" && req.method === "POST") return await contacto(req, env);
       if (url.pathname.startsWith("/panel")) return await panel(req, env);
@@ -274,6 +336,6 @@ export default {
   },
 
   async scheduled(_evento: unknown, env: Env, ctx: Ctx) {
-    ctx.waitUntil(cron(env));
+    ctx.waitUntil(cron(env).catch(() => {}).then(() => avisosBot(env)));
   },
 };

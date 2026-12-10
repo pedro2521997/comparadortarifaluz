@@ -296,6 +296,9 @@ const REDES = {
       // botones grandes bajo la imagen (el objetivo del canal es llevar visitas a las webs).
       const caption = `${texto.replace(/\n*#.*$/, "")}\n\n📲 ¿Te sirve? Compártelo: ${CANAL.replace("https://", "")}`;
       const teclado = botones.map((fila) => fila.map((b) => ({ ...b, url: conUtm(b.url, "telegram", clave) })));
+      // Y un botón al bot que responde preguntas (el de la luz o el de gasolineras), si existe.
+      const bot = await usuarioBot(clave === "luz" ? process.env.BOT_LUZ_TOKEN : process.env.TELEGRAM_BOT_TOKEN);
+      if (bot) teclado.push([{ text: clave === "luz" ? "🤖 Pregúntale al bot: tu mejor tarifa" : "🤖 Pregúntale al bot: la más barata cerca de ti", url: `https://t.me/${bot}` }]);
       const form = new FormData();
       form.append("chat_id", process.env.TELEGRAM_CANAL);
       form.append("caption", caption);
@@ -305,6 +308,17 @@ const REDES = {
     },
   },
 };
+
+/** Nombre de usuario de un bot de Telegram (sin @), o null si no hay token o falla. */
+async function usuarioBot(token) {
+  if (!token) return null;
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${token}/getMe`);
+    return (await r.json()).result?.username ?? null;
+  } catch {
+    return null;
+  }
+}
 
 // ---------------- Qué toca publicar ----------------
 

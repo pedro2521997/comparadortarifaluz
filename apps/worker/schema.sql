@@ -30,3 +30,10 @@ CREATE TABLE IF NOT EXISTS pvgis_cache (
   datos TEXT NOT NULL,
   creado TEXT NOT NULL
 );
+
+-- Bot de Telegram (apps/worker/src/bot.ts): quién quiere el aviso diario con el precio de mañana.
+CREATE TABLE IF NOT EXISTS bot_avisos (
+  chat INTEGER PRIMARY KEY,            -- id del chat privado de Telegram
+  alta TEXT NOT NULL,                  -- ISO
+  ultimo TEXT NOT NULL DEFAULT ''      -- AAAA-MM-DD del último aviso enviado
+);

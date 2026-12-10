@@ -162,6 +162,7 @@ jobs:
           BLUESKY_CLAVE: ${{ secrets.BLUESKY_CLAVE }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CANAL: ${{ secrets.TELEGRAM_CANAL }}
+          BOT_LUZ_TOKEN: ${{ secrets.BOT_LUZ_TOKEN }}
       - name: Guardar los precios nuevos en el repositorio
         if: ${{ !cancelled() }}
         run: |
