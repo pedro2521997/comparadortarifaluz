@@ -130,6 +130,19 @@ Lo publicado se apunta por red en `data/redes.json`: no se repite nada y, si una
 
 No pongas `TELEGRAM_BOT_TOKEN` ni `TELEGRAM_CANAL` en el Worker de la luz (`apps/worker`): su cron publicaría la luz otra vez en el mismo canal.
 
+### Canales de Telegram: calendario
+
+`.github/workflows/redes.yml` se lanza varias veces al día y `scripts/redes.mjs` publica lo que toca según la hora de Madrid (lo nuevo está en `scripts/redes-canales.mjs`; solo Telegram, porque en X cada tuit cuesta):
+
+| Hora (Madrid) | Canal de la luz (`BOT_LUZ_TOKEN` + `BOT_LUZ_CANAL`) | Canal de powerpricenow (`TELEGRAM_*`) |
+|---|---|---|
+| ~8 h | ☀️ La luz de hoy, con gráfico | — |
+| ~13 h | 💡 Consejo: lunes y jueves tarifas más baratas, martes y viernes cuánto cuesta un aparato hoy, miércoles y sábado una guía, domingo la semana | ⛽ Gasolina y diésel de hoy |
+| ~18 h | — | 📍 Provincia del día y sus gasolineras más baratas |
+| ~21 h | 🌙 La luz de mañana | 🌙 La luz de mañana |
+
+El canal de la luz necesita el bot de la luz como **administrador** del canal y su nombre (`@canal`) en el secreto `BOT_LUZ_CANAL`.
+
 ## Bots de Telegram (conversación)
 
 Dos bots que responden por privado, sin IA (palabras clave y botones), y siempre con botones hacia las webs (con `utm_source=telegram&utm_medium=bot`). Lo pesado se calcula en el build; los Workers solo leen JSON estáticos.

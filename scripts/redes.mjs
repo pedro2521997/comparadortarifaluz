@@ -4,18 +4,20 @@
 // Cada red solo se usa si sus secretos existen; sin ninguno, el script no hace nada.
 //   X:        X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET (OAuth 1.0a, permiso de lectura y escritura)
 //   Bluesky:  BLUESKY_USUARIO (p. ej. cuenta.bsky.social), BLUESKY_CLAVE (contraseña de aplicación)
-//   Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CANAL (@canal)
+//   Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CANAL (@canal de powerpricenow)
+//             BOT_LUZ_TOKEN, BOT_LUZ_CANAL (@canal de la luz; el bot de la luz, administrador del canal)
 // Lo ya publicado se apunta por red en data/redes.json (va al repositorio): nunca se repite una publicación
 // y, si una red falla, se reintenta en la siguiente ejecución sin duplicar las demás.
 // Los textos salen de plantillas con los datos: sin IA, para que ninguna cifra sea inventada.
 //
 // Uso: node scripts/redes.mjs                 publica lo que toque según la hora de Madrid
 //      node scripts/redes.mjs --simular [dir] genera textos e imágenes sin publicar (por defecto en ./redes-prueba)
-//      node scripts/redes.mjs --forzar luz|carburantes   ignora la hora (no lo ya publicado)
+//      node scripts/redes.mjs --forzar luz|carburantes|luz-hoy|consejo|provincia   ignora la hora (no lo ya publicado)
 
 import { createHmac, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { publicacionConsejo, publicacionLuzHoy, publicacionProvincia } from "./redes-canales.mjs";
 
 const DATA = new URL("../data/", import.meta.url);
 const ESTADO = new URL("redes.json", DATA);
@@ -93,7 +95,7 @@ export function textoLuz(fecha, precios, preciosHoy) {
   return longitudX(texto) <= 280 ? texto : lineas.join("\n");
 }
 
-export function imagenLuz(fecha, precios) {
+export function imagenLuz(fecha, precios, titulo = "Precio de la luz mañana") {
   const W = 1200, H = 675, x0 = 90, x1 = W - 50, y0 = 175, y1 = H - 110;
   const validos = precios.filter((p) => p != null);
   const max = Math.max(...validos), min = Math.min(...validos);
@@ -124,7 +126,7 @@ export function imagenLuz(fecha, precios) {
     .join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
 <rect width="${W}" height="${H}" fill="#ffffff"/>
-<text x="${x0 - 40}" y="78" font-size="44" font-weight="700" fill="#1b1b1b">Precio de la luz mañana</text>
+<text x="${x0 - 40}" y="78" font-size="44" font-weight="700" fill="#1b1b1b">${titulo}</text>
 <text x="${x0 - 40}" y="124" font-size="26" fill="#4a4a4a">${esc(fechaLarga(fecha))} · PVPC en €/kWh, sin impuestos</text>
 ${guias.join("")}${barras}${horas}
 <text x="${x0 - 40}" y="${H - 30}" font-size="22" fill="#4a4a4a">comparadortarifaluz.es</text>
@@ -289,25 +291,40 @@ const REDES = {
       await pedir(`${pds}/com.atproto.repo.createRecord`, { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ repo: sesion.did, collection: "app.bsky.feed.post", record }) }, "Bluesky post");
     },
   },
-  telegram: {
-    activa: (e) => e.TELEGRAM_BOT_TOKEN && e.TELEGRAM_CANAL,
-    async publicar({ clave, texto, png, botones }) {
-      // En Telegram las etiquetas no sirven: en su lugar, la invitación a compartir el canal. Los enlaces van en
-      // botones grandes bajo la imagen (el objetivo del canal es llevar visitas a las webs).
-      const caption = `${texto.replace(/\n*#.*$/, "")}\n\n📲 ¿Te sirve? Compártelo: ${CANAL.replace("https://", "")}`;
-      const teclado = botones.map((fila) => fila.map((b) => ({ ...b, url: conUtm(b.url, "telegram", clave) })));
-      // Y un botón al bot que responde preguntas (el de la luz o el de gasolineras), si existe.
-      const bot = await usuarioBot(clave === "luz" ? process.env.BOT_LUZ_TOKEN : process.env.TELEGRAM_BOT_TOKEN);
-      if (bot) teclado.push([{ text: clave === "luz" ? "🤖 Pregúntale al bot: tu mejor tarifa" : "🤖 Pregúntale al bot: la más barata cerca de ti", url: `https://t.me/${bot}` }]);
-      const form = new FormData();
-      form.append("chat_id", process.env.TELEGRAM_CANAL);
-      form.append("caption", caption);
-      form.append("reply_markup", JSON.stringify({ inline_keyboard: teclado }));
-      form.append("photo", new Blob([png], { type: "image/png" }), "grafico.png");
-      await pedir(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendPhoto`, { method: "POST", body: form }, "Telegram");
-    },
-  },
+  // Canal de powerpricenow (gasolina y luz) y canal de la luz (bot de comparadortarifaluz.es, BOT_LUZ_*).
+  telegram: canalTelegram("TELEGRAM_BOT_TOKEN", "TELEGRAM_CANAL"),
+  telegramLuz: canalTelegram("BOT_LUZ_TOKEN", "BOT_LUZ_CANAL"),
 };
+
+/** Publicación en un canal de Telegram con el bot de `varToken` (administrador del canal `varCanal`, «@nombre»). */
+function canalTelegram(varToken, varCanal) {
+  return {
+    activa: (e) => e[varToken] && e[varCanal],
+    async publicar({ clave, texto, html, png, botones }) {
+      const token = process.env[varToken], canal = process.env[varCanal];
+      // En Telegram las etiquetas no sirven: en su lugar, la invitación a compartir el canal. Los enlaces van en
+      // botones grandes bajo el mensaje (el objetivo del canal es llevar visitas a las webs).
+      const cuerpo = `${texto.replace(/\n*#.*$/, "")}\n\n📲 ¿Te sirve? Compártelo: t.me/${canal.replace(/^@/, "")}`;
+      const teclado = botones.map((fila) => fila.map((b) => ({ ...b, url: conUtm(b.url, "telegram", clave) })));
+      // Y un botón al bot que responde preguntas: el de la luz o el de gasolineras.
+      const bot = await usuarioBot(/^(luz|consejo)/.test(clave) ? process.env.BOT_LUZ_TOKEN : process.env.TELEGRAM_BOT_TOKEN);
+      if (bot) teclado.push([{ text: /^(luz|consejo)/.test(clave) ? "🤖 Pregúntale al bot: tu mejor tarifa" : "🤖 Pregúntale al bot: la más barata cerca de ti", url: `https://t.me/${bot}` }]);
+      const api = `https://api.telegram.org/bot${token}`;
+      if (png) {
+        const form = new FormData();
+        form.append("chat_id", canal);
+        form.append("caption", cuerpo);
+        if (html) form.append("parse_mode", "HTML");
+        form.append("reply_markup", JSON.stringify({ inline_keyboard: teclado }));
+        form.append("photo", new Blob([png], { type: "image/png" }), "grafico.png");
+        await pedir(`${api}/sendPhoto`, { method: "POST", body: form }, "Telegram");
+      } else {
+        const opciones = { chat_id: canal, text: cuerpo, parse_mode: html ? "HTML" : undefined, link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: teclado } };
+        await pedir(`${api}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(opciones) }, "Telegram");
+      }
+    },
+  };
+}
 
 /** Nombre de usuario de un bot de Telegram (sin @), o null si no hay token o falla. */
 async function usuarioBot(token) {
@@ -361,6 +378,7 @@ function publicacionCarburantes(hoy) {
   return {
     clave: "carburantes",
     fecha: hoy,
+    redes: ["x", "bluesky", "telegram"],
     texto: textoCarburantes(resumen, anterior, nombres),
     svg: imagenCarburantes(resumen, anterior, nombres),
     alt: `Precio medio en España el ${fechaLarga(hoy)}: gasolina 95 a ${num(resumen.nacional.g95.media)} €/l y diésel a ${num(resumen.nacional.diesel.media)} €/l, con las provincias más baratas y más caras.`,
@@ -379,19 +397,24 @@ async function main() {
   const forzar = args.includes("--forzar") ? args[args.indexOf("--forzar") + 1] : null;
   const { fecha: hoy, hora } = madrid();
 
-  // La luz de mañana se publica por la tarde (Red Eléctrica la da hacia las 20:15); la gasolina, a partir de
-  // las 11, cuando el Ministerio ya tiene los precios del día. Fuera de esas horas no se publica nada.
+  // Franjas (hora de Madrid). La luz de mañana, por la tarde (Red Eléctrica la da hacia las 20:15); la gasolina,
+  // desde las 11, cuando el Ministerio ya tiene los precios del día. El resto solo va a los canales de Telegram
+  // (scripts/redes-canales.mjs). El workflow redes.yml se lanza a esas horas; el build diario, por la tarde.
+  const toca = (clave, desde, hasta) => forzar === clave || simular || (hora >= desde && hora <= hasta);
   const candidatas = [];
-  if (forzar === "luz" || simular || (hora >= 18 && hora <= 23)) candidatas.push(publicacionLuz(hoy) ?? (simular ? publicacionLuz(sumarDias(hoy, -1)) : null));
-  if (forzar === "carburantes" || simular || (hora >= 11 && hora <= 17)) candidatas.push(publicacionCarburantes(hoy) ?? (simular ? publicacionCarburantes(readdirSync(new URL("carburantes/resumen/", DATA)).sort().at(-1).slice(0, 10)) : null));
+  if (toca("luz-hoy", 7, 11)) candidatas.push(publicacionLuzHoy(hoy, imagenLuz));
+  if (toca("consejo", 12, 16)) candidatas.push(await publicacionConsejo(hoy));
+  if (toca("provincia", 17, 20)) candidatas.push(await publicacionProvincia(hoy));
+  if (toca("luz", 18, 23)) candidatas.push(publicacionLuz(hoy) ?? (simular ? publicacionLuz(sumarDias(hoy, -1)) : null));
+  if (toca("carburantes", 11, 17)) candidatas.push(publicacionCarburantes(hoy) ?? (simular ? publicacionCarburantes(readdirSync(new URL("carburantes/resumen/", DATA)).sort().at(-1).slice(0, 10)) : null));
 
   const sharp = (await import("sharp")).default;
   if (simular) {
     const dir = args.find((a, i) => i > 0 && args[i - 1] === "--simular" && !a.startsWith("--")) ?? "redes-prueba";
     mkdirSync(dir, { recursive: true });
     for (const c of candidatas.filter(Boolean)) {
-      writeFileSync(`${dir}/${c.clave}.png`, await sharp(Buffer.from(c.svg)).png().toBuffer());
-      console.log(`--- ${c.clave} (${c.fecha}) · ${longitudX(c.texto)}/280 en X ---\n${c.texto}\n\nBotones de Telegram:\n${c.botones.map((f) => f.map((b) => `[${b.text}] ${conUtm(b.url, "telegram", c.clave)}`).join("  ")).join("\n")}\n`);
+      if (c.svg) writeFileSync(`${dir}/${c.clave}.png`, await sharp(Buffer.from(c.svg)).png().toBuffer());
+      console.log(`--- ${c.clave} (${c.fecha}) → ${(c.redes ?? Object.keys(REDES)).join(", ")} · ${longitudX(c.texto)}/280 en X ---\n${c.texto}\n\nBotones de Telegram:\n${c.botones.map((f) => f.map((b) => `[${b.text}] ${conUtm(b.url, "telegram", c.clave)}`).join("  ")).join("\n")}\n`);
     }
     return;
   }
@@ -401,10 +424,10 @@ async function main() {
   const estado = existsSync(ESTADO) ? leer(ESTADO) : {};
   let fallos = 0;
   for (const c of candidatas.filter(Boolean)) {
-    const pendientes = activas.filter(([nombre]) => estado[c.clave]?.[nombre] !== c.fecha);
+    const pendientes = activas.filter(([nombre]) => (!c.redes || c.redes.includes(nombre)) && estado[c.clave]?.[nombre] !== c.fecha);
     if (!pendientes.length) continue;
-    if (longitudX(c.texto) > 280) throw new Error(`Texto de ${c.clave} demasiado largo para X (${longitudX(c.texto)})`);
-    const png = await sharp(Buffer.from(c.svg)).png().toBuffer();
+    if (pendientes.some(([n]) => n === "x") && longitudX(c.texto) > 280) throw new Error(`Texto de ${c.clave} demasiado largo para X (${longitudX(c.texto)})`);
+    const png = c.svg ? await sharp(Buffer.from(c.svg)).png().toBuffer() : null;
     for (const [nombre, red] of pendientes) {
       try {
         await red.publicar({ ...c, png });

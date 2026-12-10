@@ -163,6 +163,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CANAL: ${{ secrets.TELEGRAM_CANAL }}
           BOT_LUZ_TOKEN: ${{ secrets.BOT_LUZ_TOKEN }}
+          BOT_LUZ_CANAL: ${{ secrets.BOT_LUZ_CANAL }}
       - name: Guardar los precios nuevos en el repositorio
         if: ${{ !cancelled() }}
         run: |

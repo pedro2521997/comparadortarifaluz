@@ -1,14 +1,21 @@
-# Publicación manual en redes (para probar o para repetir una que falló). Lo diario va en diario.yml.
-# Actions → Publicar en redes → Run workflow → elige luz o carburantes. Si ya se publicó, no se repite.
+# Publicaciones de los canales a lo largo del día (scripts/redes.mjs decide qué toca según la hora de Madrid).
+# La luz de mañana y la gasolina también salen desde diario.yml; nada se publica dos veces (data/redes.json).
+# GitHub lanza los horarios con retraso (a veces más de media hora): por eso las franjas del script son anchas.
+# A mano: Actions → Publicar en redes → Run workflow → elige qué. Si ya se publicó hoy, no se repite.
 name: Publicar en redes
 
 on:
+  schedule:
+    - cron: "30 6 * * *"  # 7:30 Madrid en invierno (8:30 en verano): la luz de hoy (canal de la luz)
+    - cron: "30 11 * * *" # 12:30 (13:30): consejo del día (canal de la luz) y gasolina de hoy si ya está
+    - cron: "0 14 * * *"  # 15:00 (16:00): repaso por si la gasolina o el consejo no salieron
+    - cron: "30 16 * * *" # 17:30 (18:30): provincia del día (canal de powerpricenow)
   workflow_dispatch:
     inputs:
       que:
         description: "Qué publicar"
         type: choice
-        options: [carburantes, luz]
+        options: [carburantes, luz, luz-hoy, consejo, provincia]
         default: carburantes
 
 concurrency:
@@ -29,7 +36,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node scripts/redes.mjs --forzar ${{ inputs.que }}
+      - run: node scripts/redes.mjs ${{ inputs.que && format('--forzar {0}', inputs.que) || '' }}
         env:
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
@@ -40,10 +47,11 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CANAL: ${{ secrets.TELEGRAM_CANAL }}
           BOT_LUZ_TOKEN: ${{ secrets.BOT_LUZ_TOKEN }}
+          BOT_LUZ_CANAL: ${{ secrets.BOT_LUZ_CANAL }}
       - name: Guardar lo publicado
         if: ${{ !cancelled() }}
         run: |
           git config user.name "comparadortarifaluz-bot"
           git config user.email "bot@comparadortarifaluz.es"
           git add data/redes.json
-          git diff --cached --quiet || (git commit -m "Redes: publicado ${{ inputs.que }}" && git pull --rebase -X theirs --autostash origin main && git push)
+          git diff --cached --quiet || (git commit -m "Redes: publicado ${{ inputs.que || 'según la hora' }}" && git pull --rebase -X theirs --autostash origin main && git push)
