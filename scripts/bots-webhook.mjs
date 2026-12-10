@@ -16,7 +16,7 @@ const BOTS = {
       ["guias", "Guías para pagar menos"],
       ["menu", "Menú"],
     ],
-    corta: "Precio de la luz hora a hora, la tarifa más barata para ti y cuánto cuesta poner la lavadora. Gratis y sin publicidad engañosa.",
+    corta: "Precio de la luz hora a hora, la tarifa más barata para ti y cuánto cuesta poner la lavadora. Datos oficiales.",
     larga: "Te digo el precio de la luz de hoy y de mañana hora a hora, si ahora es buen momento para poner la lavadora, qué tarifa te sale más barata según tu consumo y lo que cuesta cada aparato. Datos oficiales de Red Eléctrica y de las compañías, de comparadortarifaluz.es.",
   },
   gasolineras: {
@@ -31,6 +31,7 @@ const BOTS = {
   },
 };
 const b = BOTS[cual];
+for (const x of Object.values(BOTS)) if (x.corta.length > 120 || x.larga.length > 512) throw new Error(`Descripción demasiado larga: ${x.corta}`);
 if (!b || !token) throw new Error("Uso: node scripts/bots-webhook.mjs luz|gasolineras <token>");
 
 const secreto = createHash("sha256").update(`webhook:${token}`).digest("hex").slice(0, 48);
@@ -42,5 +43,6 @@ async function api(metodo, cuerpo) {
 }
 await api("setWebhook", { url: b.url, secret_token: secreto, allowed_updates: ["message", "callback_query"], drop_pending_updates: true });
 await api("setMyCommands", { commands: b.comandos.map(([command, description]) => ({ command, description })), language_code: "" });
-await api("setMyShortDescription", { short_description: b.corta });
-await api("setMyDescription", { description: b.larga });
+// Las descripciones no son imprescindibles: si Telegram las rechaza, se avisa y el bot sigue funcionando.
+for (const [metodo, cuerpo] of [["setMyShortDescription", { short_description: b.corta }], ["setMyDescription", { description: b.larga }]])
+  await api(metodo, cuerpo).catch((e) => console.log(`::warning::${e.message}`));
