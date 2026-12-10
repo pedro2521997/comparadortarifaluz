@@ -138,8 +138,10 @@ No pongas `TELEGRAM_BOT_TOKEN` ni `TELEGRAM_CANAL` en el Worker de la luz (`apps
 |---|---|---|
 | ~8 h | ☀️ La luz de hoy, con gráfico | — |
 | ~13 h | 💡 Consejo: lunes y jueves tarifas más baratas, martes y viernes cuánto cuesta un aparato hoy, miércoles y sábado una guía, domingo la semana | ⛽ Gasolina y diésel de hoy |
-| ~18 h | — | 📍 Provincia del día y sus gasolineras más baratas |
+| ~18 h | 🚗 Viernes: invitación al canal de gasolina | 📍 Provincia del día y sus gasolineras más baratas · 💡 sábado: invitación al canal de la luz |
 | ~21 h | 🌙 La luz de mañana | 🌙 La luz de mañana |
+
+Las dos webs promocionan sus canales: tarjeta en las páginas de precio, comparador, aparatos, guías y gasolina, y una página `/telegram/` (y `/es/telegram/`) para enlazar desde fuera. Los enlaces están en `apps/web/src/config.ts` (`TELEGRAM_URL`, `TELEGRAM_LUZ_URL`, `BOT_LUZ_URL`, `BOT_GASOLINA_URL`).
 
 El canal de la luz necesita el bot de la luz como **administrador** del canal y su nombre (`@canal`) en el secreto `BOT_LUZ_CANAL`.
 

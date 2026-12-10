@@ -1,4 +1,5 @@
 ---
+import CanalTelegram from "../../components/CanalTelegram.astro";
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import { guias, preguntasDe, relacionadas, conAnuncios, minutosLectura, type Guia } from "../../lib/guias";
@@ -129,6 +130,7 @@ const schema = faqs.length && g.faq !== true
       <div class="grid grid--3">
         {otras.map((o) => <a class="card card--link" href={`/guias/${o.slug}/`}><strong>{o.titulo}</strong><span class="muted small">{o.resumen}</span><span class="arrow">Leer →</span></a>)}
       </div>
+      <div style="margin-top:24px"><CanalTelegram tema="luz" /></div>
     </div>
   </section>
 </Base>

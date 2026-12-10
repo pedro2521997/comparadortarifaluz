@@ -1,4 +1,5 @@
 ---
+import CanalTelegram from "../components/CanalTelegram.astro";
 import Base from "../layouts/Base.astro";
 import AyudaHerramienta from "../components/AyudaHerramienta.astro";
 import { esquemaFaq } from "../lib/faq";
@@ -223,6 +224,9 @@ const faqComparador = esquemaFaq(preguntasAyuda);
 
   <script type="application/json" id="datos-comparador" set:html={JSON.stringify(datos)} />
 
+  <section class="section section--tight">
+    <div class="wrap" style="max-width:900px"><CanalTelegram tema="luz" /></div>
+  </section>
   <AyudaHerramienta
     titulo="Cómo comparamos las tarifas"
     preguntas={preguntasAyuda}

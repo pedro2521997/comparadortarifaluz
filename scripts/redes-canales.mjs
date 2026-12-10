@@ -220,3 +220,41 @@ export async function publicacionProvincia(hoy) {
     botones: [[{ text: `⛽ Todas las gasolineras de ${p.n}`, url: `${PPN}${p.url}` }], [{ text: "🗺️ Mapa de gasolineras", url: `${PPN}/es/mapa-gasolineras/` }]],
   };
 }
+
+// ---------------- Promoción cruzada (una vez por semana en cada canal) ----------------
+
+/** Viernes en el canal de la luz: el de gasolina para el fin de semana. Sábado en el de gasolina: el de la luz. */
+export function publicacionPromo(hoy) {
+  const d = diaSemana(hoy);
+  if (d === 5)
+    return {
+      clave: "promo-gasolina",
+      fecha: hoy,
+      redes: ["telegramLuz"],
+      html: true,
+      texto: [
+        `🚗 <b>¿Coges el coche este fin de semana?</b>`,
+        ``,
+        `En nuestro canal hermano, <b>PowerPriceNow</b>, publicamos cada día el precio de la gasolina y el diésel en España y las gasolineras más baratas de una provincia.`,
+        ``,
+        `Y su bot te dice la gasolinera más barata a tu alrededor: le mandas tu ubicación y listo. Entre la más cara y la más barata de una misma zona suele haber 10 o 15 € por depósito.`,
+      ].join("\n"),
+      botones: [[{ text: "⛽ Unirme a PowerPriceNow", url: "https://t.me/powerpricenow" }], [{ text: "🗺️ Mapa de gasolineras", url: `${PPN}/es/mapa-gasolineras/` }]],
+    };
+  if (d === 6)
+    return {
+      clave: "luz-promo",
+      fecha: hoy,
+      redes: ["telegram"],
+      html: true,
+      texto: [
+        `💡 <b>¿Sabes a qué hora sale más barato poner la lavadora?</b>`,
+        ``,
+        `Con la tarifa regulada (PVPC), entre la hora más cara y la más barata del día la luz puede costar el doble. En nuestro canal hermano, <b>ComparadorTarifaLuz</b>, te lo decimos cada mañana, y cada tarde el precio de mañana.`,
+        ``,
+        `También publicamos las tarifas más baratas del momento y cuánto cuesta usar cada aparato.`,
+      ].join("\n"),
+      botones: [[{ text: "⚡ Unirme a ComparadorTarifaLuz", url: "https://t.me/comparadortarifaluz" }], [{ text: "💡 Precio de la luz hoy", url: `${LUZ}/precio-luz-hoy/` }]],
+    };
+  return null;
+}

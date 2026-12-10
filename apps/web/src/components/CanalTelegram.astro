@@ -1,7 +1,7 @@
 ---
-// Invitación al canal de Telegram (t.me/powerpricenow). Lo usan las dos webs: aquí, en las páginas de la luz;
-// en powerpricenow.com, en las de gasolina de España. El canal publica cada día y enlaza de vuelta a las webs.
-import { TELEGRAM_URL } from "../config";
+// Invitación a un canal de Telegram. Lo usan las dos webs: aquí, el de la luz (t.me/comparadortarifaluz);
+// en powerpricenow.com, el de gasolina (t.me/powerpricenow). Los canales publican cada día y enlazan a las webs.
+import { TELEGRAM_URL, TELEGRAM_LUZ_URL } from "../config";
 
 interface Props {
   tema: "luz" | "gasolina";
@@ -9,19 +9,21 @@ interface Props {
 const { tema } = Astro.props;
 const TEXTOS = {
   luz: {
-    titulo: "El precio de la luz de mañana, cada tarde en tu móvil",
-    sub: "Un mensaje al día en Telegram con el gráfico y las horas más baratas, en cuanto lo publica Red Eléctrica. Gratis y sin registrarte.",
+    titulo: "El precio de la luz, cada día en tu móvil",
+    sub: "Por la mañana, las horas baratas de hoy; por la tarde, las de mañana en cuanto las publica Red Eléctrica; y un consejo al día para pagar menos. Gratis en Telegram.",
+    url: TELEGRAM_LUZ_URL,
   },
   gasolina: {
     titulo: "La gasolina y el diésel de hoy, cada día en tu móvil",
-    sub: "Un mensaje al día en Telegram con la media de España y las provincias más baratas para repostar. Gratis y sin registrarte.",
+    sub: "La media de España y las provincias más baratas para repostar, y cada tarde una provincia con sus gasolineras más baratas. Gratis en Telegram.",
+    url: TELEGRAM_URL,
   },
 };
 const t = TEXTOS[tema];
 ---
 
 {
-  TELEGRAM_URL && (
+  t.url && (
     <aside class="tg" aria-label="Canal de Telegram">
       <svg class="tg__icono" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
         <circle cx="24" cy="24" r="24" fill="#229ED9" />
@@ -31,7 +33,7 @@ const t = TEXTOS[tema];
         <p class="tg__titulo">{t.titulo}</p>
         <p class="tg__sub">{t.sub}</p>
       </div>
-      <a class="btn tg__btn" href={TELEGRAM_URL} target="_blank" rel="noopener">Unirme al canal</a>
+      <a class="btn tg__btn" href={t.url} target="_blank" rel="noopener">Unirme al canal</a>
     </aside>
   )
 }

@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
     ["/tarifas/", catalogo], ["/comparador/", catalogo], ["/cuanto-gasta/", ultimoDia],
     ["/herramientas/"], ["/precio-luz-ayer/", dias.filter((d) => d.fecha < hoy).at(-1)?.fecha],
     ...HERRAMIENTAS.filter((h) => !["/", "/precio-luz-hoy/", "/precio-luz-manana/", "/precio-luz/historico/", "/tarifas/", "/comparador/", "/cuanto-gasta/"].includes(h.href)).map((h): [string, string?] => [h.href]),
-    ["/guias/", ultimaGuia], ["/como-funciona/"], ["/contacto/"], ["/aviso-legal/"], ["/condiciones-de-uso/"], ["/privacidad/"], ["/cookies/"],
+    ["/guias/", ultimaGuia], ["/telegram/"], ["/como-funciona/"], ["/contacto/"], ["/aviso-legal/"], ["/condiciones-de-uso/"], ["/privacidad/"], ["/cookies/"],
     // Solo los días recientes: los antiguos llevan noindex (DIAS_INDEXABLES en lib/dia.ts).
     // Hoy y mañana no: su canónica es la página en vivo.
     ...dias.filter((d) => diaIndexable(d.fecha, hoy) && d.fecha < hoy).map((d): [string, string] => [`/precio-luz/${d.fecha}/`, d.fecha]),

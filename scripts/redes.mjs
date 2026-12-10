@@ -12,12 +12,12 @@
 //
 // Uso: node scripts/redes.mjs                 publica lo que toque según la hora de Madrid
 //      node scripts/redes.mjs --simular [dir] genera textos e imágenes sin publicar (por defecto en ./redes-prueba)
-//      node scripts/redes.mjs --forzar luz|carburantes|luz-hoy|consejo|provincia   ignora la hora (no lo ya publicado)
+//      node scripts/redes.mjs --forzar luz|carburantes|luz-hoy|consejo|provincia|promo   ignora la hora (no lo ya publicado)
 
 import { createHmac, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { publicacionConsejo, publicacionLuzHoy, publicacionProvincia } from "./redes-canales.mjs";
+import { publicacionConsejo, publicacionLuzHoy, publicacionPromo, publicacionProvincia } from "./redes-canales.mjs";
 
 const DATA = new URL("../data/", import.meta.url);
 const ESTADO = new URL("redes.json", DATA);
@@ -405,6 +405,7 @@ async function main() {
   if (toca("luz-hoy", 7, 11)) candidatas.push(publicacionLuzHoy(hoy, imagenLuz));
   if (toca("consejo", 12, 16)) candidatas.push(await publicacionConsejo(hoy));
   if (toca("provincia", 17, 20)) candidatas.push(await publicacionProvincia(hoy));
+  if (toca("promo", 17, 20)) candidatas.push(publicacionPromo(hoy) ?? (simular ? publicacionPromo("2026-12-11") : null));
   if (toca("luz", 18, 23)) candidatas.push(publicacionLuz(hoy) ?? (simular ? publicacionLuz(sumarDias(hoy, -1)) : null));
   if (toca("carburantes", 11, 17)) candidatas.push(publicacionCarburantes(hoy) ?? (simular ? publicacionCarburantes(readdirSync(new URL("carburantes/resumen/", DATA)).sort().at(-1).slice(0, 10)) : null));
 

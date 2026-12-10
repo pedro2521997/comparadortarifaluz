@@ -1,7 +1,7 @@
 ---
 // Para que el precio diario se convierta en costumbre: canal de Telegram (cuando exista) y
 // añadir la página a la pantalla de inicio del móvil (manifest.webmanifest abre /precio-luz-hoy/).
-import { TELEGRAM_URL } from "../config";
+import { TELEGRAM_LUZ_URL } from "../config";
 ---
 
 <section class="section section--white">
@@ -13,7 +13,7 @@ import { TELEGRAM_URL } from "../config";
     </p>
     <div class="btn-row" style="justify-content:center">
       <button type="button" class="btn btn--mint" data-instalar hidden>Añadir a mi pantalla de inicio</button>
-      {TELEGRAM_URL && <a class="btn" href={TELEGRAM_URL} target="_blank" rel="noopener">Recibirlo cada tarde en Telegram</a>}
+      {TELEGRAM_LUZ_URL && <a class="btn" href="/telegram/">Recibirlo cada tarde en Telegram</a>}
     </div>
     <p class="small muted" data-instalar-ayuda>
       Guárdala en el móvil: en Android, menú ⋮ del navegador → «Añadir a pantalla de inicio»; en iPhone, botón Compartir → «Añadir a pantalla de inicio». En el ordenador, Ctrl+D para guardarla en favoritos.

@@ -187,7 +187,7 @@ const paisesMenu = PAISES.filter((p) => PAISES_CON_DATOS.includes(p) || p.cc ===
               })}
               <li><a href={enEspanol ? "/es/quienes-somos/" : "/about/"}>{ACERCA[lang][0]}</a></li>
               <li><a href={enEspanol ? "/es/contacto/" : "/contact/"}>{ACERCA[lang][1]}</a></li>
-              {enEspanol && TELEGRAM_URL && <li><a href={TELEGRAM_URL} target="_blank" rel="noopener">Canal de Telegram</a></li>}
+              {enEspanol && TELEGRAM_URL && <li><a href="/es/telegram/">Canal y bot de Telegram</a></li>}
               <li><a href="/legal/">{L.legal}</a></li>
             </ul>
           </div>

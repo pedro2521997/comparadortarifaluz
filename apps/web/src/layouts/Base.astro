@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import "../styles/componentes.css";
 import Logo from "../components/Logo.astro";
-import { SITIO, NAV, TELEGRAM_URL, CARBURANTES } from "../config";
+import { SITIO, NAV, TELEGRAM_LUZ_URL, CARBURANTES } from "../config";
 import { dias } from "../lib/datos";
 import { frase } from "../lib/grafico";
 import { fechaCorta, hoyMadrid } from "../lib/formato";
@@ -220,7 +220,7 @@ const aviso = ultimo
               <li><a href="/guias/descargar-consumo-datadis/">Descargar tu consumo</a></li>
               <li><a href="/guias/potencia-contratada/">Potencia contratada</a></li>
               <li><a href="/guias/por-que-sube-la-luz/">Por qué sube la luz</a></li>
-              {TELEGRAM_URL && <li><a href={TELEGRAM_URL}>Canal de Telegram</a></li>}
+              {TELEGRAM_LUZ_URL && <li><a href="/telegram/">Canal y bot de Telegram</a></li>}
             </ul>
           </div>
           <div>

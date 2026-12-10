@@ -1,4 +1,5 @@
 ---
+import CanalTelegram from "../../components/CanalTelegram.astro";
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import CalculadoraAparato from "../../components/CalculadoraAparato.astro";
@@ -175,6 +176,7 @@ const faq = {
       <p id="aparato-franjas" style="margin-bottom:16px">{textoHoras}</p>
       <div id="aparato-grafico" data-opciones={JSON.stringify(opcionesGrafico)} data-continuo={aparato.tipo === "continuo" ? "1" : undefined} set:html={grafico} />
       <p class="caption">PVPC del <span id="aparato-fecha">{fechaCorta(dia.fecha)}</span> sin impuestos; el coste de cada uso sí los incluye. <a href="/precio-luz-hoy/">Ver el precio de la luz de hoy</a></p>
+      <div style="margin-top:24px"><CanalTelegram tema="luz" /></div>
     </div>
   </section>
 

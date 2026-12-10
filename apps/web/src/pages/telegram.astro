@@ -1,0 +1,56 @@
+---
+// /telegram/: el canal y el bot de Telegram de la web, para enlazar desde cualquier sitio (y que Google lo encuentre).
+import Base from "../layouts/Base.astro";
+import { SITIO, TELEGRAM_LUZ_URL, TELEGRAM_URL, BOT_LUZ_URL } from "../config";
+
+const preguntas = [
+  ["¿Cuesta algo?", "No. El canal y el bot son gratis, sin publicidad dentro de los mensajes y sin registro: solo necesitas Telegram."],
+  ["¿Me vais a mandar muchos mensajes?", "Tres al día como mucho en el canal, siempre a las mismas horas. Puedes silenciarlo y mirarlo cuando quieras, o salirte con un toque."],
+  ["¿De dónde salen los precios?", "Del PVPC que publica Red Eléctrica cada tarde y de las tarifas de las compañías, las mismas que en esta web. Nada está inventado ni hecho con IA."],
+  ["¿Sirve si tengo tarifa de precio fijo?", "Con precio fijo pagas lo mismo a cualquier hora, así que las horas baratas no te afectan; pero los lunes y jueves publicamos las tarifas más baratas, por si te conviene cambiar."],
+];
+---
+
+<Base titulo="Precio de la luz en Telegram: canal y bot gratis" descripcion="Recibe gratis en Telegram el precio de la luz de hoy y de mañana con las horas más baratas, y pregúntale al bot qué tarifa te sale mejor." migas={[["Telegram"]]}>
+  <section class="hero hero--compacto">
+    <div class="wrap wrap--narrow">
+      <span class="eyebrow">Telegram</span>
+      <h1>El precio de la luz, cada día en tu móvil</h1>
+      <p class="lead">Un canal de Telegram con las horas más baratas de hoy y de mañana, y un bot al que preguntarle qué tarifa te sale más barata o cuánto cuesta poner la lavadora ahora. Gratis y sin registrarte.</p>
+      <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+        {TELEGRAM_LUZ_URL && <a class="btn" href={TELEGRAM_LUZ_URL} target="_blank" rel="noopener">Unirme al canal</a>}
+        {BOT_LUZ_URL && <a class="btn btn--ghost" href={BOT_LUZ_URL} target="_blank" rel="noopener">Abrir el bot</a>}
+      </p>
+    </div>
+  </section>
+  <section class="section section--white section--tight">
+    <div class="wrap wrap--narrow prose">
+      <h2>Qué publica el canal</h2>
+      <table>
+        <thead><tr><th>Cuándo</th><th>Qué</th></tr></thead>
+        <tbody>
+          <tr><td>Por la mañana</td><td>☀️ El precio de la luz de hoy hora a hora, con las horas más baratas y más caras y cuándo poner la lavadora.</td></tr>
+          <tr><td>A mediodía</td><td>💡 Un consejo: las tarifas más baratas (lunes y jueves), cuánto cuesta hoy un aparato según la hora (martes y viernes), una guía (miércoles y sábado) y el resumen de la semana (domingo).</td></tr>
+          <tr><td>Por la tarde</td><td>🌙 El precio de mañana en cuanto lo publica Red Eléctrica, hacia las 20:30.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Qué puedes preguntarle al bot</h2>
+      <ul>
+        <li><strong>«hoy» o «mañana»</strong>: la tabla con el precio de cada hora.</li>
+        <li><strong>«¿Ahora es buen momento?»</strong>: si la hora en que estás es de las baratas y cuándo llegan las próximas.</li>
+        <li><strong>Tu mejor tarifa</strong>: eliges tu consumo y tu potencia y te dice las más baratas, con lo que pagarías al año.</li>
+        <li><strong>Una compañía</strong> («Iberdrola», «Octopus»…): sus tarifas y lo que cuestan.</li>
+        <li><strong>Un aparato</strong> («lavadora», «horno»…): cuánto cuesta usarlo ahora y en la mejor hora.</li>
+        <li><strong>Aviso diario</strong>: te manda el precio de mañana por privado cada tarde.</li>
+      </ul>
+      {BOT_LUZ_URL ? <p><a href={BOT_LUZ_URL} target="_blank" rel="noopener"><strong>Abrir el bot en Telegram →</strong></a></p> : <p>Lo encontrarás en el botón «Pregúntale al bot» de cada mensaje del canal.</p>}
+
+      <h2>Preguntas frecuentes</h2>
+      {preguntas.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
+
+      {TELEGRAM_URL && (<><h2>¿También usas coche?</h2><p>En nuestro otro canal, <a href={TELEGRAM_URL} target="_blank" rel="noopener">PowerPriceNow</a>, publicamos cada día el precio de la gasolina y el diésel en España y las gasolineras más baratas de una provincia.</p></>)}
+      <p>Todo lo que publica el canal sale de {SITIO.nombre}: los mismos datos que ves en <a href="/precio-luz-hoy/">el precio de la luz de hoy</a> y en <a href="/tarifas/">las tarifas</a>.</p>
+    </div>
+  </section>
+</Base>

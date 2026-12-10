@@ -1,0 +1,60 @@
+---
+// /es/telegram/: el canal y el bot de gasolineras de Telegram, para enlazar desde cualquier sitio.
+import Base from "../../layouts/Base.astro";
+import { absoluta } from "../../lib/datos";
+import { TELEGRAM_URL, TELEGRAM_LUZ_URL, BOT_GASOLINA_URL } from "../../../../web/src/config";
+
+const preguntas = [
+  ["¿Cuesta algo?", "No. El canal y el bot son gratis y sin registro: solo necesitas Telegram."],
+  ["¿Guardáis mi ubicación?", "No. Si le mandas tu ubicación al bot, la usa para buscar las gasolineras de alrededor y la olvida: no la guardamos ni la compartimos."],
+  ["¿De dónde salen los precios?", "Del Ministerio para la Transición Ecológica, que publica los precios de todas las gasolineras de España varias veces al día. Son los mismos que en esta web."],
+  ["¿Cuántos mensajes manda el canal?", "Tres al día como mucho, siempre a las mismas horas. Puedes silenciarlo o salirte cuando quieras."],
+];
+---
+
+<Base
+  titulo="Gasolineras baratas en Telegram: canal y bot gratis"
+  descripcion="Mándale tu ubicación al bot y te dice las gasolineras más baratas a tu alrededor. Y en el canal, cada día, el precio de la gasolina y el diésel en España."
+  lang="es"
+  locale="es-ES"
+  migas={[["Inicio", "/es/"], ["Telegram"]]}
+  alternativas={[{ lang: "es", href: absoluta("/es/telegram/") }]}
+>
+  <section class="hero hero--compacto">
+    <div class="wrap wrap--narrow">
+      <h1>La gasolinera más barata, en tu Telegram</h1>
+      <p class="lead">Un bot al que le mandas tu ubicación y te dice dónde repostar más barato a tu alrededor, y un canal con el precio de la gasolina y el diésel de cada día. Gratis y sin registrarte.</p>
+      <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+        {BOT_GASOLINA_URL && <a class="btn" href={BOT_GASOLINA_URL} target="_blank" rel="noopener">Abrir el bot</a>}
+        {TELEGRAM_URL && <a class={BOT_GASOLINA_URL ? "btn btn--ghost" : "btn"} href={TELEGRAM_URL} target="_blank" rel="noopener">Unirme al canal</a>}
+      </p>
+    </div>
+  </section>
+  <section class="section section--white section--tight">
+    <div class="wrap wrap--narrow prose">
+      <h2>Qué hace el bot</h2>
+      <ul>
+        <li><strong>Mándale tu ubicación 📍</strong> y te dice las 5 gasolineras más baratas de gasolina 95 y las 3 de diésel a menos de 5 km, con la distancia y cómo llegar.</li>
+        <li><strong>Escríbele un municipio, una provincia o un código postal</strong> («Getafe», «Sevilla», «28045») si estás planeando un viaje.</li>
+        <li><strong>«hoy»</strong>: el precio medio en España y las provincias más baratas y más caras.</li>
+      </ul>
+      {!BOT_GASOLINA_URL && <p>Lo encontrarás en el botón «Pregúntale al bot» de cada mensaje del canal.</p>}
+
+      <h2>Qué publica el canal</h2>
+      <table>
+        <thead><tr><th>Cuándo</th><th>Qué</th></tr></thead>
+        <tbody>
+          <tr><td>A mediodía</td><td>⛽ La gasolina y el diésel de hoy: media de España, comparación con hace una semana y provincias más baratas y más caras.</td></tr>
+          <tr><td>Por la tarde</td><td>📍 La provincia del día, con sus gasolineras más baratas.</td></tr>
+          <tr><td>Por la noche</td><td>💡 El precio de la luz de mañana, hora a hora.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Preguntas frecuentes</h2>
+      {preguntas.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
+
+      {TELEGRAM_LUZ_URL && (<><h2>¿Quieres pagar menos luz?</h2><p>En <a href={TELEGRAM_LUZ_URL} target="_blank" rel="noopener">el canal de ComparadorTarifaLuz</a> publicamos cada día las horas más baratas de la luz, las tarifas que más ahorran y cuánto cuesta poner cada aparato.</p></>)}
+      <p>Mientras tanto, en la web: <a href="/es/precio-gasolina-hoy/">precio de la gasolina hoy</a>, <a href="/es/mapa-gasolineras/">mapa de gasolineras</a> y <a href="/es/gasolineras-baratas/">gasolineras baratas por provincia</a>.</p>
+    </div>
+  </section>
+</Base>

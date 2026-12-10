@@ -15,7 +15,7 @@ on:
       que:
         description: "Qué publicar"
         type: choice
-        options: [carburantes, luz, luz-hoy, consejo, provincia]
+        options: [carburantes, luz, luz-hoy, consejo, provincia, promo]
         default: carburantes
 
 concurrency:
