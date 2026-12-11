@@ -4,6 +4,7 @@
 import { periodoEnergia, type PeriodoEnergia, sumarDias, diasEntre } from "./periodos";
 import { vigenteEn, type Regulados } from "./regulados";
 import { precioIndexado, prepararMercado, type Mercado, type ParamsIndexada } from "./indexada";
+import { precioExcedentes } from "./excedentes";
 
 export interface Lectura {
   /** Fecha local YYYY-MM-DD */
@@ -37,6 +38,8 @@ export interface Tarifa {
   info?: InfoTarifa;
   /** Solo tarifas indexadas: cómo se calcula el precio de cada hora a partir del mercado */
   indexada?: ParamsIndexada;
+  /** Autoconsumo: lo que paga por cada kWh de excedentes, sin impuestos (si no está, se busca en las notas). */
+  excedente_eur_kwh?: number | null;
 }
 
 /** Datos adicionales de una tarifa: condiciones, promociones y particularidades del cálculo. */
@@ -88,6 +91,8 @@ export interface Contexto {
   bonoSocial?: { descuento: number; limiteAnualKwh: number } | null;
   /** Aplicar las promociones del primer año (descuentos temporales). Por defecto, no: se compara el precio estable. */
   promociones?: boolean;
+  /** Autoconsumo: kWh vertidos a la red cada hora. Se compensan con el precio de excedentes de cada tarifa. */
+  excedentes?: Lectura[] | null;
 }
 
 export type Zona = "peninsula" | "canarias" | "ceuta_melilla";
@@ -123,6 +128,12 @@ export interface Factura {
   promociones: number;
   /** Descuento del bono social aplicado (sin impuestos) */
   descuentoBonoSocial: number;
+  /** kWh vertidos a la red en el periodo (0 sin autoconsumo) */
+  excedentesKwh: number;
+  /** Compensación de excedentes descontada de la energía (sin impuestos) */
+  compensacion: number;
+  /** Hay excedentes pero la tarifa no publica cuánto paga por ellos: calculada sin compensación. */
+  excedentesSinPrecio: boolean;
   total: number;
   /** Horas sin precio PVPC que se han valorado con la media del periodo. */
   horasSinPrecio: number;
@@ -184,6 +195,13 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
   const bonoSocial_ = tarifa.tipo === "pvpc" && ctx.bonoSocial ? ctx.bonoSocial : null;
   let descuentoBonoSocial = 0;
 
+  // Autoconsumo: valor de los excedentes y energía de cada mes, para aplicar el tope mensual al final.
+  const exc = ctx.excedentes?.length ? agruparPorDia(ctx.excedentes) : null;
+  const precioExc = exc ? precioExcedentes(tarifa) : null;
+  const mercadoExc = precioExc?.tipo === "mercado" && ctx.mercado ? prepararMercado(ctx.mercado) : null;
+  let excedentesKwh = 0;
+  const meses = new Map<string, { energia: number; valor: number; iee: number; iva: number }>();
+
   for (let i = 0; i < dias; i++) {
     const fecha = sumarDias(desde, i);
     const lecturasDia = porDia.get(fecha) ?? [];
@@ -214,6 +232,16 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
     }
     kwh += kwhDia;
     if (descuento && i < diasDescuento) energiaDia *= 1 - descuento.pct;
+
+    let valorExcDia = 0;
+    for (const l of exc?.get(fecha) ?? []) {
+      excedentesKwh += l.kwh;
+      if (precioExc?.tipo === "fijo") valorExcDia += l.kwh * precioExc.eurKwh;
+      else if (mercadoExc) {
+        const spot = mercadoExc.spot[fecha]?.[l.hora];
+        valorExcDia += l.kwh * Math.max(0, spot != null && Number.isFinite(spot) ? spot : mercadoExc.mediaSpot);
+      }
+    }
 
     const precioPot = tarifa.tipo === "pvpc"
       ? vigenteEn(ctx.regulados.pvpc_potencia_eur_kw_dia, fecha)
@@ -253,7 +281,36 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
     bonoSocial += bonoDia;
     iee += ieeDia;
     alquiler += alq.valor.valor;
-    iva += baseDia * impuestoZona(ctx.zona, ivaV.valor.valor, potencias);
+    const ivaDia = impuestoZona(ctx.zona, ivaV.valor.valor, potencias);
+    iva += baseDia * ivaDia;
+    if (exc) {
+      const m = meses.get(fecha.slice(0, 7)) ?? { energia: 0, valor: 0, iee: 0, iva: 0 };
+      m.energia += energiaDia;
+      m.valor += valorExcDia;
+      m.iee = ieeV.valor.valor;
+      m.iva = ivaDia;
+      meses.set(fecha.slice(0, 7), m);
+    }
+  }
+
+  // Compensación: cada mes, como mucho el término de energía; rebaja también el impuesto eléctrico y el IVA.
+  let compensacion = 0;
+  let topeAlcanzado = false;
+  for (const m of meses.values()) {
+    const c = Math.min(m.valor, m.energia);
+    if (m.valor > m.energia + 0.005) topeAlcanzado = true;
+    const menosIee = m.iee * c;
+    compensacion += c;
+    iee -= menosIee;
+    iva -= (c + menosIee) * m.iva;
+  }
+  const excedentesSinPrecio = Boolean(exc) && excedentesKwh > 0 && (!precioExc || (precioExc.tipo === "mercado" && !mercadoExc));
+  if (excedentesSinPrecio) avisos.add("No publica cuánto paga por los excedentes: calculada sin compensación. Pregúntalo antes de contratar.");
+  else if (compensacion > 0) {
+    avisos.add(precioExc?.tipo === "mercado"
+      ? `Compensa ${r2(excedentesKwh)} kWh de excedentes al precio del mercado diario de cada hora (aproximación del precio de la PVPC).`
+      : `Compensa ${r2(excedentesKwh)} kWh de excedentes a ${precioExc?.tipo === "fijo" ? precioExc.eurKwh.toFixed(3).replace(".", ",") : "?"} €/kWh.`);
+    if (topeAlcanzado) avisos.add("Algún mes los excedentes valían más que la energía consumida: lo que sobra no se compensa (una batería virtual lo aprovecharía).");
   }
 
   if (horasSinPrecio > 0) {
@@ -266,7 +323,7 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
   const huecos = dias * 24 - lecturas.length;
   if (huecos > 24) avisos.add(`Al fichero le faltan unas ${huecos} horas de consumo: el total puede quedarse corto.`);
 
-  const baseIva = potencia + energia - descuentoBonoSocial + cuotaFija + bonoSocial + iee + alquiler + servicios;
+  const baseIva = potencia + energia - compensacion - descuentoBonoSocial + cuotaFija + bonoSocial + iee + alquiler + servicios;
   if (descuentoBonoSocial) avisos.add(`Incluye ${r2(descuentoBonoSocial)} € de descuento del bono social (${Math.round(bonoSocial_!.descuento * 1000) / 10} % hasta ${bonoSocial_!.limiteAnualKwh} kWh al año).`);
   if (ctx.zona === "canarias") avisos.add("Canarias: IGIC en lugar de IVA.");
   if (ctx.zona === "ceuta_melilla") avisos.add("Ceuta y Melilla: IPSI en lugar de IVA. Los horarios de los periodos son distintos y aquí usamos los peninsulares.");
@@ -294,6 +351,9 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
     iva: r2(iva),
     promociones: r2(promociones),
     descuentoBonoSocial: r2(descuentoBonoSocial),
+    excedentesKwh: r2(excedentesKwh),
+    compensacion: r2(compensacion),
+    excedentesSinPrecio,
     total: r2(baseIva + iva - promociones),
     horasSinPrecio,
     avisos: [...avisos],
@@ -322,7 +382,8 @@ export interface Comparacion {
 
 /**
  * Calcula todas las tarifas y las ordena SOLO por precio.
- * Las tarifas "por revisar" van detrás de las comprobadas para que nunca aparezcan las primeras,
+ * Las tarifas "por revisar" (y, con autoconsumo, las que no publican el precio de los excedentes)
+ * van detrás de las comprobadas para que nunca aparezcan las primeras,
  * pero la comisión nunca influye en el orden.
  */
 export function compararTarifas(
@@ -343,6 +404,7 @@ export function compararTarifas(
       incompleta: Boolean(tarifa.info?.servicio_sin_precio),
     });
   }
-  const detras = (c: Comparacion) => Number(c.porRevisar || c.incompleta);
+  // Con autoconsumo, las que no publican cuánto pagan por los excedentes también van detrás.
+  const detras = (c: Comparacion) => Number((c.porRevisar && c.tarifa.tipo !== "pvpc") || c.incompleta || c.factura.excedentesSinPrecio);
   return resultados.sort((a, b) => detras(a) - detras(b) || a.factura.total - b.factura.total);
 }

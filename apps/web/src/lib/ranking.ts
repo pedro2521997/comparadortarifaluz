@@ -135,7 +135,7 @@ export function nombrePlan(nombre: string): string {
 
 export function aFilas(lista: Comparacion[], idActual?: string | null): Fila[] {
   // Referencia: tu tarifa o, si no, la más barata con el precio completo y comprobado.
-  const fiable = (c: Comparacion) => !c.incompleta && !(c.porRevisar && c.tarifa.tipo !== "pvpc");
+  const fiable = (c: Comparacion) => !c.incompleta && !c.factura.excedentesSinPrecio && !(c.porRevisar && c.tarifa.tipo !== "pvpc");
   const candidatas = lista.filter(fiable).length ? lista.filter(fiable) : lista;
   const ref = (idActual && lista.find((c) => c.tarifa.id === idActual)) || [...candidatas].sort((a, b) => a.factura.total - b.factura.total)[0];
   return lista.map((c) => {
@@ -147,7 +147,7 @@ export function aFilas(lista: Comparacion[], idActual?: string | null): Fila[] {
       anual,
       mensual: (f.total / f.dias) * 30.4,
       eurKwh: f.kwh > 0 ? f.total / f.kwh : 0,
-      otros: f.total - f.potencia - f.energia,
+      otros: f.total - f.potencia - (f.energia - f.compensacion),
       dif: anual - anualRef,
     };
   });
@@ -167,7 +167,7 @@ export function ordenar(filas: Fila[], col: ColumnaOrden, asc: boolean): Fila[] 
   };
   const s = asc ? 1 : -1;
   // Por precio, las que tienen el precio por revisar o incompleto siempre van detrás.
-  const detras = (x: Fila) => Number((x.porRevisar && x.tarifa.tipo !== "pvpc") || x.incompleta);
+  const detras = (x: Fila) => Number((x.porRevisar && x.tarifa.tipo !== "pvpc") || x.incompleta || x.factura.excedentesSinPrecio);
   return [...filas].sort((a, b) => {
     if (col === "total") {
       const d = detras(a) - detras(b);
@@ -199,12 +199,13 @@ function precios(t: Tarifa, f?: Factura): string {
   return `<span class="rk-mini"><span title="Energía €/kWh${t.tipo === "fijo" ? "" : ": punta · llano · valle"}">${en} <abbr title="euros por kWh">€/kWh</abbr></span><span title="Potencia €/kW y día: P1 · P2">${num(t.potencia.p1, 6)} · ${num(t.potencia.p2, 6)} <abbr title="euros por kW y día">€/kW·día</abbr></span></span>`;
 }
 
-export function insignias(t: Tarifa, porRevisar: boolean, esActual: boolean, incompleta = false): string {
+export function insignias(t: Tarifa, porRevisar: boolean, esActual: boolean, incompleta = false, sinPrecioExcedentes = false): string {
   const i = t.info ?? {};
   const b: string[] = [];
   if (esActual) b.push(`<span class="pill pill--canopy">Tu tarifa</span>`);
   if (porRevisar && t.tipo !== "pvpc" && t.id !== "otra") b.push(`<span class="pill pill--aviso">Por revisar</span>`);
   if (incompleta) b.push(`<span class="pill pill--aviso">Servicio sin precio publicado</span>`);
+  if (sinPrecioExcedentes) b.push(`<span class="pill pill--aviso">Sin precio de excedentes</span>`);
   if (t.comision) b.push(`<span class="pill pill--aviso">Enlace con comisión</span>`);
   if (t.permanencia_meses > 0) b.push(`<span class="pill">Permanencia</span>`);
   if (t.servicios_obligatorios.length || i.servicios_adicionales) b.push(`<span class="pill">Con servicios</span>`);
@@ -227,6 +228,7 @@ function desglose(f: Factura): string {
   return `<table class="desglose"><caption class="sr-only">Desglose de la factura</caption><tbody>
     ${fila("Potencia", f.potencia)}
     ${fila("Energía", f.energia)}
+    ${f.compensacion ? fila(`Compensación de excedentes (${num(f.excedentesKwh)} kWh)`, -f.compensacion) : ""}
     ${f.cuotaFija ? fila("Cuota fija", f.cuotaFija) : ""}
     ${f.servicios ? fila("Servicios obligatorios", f.servicios) : ""}
     ${f.bonoSocial ? fila("Financiación del bono social", f.bonoSocial) : `<tr><td>Financiación del bono social</td><td class="r">incluida en el precio</td></tr>`}
@@ -293,11 +295,12 @@ function detalle(f: Fila, esActual: boolean): string {
 
 /** Reparto de la factura en una barra: potencia, energía e impuestos y otros. */
 function reparto(f: Fila): string {
-  const total = Math.max(0.01, f.factura.potencia + f.factura.energia + Math.max(0, f.otros));
+  const energia = f.factura.energia - f.factura.compensacion;
+  const total = Math.max(0.01, f.factura.potencia + energia + Math.max(0, f.otros));
   const pc = (x: number) => `${((Math.max(0, x) / total) * 100).toFixed(1)}%`;
-  return `<div class="rk-rep" role="img" aria-label="Potencia ${eur2(f.factura.potencia)}, energía ${eur2(f.factura.energia)}, impuestos y otros ${eur2(f.otros)}">
-      <span class="rk-rep__b"><span class="rk-rep--pot" style="width:${pc(f.factura.potencia)}"></span><span class="rk-rep--ene" style="width:${pc(f.factura.energia)}"></span><span class="rk-rep--otr" style="width:${pc(f.otros)}"></span></span>
-      <span class="rk-rep__n" aria-hidden="true"><span><i class="rk-rep--pot"></i><span class="rk-rep__l">Potencia </span>${eur(f.factura.potencia)}</span><span><i class="rk-rep--ene"></i><span class="rk-rep__l">Energía </span>${eur(f.factura.energia)}</span><span><i class="rk-rep--otr"></i><span class="rk-rep__l">Impuestos </span>${eur(f.otros)}</span></span>
+  return `<div class="rk-rep" role="img" aria-label="Potencia ${eur2(f.factura.potencia)}, energía ${eur2(energia)}, impuestos y otros ${eur2(f.otros)}">
+      <span class="rk-rep__b"><span class="rk-rep--pot" style="width:${pc(f.factura.potencia)}"></span><span class="rk-rep--ene" style="width:${pc(energia)}"></span><span class="rk-rep--otr" style="width:${pc(f.otros)}"></span></span>
+      <span class="rk-rep__n" aria-hidden="true"><span><i class="rk-rep--pot"></i><span class="rk-rep__l">Potencia </span>${eur(f.factura.potencia)}</span><span><i class="rk-rep--ene"></i><span class="rk-rep__l">Energía </span>${eur(energia)}</span><span><i class="rk-rep--otr"></i><span class="rk-rep__l">Impuestos </span>${eur(f.otros)}</span></span>
     </div>`;
 }
 
@@ -327,7 +330,7 @@ export function tablaRanking(filas: Fila[], o: OpcionesTabla): string {
       <td class="rk-pos" data-label="Puesto"><span>${f.pos ?? i + 1}º</span></td>
       <th scope="row" class="rk-tarifa" data-label="Tarifa"><div class="rk-tarifa__in">
         ${logoHtml(t)}
-        <span class="rk-nombre">${conFicha(t) && t.tipo !== "pvpc" ? `<a class="rk-marca" href="${urlMarca(m)}">${esc(m)}</a>` : `<span class="rk-marca">${esc(m)}</span>`}${conFicha(t) ? `<a class="rk-plan" href="${urlTarifa(t)}">${esc(nombrePlan(t.nombre))}</a>` : `<span class="rk-plan">${esc(nombrePlan(t.nombre))}</span>`}<span class="rk-badges">${insignias(t, f.porRevisar, esActual, f.incompleta)}</span></span>
+        <span class="rk-nombre">${conFicha(t) && t.tipo !== "pvpc" ? `<a class="rk-marca" href="${urlMarca(m)}">${esc(m)}</a>` : `<span class="rk-marca">${esc(m)}</span>`}${conFicha(t) ? `<a class="rk-plan" href="${urlTarifa(t)}">${esc(nombrePlan(t.nombre))}</a>` : `<span class="rk-plan">${esc(nombrePlan(t.nombre))}</span>`}<span class="rk-badges">${insignias(t, f.porRevisar, esActual, f.incompleta, f.factura.excedentesSinPrecio)}</span></span>
       </div></th>
       <td class="rk-precios" data-label="Tipo y precios"><span class="rk-tipo">${tipoTexto(t)}</span>${precios(t, f.factura)}</td>
       <td class="rk-c-rep" data-label="Reparto">${reparto(f)}</td>

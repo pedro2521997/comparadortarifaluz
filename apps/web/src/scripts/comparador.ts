@@ -10,6 +10,7 @@ import {
   desplazarPuntaAValle,
   generarLecturas,
   escalarConsumo,
+  generarExcedentes,
   type Tarifa,
   type Regulados,
   type Comparacion,
@@ -50,6 +51,10 @@ const otra = $<HTMLFieldSetElement>("otra");
 const resultado = $<HTMLDivElement>("resultado");
 
 let lecturasFichero: Lectura[] | null = null;
+/** Autoconsumo: kWh vertidos por hora que trae el fichero (columna AS_kWh de Datadis) */
+let excedentesFichero: Lectura[] | null = null;
+/** Aviso destacado cuando el consumo sale de una sola factura o de lo que se paga */
+let avisoEstimacion = "";
 let textoFichero = "";
 let modo: "fichero" | "factura" = "fichero";
 let ranking: ReturnType<typeof montarRanking> | null = null;
@@ -64,6 +69,7 @@ function ponerModo(m: typeof modo) {
   $("panel-fichero").hidden = m !== "fichero";
   $("panel-factura").hidden = m !== "factura";
   actualizarBoton();
+  if (document.getElementById("placas")) mostrarPlacas();
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>("[data-modo]")) b.addEventListener("click", () => ponerModo(b.dataset.modo as typeof modo));
 
@@ -105,6 +111,9 @@ function lecturasFactura(): { lecturas: Lectura[]; descripcion: string } | { err
       return { error: "Escribe los kWh de punta, llano y valle de tu factura y los días que cubre." };
     }
     const anual = ((p[1] + p[2] + p[3]) / dias) * 365;
+    avisoEstimacion = dias < 330
+      ? `Calculado con una sola factura de ${dias} días: hemos pasado ese consumo a un año con un perfil tipo. Si es de invierno o de verano, el ahorro puede salir inflado o quedarse corto. Para un resultado fiable, usa tu consumo anual (viene en la factura) o el fichero de Datadis de los últimos 12 meses.`
+      : "";
     return {
       lecturas: generarLecturas({ desde, hasta, anualKwh: anual, tipo, festivos, porPeriodo: p }),
       descripcion: `${kwh(anual)} al año estimados con tu factura (${pct(p[1] / (p[1] + p[2] + p[3]))} en punta, ${pct(p[3] / (p[1] + p[2] + p[3]))} en valle)`,
@@ -116,11 +125,13 @@ function lecturasFactura(): { lecturas: Lectura[]; descripcion: string } | { err
     // Estimación inversa con una factura típica: parte fija (potencia, contador, bono social) y el resto, energía.
     const fijoMes = (valor("p1") || 3.45) * PRECIO_KW_DIA * 30.4 * FACTOR_IMP + 1.2;
     const anual = Math.max(300, Math.round((((euros - fijoMes) / PRECIO_KWH_IMP) * 12) / 50) * 50);
+    avisoEstimacion = "Calculado a partir de lo que pagas al mes: es una estimación gruesa de tu consumo. Para un resultado fiable, usa tu consumo anual (viene en la factura) o el fichero de Datadis de los últimos 12 meses.";
     return {
       lecturas: generarLecturas({ desde, hasta, anualKwh: anual, tipo, festivos }),
       descripcion: `unos ${kwh(anual)} al año estimados a partir de ${eur(euros)} al mes`,
     };
   }
+  avisoEstimacion = "";
   const anual = valor("fa-kwh");
   if (!(anual >= 100 && anual <= 100000)) return { error: "Escribe tu consumo anual en kWh (entre 100 y 100.000)." };
   return {
@@ -136,8 +147,10 @@ function mostrarEstado(html: string, tipo: "ok" | "warn" | "error") {
   estado.innerHTML = `<div class="${clase}">${html}</div>`;
 }
 
-function aceptarLecturas(l: Lectura[], cups: string | null, desde: string, hasta: string, avisos: string[], guardar = true) {
+function aceptarLecturas(l: Lectura[], cups: string | null, desde: string, hasta: string, avisos: string[], guardar = true, excedentes: Lectura[] | null = null) {
   lecturasFichero = l;
+  excedentesFichero = excedentes?.length ? excedentes : null;
+  mostrarPlacas();
   if (guardar) guardarSesion({ lecturas: l, cups, desde, hasta, avisos });
   const total = l.reduce((a, x) => a + x.kwh, 0);
   const dias = Math.round((Date.parse(hasta) - Date.parse(desde)) / 86_400_000) + 1;
@@ -156,7 +169,7 @@ function aceptarLecturas(l: Lectura[], cups: string | null, desde: string, hasta
 function procesar(texto: string) {
   textoFichero = texto;
   const r = leerConsumos(texto);
-  if (r.ok) return aceptarLecturas(r.lecturas, r.cups, r.desde, r.hasta, r.avisos);
+  if (r.ok) return aceptarLecturas(r.lecturas, r.cups, r.desde, r.hasta, r.avisos, true, r.excedentes ?? null);
   lecturasFichero = null;
   actualizarBoton();
   if (r.cabecera) {
@@ -194,7 +207,7 @@ function pedirMapeo(cabecera: string[], muestra: string[][], parcial: Partial<Ma
       colCups: parcial.colCups ?? -1,
       unidad: ($("m-unidad") as HTMLSelectElement).value as "kWh" | "Wh",
     });
-    if (r.ok) aceptarLecturas(r.lecturas, r.cups, r.desde, r.hasta, r.avisos);
+    if (r.ok) aceptarLecturas(r.lecturas, r.cups, r.desde, r.hasta, r.avisos, true, r.excedentes ?? null);
     else mostrarEstado(`<p><strong>Sigue sin cuadrar.</strong> ${esc(r.error)}</p>`, "error");
   });
 }
@@ -234,6 +247,29 @@ $("ejemplo").addEventListener("click", () => {
   $<HTMLInputElement>("p1").value = "4.6";
   $<HTMLInputElement>("p2").value = "4.6";
 });
+
+// ---------- Autoconsumo ----------
+
+const chkPlacas = $<HTMLInputElement>("placas");
+function mostrarPlacas() {
+  if (excedentesFichero && !chkPlacas.checked) chkPlacas.checked = true;
+  $("placas-datos").hidden = !chkPlacas.checked;
+  const usaFichero = modo === "fichero" && Boolean(excedentesFichero);
+  $("placas-manual").hidden = usaFichero;
+  const nota = $("placas-fichero");
+  nota.hidden = !usaFichero;
+  if (usaFichero) nota.textContent = `Usaremos los ${kwh(excedentesFichero!.reduce((a, x) => a + x.kwh, 0))} vertidos que trae tu fichero, hora a hora.`;
+}
+chkPlacas.addEventListener("change", mostrarPlacas);
+
+/** kWh vertidos hora a hora para el periodo de las lecturas: los del fichero o un reparto solar típico. */
+function excedentesPara(desde: string, hasta: string): Lectura[] | null {
+  if (!chkPlacas.checked) return null;
+  if (modo === "fichero" && excedentesFichero) return excedentesFichero.filter((x) => x.fecha >= desde && x.fecha <= hasta);
+  const anual = valor("exc-kwh");
+  if (!(anual > 0)) return null;
+  return generarExcedentes({ desde, hasta, anualKwh: anual });
+}
 
 selActual.addEventListener("change", () => {
   otra.hidden = selActual.value !== "otra";
@@ -288,6 +324,7 @@ form.addEventListener("submit", async (e) => {
     if (!lecturasFichero) return;
     lecturas = recortar(lecturasFichero);
     descripcion = "tu fichero de consumos hora a hora";
+    avisoEstimacion = "";
   }
   const habitos = Number($<HTMLInputElement>("habitos").value);
   if (habitos) {
@@ -342,7 +379,12 @@ form.addEventListener("submit", async (e) => {
     mercado,
     zona: $<HTMLSelectElement>("zona").value as "peninsula" | "canarias" | "ceuta_melilla",
     bonoSocial: bono ? { descuento: Number(bono), limiteAnualKwh: Number($<HTMLSelectElement>("bono-lim").value) } : null,
+    excedentes: excedentesPara(desde, hasta),
   };
+  if (ctx.excedentes?.length) {
+    const total = ctx.excedentes.reduce((a, x) => a + x.kwh, 0);
+    descripcion += modo === "fichero" && excedentesFichero ? `, ${kwh(total)} de excedentes de tu fichero` : `, unos ${kwh(total)} de excedentes repartidos en las horas de sol`;
+  }
   const potencias = { p1, p2 };
   const lista = compararTarifas(lecturas, catalogo, potencias, ctx, datos.hoy);
   pintar(lista, idActual, lecturas, potencias, ctx, catalogo, Boolean(pvpc), descripcion);
@@ -370,14 +412,14 @@ function pintar(
   const anual = (x: number) => (x / f0.dias) * 365;
   const mensual = (x: number) => (x / f0.dias) * 30.4;
   const nombre = (t: Tarifa) => `${esc(marca(t.comercializadora))} · ${esc(nombrePlan(t.nombre))}`;
-  const avisoRevisar = mejor.porRevisar && mejor.tarifa.id !== "otra"
+  const avisoRevisar = mejor.porRevisar && mejor.tarifa.id !== "otra" && mejor.tarifa.tipo !== "pvpc"
     ? `<p class="notice notice--warn small" style="margin-bottom:16px">Ojo: el precio de <strong>${nombre(mejor.tarifa)}</strong> lleva más de 45 días sin comprobar. Confírmalo antes de contratar.</p>`
     : "";
 
   let cabecera: string;
   if (actual && mejor.factura.total < actual.factura.total) {
     const ahorro = actual.factura.total - mejor.factura.total;
-    cabecera = `<p class="answer">Ahorrarías <strong>${eur(anual(ahorro))}</strong> al año</p>
+    cabecera = `<p class="answer">Ahorrarías ${avisoEstimacion ? "unos " : ""}<strong>${eur(anual(ahorro))}</strong> al año</p>
       <p class="lead">Con <strong>${nombre(mejor.tarifa)}</strong> habrías pagado ${eur2(mejor.factura.total)} entre el ${fechaCorta(f0.desde)} y el ${fechaCorta(f0.hasta)}, ${eur2(ahorro)} menos que con tu tarifa (${eur2(actual.factura.total)}).</p>`;
   } else if (actual) {
     cabecera = `<p class="answer">Tu tarifa ya es <strong>la más barata</strong> de las que comparamos</p>
@@ -454,6 +496,7 @@ function pintar(
     <div class="res-cab">
       <span class="eyebrow">Resultado</span>
       ${cabecera}
+      ${avisoEstimacion ? `<div class="notice notice--warn" style="margin-bottom:16px"><p><strong>Ojo, es una estimación.</strong> ${esc(avisoEstimacion)}</p></div>` : ""}
       ${avisoRevisar}
       <p class="btn-row" style="margin:4px 0 12px"><button type="button" class="btn btn--ghost btn--small" id="compartir-res">Compartir el resultado</button><span class="caption" id="compartir-estado" aria-live="polite"></span></p>
       <p class="caption">Calculado con ${esc(descripcion)}, los precios de cada tarifa sin impuestos ni promociones y los impuestos vigentes cada día. ${ctx.bonoSocial ? "Con el descuento del bono social en la PVPC (las demás tarifas no lo tienen). " : ""}${ctx.zona === "canarias" ? "Con IGIC de Canarias. " : ctx.zona === "ceuta_melilla" ? "Con IPSI de Ceuta y Melilla. " : ""}Es una estimación, no una oferta vinculante. ${hayPvpc ? "" : "<strong>No hemos podido traer los precios PVPC, así que la tarifa regulada no aparece.</strong>"} ${ctx.mercado ? "" : "<strong>No hemos podido traer el precio del mercado, así que las tarifas indexadas no aparecen.</strong>"} <a href="/como-funciona/">Cómo lo calculamos</a></p>

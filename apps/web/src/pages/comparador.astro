@@ -108,6 +108,7 @@ const faqComparador = esquemaFaq(preguntasAyuda);
               <div class="field"><label for="fp-p2">kWh en llano (P2)</label><input id="fp-p2" type="number" inputmode="numeric" min="0" step="1" value="65" /></div>
               <div class="field"><label for="fp-p3">kWh en valle (P3)</label><input id="fp-p3" type="number" inputmode="numeric" min="0" step="1" value="115" /></div>
               <div class="field"><label for="fp-dias">Días de la factura</label><input id="fp-dias" type="number" inputmode="numeric" min="7" max="400" step="1" value="30" /></div>
+              <p class="notice notice--warn small aviso-una-factura" style="grid-column:1/-1">Con una sola factura pasamos ese consumo a un año entero, y una factura de invierno o de verano no se parece a la media. Para un resultado fiable, usa el <strong>consumo anual</strong> o tu <strong>fichero de Datadis</strong>.</p>
             </div>
             <DondeEnFactura datos={["anual", "kwh", "potencia", "total"]} />
             <div class="field" style="max-width:420px">
@@ -161,6 +162,19 @@ const faqComparador = esquemaFaq(preguntasAyuda);
                 <div class="field"><label for="o-p1">Potencia P1 €/kW·día</label><input id="o-p1" type="number" step="0.0001" min="0" inputmode="decimal" placeholder="0,0890" /></div>
                 <div class="field"><label for="o-p2">Potencia P2 €/kW·día</label><input id="o-p2" type="number" step="0.0001" min="0" inputmode="decimal" placeholder="0,0089" /></div>
                 <div class="field"><label for="o-cuota">Cuota fija €/mes</label><input id="o-cuota" type="number" step="0.01" min="0" inputmode="decimal" value="0" /></div>
+              </div>
+            </fieldset>
+            <fieldset class="placas stack" style="--stack:12px">
+              <legend class="sr-only">Autoconsumo</legend>
+              <label class="check"><input type="checkbox" id="placas" /> <span>Tengo placas solares y me compensan los excedentes</span></label>
+              <div id="placas-datos" class="stack" style="--stack:8px" hidden>
+                <p class="small" id="placas-fichero" hidden></p>
+                <div class="field" id="placas-manual" style="max-width:420px">
+                  <label for="exc-kwh">Excedentes vertidos a la red al año</label>
+                  <input id="exc-kwh" type="number" inputmode="numeric" min="0" max="50000" step="50" value="1500" />
+                  <span class="hint">kWh. Viene en tu factura («energía excedentaria» o «vertida») o en Datadis. Si solo tienes una factura, multiplícalo con cuidado: en verano se vierte mucho más que en invierno.</span>
+                </div>
+                <p class="caption">Cada tarifa compensa los excedentes a su precio (la PVPC, al del mercado de cada hora), con el tope de no superar la energía de cada mes. Las que no publican ese precio se calculan sin compensación y llevan un aviso.</p>
               </div>
             </fieldset>
             <details class="avanzado">
@@ -296,6 +310,11 @@ const faqComparador = esquemaFaq(preguntasAyuda);
   .seg-f legend {
     width: 100%;
     margin-bottom: 8px;
+  }
+  .placas {
+    border: 0;
+    margin: 0;
+    padding: 0;
   }
   .perfiles-ayuda {
     margin: 4px 0 0;

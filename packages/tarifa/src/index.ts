@@ -6,3 +6,4 @@ export * from "./horas";
 export * from "./perfiles";
 export * from "./indexada";
 export * from "./consumo";
+export * from "./excedentes";

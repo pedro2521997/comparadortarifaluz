@@ -21,12 +21,16 @@ export interface Mapeo {
   colKwh: number;
   colCups: number;
   unidad: "kWh" | "Wh";
+  /** Autoconsumo: columna de energía vertida a la red (AS_kWh de Datadis); -1 o ausente si no hay */
+  colExcedentes?: number;
 }
 
 export type Resultado =
   | {
       ok: true;
       lecturas: Lectura[];
+      /** Autoconsumo: kWh vertidos a la red por hora, si el fichero los trae y no son todo ceros */
+      excedentes?: Lectura[];
       cups: string | null;
       desde: string;
       hasta: string;
@@ -137,10 +141,12 @@ export function detectarColumnas(cabecera: string[]): Partial<Mapeo> {
   const colFecha = buscar(PISTAS.fecha, (c) => c.includes("hora") && !c.includes("fecha"));
   let colHora = buscar(PISTAS.hora, (c) => c.includes("fecha"));
   const colKwh = buscar(PISTAS.kwh, (c) => DESCARTAR_KWH.some((d) => c.includes(d)) || c === norm[colFecha]);
+  // Energía vertida (autoconsumo): «AS_kWh» en Datadis, «excedentes», «energía vertida», «exportada»…
+  const colExcedentes = norm.findIndex((c, i) => i !== colKwh && (/^as(_|\s|$)/.test(c) || /excedent|vertid|export|saliente/.test(c)) && !/autocons|generad|reactiva/.test(c));
   if (colHora === colFecha) colHora = -1;
   const unidad: "kWh" | "Wh" =
     colKwh >= 0 && /(^|[^k])wh/.test(norm[colKwh]) && !norm[colKwh].includes("kwh") ? "Wh" : "kWh";
-  return { colCups, colFecha, colHora, colKwh, unidad };
+  return { colCups, colFecha, colHora, colKwh, unidad, colExcedentes };
 }
 
 function lineas(texto: string): string[] {
@@ -176,6 +182,7 @@ export function leerConsumos(texto: string): Resultado {
     colKwh: det.colKwh ?? -1,
     colCups: det.colCups ?? -1,
     unidad: det.unidad ?? "kWh",
+    colExcedentes: det.colExcedentes ?? -1,
   };
   if (mapeo.colFecha < 0 || mapeo.colKwh < 0) {
     return {
@@ -199,7 +206,8 @@ export function leerConMapeo(texto: string, mapeo: Mapeo): Resultado {
   let descartadas = 0;
 
   // 1. Filas crudas: fecha + hora decimal + kWh
-  const crudas: { fecha: string; h: number; kwh: number }[] = [];
+  const crudas: { fecha: string; h: number; kwh: number; exc: number }[] = [];
+  const colExc = mapeo.colExcedentes ?? -1;
   for (const linea of ls) {
     const c = dividir(linea, mapeo.separador);
     const fecha = fechaISO(c[mapeo.colFecha] ?? "");
@@ -215,7 +223,10 @@ export function leerConMapeo(texto: string, mapeo: Mapeo): Resultado {
       continue;
     }
     if (cups === null && mapeo.colCups >= 0 && c[mapeo.colCups]) cups = c[mapeo.colCups].replace(/"/g, "");
-    crudas.push({ fecha, h, kwh });
+    let exc = colExc >= 0 ? numero(c[colExc] ?? "") : 0;
+    if (!Number.isFinite(exc) || exc < 0) exc = 0;
+    if (mapeo.unidad === "Wh") exc /= 1000;
+    crudas.push({ fecha, h, kwh, exc });
   }
   if (crudas.length === 0) {
     return { ok: false, error: "No hemos podido leer ninguna fila con fecha, hora y consumo válidos." };
@@ -232,6 +243,7 @@ export function leerConMapeo(texto: string, mapeo: Mapeo): Resultado {
 
   // 3. Índice de hora dentro del día (0..n-1) y agregación
   const porDia = new Map<string, Map<number, number>>();
+  const excPorDia = new Map<string, Map<number, number>>();
   for (const r of crudas) {
     let idx = cuartohoraria
       ? Math.floor(inicio ? r.h : r.h - 0.25)
@@ -240,10 +252,16 @@ export function leerConMapeo(texto: string, mapeo: Mapeo): Resultado {
     const dia = porDia.get(r.fecha) ?? new Map<number, number>();
     dia.set(idx, (dia.get(idx) ?? 0) + r.kwh);
     porDia.set(r.fecha, dia);
+    if (r.exc > 0) {
+      const de = excPorDia.get(r.fecha) ?? new Map<number, number>();
+      de.set(idx, (de.get(idx) ?? 0) + r.exc);
+      excPorDia.set(r.fecha, de);
+    }
   }
 
   // 4. Índice → hora de reloj, con los días de 23 y 25 horas
   const lecturas: Lectura[] = [];
+  const excedentes: Lectura[] = [];
   let dias25 = 0;
   let dias23 = 0;
   for (const [fecha, horas] of [...porDia.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
@@ -257,13 +275,17 @@ export function leerConMapeo(texto: string, mapeo: Mapeo): Resultado {
       if (largo) hora = idx <= 2 ? idx : idx - 1; // se repite la hora de 2 a 3
       else if (corto) hora = idx < 2 ? idx : idx + 1; // no existe la hora de 2 a 3
       lecturas.push({ fecha, hora: Math.min(hora, 23), kwh: Math.round(kwh * 1e6) / 1e6 });
+      const e = excPorDia.get(fecha)?.get(idx);
+      if (e) excedentes.push({ fecha, hora: Math.min(hora, 23), kwh: Math.round(e * 1e6) / 1e6 });
     }
   }
   if (dias25) avisos.push("Se ha tenido en cuenta la hora 25 del cambio de horario de octubre.");
   if (dias23) avisos.push("Se ha tenido en cuenta el día de 23 horas del cambio de horario de marzo.");
 
   const fechas = [...porDia.keys()].sort();
-  return { ok: true, lecturas, cups, desde: fechas[0], hasta: fechas[fechas.length - 1], mapeo, avisos };
+  const totalExc = excedentes.reduce((a, x) => a + x.kwh, 0);
+  if (totalExc > 0) avisos.push(`El fichero trae ${Math.round(totalExc)} kWh vertidos a la red (autoconsumo): se compensarán en cada tarifa.`);
+  return { ok: true, lecturas, ...(totalExc > 0 ? { excedentes } : {}), cups, desde: fechas[0], hasta: fechas[fechas.length - 1], mapeo, avisos };
 }
 
 /** Último domingo de marzo: día de 23 horas en España peninsular. */

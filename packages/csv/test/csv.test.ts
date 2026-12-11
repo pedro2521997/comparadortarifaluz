@@ -128,3 +128,24 @@ describe("formato desconocido", () => {
     if (r.ok) expect(r.lecturas.map((l) => l.kwh)).toEqual([0.2, 0.3]);
   });
 });
+
+describe("autoconsumo", () => {
+  it("lee la energía vertida (AS_kWh) de Datadis sin confundirla con el consumo", () => {
+    const cab = "CUPS;Fecha;Hora;AE_kWh;AS_kWh;AE_AUTOCONS_kWh;REAL/ESTIMADO";
+    const ls = [];
+    for (let h = 1; h <= 24; h++) ls.push(`${CUPS};2026/06/01;${h};0,300;${h >= 12 && h <= 15 ? "1,000" : "0,000"};0,100;R`);
+    const r = leerConsumos([cab, ...ls].join("\n"));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.lecturas.reduce((a, x) => a + x.kwh, 0)).toBeCloseTo(7.2, 6);
+    expect(r.excedentes?.length).toBe(4);
+    expect(r.excedentes?.[0]).toEqual({ fecha: "2026-06-01", hora: 11, kwh: 1 });
+  });
+  it("sin vertidos no devuelve excedentes", () => {
+    const cab = "CUPS;Fecha;Hora;AE_kWh;AS_kWh";
+    const ls = [];
+    for (let h = 1; h <= 24; h++) ls.push(`${CUPS};2026/06/01;${h};0,300;0,000`);
+    const r = leerConsumos([cab, ...ls].join("\n"));
+    expect(r.ok && r.excedentes).toBeFalsy();
+  });
+});
