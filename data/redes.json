@@ -12,9 +12,12 @@
   "telegramLuz": "2026-12-12"
  },
  "provincia": {
-  "telegram": "2026-12-11"
+  "telegram": "2026-12-12"
  },
  "promo-gasolina": {
   "telegramLuz": "2026-12-11"
+ },
+ "luz-promo": {
+  "telegram": "2026-12-12"
  }
 }
