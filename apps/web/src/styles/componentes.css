@@ -2,6 +2,9 @@
 
 /* ---------- Barra de aviso ---------- */
 .aviso-barra {
+  /* Por encima del relleno de la cabecera (.nav::before), que se extiende hacia arriba. */
+  position: relative;
+  z-index: 51;
   background: var(--color-canopy);
   color: #fff;
   font-size: 14px;
@@ -27,6 +30,19 @@
   z-index: 50;
   background: var(--color-sheet-white);
   border-bottom: 1px solid var(--color-pale-sage);
+}
+/* En el iPhone (Safari 26) la barra de direcciones es translúcida y la cabecera fija se queda debajo:
+   el contenido que pasa entre las dos parecía un hueco. Este relleno del color de la cabecera tapa
+   esa franja; en el resto de navegadores queda fuera de la pantalla, y arriba del todo lo tapa la barra de aviso. */
+.nav::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 100vh;
+  background: var(--color-sheet-white);
+  pointer-events: none;
 }
 .nav__in {
   display: flex;
@@ -245,6 +261,11 @@
   min-height: 48px;
   font-size: 17px;
   justify-content: space-between;
+}
+/* En el menú del móvil la flecha se veía como un punto: más grande, para que se entienda que despliega. */
+.nav__links.is-open .nav__flecha {
+  font-size: 18px;
+  line-height: 1;
 }
 @media (min-width: 1200px) {
   /* El panel se coloca respecto a la barra entera (sticky), centrado en la página. */
@@ -932,7 +953,13 @@
 .ayuda__guias {
   margin-top: 24px;
   display: grid;
-  gap: 8px;
+  gap: 0;
+}
+/* Enlaces en lista: zona táctil de 44 px para no pulsar el de al lado con el dedo. */
+.ayuda__guias a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* Gráficas de evolución (lib/compartido/grafica-svg.ts) y tablas de precios de carburantes. */
@@ -1244,9 +1271,10 @@
   color: var(--color-sheet-white);
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 999px;
-  padding: 4px 12px;
+  padding: 4px 14px;
+  min-height: 40px;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
 }
 .flip:not(.flip--activa) .flip__girar,
@@ -1442,4 +1470,11 @@
     grid-column: 1 / -1;
     width: 100%;
   }
+}
+
+/* Píldoras que son enlaces (índices de temas de guías y herramientas): más altas para el dedo. */
+a.pill {
+  min-height: 40px;
+  padding: 6px 14px;
+  text-decoration: none;
 }
