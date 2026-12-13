@@ -5,7 +5,7 @@
  "indicador_spot": "Precio del mercado diario (600), media horaria",
  "fuente": "Red Eléctrica · REData",
  "fuente_url": "https://www.ree.es/es/apidatos",
- "descargado": "2026-12-13T04:22:41.039Z",
+ "descargado": "2026-12-13T08:12:21.527Z",
  "precios": [
   0.17219,
   0.16445,
