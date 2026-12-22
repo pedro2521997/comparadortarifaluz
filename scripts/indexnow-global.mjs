@@ -1,6 +1,7 @@
 // Avisa a Bing y a los demás buscadores con IndexNow de las páginas de powerpricenow.com que han cambiado hoy
-// (las que en los sitemaps tienen la fecha de hoy). Las fichas de cada gasolinera (más de 11.000) solo se mandan
-// los domingos, para no avisar cada día de miles de páginas. La clave es pública a propósito: está en
+// (las que en los sitemaps tienen la fecha de hoy). Las fichas de cada gasolinera y los municipios de España y
+// Francia no están en los sitemaps (llevan noindex, ver apps/global/src/lib/indexables.ts). Si vuelven, las fichas
+// solo se mandan los domingos, para no avisar cada día de miles de páginas. La clave es pública a propósito: está en
 // apps/global/public/<clave>.txt, que es como IndexNow comprueba que la web es nuestra.
 //
 // Uso: node scripts/indexnow-global.mjs   (después de construir apps/global)

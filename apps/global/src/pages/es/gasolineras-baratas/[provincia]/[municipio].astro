@@ -1,6 +1,7 @@
 ---
 import IlusHero from "../../../../components/IlusHero.astro";
 // Todas las gasolineras de un municipio con sus precios de hoy, ordenadas de la más barata a la más cara.
+import { municipioIndexable } from "../../../../lib/indexables";
 import Base from "../../../../layouts/Base.astro";
 import Anuncio from "../../../../components/Anuncio.astro";
 import TablaEstaciones from "../../../../components/TablaEstaciones.astro";
@@ -41,7 +42,7 @@ const preguntas = [
 const titulo = g ? `Gasolineras en ${m.nombre}: precio hoy desde ${eurL(g.min)}` : `Gasolineras en ${m.nombre} (${m.prov.nombre}): precios hoy`;
 ---
 
-<Base lang="es" locale="es-ES"
+<Base noindex={!municipioIndexable("ES")} lang="es" locale="es-ES"
   titulo={titulo.length <= 70 ? titulo : `Gasolineras en ${m.nombre}: precios hoy`.slice(0, 70)}
   descripcion={`Precio de la gasolina y el diésel hoy en las ${m.estaciones.length} gasolineras de ${m.nombre} (${m.prov.nombre})${g ? `: gasolina 95 desde ${eurL(g.min)}` : ""}${d ? `, diésel desde ${eurL(d.min)}` : ""}.`.slice(0, 160)}
   schema={esquemaFaq(preguntas)}

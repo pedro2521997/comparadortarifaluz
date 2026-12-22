@@ -11,6 +11,7 @@ import TablaRegiones from "./TablaRegiones.astro";
 import { esquemaFaq, recortarFrases } from "../lib/datos";
 import { TEXTOS_M } from "../lib/textos-mapa";
 import { urlMapa, type Fila } from "../lib/mapa";
+import { municipioIndexable } from "../lib/indexables";
 import {
   baratas, cercanas, cifras, minus, continental, cts, eurZ, fechaZ, precio, urlCiudad, urlEnMapaZ, urlRegion, urlZonas, vendidos, type Ciudad, type PaisZonas, type Region,
 } from "../lib/zonas";
@@ -103,7 +104,7 @@ const schema = [
 ];
 ---
 
-<Base titulo={titulo} descripcion={recortarFrases(desc, 158)} lang={p.lang} locale={p.locale} schema={schema} migas={migas}>
+<Base titulo={titulo} descripcion={recortarFrases(desc, 158)} lang={p.lang} locale={p.locale} schema={schema} migas={migas} noindex={!!c && !municipioIndexable(p.cc)}>
   <section class="hero hero--compacto">
     <div class="wrap">
       {

@@ -8,6 +8,7 @@ import { absoluta, esquemaFaq, recortarFrases } from "../../../lib/datos";
 import { fechaMedia } from "../../../../../web/src/lib/formato";
 import { insignia, marca } from "../../../lib/marcas";
 import { slugFicha } from "../../../lib/fichas.mjs";
+import { INDEXAR_FICHAS } from "../../../lib/indexables";
 import {
   ESTACIONES, FECHA, HORA, PRODUCTOS, stats, bonito, eurL, eurL2, ahorroDeposito, urlProvincia, urlMunicipio, urlEstacion, nombreEstacion, tieneFicha,
   vecinasDeMunicipio, gemelaPrincipal, municipioDe, provinciaDe, cercanas, type Estacion, type Producto,
@@ -99,7 +100,7 @@ const llegar = [
 ];
 ---
 
-<Base lang="es" locale="es-ES"
+<Base noindex={!INDEXAR_FICHAS} lang="es" locale="es-ES"
   canonica={gemela ? urlEstacion(gemela) : undefined}
   titulo={titulo}
   descripcion={recortarFrases(`Precio hoy en ${nombre}, ${dir} (${e.mun}): ${resumenPrecios}. Horario, cómo llegar y gasolineras más baratas cerca.`, 158)}

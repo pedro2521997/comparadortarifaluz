@@ -7,6 +7,7 @@ import { GUIAS, urlGuia, urlGuias } from "./guias";
 import { MAPAS, tieneMapas, urlMapa, estaciones } from "./mapa";
 import { HAY_GASOLINERAS, FECHA as FECHA_ES, PROVINCIAS, MUNICIPIOS, ESTACIONES, urlProvincia, urlMunicipio, urlEstacion, tieneFicha, gemelaPrincipal } from "./gasolineras";
 import { tieneEnergia, tieneMix, mixDe, meses, urlMix, urlNegativos, urlMeses, urlMes } from "./energia";
+import { INDEXAR_FICHAS, municipioIndexable } from "./indexables";
 import { PAISES_Z, zonas, urlZonas, urlRegion, urlCiudad } from "./zonas";
 
 type Ruta = [string, string?];
@@ -46,13 +47,13 @@ export function rutasSitemap(): Record<Grupo, Ruta[]> {
     rutas.push(["/es/precio-gasoil-hoy/", FECHA_ES], ["/es/precio-glp-hoy/", FECHA_ES]);
     zonasR.push(["/es/gasolineras-baratas/", FECHA_ES]);
     for (const p of PROVINCIAS) zonasR.push([urlProvincia(p), FECHA_ES]);
-    for (const m of MUNICIPIOS) zonasR.push([urlMunicipio(m), FECHA_ES]);
-    for (const e of ESTACIONES) if (tieneFicha(e) && !gemelaPrincipal(e)) fichas.push([urlEstacion(e), FECHA_ES]);
+    if (municipioIndexable("ES")) for (const m of MUNICIPIOS) zonasR.push([urlMunicipio(m), FECHA_ES]);
+    if (INDEXAR_FICHAS) for (const e of ESTACIONES) if (tieneFicha(e) && !gemelaPrincipal(e)) fichas.push([urlEstacion(e), FECHA_ES]);
   }
   for (const cc of PAISES_Z) {
     const z = zonas(cc);
     const f = z.actualizado.slice(0, 10);
-    zonasR.push([urlZonas(z), f], ...z.regiones.map((r): Ruta => [urlRegion(z, r), f]), ...z.ciudades.map((c): Ruta => [urlCiudad(z, c), f]));
+    zonasR.push([urlZonas(z), f], ...z.regiones.map((r): Ruta => [urlRegion(z, r), f]), ...(municipioIndexable(cc) ? z.ciudades.map((c): Ruta => [urlCiudad(z, c), f]) : []));
   }
   for (const cc of new Set(GUIAS.map((g) => g.cc))) rutas.push([urlGuias(cc), "2026-10-27"]);
   for (const g of GUIAS) rutas.push([urlGuia(g), "2026-10-27"]);
