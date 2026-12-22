@@ -12,12 +12,12 @@
 //
 // Uso: node scripts/redes.mjs                 publica lo que toque según la hora de Madrid
 //      node scripts/redes.mjs --simular [dir] genera textos e imágenes sin publicar (por defecto en ./redes-prueba)
-//      node scripts/redes.mjs --forzar luz|carburantes|luz-hoy|consejo|provincia|promo   ignora la hora (no lo ya publicado)
+//      node scripts/redes.mjs --forzar luz|carburantes|luz-hoy|consejo|coche|provincia|promo   ignora la hora (no lo ya publicado)
 
 import { createHmac, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { publicacionConsejo, publicacionLuzHoy, publicacionPromo, publicacionProvincia } from "./redes-canales.mjs";
+import { publicacionCoche, publicacionConsejo, publicacionLuzHoy, publicacionPromo, publicacionProvincia } from "./redes-canales.mjs";
 
 const DATA = new URL("../data/", import.meta.url);
 const ESTADO = new URL("redes.json", DATA);
@@ -291,7 +291,7 @@ const REDES = {
       await pedir(`${pds}/com.atproto.repo.createRecord`, { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ repo: sesion.did, collection: "app.bsky.feed.post", record }) }, "Bluesky post");
     },
   },
-  // Canal de powerpricenow (gasolina y luz) y canal de la luz (bot de comparadortarifaluz.es, BOT_LUZ_*).
+  // Canal de powerpricenow (gasolina y coche) y canal de la luz (bot de comparadortarifaluz.es, BOT_LUZ_*).
   telegram: canalTelegram("TELEGRAM_BOT_TOKEN", "TELEGRAM_CANAL"),
   telegramLuz: canalTelegram("BOT_LUZ_TOKEN", "BOT_LUZ_CANAL"),
 };
@@ -353,6 +353,7 @@ function publicacionLuz(hoy) {
   return {
     clave: "luz",
     fecha: manana,
+    redes: ["x", "bluesky", "telegramLuz"], // en powerpricenow no: su canal es solo de gasolina y coche
     texto: textoLuz(manana, p, precios(hoy)),
     svg: imagenLuz(manana, p),
     alt: `Gráfico de barras del precio de la luz (PVPC) hora a hora del ${fechaLarga(manana)}. Lo más barato, de ${hh(barata.inicio)} a ${hh(barata.inicio + 2)} h; lo más caro, de ${hh(cara.inicio)} a ${hh(cara.inicio + 2)} h.`,
@@ -399,15 +400,17 @@ async function main() {
 
   // Franjas (hora de Madrid). La luz de mañana, por la tarde (Red Eléctrica la da hacia las 20:15); la gasolina,
   // desde las 11, cuando el Ministerio ya tiene los precios del día. El resto solo va a los canales de Telegram
-  // (scripts/redes-canales.mjs). El workflow redes.yml se lanza a esas horas; el build diario, por la tarde.
+  // (scripts/redes-canales.mjs). Franjas anchas: GitHub lanza los horarios hasta 4 horas tarde y con franjas cortas la
+  // gasolina y la provincia se perdían casi todos los días. El workflow redes.yml se lanza a esas horas; el build diario, por la tarde.
   const toca = (clave, desde, hasta) => forzar === clave || simular || (hora >= desde && hora <= hasta);
   const candidatas = [];
   if (toca("luz-hoy", 7, 11)) candidatas.push(publicacionLuzHoy(hoy, imagenLuz));
   if (toca("consejo", 12, 16)) candidatas.push(await publicacionConsejo(hoy));
-  if (toca("provincia", 17, 20)) candidatas.push(await publicacionProvincia(hoy));
-  if (toca("promo", 17, 20)) candidatas.push(publicacionPromo(hoy) ?? (simular ? publicacionPromo("2026-12-11") : null));
+  if (toca("coche", 9, 22)) candidatas.push(publicacionCoche(hoy));
+  if (toca("provincia", 12, 22)) candidatas.push(await publicacionProvincia(hoy));
+  if (toca("promo", 17, 22)) candidatas.push(publicacionPromo(hoy) ?? (simular ? publicacionPromo("2026-12-11") : null));
   if (toca("luz", 18, 23)) candidatas.push(publicacionLuz(hoy) ?? (simular ? publicacionLuz(sumarDias(hoy, -1)) : null));
-  if (toca("carburantes", 11, 17)) candidatas.push(publicacionCarburantes(hoy) ?? (simular ? publicacionCarburantes(readdirSync(new URL("carburantes/resumen/", DATA)).sort().at(-1).slice(0, 10)) : null));
+  if (toca("carburantes", 10, 22)) candidatas.push(publicacionCarburantes(hoy) ?? (simular ? publicacionCarburantes(readdirSync(new URL("carburantes/resumen/", DATA)).sort().at(-1).slice(0, 10)) : null));
 
   const sharp = (await import("sharp")).default;
   if (simular) {

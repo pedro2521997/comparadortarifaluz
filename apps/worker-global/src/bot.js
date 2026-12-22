@@ -165,7 +165,7 @@ async function buscar(e, texto) {
 function menu(saludo) {
   return {
     texto: saludo
-      ? "👋 ¡Hola! Soy el bot de <b>PowerPriceNow</b>.\n\nTe digo dónde repostar más barato: mándame tu ubicación 📍 (botón de abajo o clip → Ubicación), o escríbeme tu municipio, provincia o código postal.\n\nCada día publico también la gasolina y la luz de mañana en el canal @powerpricenow."
+      ? "👋 ¡Hola! Soy el bot de <b>PowerPriceNow</b>.\n\nTe digo dónde repostar más barato: mándame tu ubicación 📍 (botón de abajo o clip → Ubicación), o escríbeme tu municipio, provincia o código postal.\n\nEn el canal @powerpricenow publico cada día el precio de la gasolina y el diésel, una provincia con sus gasolineras más baratas y consejos para gastar menos."
       : "<b>☰ Menú</b>\n\nMándame tu ubicación 📍 o escribe un municipio, provincia o código postal.",
     teclado: [
       [{ text: "📊 Precio medio de hoy", callback_data: "hoy" }],
