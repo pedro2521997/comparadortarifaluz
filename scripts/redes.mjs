@@ -402,7 +402,7 @@ async function main() {
   // desde las 11, cuando el Ministerio ya tiene los precios del día. El resto solo va a los canales de Telegram
   // (scripts/redes-canales.mjs). Franjas anchas: GitHub lanza los horarios hasta 4 horas tarde y con franjas cortas la
   // gasolina y la provincia se perdían casi todos los días. El workflow redes.yml se lanza a esas horas; el build diario, por la tarde.
-  const toca = (clave, desde, hasta) => forzar === clave || simular || (hora >= desde && hora <= hasta);
+  const toca = (clave, desde, hasta) => forzar ? forzar === clave : simular || (hora >= desde && hora <= hasta);
   const candidatas = [];
   if (toca("luz-hoy", 7, 11)) candidatas.push(publicacionLuzHoy(hoy, imagenLuz));
   if (toca("consejo", 12, 16)) candidatas.push(await publicacionConsejo(hoy));

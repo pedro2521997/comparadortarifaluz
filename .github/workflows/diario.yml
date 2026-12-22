@@ -152,7 +152,10 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         timeout-minutes: 5
-        run: node scripts/redes.mjs
+        # Primero, lo ya publicado por otra ejecución mientras esta esperaba o construía (para no repetirlo).
+        run: |
+          git fetch -q origin main && git checkout -q FETCH_HEAD -- data/redes.json
+          node scripts/redes.mjs
         env:
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}

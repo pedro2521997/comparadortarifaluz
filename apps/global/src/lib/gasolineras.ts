@@ -130,7 +130,8 @@ export const tieneFicha = (e: Estacion) => !!(e.lat && e.lon && Object.keys(e.p)
 
 /** «REPSOL» → «Repsol»; «BP ROMICA» → «BP Romica»; «Nº 10.935» → «Gasolinera». */
 export function nombreEstacion(rotulo: string): string {
-  if (rotuloVacio(rotulo)) return "Gasolinera";
+  // «NO», «NO HAY», «SIN ABANDERAMIENTO», «-», «XXX»…: sin nombre. No va en rotuloVacio para no cambiar la URL de su ficha.
+  if (rotuloVacio(rotulo) || /^(no|si|-+|x{2,}|no (hay|tiene|r[óo]tulo)|sin (determinar|asignar|abanderamiento))$/i.test(rotulo.trim())) return "Gasolinera";
   const m = nombreMarca(rotulo);
   if (m !== rotulo) return m;
   return bonito(rotulo.trim()).replace(/\b(Bp|Sl|Slu|Ids|Gm|Dst|Mlc|Ccc|Sat)\b/g, (w) => w.toUpperCase());
