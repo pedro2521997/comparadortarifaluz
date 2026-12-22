@@ -8,6 +8,7 @@
 
 import { mejorFranja, resumen } from "../../web/src/lib/grafico";
 import { ekwh, franja, fechaLarga, hoyMadrid, sumarDias } from "../../web/src/lib/formato";
+import { ponerPrecioManana } from "./precio-manana";
 import { atender, mensajeAviso, secretoWebhook, telegram as llamarTelegram, type DatosBot, type EntornoBot } from "./bot";
 
 // Tipos mínimos de Cloudflare (sin dependencia de @cloudflare/workers-types).
@@ -310,6 +311,23 @@ async function paginaViva(req: Request, url: URL, env: Env): Promise<Response | 
   return r.ok || r.status === 304 ? r : null;
 }
 
+/** «Mañana» con el precio oficial puesto en el HTML si el build aún llevaba la previsión (Google lo lee sin ejecutar nada). */
+async function mananaConPrecio(req: Request, url: URL, env: Env, viva: Response | null): Promise<Response | null> {
+  if (url.pathname !== "/precio-luz-manana/" || req.method !== "GET") return viva;
+  const fecha = sumarDias(hoyMadrid(), 1);
+  const fila = await env.DB.prepare("SELECT precios FROM precios WHERE fecha = ?1").bind(fecha).first<{ precios: string }>();
+  if (!fila) return viva;
+  // Sin las cabeceras del navegador: un 304 no traería el HTML que hay que cambiar.
+  const limpia = new Request(url);
+  const base = (await paginaViva(limpia, url, env)) ?? (await env.ASSETS.fetch(limpia));
+  if (!base.ok) return viva;
+  const html = ponerPrecioManana(await base.text(), fecha, JSON.parse(fila.precios) as Precios);
+  if (!html) return viva; // el build ya trae el precio (o es de otro día)
+  const cabeceras = new Headers(base.headers);
+  for (const c of ["ETag", "Last-Modified", "Content-Length", "Content-Encoding"]) cabeceras.delete(c);
+  return new Response(html, { headers: cabeceras });
+}
+
 // ---------------- Entrada ----------------
 
 export default {
@@ -327,7 +345,9 @@ export default {
       if (url.pathname === "/api/contacto" && req.method === "POST") return await contacto(req, env);
       if (url.pathname.startsWith("/panel")) return await panel(req, env);
       if (url.pathname.startsWith("/api/")) return json({ error: "No encontrado" }, 404);
-      const viva = await paginaViva(req, url, env);
+      const base = await paginaViva(req, url, env);
+      // Si algo falla al poner el precio, se sirve la página tal cual.
+      const viva = await mananaConPrecio(req, url, env, base).catch(() => base);
       if (viva) return viva;
     } catch (e) {
       return json({ error: "Error interno" }, 500);

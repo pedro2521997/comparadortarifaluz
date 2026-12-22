@@ -6,6 +6,7 @@ import { dias, preciosDe } from "./datos";
 import { mejorFranja, resumen } from "./grafico";
 import { ekwh, fechaLarga, fechaMedia, franja, hh, hoyMadrid, num, sumarDias } from "./formato";
 import type { Pregunta } from "./faq";
+export { descripcionDia, primeroQueQuepa, tituloDia } from "./textos-dia";
 
 export type Etiqueta = "hoy" | "mañana" | "ayer" | null;
 
@@ -18,11 +19,6 @@ export const diaIndexable = (fecha: string, hoy = hoyMadrid()) => fecha >= sumar
 /** Hoy, mañana o ayer respecto al día del build (null si es otro día). */
 export function etiquetaDe(fecha: string, hoy = hoyMadrid()): Etiqueta {
   return fecha === hoy ? "hoy" : fecha === sumarDias(hoy, 1) ? "mañana" : fecha === sumarDias(hoy, -1) ? "ayer" : null;
-}
-
-/** El primer texto que cabe en `max` caracteres (el último si ninguno cabe, recortado). */
-export function primeroQueQuepa(opciones: string[], max: number): string {
-  return opciones.find((o) => o.length <= max) ?? opciones.at(-1)!.slice(0, max);
 }
 
 const media = (xs: (number | null)[]) => {
@@ -83,27 +79,6 @@ export function infoDia(fecha: string, hoy = hoyMadrid()): InfoDia | null {
     vsAnterior: anterior ? `${cambio(r.media, resumen(anterior.precios).media)} el día anterior` : null,
     vsSemana: semana ? `${cambio(r.media, semana)} la media de los 7 días anteriores` : null,
   };
-}
-
-/** Título con la fecha completa y la hora más barata (≤ 70 caracteres). */
-export function tituloDia(i: InfoDia, pagina: "hoy" | "mañana" | "ayer" | "archivo"): string {
-  const pre = pagina === "archivo" ? "Precio de la luz" : `Precio de la luz ${pagina}`;
-  return primeroQueQuepa(
-    [
-      `${pre} ${i.fechaM}: más barata a las ${hh(i.r.min.h)}`,
-      `${pre} ${i.fechaM}: mín. a las ${hh(i.r.min.h)}`,
-      `${pre} ${i.fechaM} por horas`,
-      `${pre} ${i.fechaM}`,
-    ],
-    70,
-  );
-}
-
-/** Meta descripción (≤ 160 caracteres). */
-export function descripcionDia(i: InfoDia, pagina: "hoy" | "mañana" | "ayer" | "archivo"): string {
-  const cuando = pagina === "archivo" ? `del ${i.fechaM}` : `${pagina}, ${i.fechaM},`;
-  const base = `Precio de la luz ${cuando} por horas: media ${ekwh(i.r.media)}, lo más barato ${franja(i.r.min.h, 1)} (${ekwh(i.r.min.p)}) y lo más caro a las ${hh(i.r.max.h)}.`;
-  return primeroQueQuepa([`${base} Mejores horas para la lavadora.`, base, base.replace(" por horas", "")], 160);
 }
 
 /** Frase corta para la entradilla: lo que la gente quiere saber nada más entrar. */

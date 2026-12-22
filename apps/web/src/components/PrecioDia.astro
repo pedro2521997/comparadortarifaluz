@@ -2,19 +2,21 @@
 // Precio de un día. En «hoy», «mañana» y «ayer» el navegador comprueba que el dato del build sigue siendo el del
 // día que toca y, si llega uno más nuevo, lo pone; nunca quita contenido (ver el script de abajo).
 import { preciosDe } from "../lib/datos";
-import { bloquePrecios, bloqueNoPublicado } from "../lib/bloque-precios";
+import { bloquePrecios, bloqueNoPublicado, bloquePrevision } from "../lib/bloque-precios";
 
 interface Props {
   fecha: string;
   modo: "hoy" | "manana" | "ayer" | "archivo";
+  /** Solo en «mañana»: lo que se enseña mientras no hay precio oficial (lib/prevision.ts). */
+  prevision?: { precios: number[]; base: string[] } | null;
 }
-const { fecha, modo } = Astro.props;
+const { fecha, modo, prevision } = Astro.props;
 const dia = preciosDe(fecha);
 const mejores = modo === "hoy" || modo === "manana";
-const html = dia ? bloquePrecios(fecha, dia.precios, null, mejores) : bloqueNoPublicado(fecha, modo === "manana");
+const html = dia ? bloquePrecios(fecha, dia.precios, null, mejores) : prevision ? bloquePrevision(fecha, prevision.precios, prevision.base) : bloqueNoPublicado(fecha, modo === "manana");
 ---
 
-<div class="precio-dia" data-modo={modo} data-fecha={fecha} aria-live="polite">
+<div class="precio-dia" data-modo={modo} data-fecha={fecha} data-prevision={!dia && prevision ? "" : undefined} aria-live="polite">
   <div data-contenido set:html={html} />
 </div>
 
@@ -51,7 +53,7 @@ const html = dia ? bloquePrecios(fecha, dia.precios, null, mejores) : bloqueNoPu
           if (otroDia)
             aviso(
               modo === "manana"
-                ? `Red Eléctrica aún no ha publicado el precio del ${fechaLarga(objetivo)} (sale hacia las 20:15). Debajo tienes el del ${fechaLarga(fechaBuild)}.`
+                ? `Red Eléctrica aún no ha publicado el precio del ${fechaLarga(objetivo)} (sale hacia las 20:15). Debajo tienes ${raiz.dataset.prevision === undefined ? "el" : "la previsión"} del ${fechaLarga(fechaBuild)}.`
                 : `Estos son los precios del ${fechaLarga(fechaBuild)}: no hemos podido cargar los del ${fechaLarga(objetivo)}. Prueba a recargar la página.`,
             );
           return;
