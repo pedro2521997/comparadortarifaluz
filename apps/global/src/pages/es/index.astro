@@ -30,7 +30,7 @@ const tarjetas = [
 const desc = g && d ? `Precio de la gasolina y el gasóleo hoy en España (gasolina 95 a ${eurL(g.media)}, diésel a ${eurL(d.media)}), mapa de gasolineras y las más baratas de cada provincia.` : "Precio de la gasolina y el gasóleo hoy en España, mapa de gasolineras y las más baratas de cada provincia.";
 ---
 
-<Base titulo="Gasolina y gasóleo en España: precios de hoy y mapa de gasolineras" descripcion={desc.length <= 160 ? desc : desc.slice(0, desc.lastIndexOf(",")) + "."} lang="es" locale="es-ES">
+<Base titulo="Gasolina y gasóleo hoy en España: precios y mapa de gasolineras" descripcion={desc.length <= 160 ? desc : desc.slice(0, desc.lastIndexOf(",")) + "."} lang="es" locale="es-ES">
   <section class="hero hero--compacto">
     <div class="wrap">
       {HAY_GASOLINERAS && <span class="eyebrow">Actualizado {fechaMedia(FECHA)} a las {HORA}</span>}

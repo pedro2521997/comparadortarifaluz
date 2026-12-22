@@ -21,7 +21,7 @@ const dato = (lang: string, etiqueta: string, v: string) => `${etiqueta}${lang =
 ---
 
 <Base
-  titulo="Electricity and fuel prices today in Europe"
+  titulo="Electricity prices in Europe today, plus petrol and diesel"
   descripcion="Hourly electricity prices for today and tomorrow, plus petrol, diesel and heating oil prices, in each European country's language and currency."
   lang="en"
   alternativas={alternativas("hoy")}
@@ -29,7 +29,7 @@ const dato = (lang: string, etiqueta: string, v: string) => `${etiqueta}${lang =
   <section class="hero hero--compacto">
     <div class="wrap">
       <span class="eyebrow">{SITIO.nombre}</span>
-      <h1>Electricity prices today, country by country</h1>
+      <h1>Electricity and fuel prices in Europe today</h1>
       <p class="lead">Hourly day-ahead spot prices in each country's own language and currency, with the cheapest hours to run the washing machine or charge the car. Updated every day.</p>
       <IlusHero tipo="electricidad" lang="en" />
     </div>

@@ -1,5 +1,6 @@
 ---
 titulo: "Estafas y engaños con la luz: llamadas, comerciales y cómo evitarlos"
+titulo_seo: "Estafas de la luz: llamadas, comerciales y cómo evitarlas"
 resumen: "Las prácticas más comunes para cambiarte de compañía sin que te enteres, qué datos no dar nunca, cómo anular un contrato en 14 días y dónde denunciar."
 respuesta: "Nadie de «la compañía de la luz» ni del Gobierno va a llamarte o visitarte para bajarte la factura sin que lo pidas. No des tu CUPS, una factura ni tu cuenta bancaria a llamadas o comerciales no solicitados. Si firmaste en casa o por teléfono, tienes 14 días naturales para desistir sin coste. Revisa siempre la primera factura de una compañía nueva."
 revisado: "2026-10-25"

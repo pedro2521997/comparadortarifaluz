@@ -8,6 +8,8 @@ import { graficoBarras, mejorFranja, resumen, textoFranjas } from "../../lib/gra
 import { eur2, kwh, num, hoyMadrid, fechaCorta } from "../../lib/formato";
 import { AMAZON_TAG } from "../../config";
 import { ilustracion } from "../../lib/iconos";
+import { primeroQueQuepa } from "../../lib/textos-dia";
+import { enRueda } from "../../lib/relacionados";
 
 export function getStaticPaths() {
   return aparatos.map((aparato) => ({ params: { slug: aparato.slug }, props: { aparato } }));
@@ -23,9 +25,15 @@ const costeUso = kwhUsoAparato(aparato) * r.media * factor;
 const nombreMin = aparato.nombre.charAt(0).toLowerCase() + aparato.nombre.slice(1);
 const unidadRango = aparato.tipo === "potencia" ? "W" : aparato.tipo === "ciclo" ? "kWh por uso" : "kWh al año";
 const usoTexto = aparato.tipo === "ciclo" ? "cada uso" : aparato.tipo === "continuo" ? "al día" : "cada día de uso";
-const tituloBase = `Cuánto gasta ${articulo(aparato)} ${nombreMin}: ${eur2(costeMes)} al mes`;
-const tituloAparato = tituloBase.length <= 45 ? `${tituloBase} con el precio de hoy` : tituloBase;
-const relacionados = aparatos.filter((a) => a.grupo === aparato.grupo && a.slug !== aparato.slug).slice(0, 4);
+// «Cuánto gasta X por hora» y «al mes» son las dos formas en que se busca: el título responde a las dos si cabe.
+const costeHora = aparato.tipo === "potencia" ? (aparato.potencia_w! / 1000) * r.media * factor : null;
+const unidadCorta = costeHora !== null ? `${eur2(costeHora)} por hora` : aparato.tipo === "ciclo" ? `${eur2(costeUso)} por uso` : `${eur2(costeUso)} al día`;
+const preguntaTitulo = `Cuánto gasta ${articulo(aparato)} ${nombreMin}`;
+const tituloAparato = primeroQueQuepa(
+  [...((costeHora ?? costeUso) >= 0.01 ? [`${preguntaTitulo}: ${unidadCorta} y ${eur2(costeMes)} al mes`] : []), `${preguntaTitulo}: ${eur2(costeMes)} al mes`, preguntaTitulo],
+  65,
+);
+const relacionados = enRueda(aparatos.filter((a) => a.grupo === aparato.grupo), (a) => a.slug === aparato.slug, 4);
 const guia = guiaAparato(aparato);
 const ilus = ilustracion(aparato.grupo);
 const tituloTruco = aparato.truco.split(":")[0].split(".")[0];
@@ -79,7 +87,7 @@ const faq = {
 
 <Base
   titulo={tituloAparato}
-  descripcion={`${aparato.nombre}: unos ${eur2(costeMes)} al mes con el precio de la luz de hoy. Calcula tu caso, las horas más baratas y un truco para gastar menos.`}
+  descripcion={primeroQueQuepa([`${aparato.nombre}: unos ${unidadCorta} y ${eur2(costeMes)} al mes con el precio de la luz de hoy. Calcula tu caso y mira las horas más baratas.`, `${aparato.nombre}: unos ${eur2(costeMes)} al mes con el precio de la luz de hoy. Calcula tu caso y mira las horas más baratas.`], 160)}
   schema={faq}
 >
   <section class="hero hero--compacto">
@@ -175,7 +183,7 @@ const faq = {
       <h2 style="margin:12px 0 12px">Cuánto cuesta usar {articulo(aparato)} {nombreMin} según la hora</h2>
       <p id="aparato-franjas" style="margin-bottom:16px">{textoHoras}</p>
       <div id="aparato-grafico" data-opciones={JSON.stringify(opcionesGrafico)} data-continuo={aparato.tipo === "continuo" ? "1" : undefined} set:html={grafico} />
-      <p class="caption">PVPC del <span id="aparato-fecha">{fechaCorta(dia.fecha)}</span> sin impuestos; el coste de cada uso sí los incluye. <a href="/precio-luz-hoy/">Ver el precio de la luz de hoy</a></p>
+      <p class="caption">PVPC del <span id="aparato-fecha">{fechaCorta(dia.fecha)}</span> sin impuestos; el coste de cada uso sí los incluye. <a href="/precio-luz-manana/">Precio de mañana</a> · <a href="/precio-luz-hoy/">Ver el precio de la luz de hoy</a></p>
       <div style="margin-top:24px"><CanalTelegram tema="luz" /></div>
     </div>
   </section>

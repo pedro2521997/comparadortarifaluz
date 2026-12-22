@@ -8,7 +8,7 @@ import Anuncio from "./Anuncio.astro";
 import { nombrePais } from "../../../web/src/lib/compartido/carburantes-ue";
 import { CC, en, urlPrecios, urlDestino, PAISES_C, textosC } from "../lib/carburantes";
 import { estaciones, resumen, masBaratas, autopista, soloContinente, urlMapa, urlDatos, alternativasMapa, MAPAS, GASOLINA, LIMITES, FUENTE_MAPA, type Comb } from "../lib/mapa";
-import { TEXTOS_M } from "../lib/textos-mapa";
+import { TEXTOS_M, TEXTOS_CERCA } from "../lib/textos-mapa";
 import { TEXTOS } from "../lib/textos";
 import { esquemaFaq, recortarFrases, type Pais } from "../lib/datos";
 import { PROVINCIAS, urlProvincia } from "../lib/gasolineras";
@@ -39,7 +39,12 @@ const tablas = [D, G].map((k) => ({ k, filas: masBaratas(cc, k) }));
 const bD = tablas[0].filas[0];
 const au = autopista(cc, D);
 const auFrase = au && au.a > au.r ? T.autopistaFrase(T.combArt[D], pct(au.a / au.r - 1), litro(au.a), litro(au.r)) : null;
+// En el mapa del propio país, título, descripción y primera pregunta para quien busca gasolineras cerca.
+const cercaT = cc === CC(p) ? TEXTOS_CERCA[p.lang] : undefined;
+const tituloSeo = cercaT?.titulo ?? (T.tituloSeo(enX).length <= 70 ? T.tituloSeo(enX) : T.titulo(enX));
+const descSeo = cercaT?.desc(nf(0).format(d.e.length), enX) ?? recortarFrases(lead, 158);
 const preguntas = [
+  ...(cercaT ? [{ p: cercaT.p, r: cercaT.r }] : []),
   { p: T.pBarata(T.combArt[D], enX), r: T.rBarata({ cArt: T.combArt[D], enX, sitio: sitio(bD.f), lugar: bD.f[4], precio: litro(bD.precio), media: litro(rD.media) }) },
   { p: T.pActual, r: T.rActual(T.fuentes[cc as keyof typeof T.fuentes], hora) },
   ...(auFrase ? [{ p: T.pAutopista, r: auFrase }] : []),
@@ -86,7 +91,7 @@ const provincias: { nombre: string; href: string }[] =
 const tituloProvincias = z ? z.T.regionesT : "Gasolineras baratas por provincia";
 ---
 
-<Base titulo={T.tituloSeo(enX).length <= 70 ? T.tituloSeo(enX) : T.titulo(enX)} descripcion={recortarFrases(lead, 158)} lang={p.lang} locale={p.locale} schema={esquemaFaq(preguntas)} alternativas={alternativasMapa(cc)} sinAnclado>
+<Base titulo={tituloSeo} descripcion={descSeo} lang={p.lang} locale={p.locale} schema={esquemaFaq(preguntas)} alternativas={alternativasMapa(cc)} sinAnclado>
   {/* Las gasolineras se empiezan a descargar con el HTML, a la vez que el código del mapa. */}
   <link slot="head" rel="preload" href={urlDatos(cc)} as="fetch" crossorigin="anonymous" />
   <section class="hero hero--compacto">
@@ -107,7 +112,7 @@ const tituloProvincias = z ? z.T.regionesT : "Gasolineras baratas por provincia"
           <ul id="mapa-resultados" class="mapa__resultados" role="listbox" hidden></ul>
         </div>
         <button type="button" class="btn btn--small mapa__cerca" data-cerca><span aria-hidden="true">⌖</span> {T.cerca}</button>
-        <button type="button" class="mapa__salir" data-salir aria-label={A.cerrar} title={A.cerrar}>✕</button>
+        <button type="button" class="mapa__salir" data-salir><span aria-hidden="true">✕</span> {A.cerrar}</button>
       </div>
       <div class="mapa__combustibles" role="group" aria-label={T.combustible} data-combustibles>
         {combs.map((k) => <button type="button" class="mapa__chip" data-comb={k} aria-pressed={k === G ? "true" : "false"}>{T.comb[k]}</button>)}
@@ -259,7 +264,7 @@ const tituloProvincias = z ? z.T.regionesT : "Gasolineras baratas por provincia"
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-    scroll-margin-top: 104px; /* que la cabecera fija no tape el buscador */
+    scroll-margin-top: 124px; /* que la cabecera fija no tape el buscador */
   }
   .mapa__barra {
     display: flex;
@@ -301,14 +306,20 @@ const tituloProvincias = z ? z.T.regionesT : "Gasolineras baratas por provincia"
   .mapa__salir {
     display: none;
     flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid var(--color-pale-sage);
-    background: var(--color-sheet-white);
-    font-size: 18px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: var(--radius-pills);
+    background: var(--color-canopy);
+    font: inherit;
+    font-size: 15px;
+    font-weight: var(--font-weight-bold);
+    white-space: nowrap;
     cursor: pointer;
-    color: var(--color-bark);
+    color: #fff;
+  }
+  .mapa__buscar input {
+    text-overflow: ellipsis;
   }
   .mapa__resultados {
     position: absolute;
@@ -911,10 +922,6 @@ const tituloProvincias = z ? z.T.regionesT : "Gasolineras baratas por provincia"
   .mapa :global(.mapa__ctrl-app) {
     font-size: 18px;
   }
-  .mapa__osm {
-    white-space: nowrap;
-  }
-
   /* Pantalla completa: el mapa ocupa toda la pantalla, como una aplicación */
   :global(html.mapa-abierto),
   :global(html.mapa-abierto body) {
@@ -1038,8 +1045,14 @@ const tituloProvincias = z ? z.T.regionesT : "Gasolineras baratas por provincia"
     .mapa__panel {
       max-height: none;
     }
+    /* En la página, la lista sigue el desplazamiento normal: con uno propio, el dedo se quedaba atrapado en ella. */
     .mapa__panel ol {
-      max-height: 70vh;
+      max-height: none;
+      overflow: visible;
+    }
+    /* Ya está el botón «Pantalla completa», con su texto. */
+    .mapa :global(.maplibregl-ctrl-group:has(.mapa__ctrl-app)) {
+      display: none;
     }
     .mapa__cerca {
       padding-inline: 12px;
@@ -1062,6 +1075,14 @@ const tituloProvincias = z ? z.T.regionesT : "Gasolineras baratas por provincia"
     .mapa--app .mapa__lienzo {
       border-radius: 0;
     }
+    /* La salida, en su propia línea arriba del todo: la hoja de la lista nunca la tapa. */
+    .mapa--app .mapa__barra {
+      flex-wrap: wrap;
+    }
+    .mapa--app .mapa__salir {
+      order: -1;
+      width: 100%;
+    }
     .mapa--app .mapa__panel {
       height: 46vh;
       height: 46dvh;
@@ -1077,8 +1098,8 @@ const tituloProvincias = z ? z.T.regionesT : "Gasolineras baratas por provincia"
     }
     /* Casi a pantalla completa: para escribir la ruta con el teclado abierto o repasar una lista larga. */
     .mapa--app.mapa--hoja-max .mapa__panel {
-      height: calc(100vh - 116px);
-      height: calc(100dvh - 116px);
+      height: calc(100vh - 168px);
+      height: calc(100dvh - 168px);
     }
     .mapa--app.mapa--plegado .mapa__panel {
       height: auto;

@@ -49,14 +49,14 @@ const schema = {
 ---
 
 <Base
-  titulo={`Histórico del precio de la luz: mes a mes desde 2021 (PVPC y OMIE)`}
+  titulo={"Histórico del precio de la luz mes a mes, desde 2021"}
   descripcion={`Precio medio de la luz de cada mes desde 2021: PVPC en punta, llano y valle y mercado mayorista. En ${anioActual}, media de ${v(mActual)} €/kWh.`}
   schema={schema}
 >
   <section class="hero hero--compacto">
     <div class="wrap">
       <p class="breadcrumbs"><a href="/precio-luz/">Precio de la luz</a> / Histórico</p>
-      <h1>¿La luz está cara? El precio mes a mes desde 2021</h1>
+      <h1>Histórico del precio de la luz, mes a mes desde 2021</h1>
       <p class="lead">
         La PVPC de {anioActual} lleva una media de <strong>{v(mActual)} €/kWh</strong>{mPasado ? <> frente a {v(mPasado)} en {anioPasado} ({mActual && mPasado ? `${mActual > mPasado ? "+" : ""}${num(((mActual - mPasado) / mPasado) * 100)} %` : ""})</> : null}. El mes más caro fue {nombreMes(masCaro[0])} ({v(masCaro[1].pvpc)}) y el más barato, {nombreMes(masBarato[0])} ({v(masBarato[1].pvpc)}).
       </p>

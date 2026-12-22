@@ -1,5 +1,6 @@
 ---
 titulo: "¿Cuánta luz gasta una casa? Consumo medio de un hogar en España"
+titulo_seo: "Consumo medio de luz de una casa en España, en kWh"
 resumen: "Cuántos kWh al año gasta un hogar según el número de personas, el tipo de vivienda y la calefacción, y cómo saber si tu consumo es alto."
 respuesta: "Un hogar medio en España consume entre 2.500 y 4.000 kWh de electricidad al año, unos 210–330 kWh al mes. Una persona sola en un piso puede quedarse en 1.500–2.500 kWh, y una casa con calefacción eléctrica, aire acondicionado o coche eléctrico puede pasar de 6.000–9.000 kWh."
 revisado: "2026-10-22"

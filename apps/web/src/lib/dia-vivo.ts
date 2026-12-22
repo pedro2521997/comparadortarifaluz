@@ -112,7 +112,7 @@ export function entradillaVivo(i: InfoDia, modo: Modo): string {
   const hoy = sumarDias(i.fecha, modo === "hoy" ? 0 : modo === "mañana" ? -1 : 1);
   const b2 = i.b2 ? franja(i.b2.inicio, 2) : null;
   if (modo === "hoy") {
-    return `¿Cuándo poner hoy la lavadora, el lavavajillas o cargar el coche? ${b2 ? `Lo mejor es ${b2}` : `La hora más barata es a las ${hh(i.r.min.h)}`}, y conviene evitar ${i.evitar ? franja(i.evitar.inicio, 2) : `las ${hh(i.r.max.h)}`}. La tabla marca la hora en curso para que sepas si ahora es buen momento.`;
+    return `La luz (PVPC) cuesta hoy ${ekwh(i.r.media)} de media. La hora más barata es ${franja(i.r.min.h, 1)} (${ekwh(i.r.min.p)}) y la más cara, ${franja(i.r.max.h, 1)} (${ekwh(i.r.max.p)}).${b2 ? ` Para la lavadora, el lavavajillas o el coche, lo mejor es ${b2}.` : ""}`;
   }
   if (modo === "mañana") {
     const c = compararDias([], hoy, i.fecha, "Mañana");
@@ -126,6 +126,8 @@ export function entradillaVivo(i: InfoDia, modo: Modo): string {
 
 const FIJAS: Record<Modo, Pregunta[]> = {
   hoy: [
+    { p: "¿Cuánto cuesta la luz hoy con Endesa, Iberdrola, Naturgy o Repsol?", r: "Depende de tu contrato. Con la tarifa regulada pagas el PVPC de esta página, que es el mismo en todas las comercializadoras de referencia: Energía XXI (grupo Endesa), Curenergía (Iberdrola), Comercializadora Regulada (Naturgy), Régsiti (Repsol) y Baser (TotalEnergies). Con una tarifa fija del mercado libre pagas el precio de tu contrato, y no cambia de un día a otro." },
+    { p: "¿El precio de la luz hoy es igual en Madrid, Barcelona o Zaragoza?", r: "Sí. El PVPC por horas es el mismo en toda la península, Baleares y Canarias: no depende de la ciudad. En Ceuta y Melilla puede variar en algunas horas, porque allí la punta y el llano tienen otro horario." },
     { p: "¿Cuándo se actualiza el precio de la luz de hoy?", r: "El precio de cada día lo publica Red Eléctrica la tarde anterior, hacia las 20:15, y no cambia durante el día. Esta página lo carga sola a medianoche y marca en la tabla la hora en curso." },
     { p: "¿El precio de la luz de hoy incluye impuestos?", r: "No. Son precios del PVPC 2.0TD con peajes y cargos, sin el impuesto eléctrico ni el IVA, que suman alrededor de un 27 % más. Tampoco incluye el término de potencia, que se paga igual a cualquier hora." },
   ],

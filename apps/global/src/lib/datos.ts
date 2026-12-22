@@ -147,10 +147,17 @@ export function cabeceraDia(m: Mercado, pag: Pagina) {
 }
 const cabecera = (i: Info, pag: Pagina) => cabeceraDia(i.m, pag);
 
+/** «Por horas» en cada idioma: donde la web sale mejor en Google es en las búsquedas de precio por horas. */
+const POR_HORAS: Record<Idioma, string> = {
+  no: "time for time", sv: "timme för timme", da: "time for time", fi: "tunneittain", de: "stündlich", pt: "hora a hora",
+  fr: "heure par heure", it: "ora per ora", nl: "per uur", es: "por horas", en: "by hour",
+};
+
+/** «Strompreis Deutschland heute stündlich, 22. Dezember 2026». La hora más barata va en la descripción. */
 export function titulo(i: Info, pag: Pagina): string {
-  const L = TEXTOS[i.m.pais.lang];
-  const base = `${cabecera(i, pag)} ${i.fechaL}`;
-  return primeroQueQuepa([`${base}${dp(i.m)}${L.baratoA(i.r.min.h)}`, base, `${cabecera(i, pag)}`], 70);
+  const h = POR_HORAS[i.m.pais.lang];
+  const c = cabecera(i, pag);
+  return primeroQueQuepa([pag === "fecha" ? `${c} ${i.fechaL}, ${h}` : `${c} ${h}, ${i.fechaL}`, `${c} ${i.fechaL}`, c], 68);
 }
 
 /** Entradilla en frases completas, en el idioma del país. */
@@ -165,7 +172,12 @@ export function entradilla(i: Info): string {
 
 /** Meta descripción: la entradilla, cortada por frases si pasa de 160 caracteres. */
 export function descripcion(i: Info, _pag: Pagina): string {
-  return recortarFrases(entradilla(i), 158);
+  const L = TEXTOS[i.m.pais.lang];
+  const barata = L.baratoA(i.r.min.h);
+  // La media y la hora más barata, que es lo que se busca; si no cabe, la entradilla recortada.
+  const media = recortarFrases(entradilla(i), 110);
+  const corta = `${media} ${barata[0].toUpperCase()}${barata.slice(1)} (${valor(i.f, i.r.min.p)}).`;
+  return !media.endsWith("…") && corta.length <= 158 ? corta : recortarFrases(entradilla(i), 158);
 }
 
 /**

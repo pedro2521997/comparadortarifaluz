@@ -123,7 +123,8 @@ export const urlMarca = (m: string) => `/comercializadoras/${slugMarca(m)}/`;
 const conFicha = (t: Tarifa) => !["otra", "tuya"].includes(t.id);
 
 /** Nombre del plan en un formato legible (muchos vienen en mayúsculas). */
-export function nombrePlan(nombre: string): string {
+export function nombrePlan(bruto: string): string {
+  const nombre = bruto.replace(/\s+/g, " ").trim();
   const letras = nombre.replace(/[^\p{L}]/gu, "");
   if (letras && letras === letras.toUpperCase() && letras.length > 4) {
     return nombre.toLowerCase().replace(/(^|[\s(-])\p{L}/gu, (m) => m.toUpperCase()).replace(/\b(\d)\.0td\b/gi, "$1.0TD").replace(/\bTd\b/g, "TD");

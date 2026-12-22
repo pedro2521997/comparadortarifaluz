@@ -8,18 +8,10 @@ export function primeroQueQuepa(opciones: string[], max: number): string {
   return opciones.find((o) => o.length <= max) ?? opciones.at(-1)!.slice(0, max);
 }
 
-/** Título con la fecha completa y la hora más barata (≤ 70 caracteres). */
-export function tituloDia(i: Pick<InfoDia, "fechaM" | "r">, pagina: "hoy" | "mañana" | "ayer" | "archivo"): string {
-  const pre = pagina === "archivo" ? "Precio de la luz" : `Precio de la luz ${pagina}`;
-  return primeroQueQuepa(
-    [
-      `${pre} ${i.fechaM}: más barata a las ${hh(i.r.min.h)}`,
-      `${pre} ${i.fechaM}: mín. a las ${hh(i.r.min.h)}`,
-      `${pre} ${i.fechaM} por horas`,
-      `${pre} ${i.fechaM}`,
-    ],
-    70,
-  );
+/** Título (≤ 60 caracteres): «por horas» es lo que más se busca junto a «precio de la luz hoy / mañana», y la fecha
+ *  completa, lo que nos trajo las visitas. La hora más barata va en la descripción. */
+export function tituloDia(i: Pick<InfoDia, "fechaM">, pagina: "hoy" | "mañana" | "ayer" | "archivo"): string {
+  return pagina === "archivo" ? `Precio de la luz ${i.fechaM} por horas (PVPC)` : `Precio de la luz ${pagina} por horas, ${i.fechaM}`;
 }
 
 /** Meta descripción (≤ 160 caracteres). */

@@ -71,8 +71,14 @@ const preguntas =
         ...(imp ? [{ p: T.pImpuestos(enP), r: T.rImpuestos(enP, pct(p, imp)) }] : []),
         { p: T.pBarato, r: T.rBarato(top3, en(p, rk.at(-1)!.cc)) },
       ];
+// Con el precio de 1.000 litros si cabe: es como se compra y se busca el gasóleo de calefacción.
+function tituloCal() {
+  const corto = `${T.tituloCalefaccion(enP)}${sep}${litro(p, cal!.valor)}`;
+  const largo = `${corto} (${new Intl.NumberFormat(p.locale, { useGrouping: true }).format(1000)} l${sep}${dinero(p, cal!.valor * 1000)})`;
+  return largo.length <= 66 ? largo : corto;
+}
 const titulo =
-  s === "precios" ? `${T.tituloPais(enP)}${sep}${T.productos.euro95} ${litro(p, g.valor)}` : s === "calefaccion" ? `${T.tituloCalefaccion(enP)}${sep}${litro(p, cal!.valor)}` : `${T.tituloEuropa} (${semana})`;
+  s === "precios" ? `${T.tituloPais(enP)}${sep}${T.productos.euro95} ${litro(p, g.valor)}` : s === "calefaccion" ? tituloCal() : `${T.tituloEuropa} (${semana})`;
 const desc =
   s === "europa"
     ? recortarFrases(`${T.rBarato(top3, en(p, rk.at(-1)!.cc))} (${semana})`.length <= 158 ? `${T.rBarato(top3, en(p, rk.at(-1)!.cc))} (${semana})` : T.rBarato(top3, en(p, rk.at(-1)!.cc)), 158)

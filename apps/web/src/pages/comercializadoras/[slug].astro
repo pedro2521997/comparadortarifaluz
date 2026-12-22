@@ -53,6 +53,16 @@ const preguntas: Pregunta[] = [
   { p: `¿Cómo me cambio a ${m.marca}?`, r: `Contratas la tarifa en su web${web ? ` (${web})` : ""} con tu DNI, el CUPS de tu factura y tu cuenta bancaria. ${m.marca} se encarga de dar de baja a tu compañía actual: no hay corte de luz ni cambio de contador, y el cambio es gratis.` },
   { p: `¿Cómo me doy de baja de ${m.marca}?`, r: `Lo más sencillo es contratar con otra compañía: la nueva tramita la baja por ti, sin corte y sin coste (salvo penalización si tu tarifa tiene permanencia). Solo tienes que pedir tú la baja si te vas de la vivienda.` },
 ];
+const REGULADA: Record<string, string> = { Endesa: "Energía XXI", Iberdrola: "Curenergía", Naturgy: "Comercializadora Regulada", Repsol: "Régsiti", TotalEnergies: "Baser" };
+const indexadas = m.tarifas.some((t) => t.tipo === "indexada");
+preguntas.splice(1, 0, {
+  p: `¿Cuánto cuesta la luz hoy con ${m.marca}?`,
+  r:
+    (indexadas
+      ? `Depende de la tarifa: en las de precio fijo es el mismo todos los días, y en las indexadas cambia cada hora con el mercado.`
+      : `Lo mismo que ayer y que mañana: las tarifas de ${m.marca} de este catálogo son de precio fijo y no cambian con el precio diario de la luz.`) +
+    (REGULADA[m.marca] ? ` El precio de la luz por horas que se publica cada día es el PVPC, y solo lo pagan los clientes de la tarifa regulada, que en este grupo es ${REGULADA[m.marca]}.` : ` El precio por horas que se publica cada día es el PVPC, que solo afecta a la tarifa regulada.`),
+});
 const schema = [
   esquemaFaq(preguntas),
   {
@@ -151,6 +161,7 @@ const schema = [
 
       <section class="faqs-cm" aria-labelledby="faq-cm">
         <h2 id="faq-cm" class="cm-h">Preguntas frecuentes sobre {m.marca}</h2>
+        <p class="small"><a href="/precio-luz-hoy/">Precio de la luz hoy por horas</a> · <a href="/precio-luz-manana/">Precio de mañana</a></p>
         {
           preguntas.map((p) => (
             <details class="faq">

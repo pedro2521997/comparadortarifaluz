@@ -444,9 +444,10 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
             const donde = [extra, [f[2] ? f[3] : "", f[4]].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
             btn.innerHTML = `${htmlInsignia(i, p)}<span class="txt"><span class="nom">${esc(nombre(f))}${tag ? ` <em class="tag">${esc(tag)}</em>` : ""}</span><span class="donde">${esc(donde)}</span></span><span class="precio">${esc(euros(p))}</span>`;
             btn.addEventListener("click", () => {
-              mapa.flyTo({ center: [f[1], f[0]], zoom: Math.max(mapa.getZoom(), 14.5) });
+              mapa.flyTo({ center: [f[1], f[0]], zoom: Math.max(mapa.getZoom(), 14.5), maxDuration: 1800 });
               abrir(i);
               if (raiz.classList.contains("mapa--app") && movil()) hoja("min");
+              else verMapa();
             });
             li.append(btn);
             return li;
@@ -517,9 +518,30 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
       <div class="popup__navegar"><span>${esc(T.ruta)}</span>${navegar(f[0], f[1])}</div>${parada}
       ${ficha ? `<div class="popup__acciones">${ficha}</div>` : ""}`;
     if (popup) popup.remove();
-    popup = new maplibregl.Popup({ offset: 14, maxWidth: "290px" }).setLngLat([f[1], f[0]]).setHTML(html).addTo(mapa);
+    popup = new maplibregl.Popup({ offset: 14, maxWidth: "290px", ...(movil() ? { anchor: "bottom" as const } : {}) }).setLngLat([f[1], f[0]]).setHTML(html).addTo(mapa);
     mapa.setFilter("elegida", ["==", ["get", "i"], i]);
     popup.on("close", () => mapa.setFilter("elegida", ["==", ["get", "i"], -1]));
+    // A pantalla completa en el móvil, la hoja de la lista se pliega para que quepa la ficha entera.
+    if (raiz.classList.contains("mapa--app") && movil()) hoja("min");
+    encajar(popup);
+  }
+
+  /** Mueve el mapa lo justo para que la ficha se vea entera: se cortaba por el borde y no se llegaba a «Cómo llegar». */
+  function encajar(p: maplibregl.Popup) {
+    const ajustar = () => {
+      if (popup !== p || !p.isOpen()) return;
+      const f = p.getElement().getBoundingClientRect();
+      const m = lienzo.getBoundingClientRect();
+      const M = 8;
+      // En la página, arriba está el botón «Pantalla completa»: la ficha queda por debajo.
+      const arriba = movil() && !raiz.classList.contains("mapa--app") ? 60 : M;
+      const dx = f.left < m.left + M ? f.left - m.left - M : f.right > m.right - M ? f.right - m.right + M : 0;
+      // Si no cabe entera, manda la parte de arriba (nombre y precios).
+      const dy = f.top < m.top + arriba || f.height > m.height - arriba - M ? f.top - m.top - arriba : f.bottom > m.bottom - M ? f.bottom - m.bottom + M : 0;
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) mapa.panBy([dx, dy], { duration: 250 });
+    };
+    // Tras el vuelo hasta la gasolinera y la transición de la hoja (0,32 s).
+    setTimeout(() => (mapa.isMoving() ? mapa.once("moveend", ajustar) : ajustar()), 380);
   }
 
   /** ?b=oeste,sur,este,norte encuadra una zona; ?q= busca un sitio; ?e= abre una gasolinera (por su ficha). */
@@ -577,13 +599,14 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
 
   raiz.querySelectorAll<HTMLButtonElement>("[data-modo]").forEach((b) =>
     b.addEventListener("click", () => {
-      if (movil()) entrarApp();
       if (hojaActual() === "min") hoja("media");
       const m = b.dataset.modo as Modo;
       if (m === "cerca") return cerca(false);
       modo = m;
       listar();
       if (m === "ruta" && !ruta) {
+        // En la página, en el móvil, no se abre el teclado solo: taparía el formulario que se acaba de abrir.
+        if (movil() && !raiz.classList.contains("mapa--app")) return formRuta.scrollIntoView({ behavior: suave(), block: "center" });
         if (movil()) hoja("max");
         destino.focus({ preventScroll: true });
       }
@@ -668,8 +691,8 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
   }
 
   $<HTMLButtonElement>("[data-cerca]").addEventListener("click", () => {
-    if (movil()) entrarApp();
     if (hojaActual() === "min") hoja("media");
+    verMapa();
     cerca(true);
   });
 
@@ -857,7 +880,6 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
         } else {
           // Pueblo sin gasolineras: se marca en el mapa y se enseñan las más cercanas, con su distancia.
           sitio = new maplibregl.Marker({ color: "#104336", scale: 0.8 }).setLngLat(ref.c).addTo(mapa);
-          if (movil()) entrarApp();
           raiz.classList.remove("mapa--plegado");
           cerca(false);
         }
@@ -867,7 +889,9 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
         if (!precioDe.has(op.i)) cambiarA(op.i);
         abrir(op.i);
       }
-      if (desplazar && !raiz.classList.contains("mapa--app")) raiz.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!desplazar) return;
+      if (movil()) buscar.blur(); // cierra el teclado, que tapaba el mapa
+      if (!raiz.classList.contains("mapa--app")) raiz.scrollIntoView({ behavior: suave(), block: "start" });
     },
   });
 
@@ -943,6 +967,7 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
       if (movil()) {
         (document.activeElement as HTMLElement | null)?.blur();
         hoja("media");
+        verMapa();
       }
       if (!paradaRuta) buscarAlternativas(a, b, gen);
     } catch {
@@ -1277,7 +1302,7 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
       if (!movido && Math.abs(dy) < 6) return;
       movido = true;
       raiz.classList.add("mapa--arrastrando");
-      panel.style.height = `${Math.min(Math.max(h0 - dy, 96), innerHeight - 120)}px`;
+      panel.style.height = `${Math.min(Math.max(h0 - dy, 96), innerHeight - 168)}px`;
     };
     const soltar = () => {
       asa.removeEventListener("pointermove", mover);
@@ -1299,14 +1324,6 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
     else return;
     ev.preventDefault();
   });
-  // En el móvil, empezar a buscar abre el mapa a pantalla completa (como una aplicación de mapas).
-  buscar.addEventListener("focus", () => {
-    if (movil() && !raiz.classList.contains("mapa--app")) {
-      entrarApp();
-      requestAnimationFrame(() => buscar.focus({ preventScroll: true }));
-    }
-  });
-
   // ---------------- Anuncio anclado de AdSense ----------------
   // Si AdSense pone un anuncio anclado abajo (formato de los anuncios automáticos), el mapa a pantalla completa
   // se acorta lo que mida para que no tape la lista. No se toca el anuncio: solo se le deja su hueco.
@@ -1333,6 +1350,14 @@ function iniciar(raiz: HTMLElement, cfg: Config) {
   addEventListener("resize", huecoAnuncio);
 
   // ---------------- Pantalla completa (modo aplicación) ----------------
+  // Solo se entra con el botón «Pantalla completa»: antes se abría sola al buscar o al tocar una pestaña, y quien
+  // no veía la ✕ se quedaba atrapado en ella.
+
+  const suave = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+  /** En la página, en el móvil, la lista queda debajo del mapa: se sube hasta él para ver lo que se ha elegido. */
+  function verMapa() {
+    if (movil() && !raiz.classList.contains("mapa--app")) raiz.scrollIntoView({ behavior: suave(), block: "start" });
+  }
 
   // En iPhone, «overflow: hidden» no impide que la página de detrás se desplace: el dedo movía la página
   // (y la barra de Safari) en vez del mapa. Se fija el body en su sitio y al salir se vuelve a donde estaba.

@@ -1,5 +1,6 @@
 ---
 titulo: "Estaciones de energía portátiles: para qué sirven y cuál elegir"
+titulo_seo: "Estaciones de energía portátiles: cuál elegir y para qué"
 resumen: "Baterías portátiles tipo «power station»: cuánto aguantan, qué aparatos mueven, si ahorran luz y cómo elegir una para apagones o camping."
 respuesta: "Una estación de energía portátil es una batería grande con enchufes: las de 0,5–2 kWh mueven el router, móviles, luces o una nevera pequeña durante horas. Sirven para apagones, camping y furgonetas, no para ahorrar en la factura: cargarlas de noche y usarlas de día ahorra céntimos. Elige por capacidad (Wh), potencia de salida (W) y química LFP."
 revisado: "2026-10-25"

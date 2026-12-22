@@ -1,5 +1,6 @@
 ---
 titulo: "Cocinar gastando menos luz: horno, freidora de aire o microondas"
+titulo_seo: "Cocinar gastando menos luz: horno, airfryer o microondas"
 resumen: "Qué aparato gasta menos para cada tipo de comida, inducción frente a vitrocerámica, la olla exprés y trucos de cocina que bajan la factura."
 respuesta: "Para raciones pequeñas, el microondas y la freidora de aire gastan 2–4 veces menos que el horno, porque calientan menos espacio y durante menos tiempo. La inducción gasta un 20–30 % menos que la vitrocerámica. La olla exprés reduce a un tercio el tiempo de los guisos. Tapar las ollas ahorra hasta un 25 %."
 revisado: "2026-10-25"

@@ -1,5 +1,6 @@
 ---
 titulo: "Teletrabajo y factura de la luz: cuánto cuesta trabajar en casa"
+titulo_seo: "Teletrabajo y luz: cuánto cuesta trabajar en casa"
 resumen: "Lo que sube la factura al teletrabajar (ordenador, iluminación, climatización), cómo calcularlo, qué tarifa conviene y cómo gastar menos trabajando desde casa."
 respuesta: "Teletrabajar con un portátil, un monitor y la luz encendida cuesta 3–6 € al mes de electricidad. Lo que de verdad dispara la factura es la climatización: un radiador o el aire acondicionado varias horas al día pueden sumar 30–60 € al mes. Con mucho consumo de día, una tarifa de precio único o la PVPC suelen convenir más que una de valle barato."
 revisado: "2026-10-25"

@@ -38,8 +38,9 @@ const PREGUNTAS = [
   { p: "¿Se puede saber antes cómo será el precio de mañana?", r: "Sí, aproximadamente. El mercado mayorista (OMIE) fija hacia las 13:00 el precio de la energía de cada hora del día siguiente, y es lo que más mueve el PVPC. Si el mercado sale más barato que hoy, mañana la luz suele bajar." },
   { p: "¿Por qué la luz de mañana puede costar distinto que hoy?", r: "Por el mercado mayorista, que depende del sol, el viento, la demanda y el precio del gas, y por los peajes: los sábados, domingos y festivos nacionales todas las horas tienen el peaje más barato." },
   { p: "¿Le afecta el precio de mañana a mi factura?", r: "Solo si tienes la tarifa regulada PVPC o una tarifa indexada al mercado. Con un precio fijo pagas lo mismo a cualquier hora, aunque el precio de mañana suba o baje." },
+  { p: "¿Es el mismo precio de mañana para Endesa, Iberdrola, Naturgy o Repsol?", r: "Si tienes la tarifa regulada, sí: el PVPC de mañana es igual en todas las comercializadoras de referencia (Energía XXI, Curenergía, Comercializadora Regulada, Régsiti o Baser). Si tu contrato es del mercado libre con precio fijo, pagas el de tu contrato." },
 ];
-const titulo = i ? tituloDia(i, "mañana") : `Precio de la luz mañana ${fechaMedia(manana)} por horas`;
+const titulo = i ? tituloDia(i, "mañana") : tituloDia({ fechaM: fechaMedia(manana) }, "mañana");
 const descripcion = i
   ? descripcionDia(i, "mañana")
   : rPrev
@@ -54,7 +55,7 @@ const comp = i ? compararDias([[hoy, rotulo("Hoy", hoy)], [manana, rotulo("Maña
   <section class="hero hero--compacto">
     <div class="wrap">
       <span class="eyebrow">Precio de la luz mañana</span>
-      <h1>Precio de la luz mañana, <span data-fecha-texto>{fechaLarga(manana)}</span></h1>
+      <h1>Precio de la luz mañana por horas, <span data-fecha-texto>{fechaLarga(manana)}</span></h1>
       {
         i ? (
           <p class="lead" data-dia-fijo={manana}>{entradillaVivo(i, "mañana")}</p>

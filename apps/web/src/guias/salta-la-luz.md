@@ -1,5 +1,6 @@
 ---
 titulo: "Se me va la luz de casa: diferencial, magnetotérmico o potencia"
+titulo_seo: "Se me va la luz de casa: causas y qué hacer"
 resumen: "Qué hacer si salta la luz: cómo saber si es el diferencial, un magnetotérmico o la potencia contratada, y cómo volver a darla."
 respuesta: "Si se va la luz de toda la casa al encender varios aparatos, has pasado la potencia contratada: apaga algo y espera a que el contador reconecte (o pulsa su botón). Si salta el diferencial (el interruptor con botón de prueba), hay una fuga: suele ser un aparato con humedad o averiado. Si salta un magnetotérmico de un circuito, hay demasiada carga o un cortocircuito en esa zona."
 revisado: "2026-10-25"

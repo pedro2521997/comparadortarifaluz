@@ -26,9 +26,9 @@ export function bloquePrecios(fecha: string, precios: (number | null)[], ahora: 
   <div class="stat"><span class="stat__label">Hora más cara</span><span class="stat__value">${hh(r.max.h)}</span><span class="stat__sub num">${ekwh(r.max.p)}</span></div>
   <div class="stat"><span class="stat__label">Media del día</span><span class="stat__value">${v(r.media)}</span><span class="stat__sub" title="Media ponderada con el consumo de un hogar tipo, que gasta más por la tarde-noche">Para un hogar tipo: ${ekwh(hogar)}</span></div>
 </div>
-${mejores ? `<h2 class="h-sec">Las mejores horas para…</h2>
+${mejores ? `<h2 class="h-sec">Las horas más baratas para cada cosa</h2>
 ${mejoresHoras(precios)}` : ""}
-<h2 class="h-sec">Precio hora a hora</h2>
+<h2 class="h-sec">Precio de la luz hora a hora</h2>
 ${graficoBarras(precios, { ahora })}
 <p class="leyenda"><span><span class="pill pill--barata">barata</span> tercio más barato del día</span><span><span class="pill">normal</span></span><span><span class="pill pill--cara">cara</span> tercio más caro</span></p>
 ${graficoHoras(precios, ahora)}

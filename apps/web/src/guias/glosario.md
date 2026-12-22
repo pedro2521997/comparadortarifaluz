@@ -1,5 +1,6 @@
 ---
 titulo: "Glosario de la factura de la luz: CUPS, kWh, kW, peajes y cargos"
+titulo_seo: "Glosario de la factura de la luz: CUPS, kWh, kW y peajes"
 resumen: "Las palabras de la factura explicadas en una línea, para entender cualquier contrato sin perderte."
 respuesta: "CUPS es el código de tu suministro; kW es potencia (lo que contratas) y kWh es energía (lo que consumes); peajes y cargos son la parte regulada de la factura; la PVPC es la tarifa regulada y la 2.0TD, la tarifa de acceso de los hogares."
 categoria: "Tu factura"

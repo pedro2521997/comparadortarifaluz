@@ -58,7 +58,8 @@ const Ls = sec ? TEXTOS[sec.lang] : L;
 // Alemania y Austria (o Países Bajos y Bélgica) comparten idioma y muchas páginas (Europa, mapas, guías):
 // el título lleva el país para que /at/… y /de/… no tengan el mismo. Si ya lo nombra, no se repite.
 const conPais = sec && PAISES.some((x) => x !== sec && x.lang === sec.lang && x.zonas.length) && !titulo.includes(sec.nombre) ? `${titulo} · ${sec.nombre}` : titulo;
-const tituloCompleto = conPais.length > 50 ? conPais : `${conPais} | ${SITIO.nombre}`;
+const conMarca = `${conPais} | ${SITIO.nombre}`;
+const tituloCompleto = conMarca.length > 62 ? conPais : conMarca;
 const descripcionPais = conPais !== titulo && !descripcion.includes(sec!.nombre) ? `${sec!.nombre}: ${descripcion}` : descripcion;
 const guiaCc = sec ? GUIAS.find((g) => g.lang === sec.lang)?.cc : undefined;
 const tieneLuz = sec && MERCADOS.some((m) => m.pais.cc === sec.cc && m.principal);

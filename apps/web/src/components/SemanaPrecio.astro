@@ -1,0 +1,62 @@
+---
+// Los últimos 7 días con su media y sus horas barata y cara: responde a «precio luz esta semana» y enlaza la
+// página de cada fecha, que es la que Google enseña cuando se busca un día concreto.
+import { preciosDe } from "../lib/datos";
+import { resumen } from "../lib/grafico";
+import { ekwh, fechaLarga, hh, sumarDias } from "../lib/formato";
+
+interface Props {
+  hoy: string;
+}
+const { hoy } = Astro.props;
+const filas = Array.from({ length: 7 }, (_, n) => sumarDias(hoy, -n)).flatMap((f) => {
+  const d = preciosDe(f);
+  return d ? [{ f, r: resumen(d.precios) }] : [];
+});
+const media = filas.reduce((a, x) => a + x.r.media, 0) / filas.length;
+const barato = filas.length ? filas.reduce((a, x) => (x.r.media < a.r.media ? x : a)) : null;
+const nombre = (f: string) => fechaLarga(f).replace(/ de \d{4}$/, "");
+---
+
+{
+  filas.length > 2 && barato && (
+    <section class="section section--tight">
+      <div class="wrap" style="max-width:780px">
+        <h2 class="sp-h">Precio de la luz esta semana, día a día</h2>
+        <p>En los últimos {filas.length} días la luz ha costado {ekwh(media)} de media. El día más barato fue el {nombre(barato.f)} ({ekwh(barato.r.media)}).</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Precio de la luz de los últimos días">
+          <table>
+            <thead><tr><th scope="col">Día</th><th scope="col" class="num">Media</th><th scope="col" class="num">Más barata</th><th scope="col" class="num">Más cara</th></tr></thead>
+            <tbody>
+              {filas.map((x) => (
+                <tr>
+                  <th scope="row"><a href={`/precio-luz/${x.f}/`}>{nombre(x.f)}</a></th>
+                  <td class="num">{ekwh(x.r.media)}</td>
+                  <td class="num">{hh(x.r.min.h)}</td>
+                  <td class="num">{hh(x.r.max.h)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px"><a href="/precio-luz/">Precio de la luz de cualquier otro día →</a></p>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .sp-h {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .table-wrap {
+    margin-top: 16px;
+  }
+  tbody th {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 15px;
+    font-weight: 400;
+  }
+</style>

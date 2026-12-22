@@ -1,5 +1,6 @@
 ---
 titulo: "Cambiar de compañía de luz: gratis, sin corte y sin permiso del casero"
+titulo_seo: "Cambiar de compañía de luz: pasos, plazos y sin corte"
 resumen: "Cómo funciona el cambio de comercializadora, qué datos necesitas, cuánto tarda y qué mirar antes de firmar."
 respuesta: "Cambiar de compañía de luz es gratis, no corta el suministro y lo gestiona la nueva compañía: solo necesitas DNI, CUPS e IBAN. No necesitas permiso del casero si eres el titular. Antes de firmar, revisa permanencias y servicios añadidos."
 categoria: "Tarifas y compañías"

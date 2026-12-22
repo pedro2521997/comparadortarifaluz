@@ -2,6 +2,7 @@
 // una respuesta corta al principio (la que citan Google y los buscadores con IA) y siempre
 // una herramienta o una decisión al final.
 
+import { enRueda } from "./relacionados";
 import type { MarkdownInstance } from "astro";
 
 export const CATEGORIAS = [
@@ -71,8 +72,10 @@ export function preguntasDe(g: Guia): { q: string; a: string }[] {
 
 /** Guías relacionadas: misma categoría primero y luego por orden. */
 export function relacionadas(g: Guia, n = 3): Guia[] {
-  const otras = guias.filter((x) => x.slug !== g.slug);
-  return [...otras.filter((x) => x.categoria && x.categoria === g.categoria), ...otras.filter((x) => x.categoria !== g.categoria)].slice(0, n);
+  const actual = (x: Guia) => x.slug === g.slug;
+  const mismas = enRueda(guias.filter((x) => x.categoria === g.categoria), actual, n);
+  const resto = enRueda(guias.filter((x) => actual(x) || x.categoria !== g.categoria), actual, n);
+  return [...mismas, ...resto].slice(0, n);
 }
 
 /**

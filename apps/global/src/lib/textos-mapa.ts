@@ -8,6 +8,38 @@ type Comb = "g95" | "e10" | "g98" | "diesel" | "dieselPremium" | "glp" | "e85" |
 export interface DatosLead { n: string; enX: string; G: string; g: string; d: string; dArt: string; gArt: string }
 export interface DatosBarata { cArt: string; enX: string; sitio: string; lugar: string; precio: string; media: string }
 
+/**
+ * Mapa del propio país: el que se busca con «cerca de mí» (gasolinera cerca de mí, bombas baratas perto de mim,
+ * benzina vicino a me). En los mapas de otros países no tiene sentido.
+ */
+export interface TextosCerca { titulo: string; desc: (n: string, enX: string) => string; p: string; r: string }
+export const TEXTOS_CERCA: Partial<Record<Idioma, TextosCerca>> = {
+  es: {
+    titulo: "Gasolineras baratas cerca de ti: mapa con precios de hoy",
+    desc: (n, e) => `Encuentra la gasolinera más barata cerca de ti o en tu ruta. Mapa con ${n} gasolineras ${e} y sus precios de gasolina y diésel de hoy. Gratis.`,
+    p: "¿Cómo encuentro la gasolinera más barata cerca de mí?",
+    r: "Pulsa «Cerca de mí» y acepta compartir tu ubicación: verás las gasolineras más cercanas, con su precio y la distancia, y la más barata marcada. Si no quieres compartirla, escribe tu localidad o tu código postal en el buscador.",
+  },
+  fr: {
+    titulo: "Station essence pas chère près de vous : carte et prix du jour",
+    desc: (n, e) => `Trouvez la station-service la moins chère près de vous ou sur votre trajet. Carte de ${n} stations ${e} avec les prix du jour. Gratuit.`,
+    p: "Comment trouver la station la moins chère autour de moi ?",
+    r: "Appuyez sur « Autour de moi » et acceptez de partager votre position : les stations les plus proches s'affichent avec leur prix et leur distance, et la moins chère est signalée. Vous pouvez aussi saisir votre ville ou votre code postal.",
+  },
+  it: {
+    titulo: "Distributori economici vicino a te: mappa e prezzi di oggi",
+    desc: (n, e) => `Trova il distributore più economico vicino a te o lungo il tuo percorso. Mappa di ${n} distributori ${e} con i prezzi di oggi. Gratis.`,
+    p: "Come trovo il distributore più economico vicino a me?",
+    r: "Tocca «Vicino a me» e consenti di usare la tua posizione: vedrai i distributori più vicini con prezzo e distanza, e il più economico evidenziato. In alternativa, scrivi la tua città o il CAP nella ricerca.",
+  },
+  pt: {
+    titulo: "Combustível mais barato perto de si: mapa e preços de hoje",
+    desc: (n, e) => `Encontre o posto mais barato perto de si ou no seu percurso. Mapa com ${n} postos ${e} e os preços de hoje da gasolina e do gasóleo. Grátis.`,
+    p: "Como encontro as bombas mais baratas perto de mim?",
+    r: "Toque em «Perto de mim» e aceite partilhar a sua localização: verá os postos mais próximos, com o preço e a distância, e o mais barato assinalado. Se preferir, escreva a sua localidade ou o código postal na pesquisa.",
+  },
+};
+
 export interface TextosMapa {
   slug: string;
   indiceT: string;
@@ -222,7 +254,7 @@ export const TEXTOS_M: Partial<Record<Idioma, TextosMapa>> = {
     indiceT: "Tankstellen-Karten mit aktuellen Spritpreisen",
     indiceLead: (n) => `Hier siehst du den Preis jeder einzelnen Tankstelle in ${n}, direkt auf der Karte. Such nach Ort oder Postleitzahl oder lass dir die günstigsten Tankstellen in deiner Nähe anzeigen.`,
     titulo: (enX) => `Tankstellen ${enX} auf der Karte`,
-    tituloSeo: (enX) => `Tankstellen ${enX}: Karte mit aktuellen Spritpreisen`,
+    tituloSeo: (enX) => `Tankstellen ${enX}: Karte mit Spritpreisen`,
     lead: (o) => `Die Karte zeigt ${o.n} Tankstellen ${o.enX} mit ihren aktuellen Preisen. ${o.G} kostet dort im Schnitt ${o.g}, ${o.dArt} ${o.d}. Such nach Ort oder Postleitzahl oder lass dir die günstigsten Tankstellen in deiner Nähe anzeigen.`,
     comb: { g95: "Super E5", e10: "Super E10", g98: "Super Plus", diesel: "Diesel", dieselPremium: "Premium-Diesel", glp: "Autogas (LPG)", e85: "E85", gnc: "Erdgas (CNG)" },
     combArt: { g95: "Super E5", e10: "Super E10", g98: "Super Plus", diesel: "Diesel", dieselPremium: "Premium-Diesel", glp: "Autogas", e85: "E85", gnc: "Erdgas" },
@@ -510,7 +542,7 @@ export const TEXTOS_M: Partial<Record<Idioma, TextosMapa>> = {
     indiceT: "Tankstations op de kaart met actuele brandstofprijzen",
     indiceLead: (n) => `De prijs van elk tankstation in ${n}, gewoon op de kaart. Zoek op plaats of postcode, of bekijk de goedkoopste tankstations bij jou in de buurt.`,
     titulo: (enX) => `Tankstations ${enX} op de kaart`,
-    tituloSeo: (enX) => `Tankstations ${enX}: kaart met actuele brandstofprijzen`,
+    tituloSeo: (enX) => `Tankstations ${enX}: kaart met brandstofprijzen`,
     lead: (o) => `De kaart toont ${o.n} tankstations ${o.enX} met hun actuele prijzen. Gemiddeld kost ${o.gArt} er ${o.g} en ${o.dArt} ${o.d}. Zoek op plaats of postcode, of bekijk de goedkoopste tankstations bij jou in de buurt.`,
     comb: { g95: "Euro 95 (E5)", e10: "Euro 95 (E10)", g98: "Super 98", diesel: "Diesel", dieselPremium: "Premium diesel", glp: "LPG", e85: "E85", gnc: "CNG" },
     combArt: { g95: "Euro 95 (E5)", e10: "Euro 95 (E10)", g98: "Super 98", diesel: "diesel", dieselPremium: "premium diesel", glp: "lpg", e85: "E85", gnc: "CNG" },

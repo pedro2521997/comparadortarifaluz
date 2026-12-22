@@ -1,5 +1,6 @@
 ---
 titulo: "Ahorrar luz en verano: aire acondicionado, ventiladores y trucos"
+titulo_seo: "Ahorrar luz en verano: aire acondicionado y trucos"
 resumen: "Cómo usar el aire acondicionado sin disparar la factura, cuándo basta un ventilador, y los trucos de verano para mantener la casa fresca gastando menos."
 respuesta: "El aire acondicionado a 26 °C con persianas bajadas en las horas de sol gasta un 20–30 % menos que a 23 °C. Un ventilador gasta 15–20 veces menos que un split y da sensación de 3–4 °C menos. Ventila de noche, cierra de día y usa el aire solo en las habitaciones ocupadas."
 revisado: "2026-10-25"

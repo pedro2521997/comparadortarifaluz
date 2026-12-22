@@ -8,6 +8,7 @@ import { tarifas } from "../../lib/datos";
 import { ESCENARIOS, filaDe, filasEscenario, referencia, filaPvpc, slugTarifa, urlTarifa, urlMarca, tipoTexto } from "../../lib/catalogo";
 import { logoHtml, marca, nombrePlan, detalleHtml } from "../../lib/ranking";
 import { eur, eur2, num, fechaCorta } from "../../lib/formato";
+import { primeroQueQuepa } from "../../lib/textos-dia";
 import { SITIO } from "../../config";
 import type { Tarifa } from "@lst/tarifa";
 
@@ -59,12 +60,16 @@ const schema = [
     description: `Tarifa de luz ${tipoTexto(t)} de ${m}.`,
   },
 ];
-const titulo = `${plan}: precio y opinión con datos (${m})`;
+// «plan estable iberdrola», «precio kwh»: nombre + compañía primero, sin repetir la marca si ya va en el nombre.
+const sinTildes = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const marcaCorta = m.replace(/\s+(energy|energ[ií]a)$/i, "");
+const nombreCompleto = [m, marcaCorta].some((x) => sinTildes(plan).includes(sinTildes(x))) ? plan : `${plan} de ${m}`;
+const titulo = primeroQueQuepa([`${nombreCompleto}: precio del kWh y opinión`, `${nombreCompleto}: precio del kWh`, `${nombreCompleto}: precio`, nombreCompleto], 65);
 ---
 
 <Base
-  titulo={titulo.length <= 70 ? titulo : `${plan} de ${m}: precio`.slice(0, 70)}
-  descripcion={`Tarifa ${plan} de ${m}: ${precioTexto.slice(0, 70)}. Unos ${eur(f.anual)} al año para un hogar medio, puesto ${f.pos} de ${total}.`.slice(0, 158)}
+  titulo={titulo}
+  descripcion={`${/^tarifa/i.test(nombreCompleto) ? "" : "Tarifa "}${nombreCompleto}: ${precioTexto.slice(0, 70)}. Unos ${eur(f.anual)} al año para un hogar medio, puesto ${f.pos} de ${total}.`.slice(0, 158)}
   schema={schema}
   migas={[["Comercializadoras", "/comercializadoras/"], [m, urlMarca(m)], [plan]]}
 >
@@ -73,7 +78,7 @@ const titulo = `${plan}: precio y opinión con datos (${m})`;
       <p class="breadcrumbs"><a href="/tarifas/">Tarifas</a> / <a href={urlMarca(m)}>{m}</a> / {plan}</p>
       <div class="tf-cab">
         <Fragment set:html={logoHtml(t)} />
-        <h1>{plan} <span class="tf-de">de {m}</span></h1>
+        <h1>{plan}{nombreCompleto !== plan && <span class="tf-de"> de {m}</span>}</h1>
       </div>
       <p class="lead">
         Tarifa {tipoTexto(t)}. Para un hogar medio pagarías unos <strong>{eur(f.anual)} al año</strong> ({eur2(f.mensual)} al mes), impuestos incluidos: puesto <strong>{f.pos} de {total}</strong> en el ranking.

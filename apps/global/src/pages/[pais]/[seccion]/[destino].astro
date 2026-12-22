@@ -36,13 +36,23 @@ const prods = PRODUCTOS.filter((k) => hay(d, k));
 const sD = ultimas(d, "euro95", 156);
 const sC = ultimas(cc, "euro95", 156);
 const otros = [...new Set([...(VECINOS[d] ?? []), ...(VECINOS[cc] ?? [])])].filter((x) => x !== cc && x !== d && destinos(p).includes(x)).slice(0, 8);
+// Y los dos siguientes de la lista, en rueda: así Bulgaria, Malta o Chipre también reciben enlaces de otras páginas.
+const rueda = destinos(p);
+for (const n of [1, 2]) {
+  const x = rueda[(rueda.indexOf(d) + n) % rueda.length];
+  if (x !== d && !otros.includes(x)) otros.push(x);
+}
 const lead = T.leadDestino({ enD, precio: litro(p, g.valor), casaEn: enC, precioCasa: litro(p, gC.valor), consejo });
 const preguntas = [
   { p: T.pPrecio(enD), r: `${T.rPrecio({ enP: enD, precio: litro(p, g.valor), semana, puesto, total: rk.length })} ${T.rDestino({ dif: dinero(p, Math.abs(dif) * 50), mas: dif > 0, casaEn: enC })}` },
   ...(hay(d, "diesel") ? [{ p: T.pDiesel(enD), r: T.rDiesel({ enP: enD, precio: litro(p, ultimo(d, "diesel")!.valor), semana }) }] : []),
   { p: T.pBarato, r: T.rBarato(lista(p.lang, rk.slice(0, 3).map((x) => en(p, x.cc)), T.y), en(p, rk.at(-1)!.cc)) },
 ];
-const titulo = `${T.tituloDestino(enD)}${sep}${litro(p, g.valor)}`;
+// Gasolina y diésel en el título si caben: se buscan los dos («dieselpreis tschechien»).
+const tituloCorto = `${T.tituloDestino(enD)}${sep}${litro(p, g.valor)}`;
+const diesel = p.lang === "de" ? T.productos.diesel : T.productos.diesel.toLowerCase();
+const tituloLargo = hay(d, "diesel") ? `${tituloCorto}, ${diesel} ${litro(p, ultimo(d, "diesel")!.valor)}` : tituloCorto;
+const titulo = tituloLargo.length <= 64 ? tituloLargo : tituloCorto;
 const desc = recortarFrases(`${lead} (${semana})`.length <= 158 ? `${lead} (${semana})` : lead, 158);
 const recorta = (t: string, n: number) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n - 1)) + "…");
 ---

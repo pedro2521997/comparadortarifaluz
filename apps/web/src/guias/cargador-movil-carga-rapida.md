@@ -1,5 +1,6 @@
 ---
 titulo: "¿Cuánto gasta cargar el móvil? Carga rápida y cargador enchufado"
+titulo_seo: "Cuánto gasta cargar el móvil y dejar el cargador enchufado"
 resumen: "Lo que cuesta de verdad cargar el móvil al año, si la carga rápida gasta más luz y si dejar el cargador enchufado sin móvil se nota en la factura."
 respuesta: "Cargar el móvil cada día cuesta entre 1 y 2 € al año: una carga completa son unos 0,02 kWh. La carga rápida usa casi la misma energía, solo que la mete antes. Un cargador moderno enchufado sin móvil gasta menos de 0,1 W, unos céntimos al año."
 revisado: "2026-10-25"

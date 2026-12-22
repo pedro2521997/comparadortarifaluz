@@ -59,7 +59,7 @@ const schema = {
   <section class="hero hero--compacto">
     <div class="wrap">
       <span class="eyebrow">Ranking de tarifas</span>
-      <h1>Todas las tarifas de luz, ordenadas por lo que pagarías</h1>
+      <h1>Las tarifas de luz más baratas de {nombreMes(hoy.slice(0, 7)).replace(" de ", " ")}</h1>
       <p class="lead">
         {tarifas.length} tarifas de {comercializadoras.size} comercializadoras calculadas hora a hora con los precios del último año. Para un hogar de {num(DEF.anual)} kWh y {num(DEF.p1, 1)} kW, la más barata es <strong>{marca(mejor.tarifa.comercializadora)} · {nombrePlan(mejor.tarifa.nombre)}</strong>: unos {num(mejor.anual)} € al año.
       </p>

@@ -32,13 +32,13 @@ const faqComparador = esquemaFaq(preguntasAyuda);
 <Base
   schema={faqComparador}
   migas={[["Herramientas", "/herramientas/"], ["Comparador"]]}
-  titulo={`Comparador de tarifas de luz ${hoy.slice(0, 4)}: ${tarifas.length} tarifas con tu consumo`}
+  titulo="Compara tu tarifa de luz con tu consumo real o tu factura"
   descripcion={`Compara ${tarifas.length} tarifas de luz de ${grupos.size} compañías con tu fichero de consumos o tu factura. Ordenadas solo por precio, sin comisiones que cambien el orden.`}
 >
   <section class="hero hero--compacto">
     <div class="wrap">
       <span class="eyebrow">Comparador de tarifas</span>
-      <h1>¿Tu tarifa es buena? Compruébalo con tu consumo real</h1>
+      <h1>Compara tu tarifa de luz con tu consumo real</h1>
       <p class="lead">
         Calculamos cuánto habrías pagado con cada una de las {tarifas.length} tarifas de {grupos.size + 1} comercializadoras, hora a hora, y te damos el ranking completo.
       </p>
