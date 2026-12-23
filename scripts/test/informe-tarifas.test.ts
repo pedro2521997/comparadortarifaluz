@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { aCsv, calcular, compararFotos, mediana, resumir, usoDe, type DatosPrecio, type Foto } from "../../apps/web/src/lib/informe-calculo";
 import { sumarDias } from "../../apps/web/src/lib/formato";
+import { fotoDe } from "../archivar-catalogo.mjs";
 
 const D = new URL("../../data/", import.meta.url);
 const leer = (r: string) => JSON.parse(readFileSync(new URL(r, D), "utf8"));
@@ -79,6 +80,11 @@ describe("descargas", () => {
 });
 
 describe("fotos guardadas", () => {
+  it("una tarifa a mano solo entra si su precio se comprobó ese mes", () => {
+    const mano = (id: string, fecha_comprobacion: string) => oferta(id, 0.1, { fecha_comprobacion });
+    const f = fotoDe({ actualizado: "2026-11-15", tarifas: [{ ...pvpc, fecha_comprobacion: "2026-10-21" }] }, { tarifas: [mano("vieja", "2026-10-21"), mano("al-dia", "2026-11-03")] });
+    expect(f.tarifas.map((t: any) => t.id)).toEqual(["pvpc", "al-dia"]);
+  });
   it("cada foto está en el fichero de su mes, con PVPC y sin identificadores repetidos", () => {
     const ficheros = readdirSync(new URL("catalogos/", D));
     expect(ficheros.length).toBeGreaterThanOrEqual(2);
@@ -87,6 +93,7 @@ describe("fotos guardadas", () => {
       expect(c.fecha.slice(0, 7)).toBe(f.slice(0, 7));
       expect(c.tarifas.filter((t: any) => t.tipo === "pvpc")).toHaveLength(1);
       expect(new Set(c.tarifas.map((t: any) => t.id)).size).toBe(c.tarifas.length);
+      for (const t of c.tarifas) if (t.tipo !== "pvpc") expect(t.fecha_comprobacion.slice(0, 7), t.id).toBe(f.slice(0, 7));
     }
   });
   it("hay foto del catálogo publicado (si falla: node scripts/archivar-catalogo.mjs)", () => {

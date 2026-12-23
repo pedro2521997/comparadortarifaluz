@@ -1,0 +1,2385 @@
+{
+ "_nota": "Foto del catálogo en esa fecha. Precios SIN impuestos. La genera scripts/archivar-catalogo.mjs; no editar a mano.",
+ "fecha": "2026-11-15",
+ "tarifas": [
+  {
+   "id": "pvpc",
+   "comercializadora": "Comercializadora de referencia",
+   "nombre": "PVPC (tarifa regulada)",
+   "tipo": "pvpc",
+   "potencia": null,
+   "energia": null,
+   "cuota_fija_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.ree.es/es/apidatos",
+   "fecha_comprobacion": "2026-10-21",
+   "origen": "regulada"
+  },
+  {
+   "id": "cnmc-4744",
+   "comercializadora": "AGRI-ENERGIA, S.A.",
+   "nombre": "TARIFA 10 EFICIENT",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.100562,
+    "p2": 0.026644
+   },
+   "energia": {
+    "p1": 0.263231,
+    "p2": 0.184046,
+    "p3": 0.16182
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.agrienergia.com/tarifa-domestica-10/?lang=es",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 4744,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 20000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-4546",
+   "comercializadora": "AGRI-ENERGIA, S.A.",
+   "nombre": "TARIFA 10 TRANQUILIDAD",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.100562,
+    "p2": 0.026644
+   },
+   "energia": {
+    "p1": 0.195,
+    "p2": 0.195,
+    "p3": 0.195
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.agrienergia.com/tarifa-domestica-10/?lang=es",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 4546,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 20000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-4687",
+   "comercializadora": "BIROU GAS S.L.",
+   "nombre": "DELTA FIJO HOGAR - UNICO",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.086863,
+    "p2": 0.012945
+   },
+   "energia": {
+    "p1": 0.257421,
+    "p2": 0.257421,
+    "p3": 0.257421
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.logosenergia.es/tarifas-de-energia/tarifas-hogar/tarifa-de-luz-para-el-hogar",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 4687,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-3912",
+   "comercializadora": "BIROU GAS S.L.",
+   "nombre": "DELTA HOGAR",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.086863,
+    "p2": 0.012945
+   },
+   "energia": {
+    "p1": 0.345776,
+    "p2": 0.253553,
+    "p3": 0.209735
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.logosenergia.es/tarifas-de-energia/tarifas-hogar/tarifa-de-luz-para-el-hogar",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 3912,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5941",
+   "comercializadora": "CATGAS ENERGIA SA",
+   "nombre": "2.0TDL",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.093726,
+    "p2": 0.028027
+   },
+   "energia": {
+    "p1": 0.2099,
+    "p2": 0.2099,
+    "p3": 0.2099
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://catgas.cat/es/tarifes-catllum-llar",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5941,
+    "incluye_bono_social": true,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 10000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5703",
+   "comercializadora": "CIDE HCENERGÍA S.A",
+   "nombre": "Batería Virtual",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.119588,
+    "p2": 0.111958
+   },
+   "energia": {
+    "p1": 0.176544,
+    "p2": 0.176544,
+    "p3": 0.176544
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [
+    "Otros servicios: Batería"
+   ],
+   "url_fuente": "https://chcenergia.es/solar/bateria-virtual",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5703,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": true,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": true,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 200000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7206",
+   "comercializadora": "CIDE HCENERGÍA S.A",
+   "nombre": "Plan Ahorro solar",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.119588,
+    "p2": 0.111958
+   },
+   "energia": {
+    "p1": 0.232871,
+    "p2": 0.232871,
+    "p3": 0.232871
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://chcenergia.es/solar/plan-ahorro-solar",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7206,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 200000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7151",
+   "comercializadora": "CIDE HCENERGÍA S.A",
+   "nombre": "Plan Estrella Dúo",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.108534,
+    "p2": 0.083247
+   },
+   "energia": {
+    "p1": 0.141871,
+    "p2": 0.141871,
+    "p3": 0.141871
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://chcenergia.es/luz/plan-estrella-duo",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7151,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 200000,
+    "promo_primer_anio_eur": 50.7,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5473",
+   "comercializadora": "CIDE HCENERGÍA S.A",
+   "nombre": "Plan Ilumina Dúo Promo",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.078144,
+    "p2": 0.059938
+   },
+   "energia": {
+    "p1": 0.181871,
+    "p2": 0.181871,
+    "p3": 0.181871
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://chcenergia.es/luz/plan-ilumina-duo-promo",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5473,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 200000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7203",
+   "comercializadora": "CIDE HCENERGÍA S.A",
+   "nombre": "Plan Vehículo Eléctrico",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.119588,
+    "p2": 0.111958
+   },
+   "energia": {
+    "p1": 0.251616,
+    "p2": 0.251616,
+    "p3": 0.086952
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://chcenergia.es/tarifa-luz/vehiculo-electrico/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7203,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 200000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6484",
+   "comercializadora": "DOMESTICA GAS Y ELECTRICIDAD SLU",
+   "nombre": "Fijo 24 h",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.076712,
+    "p2": 0.076712
+   },
+   "energia": {
+    "p1": 0.144757,
+    "p2": 0.144757,
+    "p3": 0.144757
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://visalia.es/luz/fijo24horas/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6484,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 10,
+    "consumo_max_kwh": 10000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6772",
+   "comercializadora": "DOMESTICA GAS Y ELECTRICIDAD SLU",
+   "nombre": "Visalia 3 Precios",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.075904,
+    "p2": 0.001986
+   },
+   "energia": {
+    "p1": 0.260402,
+    "p2": 0.170417,
+    "p3": 0.142047
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://visalia.es/luz/luz-3-periodos/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6772,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 10,
+    "consumo_max_kwh": 50000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7045",
+   "comercializadora": "DOMESTICA GAS Y ELECTRICIDAD SLU",
+   "nombre": "Visalia Luz Fijo Plan Ahorro 3 meses",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.063014,
+    "p2": 0.063014
+   },
+   "energia": {
+    "p1": 0.159875,
+    "p2": 0.159875,
+    "p3": 0.159875
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://visalia.es/luz/tarifas-flash/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7045,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 10,
+    "consumo_max_kwh": 10000,
+    "promo_primer_anio_eur": 18.93,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7133",
+   "comercializadora": "ELECTRICIDAD ELEIA S.L.",
+   "nombre": "BALANCE OF ENERGY 3",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.0929,
+    "p2": 0.0929
+   },
+   "energia": {
+    "p1": 0.241428,
+    "p2": 0.241428,
+    "p3": 0.241428
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://eleiaenergia.com/nuestros-productos",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7133,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 20000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5961",
+   "comercializadora": "ELECTRICIDAD ELEIA S.L.",
+   "nombre": "TU DECIDES 3",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.089603,
+    "p2": 0.015685
+   },
+   "energia": {
+    "p1": 0.445053,
+    "p2": 0.32478,
+    "p3": 0.301563
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://eleiaenergia.com/nuestros-productos",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5961,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-4514",
+   "comercializadora": "ELEK COMERCIALIZADORA ELECTRICA S.L.",
+   "nombre": "2.0TD ON LINE PRECIO UNICO",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.099215,
+    "p2": 0.030181
+   },
+   "energia": {
+    "p1": 0.22615,
+    "p2": 0.22615,
+    "p3": 0.22615
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://elekluz.com/oferta-vigente/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 4514,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para consumidores domésticos y pequeños negocios",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 5000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-4515",
+   "comercializadora": "ELEK COMERCIALIZADORA ELECTRICA S.L.",
+   "nombre": "2.0TD ON LINE TRIHORARIO",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.099215,
+    "p2": 0.030181
+   },
+   "energia": {
+    "p1": 0.291921,
+    "p2": 0.215783,
+    "p3": 0.191313
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://elekluz.com/oferta-vigente/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 4515,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para consumidores domésticos y pequeños negocios",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 5000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6952",
+   "comercializadora": "ENDESA ENERGÍA S.A.U.",
+   "nombre": "Conecta 3 Periodos",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.073644,
+    "p2": 0.073644
+   },
+   "energia": {
+    "p1": 0.2249,
+    "p2": 0.1489,
+    "p3": 0.1229
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.endesa.com/es/luz-y-gas/luz/one/tarifa-one-luz-3periodos",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6952,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6741",
+   "comercializadora": "ENERGIA NUFRI SL",
+   "nombre": "ENERGIA NUFRI - CON HORARIOS",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.088233,
+    "p2": 0.088288
+   },
+   "energia": {
+    "p1": 0.270035,
+    "p2": 0.181338,
+    "p3": 0.138463
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.energianufri.com/es/tarifas-luz",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6741,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6743",
+   "comercializadora": "ENERGIA NUFRI SL",
+   "nombre": "ENERGIA NUFRI - SIN HORARIOS",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.088233,
+    "p2": 0.088288
+   },
+   "energia": {
+    "p1": 0.191699,
+    "p2": 0.191699,
+    "p3": 0.191699
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.energianufri.com/es/tarifas-luz",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6743,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6754",
+   "comercializadora": "ENERGIA NUFRI SL",
+   "nombre": "ENERGIA NUFRI - SOLAR",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.111521,
+    "p2": 0.037603
+   },
+   "energia": {
+    "p1": 0.330338,
+    "p2": 0.241643,
+    "p3": 0.198767
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.energianufri.com/es/tarifas-luz",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6754,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 8000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5790",
+   "comercializadora": "ENERGIA NUFRI SL",
+   "nombre": "ENERGIA NUFRI - UNIVERSAL CON HORARIOS",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.083732,
+    "p2": 0.009814
+   },
+   "energia": {
+    "p1": 0.316077,
+    "p2": 0.227382,
+    "p3": 0.184506
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.energianufri.com/es/tarifas-luz",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5790,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5789",
+   "comercializadora": "ENERGIA NUFRI SL",
+   "nombre": "ENERGIA NUFRI - UNIVERSAL SIN HORARIOS",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.083732,
+    "p2": 0.009814
+   },
+   "energia": {
+    "p1": 0.237742,
+    "p2": 0.237742,
+    "p3": 0.237742
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.energianufri.com/es/tarifas-luz",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5789,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5520",
+   "comercializadora": "ENERGYA VM GESTION DE ENERGÍA, S.L",
+   "nombre": "Fórmula fija 3 PERIODOS",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.093151,
+    "p2": 0.093151
+   },
+   "energia": {
+    "p1": 0.169,
+    "p2": 0.129,
+    "p3": 0.099
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.energyavm.es/luz/formula-fija-3-periodos-luz/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5520,
+    "incluye_bono_social": true,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 5000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5356",
+   "comercializadora": "ENERGYA VM GESTION DE ENERGÍA, S.L",
+   "nombre": "Fórmula Fija Única 24HORAS",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.093151,
+    "p2": 0.093151
+   },
+   "energia": {
+    "p1": 0.117,
+    "p2": 0.117,
+    "p3": 0.117
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.energyavm.es/luz/formula-fija-24-horas-luz/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5356,
+    "incluye_bono_social": true,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 5000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5521",
+   "comercializadora": "ENERGYA VM GESTION DE ENERGÍA, S.L",
+   "nombre": "Fórmula Fija Única 24HORAS ASISTENCIA",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.093151,
+    "p2": 0.093151
+   },
+   "energia": {
+    "p1": 0.09945,
+    "p2": 0.09945,
+    "p3": 0.09945
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [
+    "Mantenimiento de instalación eléctrica: Servicio On Luz Hogar: - Servicio de reparación urgente de luz - Servicio de reparación de aparatos de gama blanca - Servicio de protección de pagos - Manitas eléctrico"
+   ],
+   "url_fuente": "https://www.energyavm.es/luz/formula-fija-24horas-asistencia-luz/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5521,
+    "incluye_bono_social": true,
+    "servicio_sin_precio": true,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": true,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 5000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5944",
+   "comercializadora": "ENERGYA VM GESTION DE ENERGÍA, S.L",
+   "nombre": "TELEFÓNICO. FLEXIBLE 3 PERIODOS",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.093151,
+    "p2": 0.093151
+   },
+   "energia": {
+    "p1": 0.169,
+    "p2": 0.129,
+    "p3": 0.099
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.energyavm.es/luz/formula-fija-3-periodos-luz/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5944,
+    "incluye_bono_social": true,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 6000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5943",
+   "comercializadora": "ENERGYA VM GESTION DE ENERGÍA, S.L",
+   "nombre": "TELEFÓNICO. PRECIO ÚNICO",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.093151,
+    "p2": 0.093151
+   },
+   "energia": {
+    "p1": 0.117,
+    "p2": 0.117,
+    "p3": 0.117
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.energyavm.es/luz/formula-fija-24-horas-luz/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5943,
+    "incluye_bono_social": true,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 6000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7212",
+   "comercializadora": "ENI PLENITUDE IBERIA, S.L.",
+   "nombre": "Tarifa Fácil Plus 36 Meses",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.112497,
+    "p2": 0.112497
+   },
+   "energia": {
+    "p1": 0.089992,
+    "p2": 0.089992,
+    "p3": 0.089992
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://eniplenitude.es/hogar/tarifas-luz/facil-plus-36-meses/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7212,
+    "incluye_bono_social": true,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 5,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6227",
+   "comercializadora": "ENI PLENITUDE IBERIA, S.L.",
+   "nombre": "Tarifa Fácil Plus Luz",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.112497,
+    "p2": 0.112497
+   },
+   "energia": {
+    "p1": 0.146559,
+    "p2": 0.146559,
+    "p3": 0.146559
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://eniplenitude.es/hogar/tarifas-luz/facil/?svaluz=false",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6227,
+    "incluye_bono_social": true,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 5,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5826",
+   "comercializadora": "FENIE ENERGIA, S.A.",
+   "nombre": "Fijo Energético 1P 2.0TD",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.113699,
+    "p2": 0.113699
+   },
+   "energia": {
+    "p1": 0.146926,
+    "p2": 0.146926,
+    "p3": 0.146926
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.fenieenergia.es/es/hogar/tarifas-de-luz/fijo-energetico-1p",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5826,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 10000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7207",
+   "comercializadora": "IBERDROLA CLIENTES, S.A.U.",
+   "nombre": "2.0TD Plan Online 3 Precios (0-10kW)",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.090411,
+    "p2": 0.023562
+   },
+   "energia": {
+    "p1": 0.2116,
+    "p2": 0.1566,
+    "p3": 0.1236
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.iberdrola.es/luz/plan-online-tres-periodos",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7207,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para consumidores domésticos y pequeños negocios",
+    "potencia_max_kw": 10,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5937",
+   "comercializadora": "IMAGINA ENERGIA",
+   "nombre": "PLAN BASE NOCHE Y FINDES",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.108532,
+    "p2": 0.055196
+   },
+   "energia": {
+    "p1": 0.207096,
+    "p2": 0.133275,
+    "p3": 0.098878
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://imaginaenergia.com/plan-base-imagina/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5937,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 4000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5828",
+   "comercializadora": "IMAGINA ENERGIA",
+   "nombre": "PLAN BASE SIN HORAS",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.108532,
+    "p2": 0.055196
+   },
+   "energia": {
+    "p1": 0.134815,
+    "p2": 0.134815,
+    "p3": 0.134815
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://imaginaenergia.com/plan-base-imagina/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5828,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 4000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-4130",
+   "comercializadora": "INER ENERGIA CASTILLA LA MANCHA SL",
+   "nombre": "LA CLASICA",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.0889,
+    "p2": 0.0889
+   },
+   "energia": {
+    "p1": 0.2746,
+    "p2": 0.193,
+    "p3": 0.1571
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://inerenergia.es/luz/hogar",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 4130,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para consumidores domésticos y pequeños negocios",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7033",
+   "comercializadora": "INER ENERGIA CASTILLA LA MANCHA SL",
+   "nombre": "SOLAR",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.08826,
+    "p2": 0.08826
+   },
+   "energia": {
+    "p1": 0.2648,
+    "p2": 0.1893,
+    "p3": 0.1513
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://inerenergia.es/luz/hogar",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7033,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para consumidores domésticos y pequeños negocios",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-4132",
+   "comercializadora": "INER ENERGIA CASTILLA LA MANCHA SL",
+   "nombre": "TRANQUILIDAD",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.0889,
+    "p2": 0.0889
+   },
+   "energia": {
+    "p1": 0.1986,
+    "p2": 0.1986,
+    "p3": 0.1986
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://inerenergia.es/luz/hogar",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 4132,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para consumidores domésticos y pequeños negocios",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7036",
+   "comercializadora": "INER EUSKADI, S.L.",
+   "nombre": "COCHE ELÉCTRICO",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.08826,
+    "p2": 0.08826
+   },
+   "energia": {
+    "p1": 0.2898,
+    "p2": 0.2898,
+    "p3": 0.1413
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://inerenergia.es/luz/hogar",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7036,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para consumidores domésticos y pequeños negocios",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7200",
+   "comercializadora": "MET ENERGIA ESPAÑA, S.A",
+   "nombre": "PRECIO FIJO 24 h ELECTRICIDAD",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.11,
+    "p2": 0.11
+   },
+   "energia": {
+    "p1": 0.210513,
+    "p2": 0.210513,
+    "p3": 0.210513
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://es.met.com/es/customers/power-tariffs/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7200,
+    "incluye_bono_social": true,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 100000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6186",
+   "comercializadora": "NATURGY CLIENTES, S.A.U.",
+   "nombre": "Noche Luz",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.123028,
+    "p2": 0.061563
+   },
+   "energia": {
+    "p1": 0.218,
+    "p2": 0.145,
+    "p3": 0.11
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.naturgy.es/hogar/luz/tarifa_noche/?origen=comparators7&vn=907008079&utm_source=cnmc&utm_medium=referral&utm_campaign=cnmc",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6186,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 9999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6678",
+   "comercializadora": "NATURGY CLIENTES, S.A.U.",
+   "nombre": "Plan Fijo Luz 2.0TD Trihoraria",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.122971,
+    "p2": 0.043978
+   },
+   "energia": {
+    "p1": 0.2797,
+    "p2": 0.2068,
+    "p3": 0.1722
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.naturgy.es/negocios_y_autonomos/luz/plan_fijo_luz_DH#precios-y-condiciones",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6678,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para comercios o negocios",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 131760,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6676",
+   "comercializadora": "NATURGY CLIENTES, S.A.U.",
+   "nombre": "Plan Fijo Luz 24h",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.122971,
+    "p2": 0.043978
+   },
+   "energia": {
+    "p1": 0.192,
+    "p2": 0.192,
+    "p3": 0.192
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.naturgy.es/negocios_y_autonomos/luz/plan_fijo_luz#precios-y-condiciones",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6676,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para comercios o negocios",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 131760,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6185",
+   "comercializadora": "NATURGY CLIENTES, S.A.U.",
+   "nombre": "Por Uso Luz",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.123028,
+    "p2": 0.061563
+   },
+   "energia": {
+    "p1": 0.148,
+    "p2": 0.148,
+    "p3": 0.148
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.naturgy.es/hogar/luz/tarifa_por_uso_luz/?origen=comparators7&vn=907008079&utm_source=cnmc&utm_medium=referral&utm_campaign=cnmc",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6185,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 9999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7023",
+   "comercializadora": "niba",
+   "nombre": "niba Tres",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.097,
+    "p2": 0.097
+   },
+   "energia": {
+    "p1": 0.217,
+    "p2": 0.167,
+    "p3": 0.097
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://niba.es/enchufate50",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7023,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes y consumidores domésticos",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 130000,
+    "promo_primer_anio_eur": 63.59,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7022",
+   "comercializadora": "niba",
+   "nombre": "niba Zen",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.099,
+    "p2": 0.099
+   },
+   "energia": {
+    "p1": 0.147,
+    "p2": 0.147,
+    "p3": 0.147
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://niba.es/enchufate50",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7022,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Oferta válida solo para nuevos clientes y consumidores domésticos",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 130000,
+    "promo_primer_anio_eur": 63.6,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7175",
+   "comercializadora": "NOBE SOLUCIONES Y ENERGÍA, S.L.",
+   "nombre": "Tarifa tipo 2.0 TD",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.106849,
+    "p2": 0.046575
+   },
+   "energia": {
+    "p1": 0.159569,
+    "p2": 0.159569,
+    "p3": 0.159569
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://nobe.es/particulares/tarifas-nobe/#tarifas",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7175,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5387",
+   "comercializadora": "OCTOPUS ENERGY ESPAÑA, S.L.U.",
+   "nombre": "OCTOPUS 3",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.12,
+    "p2": 0.12
+   },
+   "energia": {
+    "p1": 0.183,
+    "p2": 0.155,
+    "p3": 0.149
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://octopusenergy.es/precios",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5387,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5690",
+   "comercializadora": "OCTOPUS ENERGY ESPAÑA, S.L.U.",
+   "nombre": "OCTOPUS GO (Vehículo eléctrico)",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.12,
+    "p2": 0.1
+   },
+   "energia": {
+    "p1": 0.382,
+    "p2": 0.382,
+    "p3": 0.139
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://octopusenergy.es/precios/tarifa-ev?",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5690,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5388",
+   "comercializadora": "OCTOPUS ENERGY ESPAÑA, S.L.U.",
+   "nombre": "OCTOPUS RELAX",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.12,
+    "p2": 0.12
+   },
+   "energia": {
+    "p1": 0.159,
+    "p2": 0.159,
+    "p3": 0.159
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://octopusenergy.es/precios",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5388,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-5386",
+   "comercializadora": "OCTOPUS ENERGY ESPAÑA, S.L.U.",
+   "nombre": "OCTOPUS SOLAR",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.12,
+    "p2": 0.12
+   },
+   "energia": {
+    "p1": 0.254,
+    "p2": 0.187,
+    "p3": 0.156
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://octopusenergy.es/precios/tarifa-solar?type=electricity",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5386,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6398",
+   "comercializadora": "papernest energia",
+   "nombre": "Tarifa 24h",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.142728,
+    "p2": 0.135845
+   },
+   "energia": {
+    "p1": 0.17313,
+    "p2": 0.17313,
+    "p3": 0.17313
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.papernest.es/papernest-energia-luz/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6398,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores domésticos",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 30000,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6853",
+   "comercializadora": "QUANTUM LUX 6.4, S.L.",
+   "nombre": "HOGAR PLAN CONSTANTE 2.0TD",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.07663,
+    "p2": 0.07663
+   },
+   "energia": {
+    "p1": 0.175252,
+    "p2": 0.175252,
+    "p3": 0.175252
+   },
+   "cuota_fija_mes": 0.01,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://quantiumlux.com/energia/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6853,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para consumidores domésticos y pequeños negocios",
+    "potencia_max_kw": 10,
+    "consumo_max_kwh": 9900,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7094",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa 10 horas con descuento",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.199452,
+    "p2": 0
+   },
+   "energia": {
+    "p1": 0.11495,
+    "p2": 0.11495,
+    "p3": 0.161228
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-10h-descuento/#opcion2",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7094,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": true,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7095",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa 10 horas con descuento con mantenimiento luz",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.199452,
+    "p2": 0
+   },
+   "energia": {
+    "p1": 0.11495,
+    "p2": 0.11495,
+    "p3": 0.161228
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 4.12,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [
+    "Mantenimiento de instalación eléctrica: Tu Asistente 24 horas por 4,12 €/mes -Servicios de urgencia 24 h, el cliente contará con las primeras 3 horas de mano de obra gratuita y hasta 50€ en materiales. El presupuesto y desplazamiento del técnico será gratuito. Los precios no incluyen impuestos y los"
+   ],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-10h-descuento/#opcion1",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7095,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": true,
+    "verde": false,
+    "servicios_adicionales": true,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 9.97,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7091",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa Ahorro Potencia",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.084431,
+    "p2": 0.001986
+   },
+   "energia": {
+    "p1": 0.2199,
+    "p2": 0.2199,
+    "p3": 0.2199
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-ahorro-potencia/#opcion2",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7091,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7090",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa Ahorro Potencia con mantenimiento luz",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.084429,
+    "p2": 0.00199
+   },
+   "energia": {
+    "p1": 0.2099,
+    "p2": 0.2099,
+    "p3": 0.2099
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 4.12,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [
+    "Mantenimiento de instalación eléctrica: Tu Asistente 24 horas por 4,12 €/mes (sin impuesto) -Servicios de urgencia 24 h, el cliente contará con las primeras 3 horas de mano de obra gratuita y hasta 50€ en materiales. El presupuesto y desplazamiento del técnico será gratuito. Los precios no incluyen "
+   ],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-ahorro-potencia/#opcion1",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7090,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": true,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 9.97,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7100",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa Ahorro Renovable",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.099726,
+    "p2": 0.099726
+   },
+   "energia": {
+    "p1": 0.1699,
+    "p2": 0.1699,
+    "p3": 0.1699
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-ahorro-energia-renovable/#opcion2",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7100,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7101",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa Ahorro Renovable con mantenimiento luz",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.099726,
+    "p2": 0.099726
+   },
+   "energia": {
+    "p1": 0.1699,
+    "p2": 0.1699,
+    "p3": 0.1699
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 4.12,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [
+    "Mantenimiento de instalación eléctrica: Tu Asistente 24 horas por 4,12 €/mes (sin impuesto) -Servicios de urgencia 24 h, el cliente contará con las primeras 3 horas de mano de obra gratuita y hasta 50€ en materiales. El presupuesto y desplazamiento del técnico será gratuito. Los precios no incluyen "
+   ],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-ahorro-energia-renovable/#opcion1",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7101,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": true,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 9.97,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7096",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa Discriminación Horaria",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.120274,
+    "p2": 0.06
+   },
+   "energia": {
+    "p1": 0.1859,
+    "p2": 0.1359,
+    "p3": 0.1169
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-discriminacion-horaria/#opcion2",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7096,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válido para clientes domésticos, pequeños negocios y comunidades de propietarios.",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7097",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa Discriminación Horaria con mantenimiento Luz",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.120274,
+    "p2": 0.06
+   },
+   "energia": {
+    "p1": 0.1859,
+    "p2": 0.1359,
+    "p3": 0.1169
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 4.12,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [
+    "Mantenimiento de instalación eléctrica: Tu Asistente 24 horas por 4,12 €/mes -Servicios de urgencia 24 h, el cliente contará con las primeras 3 horas de mano de obra gratuita y hasta 50€ en materiales. El presupuesto y desplazamiento del técnico será gratuito. Los precios no incluyen impuestos y los"
+   ],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-discriminacion-horaria/#opcion1",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7097,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": true,
+    "limitaciones": "Válido para clientes domésticos, pequeños negocios y comunidades de propietarios.",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 9.97,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7092",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa Sin Horarios",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.099726,
+    "p2": 0.099726
+   },
+   "energia": {
+    "p1": 0.1649,
+    "p2": 0.1649,
+    "p3": 0.1649
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-sin-horarios/#opcion2",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7092,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7093",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa Sin Horarios con mantenimiento luz",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.099726,
+    "p2": 0.099726
+   },
+   "energia": {
+    "p1": 0.1499,
+    "p2": 0.1499,
+    "p3": 0.1449
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 4.12,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [
+    "Mantenimiento de instalación eléctrica: Tu Asistente 24 horas por 4,12 €/mes -Servicios de urgencia 24 h, el cliente contará con las primeras 3 horas de mano de obra gratuita y hasta 50€ en materiales. El presupuesto y desplazamiento del técnico será gratuito. Los precios no incluyen impuestos y los"
+   ],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-sin-horarios/#opcion1",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7093,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": true,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 9.97,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7113",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa Sin Horarios Pyme",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.099726,
+    "p2": 0.099726
+   },
+   "energia": {
+    "p1": 0.1649,
+    "p2": 0.1649,
+    "p3": 0.1649
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.repsol.es/autonomos-y-empresas/soluciones/luz-y-gas/tarifas/tarifa-sin-horarios-pyme/#opcion2",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7113,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida sólo para consumidores no domésticos",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7114",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa Sin Horarios PYME con mantenimiento Luz",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.099726,
+    "p2": 0.099726
+   },
+   "energia": {
+    "p1": 0.1499,
+    "p2": 0.1499,
+    "p3": 0.1499
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 8.26,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [
+    "Mantenimiento de instalación eléctrica: Tu Asistente 24 horas pyme por 8,26 €/mes -Servicios de urgencia 24 h, el cliente contará con las primeras 2 horas de mano de obra gratuita y hasta 50€ en materiales. Asistencia urgente en menos de 3 horas laborables. El presupuesto y desplazamiento del técnic"
+   ],
+   "url_fuente": "https://www.repsol.es/autonomos-y-empresas/soluciones/luz-y-gas/tarifas/luz-plan-ahorro-plus/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7114,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": true,
+    "limitaciones": "Válida sólo para consumidores no domésticos",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7188",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa Te Da Más",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.099726,
+    "p2": 0.099726
+   },
+   "energia": {
+    "p1": 0.1699,
+    "p2": 0.1699,
+    "p3": 0.1699
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-te-da-mas/?#opcion1",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7188,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7189",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "Tarifa Te Da Más con mantenimiento luz",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.099726,
+    "p2": 0.099726
+   },
+   "energia": {
+    "p1": 0.1599,
+    "p2": 0.1599,
+    "p3": 0.1599
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 5.78,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [
+    "Mantenimiento de instalación eléctrica: Tu Asistente 24 horas plus por 5,78 €/mes -Servicios de urgencia 24 h, el cliente contará con las primeras 3 horas de mano de obra gratuita y hasta 50€ en materiales. El presupuesto y desplazamiento del técnico será gratuito. Reparación de electrodomésticos. L"
+   ],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-te-da-mas/?#opcion2",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7189,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": true,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 13.99,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7102",
+   "comercializadora": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+   "nombre": "TARIFA TRANQUILISIMA con mantenimiento Luz",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.091507,
+    "p2": 0.091507
+   },
+   "energia": {
+    "p1": 0.1799,
+    "p2": 0.1799,
+    "p3": 0.1799
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 5.78,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [
+    "Mantenimiento de instalación eléctrica: Tu Asistente 24 horas plus por 5,78 €/mes -Servicios de urgencia 24 h, el cliente contará con las primeras 3 horas de mano de obra gratuita y hasta 50€ en materiales. El presupuesto y desplazamiento del técnico será gratuito. Reparación de electrodomésticos. L"
+   ],
+   "url_fuente": "https://www.repsol.es/particulares/hogar/luz-y-gas/tarifas/tarifa-tranquilisima/",
+   "fecha_comprobacion": "2026-11-15",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7102,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": true,
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 10,
+    "consumo_max_kwh": 999999,
+    "promo_primer_anio_eur": 13.98,
+    "descuento_energia": null
+   }
+  }
+ ]
+}

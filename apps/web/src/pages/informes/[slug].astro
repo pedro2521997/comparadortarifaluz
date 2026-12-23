@@ -36,6 +36,8 @@ const descripcion = c
   ? `Suben ${c.suben.length} de ${c.todos.length} ofertas de luz desde ${mesAnterior} (cambio mediano ${pct(c.mediana)}) y ${nGanan} de ${medio.ofertas} ganan a la PVPC. Datos para descargar.`
   : `${nGanan} de ${medio.ofertas} ofertas de luz ganan a la PVPC en ${i.mesTexto} para un hogar medio. Tabla completa y datos para descargar.`;
 
+// En algunos meses la foto solo tiene ofertas de la CNMC (ninguna tarifa a mano comprobada ese mes).
+const conWebs = i.foto.tarifas.some((t) => t.tipo !== "pvpc" && !t.id.startsWith("cnmc-"));
 const top = medio.filas.slice(0, 10);
 const schema = [
   {
@@ -44,8 +46,7 @@ const schema = [
     headline: titulo,
     description: `${frasePrincipal}${fraseCambios ? ` ${fraseCambios}` : ""}`,
     url,
-    datePublished: i.foto.fecha,
-    dateModified: i.foto.fecha,
+    temporalCoverage: i.foto.fecha,
     inLanguage: "es-ES",
     author: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url },
     publisher: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url },
@@ -71,7 +72,7 @@ const grupos: [string, Cambio[]][] = c ? ([["Las que más suben", c.suben.slice(
       <h1>Informe de tarifas de luz: {i.mesTexto}</h1>
       <p class="lead">{frasePrincipal}</p>
       {fraseCambios && <p class="lead" style="margin-top:12px"><strong>{fraseCambios}</strong></p>}
-      <p class="caption" style="margin-top:12px">Precios a <time datetime={i.foto.fecha}>{fechaMedia(i.foto.fecha)}</time> · {i.foto.tarifas.length} tarifas en el catálogo · Fuentes: CNMC, webs de las compañías y Red Eléctrica</p>
+      <p class="caption" style="margin-top:12px">Precios a <time datetime={i.foto.fecha}>{fechaMedia(i.foto.fecha)}</time> · {i.foto.tarifas.length} tarifas en el catálogo · Fuentes: CNMC{conWebs ? ", webs de las compañías" : ""} y Red Eléctrica</p>
     </div>
   </section>
 
@@ -79,7 +80,7 @@ const grupos: [string, Cambio[]][] = c ? ([["Las que más suben", c.suben.slice(
     <div class="wrap stack" style="--stack:40px">
       <div>
         <h2 class="inf-h">PVPC frente al mercado libre, según tu casa</h2>
-        <p class="muted small inf-nota">Coste de un año, impuestos incluidos y sin promociones. Solo ofertas que puede contratar cualquier hogar con ese consumo.</p>
+        <p class="muted small inf-nota">Coste de un año, impuestos incluidos y sin promociones. Solo ofertas que puede contratar cualquier hogar con ese consumo y con el precio comprobado ese mes.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="PVPC frente al mercado libre">
           <table class="inf-tabla">
             <thead>

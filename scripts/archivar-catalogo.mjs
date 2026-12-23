@@ -18,16 +18,25 @@ function reducir(t) {
   return { ...resto, info: util };
 }
 
-export function archivarCatalogo(tarifas, manuales) {
+/**
+ * La foto de un mes. Una tarifa a mano solo entra si su precio se comprobó ese mismo mes: con un precio de un mes
+ * anterior, el informe diría «no ha cambiado» sin saberlo.
+ */
+export function fotoDe(tarifas, manuales) {
   const fecha = tarifas.actualizado.slice(0, 10);
-  const salida = {
+  const delMes = manuales.tarifas.filter((t) => String(t.fecha_comprobacion).slice(0, 7) === fecha.slice(0, 7));
+  return {
     _nota: "Foto del catálogo en esa fecha. Precios SIN impuestos. La genera scripts/archivar-catalogo.mjs; no editar a mano.",
     fecha,
-    tarifas: [...tarifas.tarifas, ...manuales.tarifas].map(reducir),
+    tarifas: [...tarifas.tarifas, ...delMes].map(reducir),
   };
+}
+
+export function archivarCatalogo(tarifas, manuales) {
+  const salida = fotoDe(tarifas, manuales);
   const dir = new URL("catalogos/", RAIZ);
   mkdirSync(dir, { recursive: true });
-  const fichero = new URL(`${fecha.slice(0, 7)}.json`, dir);
+  const fichero = new URL(`${salida.fecha.slice(0, 7)}.json`, dir);
   writeFileSync(fichero, JSON.stringify(salida, null, 1) + "\n");
   return { fichero: fileURLToPath(fichero), n: salida.tarifas.length };
 }
