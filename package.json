@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "dev": "npm run dev -w @lst/web",
-    "build": "npm run build -w @lst/web",
+    "build": "npm run build -w @lst/web && node scripts/redirecciones-fichas.mjs",
     "preview": "npm run preview -w @lst/web",
     "test": "vitest run",
     "precios": "node scripts/fetch-precios.mjs",

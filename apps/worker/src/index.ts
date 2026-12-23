@@ -9,6 +9,7 @@
 import { mejorFranja, resumen } from "../../web/src/lib/grafico";
 import { ekwh, franja, fechaLarga, hoyMadrid, sumarDias } from "../../web/src/lib/formato";
 import { ponerPrecioManana } from "./precio-manana";
+import { lanzar, tareaDe } from "./tareas";
 import { atender, mensajeAviso, secretoWebhook, telegram as llamarTelegram, type DatosBot, type EntornoBot } from "./bot";
 
 // Tipos mínimos de Cloudflare (sin dependencia de @cloudflare/workers-types).
@@ -32,6 +33,8 @@ interface Env {
   PANEL_CLAVE?: string;
   /** Bot de Telegram de la web (bot.ts). Lo pone .github/workflows/bots.yml desde los secretos de GitHub. */
   BOT_LUZ_TOKEN?: string;
+  /** Token de GitHub para lanzar los flujos a su hora (tareas.ts). Sin él no se lanza nada. */
+  TAREAS_TOKEN?: string;
 }
 interface Ctx { waitUntil(p: Promise<unknown>): void }
 
@@ -133,6 +136,14 @@ async function cron(env: Env) {
   if (fila && (await telegram(env, env.TELEGRAM_CANAL, mensajeDiario(manana, JSON.parse(fila.precios))))) {
     await env.DB.prepare("UPDATE precios SET publicado_telegram = 1 WHERE fecha = ?1").bind(manana).run();
   }
+}
+
+/** Lanza en GitHub lo que toca a esta hora: publicar en Telegram, construir la web o el catálogo de la CNMC. */
+async function tareas(env: Env, momento: Date) {
+  if (!env.TAREAS_TOKEN) return;
+  const hayManana = !!(await env.DB.prepare("SELECT 1 AS si FROM precios WHERE fecha = ?1").bind(sumarDias(hoyMadrid(), 1)).first());
+  const flujo = tareaDe(momento, hayManana);
+  if (flujo) await lanzar(flujo, env.TAREAS_TOKEN);
 }
 
 // ---------------- Bot de Telegram ----------------
@@ -355,7 +366,11 @@ export default {
     return env.ASSETS.fetch(req);
   },
 
-  async scheduled(_evento: unknown, env: Env, ctx: Ctx) {
-    ctx.waitUntil(cron(env).catch(() => {}).then(() => avisosBot(env)));
+  async scheduled(evento: { scheduledTime: number }, env: Env, ctx: Ctx) {
+    const momento = new Date(evento.scheduledTime);
+    // El precio de mañana y los avisos del bot, solo por la tarde (18:00-22:45 UTC); las tareas, a cualquier hora.
+    const tarde = momento.getUTCHours() >= 18 && momento.getUTCHours() <= 22;
+    const precio = tarde ? cron(env).catch(() => {}) : Promise.resolve();
+    ctx.waitUntil(precio.then(() => Promise.allSettled([tarde ? avisosBot(env) : null, tareas(env, momento)])));
   },
 };

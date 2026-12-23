@@ -84,7 +84,7 @@ No pasan por el Worker para no gastar peticiones; son reglas gratuitas de Cloudf
 2. Cloudflare → *Mi perfil → Tokens de API → Crear token* con la plantilla **«Edit Cloudflare Workers»** y añade el permiso *Cuenta → D1 → Editar*.
 3. GitHub → *Settings → Secrets and variables → Actions*: `CLOUDFLARE_API_TOKEN` (el token) y `CLOUDFLARE_ACCOUNT_ID` (está en la columna derecha de *Workers y Pages*).
 4. GitHub → *Settings → Actions → General → Workflow permissions*: **Read and write permissions** y **Allow GitHub Actions to create and approve pull requests**.
-5. *Actions → Build diario → Run workflow* para probarlo. Desde entonces, cada tarde descarga el precio de mañana, construye y despliega; los días 1 y 15 abre un PR con el catálogo de la CNMC.
+5. *Actions → Build diario → Run workflow* para probarlo. Desde entonces, cada tarde descarga el precio de mañana, construye y despliega; y cada día importa el catálogo de la CNMC (ver «Catálogo de la CNMC, a diario»).
 
 ### Después de publicar
 
@@ -111,6 +111,34 @@ Para activarlos:
 Desde diciembre de 2026 el Ministerio (`energia.serviciosmin.gob.es`) solo responde a conexiones desde España: ni GitHub Actions ni Cloudflare llegan. Una tarea programada de Windows en un ordenador en España ejecuta `node scripts/ministerio-casa.mjs` cada 3 horas, de 7 a 23 h. El script descarga la lista y la deja en la rama `ministerio` del repositorio: un único commit que se sustituye cada vez, sin tocar la carpeta de trabajo. `scripts/carburantes.mjs` intenta primero la descarga directa y, si falla, usa la de la rama si es más reciente que la que ya hay.
 
 Si el ordenador está apagado, la web sigue con la última lista y se pone al día en cuanto se enciende: la tarea arranca en cuanto puede. La tarea usa la ruta de Node de `fnm`; si cambias de versión de Node, vuelve a crearla.
+
+## Catálogo de la CNMC, a diario
+
+`.github/workflows/tarifas.yml` importa cada día las ofertas de la CNMC y las guarda en `main` sin intervención si pasan los controles, los tests y el build. El siguiente build diario las publica.
+
+No se publica nada, y queda un PR en la rama `catalogo-por-revisar` con el motivo, si (`scripts/controlar-catalogo.mjs`):
+
+- desaparece más del 20 % de las tarifas;
+- la energía o la potencia de una tarifa cambia más del 25 %;
+- la CNMC deja ofertas sin contestar o el catálogo viene casi vacío;
+- fallan los tests o el build (por ejemplo, dos tarifas con la misma dirección).
+
+El PR es siempre el mismo y lleva el último catálogo. Fusiónalo si los cambios son correctos; si al día siguiente todo cuadra, se cierra solo. La ejecución acaba en rojo para que GitHub mande un correo.
+
+- **Fichas que desaparecen:** al construir, `scripts/redirecciones-fichas.mjs` las redirige a su compañía o al listado, y quita la redirección si vuelven. `data/fichas.json` recuerda todas las que ha habido. Las reglas a mano siguen en `apps/web/public/_redirects`.
+- **Informe del mes:** el catálogo diario solo hace la primera foto de cada mes, para que las cifras publicadas no cambien. `npm run tarifas` a mano sí la actualiza.
+- **Compañías nuevas:** salen con sus iniciales hasta ejecutar `node scripts/logos.mjs` y revisar el icono.
+
+## Tareas a su hora (Cloudflare lanza, GitHub ejecuta)
+
+GitHub lanza sus horarios con horas de retraso. El cron del Worker es puntual y da la orden a GitHub según `apps/worker/src/tareas.ts` (hora de Madrid): publicaciones a las 7:30, 12:30, 17:30 y 20:30, con repasos; builds a las 0:15, 13:15 y 20:45; catálogo a las 5:00. Los horarios de GitHub quedan de reserva y nada se publica dos veces.
+
+Sin el secreto `TAREAS_TOKEN`, el Worker no lanza nada. Para activarlo:
+
+1. GitHub → *Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*: solo este repositorio, permiso **Actions: Read and write** y nada más.
+2. En `apps/worker`: `npx wrangler secret put TAREAS_TOKEN` y pega el token.
+
+Si el token caduca, todo vuelve a depender de los horarios de GitHub: apunta la fecha para renovarlo.
 
 ## Redes sociales (publicación automática)
 
@@ -157,7 +185,7 @@ Puesta en marcha: crea el bot de la luz con @BotFather, pon su token en el secre
 
 ## Pendiente (no se puede cerrar sin el propietario)
 
-- **Catálogo de tarifas:** 67 tarifas oficiales de la CNMC (`npm run tarifas`, también automático los días 1 y 15 con un PR para revisar) y 12 a mano en `data/tarifas-manuales.json` (Iberdrola, Naturgy, TotalEnergies). Incluye 4 indexadas (Lucera y Gana Energía con fórmula oficial; Octopus Flexi y Plan Ahora de TotalEnergies aproximadas) calculadas hora a hora con el OMIE y los ajustes mensuales de REE (`npm run precios` guarda ambos). Faltan las tarifas planas personalizadas (Holaluz) y Pepeenergy.
+- **Catálogo de tarifas:** 67 tarifas oficiales de la CNMC (`npm run tarifas`, también automático cada día) y 12 a mano en `data/tarifas-manuales.json` (Iberdrola, Naturgy, TotalEnergies). Incluye 4 indexadas (Lucera y Gana Energía con fórmula oficial; Octopus Flexi y Plan Ahora de TotalEnergies aproximadas) calculadas hora a hora con el OMIE y los ajustes mensuales de REE (`npm run precios` guarda ambos). Faltan las tarifas planas personalizadas (Holaluz) y Pepeenergy.
 - **Indexadas:** los costes de ajuste son la media nacional mensual de REE y las pérdidas, los coeficientes regulados; con un token de ESIOS se podrían usar los valores horarios reales.
 - **Precios trimestrales:** `data/combustibles.json` (TUR del gas cada trimestre, butano cada dos meses) y `data/bono-social.json` (descuentos vigentes hasta el 31/12/2026, IPREM) llevan `verificar: true`.
 - **Regulados:** todos los valores de `data/regulados.json` llevan `verificar: true`. Confirmarlos en el BOE (en especial el bono social desde el 1/7/2026 y los peajes de potencia de 2026).

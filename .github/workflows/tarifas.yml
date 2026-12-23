@@ -1,38 +1,93 @@
-# Día 1 y 15 de cada mes: vuelve a importar las ofertas del comparador oficial de la CNMC.
-# Abre un PR con los cambios para revisarlos antes de publicarlos (los precios afectan al ranking).
+# Cada día: importa las ofertas del comparador oficial de la CNMC y las publica solas si pasan los controles
+# (scripts/controlar-catalogo.mjs), los tests y el build. El siguiente build diario las pone en la web.
+# Si algo no pasa, no se publica: queda un PR para revisarlo (siempre el mismo, con el último catálogo) y la ejecución
+# acaba en rojo para que GitHub mande un correo.
+#
+# Con el secreto TAREAS_TOKEN en el Worker lo lanza Cloudflare a las 5:00 de Madrid (apps/worker/src/tareas.ts);
+# este horario queda de reserva y no repite el trabajo si el catálogo ya es de hoy.
 name: Catálogo de tarifas (CNMC)
 
 on:
   schedule:
-    - cron: "0 6 1,15 * *"
+    - cron: "0 5 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: catalogo-cnmc
+  cancel-in-progress: false
 
 permissions:
   contents: write
   pull-requests: write
 
+env:
+  RAMA: catalogo-por-revisar
+
 jobs:
   importar:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: ¿Ya está el catálogo de hoy?
+        id: hoy
+        run: |
+          echo "hecho=$(jq -r --arg d "$(date -u +%F)" '.actualizado == $d' data/tarifas.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
+        if: ${{ steps.hoy.outputs.hecho != 'true' }}
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm run tarifas
-      - run: npm test
-      - name: Abrir PR con el catálogo nuevo
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Importar de la CNMC
+        if: ${{ steps.hoy.outputs.hecho != 'true' }}
+        run: |
+          npm ci
+          cp data/tarifas.json "$RUNNER_TEMP/anterior.json"
+          npm run tarifas -- --diario
+      - name: Controles, tests y build
+        id: control
+        if: ${{ steps.hoy.outputs.hecho != 'true' }}
+        run: |
+          R="$RUNNER_TEMP/resumen.md"; ok=true
+          node scripts/controlar-catalogo.mjs "$RUNNER_TEMP/anterior.json" > "$R" || ok=false
+          npm test || { ok=false; printf '\n**Fallan los tests.** El detalle está en la ejecución.\n' >> "$R"; }
+          npm run build || { ok=false; printf '\n**No se puede construir la web.** El detalle está en la ejecución.\n' >> "$R"; }
+          [ "$ok" = true ] && node scripts/redirecciones-fichas.mjs --guardar
+          cat "$R" >> "$GITHUB_STEP_SUMMARY"
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+      - name: Publicar
+        if: ${{ steps.control.outputs.ok == 'true' }}
         run: |
           git config user.name "comparadortarifaluz-bot"
           git config user.email "bot@comparadortarifaluz.es"
-          git diff --quiet data/tarifas.json && exit 0
-          rama="tarifas-$(date +%F)"
-          git checkout -b "$rama"
+          git add data/tarifas.json data/fichas.json data/cnmc data/catalogos
+          git commit -m "Catálogo de tarifas CNMC $(date -u +%F)"
+          # Otra tarea puede haber guardado algo mientras tanto: se intenta tres veces.
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 15; done
+          exit 1
+      - name: Cerrar el PR pendiente, si lo había
+        if: ${{ steps.control.outputs.ok == 'true' }}
+        continue-on-error: true
+        run: |
+          [ -z "$(gh pr list --head "$RAMA" --state open --json number --jq '.[].number')" ] || gh pr close "$RAMA" --comment "Sustituido: el catálogo de hoy ha pasado los controles y ya está en main."
+      - name: Dejar un PR para revisar
+        if: ${{ steps.control.outputs.ok == 'false' }}
+        run: |
+          git config user.name "comparadortarifaluz-bot"
+          git config user.email "bot@comparadortarifaluz.es"
+          git checkout -b "$RAMA"
           git add data/tarifas.json data/cnmc data/catalogos
-          git commit -m "Catálogo de tarifas CNMC $(date +%F)"
-          git push origin "$rama"
-          gh pr create --title "Catálogo de tarifas CNMC $(date +%F)" --body "Importación automática del comparador oficial de la CNMC. Revisa las diferencias de precios antes de fusionar."
+          git commit -m "Catálogo de tarifas CNMC $(date -u +%F) (por revisar)"
+          git push --force origin "$RAMA"
+          T="Catálogo CNMC por revisar: $(date -u +%F)"
+          if [ -n "$(gh pr list --head "$RAMA" --state open --json number --jq '.[].number')" ]; then
+            gh pr edit "$RAMA" --title "$T" --body-file "$RUNNER_TEMP/resumen.md"
+          else
+            gh pr create --head "$RAMA" --title "$T" --body-file "$RUNNER_TEMP/resumen.md"
+          fi
+          echo "::error::El catálogo de la CNMC no se ha publicado: revisa el PR"
+          exit 1

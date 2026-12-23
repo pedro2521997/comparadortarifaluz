@@ -2,6 +2,9 @@
 # La luz de mañana y la gasolina también salen desde diario.yml; nada se publica dos veces (data/redes.json).
 # GitHub lanza los horarios con retraso (a veces más de media hora): por eso las franjas del script son anchas.
 # A mano: Actions → Publicar en redes → Run workflow → elige qué. Si ya se publicó hoy, no se repite.
+#
+# Con el secreto TAREAS_TOKEN en el Worker, es Cloudflare quien lo lanza a su hora (apps/worker/src/tareas.ts);
+# estos horarios quedan de reserva.
 name: Publicar en redes
 
 on:
@@ -15,8 +18,8 @@ on:
       que:
         description: "Qué publicar"
         type: choice
-        options: [carburantes, luz, luz-hoy, consejo, coche, provincia, promo]
-        default: carburantes
+        options: [según la hora, carburantes, luz, luz-hoy, consejo, coche, provincia, promo]
+        default: según la hora
 
 concurrency:
   group: build-diario
@@ -36,6 +39,14 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # El precio de hoy (y, por la tarde, el de mañana) si el build diario aún no lo ha traído.
+      - name: Precio de la luz
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          DIA=$(TZ=Europe/Madrid date +%F)
+          [ "$(TZ=Europe/Madrid date +%H)" -ge 20 ] && DIA=$(TZ=Europe/Madrid date -d tomorrow +%F)
+          test -f "data/precios/$DIA.json" || npm run precios -- 2
       # Si aún no están los precios de hoy de las gasolineras, se piden aquí sin esperar al build diario.
       - name: Precios de las gasolineras de hoy
         continue-on-error: true
@@ -45,7 +56,7 @@ jobs:
       # Una ejecución que ha esperado en la cola parte del código de cuando se lanzó: se lee lo ya publicado por la
       # anterior para no repetirlo.
       - run: git fetch -q origin main && git checkout -q FETCH_HEAD -- data/redes.json
-      - run: node scripts/redes.mjs ${{ inputs.que && format('--forzar {0}', inputs.que) || '' }}
+      - run: node scripts/redes.mjs ${{ inputs.que && inputs.que != 'según la hora' && format('--forzar {0}', inputs.que) || '' }}
         env:
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
@@ -62,5 +73,5 @@ jobs:
         run: |
           git config user.name "comparadortarifaluz-bot"
           git config user.email "bot@comparadortarifaluz.es"
-          git add data/redes.json data/carburantes/resumen
+          git add data/redes.json data/carburantes/resumen data/precios data/mercado-ajustes.json
           git diff --cached --quiet || (git commit -m "Redes: publicado ${{ inputs.que || 'según la hora' }}" && git pull --rebase -X theirs --autostash origin main && git push)

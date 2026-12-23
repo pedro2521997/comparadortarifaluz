@@ -2,19 +2,26 @@
 import { describe, expect, it } from "vitest";
 import tarifas from "../../../data/tarifas.json";
 import manuales from "../../../data/tarifas-manuales.json";
+import cnmcOctubre from "../../../data/cnmc/ofertas-2026-10-21.json";
+// @ts-expect-error módulo .mjs sin tipos
+import { calcularTarifa } from "../../../scripts/lib/cnmc.mjs";
 
 const todas = [...tarifas.tarifas, ...manuales.tarifas] as any[];
-const buscar = (com: RegExp, nombre: string) => todas.find((t) => com.test(t.comercializadora) && t.nombre === nombre);
+// Las comprobaciones contra la ficha usan la respuesta de la CNMC de ese día, guardada: el catálogo cambia a diario.
+const deLaCnmc = (com: RegExp, nombre: string) => {
+  const o = (cnmcOctubre.ofertas as any[]).find((x) => com.test(x.resumen.comercializadora) && x.resumen.oferta === nombre);
+  return calcularTarifa(o.resumen, o.desgloses, o.caracteristicas, cnmcOctubre.fecha).tarifa;
+};
 
 describe("catálogo de tarifas", () => {
   it("Visalia 3 Precios coincide con su ficha (27,704413 y 0,725423 €/kW·año; 0,260402 / 0,170417 / 0,142047 €/kWh)", () => {
-    const t = buscar(/DOMESTICA GAS/, "Visalia 3 Precios");
+    const t = deLaCnmc(/DOMESTICA GAS/, "Visalia 3 Precios");
     expect(t.potencia.p1 * 365).toBeCloseTo(27.704413, 2);
     expect(t.potencia.p2 * 365).toBeCloseTo(0.725423, 2);
     expect(t.energia).toEqual({ p1: 0.260402, p2: 0.170417, p3: 0.142047 });
   });
   it("Endesa Conecta 3 Periodos coincide con su ficha (26,88 €/kW·año; 0,2249 / 0,1489 / 0,1229 €/kWh)", () => {
-    const t = buscar(/ENDESA/, "Conecta 3 Periodos");
+    const t = deLaCnmc(/ENDESA/, "Conecta 3 Periodos");
     expect(t.potencia.p1 * 365).toBeCloseTo(26.88, 2);
     expect(t.energia).toEqual({ p1: 0.2249, p2: 0.1489, p3: 0.1229 });
   });
