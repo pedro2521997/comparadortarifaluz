@@ -4,6 +4,7 @@ import { SITIO } from "../config";
 import { guias, CATEGORIAS } from "../lib/guias";
 import { catalogoActualizado } from "../lib/datos";
 import { HERRAMIENTAS } from "../lib/herramientas";
+import { informes } from "../lib/informes";
 import { marcas, urlMarca, ESCENARIOS, filaDe } from "../lib/catalogo";
 
 // Las herramientas salen de la lista común (lib/herramientas.ts).
@@ -28,6 +29,11 @@ export const GET: APIRoute = () => {
       const lista = guias.filter((g) => (g.categoria ?? "Tu factura") === c);
       return lista.length ? [`## Guías: ${c}`, "", ...lista.map((g) => `- [${g.titulo}](${u(`/guias/${g.slug}/`)}): ${g.respuesta ?? g.resumen}`), ""] : [];
     }),
+    "## Informes y datos abiertos",
+    "",
+    `- [Datos abiertos de tarifas de luz](${u("/datos/")}): CSV y JSON con licencia CC BY 4.0, una foto del catálogo por mes.`,
+    ...informes.map((i) => `- [Informe de tarifas de luz de ${i.mesTexto}](${u(i.ruta)}): ${i.medio.ganan.length} de ${i.medio.ofertas} ofertas más baratas que la PVPC para un hogar medio${i.cambios ? `; suben ${i.cambios.suben.length} de ${i.cambios.todos.length} desde el informe anterior` : ""}.`),
+    "",
     "## Comercializadoras",
     "",
     ...marcas().map((m) => {

@@ -1,0 +1,138 @@
+---
+// Datos abiertos: solo lo que calculamos nosotros. Los precios por hora son de Red Eléctrica, cuyo aviso legal
+// pide autorización para redistribuirlos: aquí se enlaza a la fuente y no se ofrecen para descargar.
+import Base from "../../layouts/Base.astro";
+import { informes, esquemaDatos, LICENCIA } from "../../lib/informes";
+import { ESCENARIOS } from "../../lib/catalogo";
+import { fechaMedia, num } from "../../lib/formato";
+import { SITIO } from "../../config";
+
+const ultimo = informes[0];
+const primero = informes.at(-1)!;
+const schema = esquemaDatos({
+  nombre: "Evolución de las tarifas de luz en España",
+  descripcion: "Resumen mensual de las ofertas de luz 2.0TD: coste de la PVPC, oferta mediana, oferta más barata, cuántas ganan a la PVPC y cuántas suben o bajan.",
+  ruta: "/datos/",
+  cobertura: `${primero.foto.fecha}/${ultimo.foto.fecha}`,
+  modificado: ultimo.foto.fecha,
+  csv: "/datos/abiertos/resumen-mensual.csv",
+  json: "/datos/abiertos/resumen-mensual.json",
+});
+const COLUMNAS: [string, string][] = [
+  ["fecha", "Día en que se tomó la foto del catálogo"],
+  ["id, comercializadora, tarifa, tipo", "Identificador, compañía, nombre de la oferta y si es de precio único, de tres periodos, indexada o regulada"],
+  ["dirigida_a", "Cualquier hogar, solo negocios, con requisitos o plazas limitadas, con placas solares o con coche eléctrico"],
+  ["potencia_p1 / p2_eur_kw_dia", "Precio de la potencia en punta y valle, sin impuestos. Vacío en la PVPC"],
+  ["energia_punta / llano / valle_eur_kwh", "Precio de la energía, sin impuestos. Vacío si cambia cada hora"],
+  ["servicio_obligatorio_eur_mes", "Servicio que la oferta obliga a contratar, sin IVA"],
+  ["permanencia", "Si cobran por irte antes de tiempo"],
+  ["coste_anual_1500 / 3000 / 5000_kwh_eur", "Coste estimado de un año, con impuestos y sin promociones"],
+  ["entra_en_el_informe", "Si cuenta en las cifras del informe mensual para el hogar medio"],
+  ["fuente, comprobada", "Dónde está publicado el precio y cuándo lo comprobamos"],
+];
+---
+
+<Base
+  titulo="Datos abiertos de tarifas de luz en España (CSV y JSON)"
+  descripcion="Descarga gratis los precios y el coste anual de las tarifas de luz en España, mes a mes, en CSV y JSON. Puedes reutilizarlos citando la fuente."
+  schema={schema}
+  migas={[["Datos abiertos"]]}
+>
+  <section class="hero hero--compacto">
+    <div class="wrap">
+      <span class="eyebrow">Datos abiertos</span>
+      <h1>Datos abiertos de tarifas de luz</h1>
+      <p class="lead">Precio y coste anual de las tarifas de luz en España, con una foto del catálogo por mes desde {primero.mesTexto}. Gratis, sin registro y para usar donde quieras citando la fuente.</p>
+      <p class="caption" style="margin-top:12px">Última actualización: <time datetime={ultimo.foto.fecha}>{fechaMedia(ultimo.foto.fecha)}</time> · Licencia <a href={LICENCIA.url} rel="license noopener">{LICENCIA.nombre}</a></p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap stack" style="--stack:40px">
+      <div>
+        <h2 class="da-h">Descargas</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Ficheros para descargar">
+          <table class="da-tabla">
+            <thead><tr><th scope="col">Fichero</th><th scope="col">Contenido</th><th scope="col">Descargar</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Resumen mensual</th>
+                <td>Una fila por mes: PVPC, oferta mediana, más barata, cuántas ganan a la PVPC, suben y bajan</td>
+                <td class="da-links"><a href="/datos/abiertos/resumen-mensual.csv" download>CSV</a> · <a href="/datos/abiertos/resumen-mensual.json" download>JSON</a></td>
+              </tr>
+              {
+                informes.map((i) => (
+                  <tr>
+                    <th scope="row">Tarifas de {i.mesTexto}</th>
+                    <td>{i.foto.tarifas.length} tarifas a {fechaMedia(i.foto.fecha)}. <a href={i.ruta}>Leer el informe</a></td>
+                    <td class="da-links"><a href={i.csv} download>CSV</a> · <a href={i.json} download>JSON</a></td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="caption" style="margin-top:12px">El CSV se abre directamente en Excel en español (separador «;» y coma decimal). En el JSON los decimales van con punto.</p>
+      </div>
+
+      <div>
+        <h2 class="da-h">Qué significa cada columna</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de los ficheros de tarifas">
+          <table class="da-tabla">
+            <thead><tr><th scope="col">Columna</th><th scope="col">Qué es</th></tr></thead>
+            <tbody>{COLUMNAS.map(([a, b]) => <tr><th scope="row"><code>{a}</code></th><td>{b}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white section--tight">
+    <div class="wrap wrap--narrow prose">
+      <h2>Cómo citar los datos</h2>
+      <p>Pon el nombre de la web y un enlace a la página de donde los has sacado. Por ejemplo:</p>
+      <blockquote class="da-cita"><p>Fuente: {SITIO.nombre}, datos de tarifas de luz de {ultimo.mesTexto} ({SITIO.url}{ultimo.ruta})</p></blockquote>
+      <p>Con la licencia <a href={LICENCIA.url} rel="license noopener">{LICENCIA.nombre}</a> puedes copiarlos, transformarlos y publicarlos, también con fines comerciales, si citas la fuente e indicas los cambios que hagas.</p>
+
+      <h2>Cómo se calculan</h2>
+      <p>El coste anual sale de calcular 365 días hora a hora, con impuestos y sin promociones, para tres hogares tipo:</p>
+      <ul>{ESCENARIOS.map((e) => <li><strong>{e.nombre}:</strong> {num(e.anual)} kWh al año y {num(e.p1, 2)} kW de potencia.</li>)}</ul>
+      <p>Son estimaciones, no ofertas. El método completo está en <a href="/como-funciona/">Cómo funciona</a>.</p>
+
+      <h2>De dónde salen</h2>
+      <ul>
+        <li><strong>Ofertas:</strong> <a href="https://comparador.cnmc.gob.es/" rel="noopener">comparador de la CNMC</a> y webs de las compañías. Cada mes incluye solo las tarifas con el precio comprobado ese mes. Los nombres y condiciones son de cada una, y la CNMC no participa en estos cálculos ni los respalda.</li>
+        <li><strong>Precio por horas de la PVPC:</strong> es de Red Eléctrica y lo usamos para calcular, pero no lo redistribuimos. Puedes pedirlo en su <a href="https://www.ree.es/es/apidatos" rel="noopener">API de datos</a> o verlo en el <a href="/precio-luz/historico/">histórico</a>.</li>
+      </ul>
+      <p>¿Ves un error o necesitas otro formato? <a href="/contacto/">Escríbenos</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .da-h {
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+  .da-tabla tbody th {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-bark);
+  }
+  .da-tabla code {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .da-cita {
+    overflow-wrap: anywhere;
+  }
+  .da-tabla td {
+    min-width: 150px;
+  }
+  .da-links {
+    white-space: nowrap;
+  }
+</style>

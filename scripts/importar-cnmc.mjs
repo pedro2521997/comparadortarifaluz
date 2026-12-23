@@ -16,6 +16,7 @@
 
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { servicioObligatorio } from "./servicios.mjs";
+import { archivarCatalogo } from "./archivar-catalogo.mjs";
 
 const API = "https://comparador.cnmc.gob.es/api/publico";
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -188,5 +189,11 @@ writeFileSync(
   }, null, 1) + "\n",
 );
 writeFileSync(new URL(`descartadas-${hoy}.json`, dir), JSON.stringify(descartadas, null, 1));
+// Foto del mes para el informe mensual y los datos abiertos.
+const foto = archivarCatalogo(
+  { actualizado: hoy, tarifas: [...manuales, ...tarifas] },
+  JSON.parse(readFileSync(new URL("../data/tarifas-manuales.json", import.meta.url), "utf8")),
+);
+console.log(`Foto del mes: ${foto.n} tarifas → ${foto.fichero}`);
 console.log(`${tarifas.length} tarifas de ${new Set(tarifas.map((t) => t.comercializadora)).size} comercializadoras → data/tarifas.json`);
 console.log(`${descartadas.length} descartadas (ver data/cnmc/descartadas-${hoy}.json)`);

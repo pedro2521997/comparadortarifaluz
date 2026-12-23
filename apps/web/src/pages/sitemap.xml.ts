@@ -8,6 +8,7 @@ import { marcas, urlTarifa, urlMarca } from "../lib/catalogo";
 import { tarifas } from "../lib/datos";
 import { hoyMadrid } from "../lib/formato";
 import { diaIndexable } from "../lib/dia";
+import { informes } from "../lib/informes";
 
 export const GET: APIRoute = () => {
   const hoy = hoyMadrid();
@@ -26,6 +27,8 @@ export const GET: APIRoute = () => {
     ...dias.filter((d) => diaIndexable(d.fecha, hoy) && d.fecha < hoy).map((d): [string, string] => [`/precio-luz/${d.fecha}/`, d.fecha]),
     ...aparatos.map((a): [string, string] => [`/cuanto-gasta/${a.slug}/`, ultimoDia]),
     ...guias.map((g): [string, string] => [`/guias/${g.slug}/`, g.revisado]),
+    ["/informes/", informes[0].foto.fecha], ["/datos/", informes[0].foto.fecha],
+    ...informes.map((i): [string, string] => [i.ruta, i.foto.fecha]),
     ...marcas().map((m): [string, string] => [urlMarca(m.marca), catalogo]),
     ...tarifas.filter((t) => t.tipo !== "pvpc").map((t): [string, string] => [urlTarifa(t), t.fecha_comprobacion ?? catalogo]),
   ];

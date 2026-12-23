@@ -1,0 +1,235 @@
+---
+// Informe mensual de tarifas: sale solo de la foto del catálogo de ese mes (data/catalogos/AAAA-MM.json).
+import Base from "../../layouts/Base.astro";
+import Anuncio from "../../components/Anuncio.astro";
+import { informes, esquemaDatos, fichaDe, nombreFila, LICENCIA, type Informe } from "../../lib/informes";
+import { tipoTexto } from "../../lib/catalogo";
+import { eur, fechaCorta, fechaMedia, num, sumarDias } from "../../lib/formato";
+import { SITIO } from "../../config";
+import type { Cambio } from "../../lib/informe-calculo";
+
+export function getStaticPaths() {
+  return informes.map((i) => ({ params: { slug: i.slug }, props: { mes: i.mes } }));
+}
+const i: Informe = informes.find((x) => x.mes === Astro.props.mes)!;
+const { medio, cambios: c, anterior } = i;
+const siguiente = informes[informes.indexOf(i) - 1] ?? null;
+const url = new URL(i.ruta, SITIO.url).href;
+const desde = sumarDias(i.foto.fecha, -364);
+const pct = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${num(Math.abs(x) * 100, 1)} %`;
+const mesAnterior = anterior?.mesTexto.split(" de ")[0];
+
+const nGanan = medio.ganan.length;
+const frasePvpc =
+  nGanan === 0
+    ? `ninguna de las ${medio.ofertas} ofertas que puede contratar cualquier hogar sale más barata que la tarifa regulada (PVPC)`
+    : `solo ${nGanan} de las ${medio.ofertas} ofertas que puede contratar cualquier hogar ${nGanan === 1 ? "sale más barata" : "salen más baratas"} que la tarifa regulada (PVPC)`;
+const fraseCambios = c
+  ? `${c.suben.length} de las ${c.todos.length} ofertas de precio fijo que se pueden comparar con ${mesAnterior} han subido, ${c.bajan.length} ${c.bajan.length === 1 ? "ha bajado" : "han bajado"} y ${c.iguales.length} ${c.iguales.length === 1 ? "sigue" : "siguen"} igual. El cambio mediano es del ${pct(c.mediana)}.`
+  : null;
+const frasePrincipal = `Para un hogar de ${num(medio.escenario.anual)} kWh al año y ${num(medio.escenario.p1, 1)} kW, ${frasePvpc}, que cuesta ${eur(medio.pvpc)} al año con los precios de los últimos 12 meses.`;
+
+const titulo = c
+  ? `Informe de tarifas de luz, ${i.mesTexto.replace(" de ", " ")}: ${c.suben.length > c.bajan.length ? `suben ${c.suben.length}` : `bajan ${c.bajan.length}`} de ${c.todos.length}`
+  : `Informe de tarifas de luz, ${i.mesTexto.replace(" de ", " ")}`;
+const descripcion = c
+  ? `Suben ${c.suben.length} de ${c.todos.length} ofertas de luz desde ${mesAnterior} (cambio mediano ${pct(c.mediana)}) y ${nGanan} de ${medio.ofertas} ganan a la PVPC. Datos para descargar.`
+  : `${nGanan} de ${medio.ofertas} ofertas de luz ganan a la PVPC en ${i.mesTexto} para un hogar medio. Tabla completa y datos para descargar.`;
+
+// En algunos meses la foto solo tiene ofertas de la CNMC (ninguna tarifa a mano comprobada ese mes).
+const conWebs = i.foto.tarifas.some((t) => t.tipo !== "pvpc" && !t.id.startsWith("cnmc-"));
+const top = medio.filas.slice(0, 10);
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Report",
+    headline: titulo,
+    description: `${frasePrincipal}${fraseCambios ? ` ${fraseCambios}` : ""}`,
+    url,
+    temporalCoverage: i.foto.fecha,
+    inLanguage: "es-ES",
+    author: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url },
+    publisher: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url },
+    license: LICENCIA.url,
+  },
+  esquemaDatos({
+    nombre: `Tarifas de luz de España, ${i.mesTexto}`,
+    descripcion: `Precio y coste anual estimado de ${i.foto.tarifas.length} tarifas de luz 2.0TD a ${fechaMedia(i.foto.fecha)}, para tres hogares tipo.`,
+    ruta: i.ruta,
+    cobertura: i.foto.fecha,
+    modificado: i.foto.fecha,
+    csv: i.csv,
+    json: i.json,
+  }),
+];
+const grupos: [string, Cambio[]][] = c ? ([["Las que más suben", c.suben.slice(0, 10)], ["Las que bajan", c.bajan.slice(0, 10)]] as [string, Cambio[]][]).filter(([, xs]) => xs.length) : [];
+---
+
+<Base titulo={titulo} descripcion={descripcion} schema={schema} migas={[["Informes", "/informes/"], [i.mesTexto]]}>
+  <section class="hero hero--compacto">
+    <div class="wrap">
+      <p class="breadcrumbs"><a href="/informes/">Informes</a> / {i.mesTexto}</p>
+      <h1>Informe de tarifas de luz: {i.mesTexto}</h1>
+      <p class="lead">{frasePrincipal}</p>
+      {fraseCambios && <p class="lead" style="margin-top:12px"><strong>{fraseCambios}</strong></p>}
+      <p class="caption" style="margin-top:12px">Precios a <time datetime={i.foto.fecha}>{fechaMedia(i.foto.fecha)}</time> · {i.foto.tarifas.length} tarifas en el catálogo · Fuentes: CNMC{conWebs ? ", webs de las compañías" : ""} y Red Eléctrica</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap stack" style="--stack:40px">
+      <div>
+        <h2 class="inf-h">PVPC frente al mercado libre, según tu casa</h2>
+        <p class="muted small inf-nota">Coste de un año, impuestos incluidos y sin promociones. Solo ofertas que puede contratar cualquier hogar con ese consumo y con el precio comprobado ese mes.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="PVPC frente al mercado libre">
+          <table class="inf-tabla">
+            <thead>
+              <tr><th scope="col">Hogar</th><th scope="col" class="r">PVPC</th><th scope="col">Oferta más barata</th><th scope="col" class="r">Oferta mediana</th><th scope="col" class="r">Ganan a la PVPC</th></tr>
+            </thead>
+            <tbody>
+              {
+                i.resumenes.map((r) => (
+                  <tr>
+                    <th scope="row">{r.escenario.nombre}<br /><span class="caption">{num(r.escenario.anual)} kWh · {num(r.escenario.p1, 2)} kW</span></th>
+                    <td class="r num">{eur(r.pvpc)}</td>
+                    <td class="inf-oferta"><span class="num">{eur(r.masBarata.anual)}</span><br /><span class="caption">{nombreFila(r.masBarata)}</span></td>
+                    <td class="r num">{eur(r.mediana)}</td>
+                    <td class="r num">{r.ganan.length} de {r.ofertas}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted inf-nota inf-nota--pie">La PVPC cambia cada hora: su coste es el de los 12 meses anteriores y el del año que viene puede ser mayor o menor. Una oferta de precio fijo mantiene el suyo mientras dure el contrato.</p>
+      </div>
+
+      {
+        c && anterior && (
+          <div>
+            <h2 class="inf-h">Qué ofertas han cambiado de precio desde {anterior.mesTexto}</h2>
+            <p class="muted small inf-nota">
+              Comparamos {c.todos.length} ofertas que estaban el {fechaCorta(anterior.fecha)} y siguen el {fechaCorta(i.foto.fecha)}, con el mismo consumo ({num(medio.escenario.anual)} kWh) y los mismos días. La diferencia se debe solo al precio de la oferta. Un cambio de menos del 1 % cuenta como igual.
+            </p>
+            <div class="inf-grupos">
+              {grupos.map(([t, xs]) => (
+                <div>
+                  <h3 class="inf-h3">{t}</h3>
+                  <div class="table-wrap" tabindex="0" role="region" aria-label={t}>
+                    <table class="inf-tabla">
+                      <thead><tr><th scope="col">Oferta</th><th scope="col" class="r">Antes</th><th scope="col" class="r">Ahora</th><th scope="col" class="r">Cambio</th></tr></thead>
+                      <tbody>
+                        {xs.map((x) => (
+                          <tr>
+                            <th scope="row">{fichaDe(x.fila) ? <a href={fichaDe(x.fila)}>{nombreFila(x.fila)}</a> : nombreFila(x.fila)}</th>
+                            <td class="r num">{eur(x.antes)}</td>
+                            <td class="r num">{eur(x.ahora)}</td>
+                            <td class="r num"><strong>{pct(x.pct)}</strong></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )
+      }
+
+      <Anuncio tipo="horizontal" />
+
+      <div>
+        <h2 class="inf-h">Las 10 más baratas para un hogar medio</h2>
+        <p class="muted small inf-nota">{num(medio.escenario.anual)} kWh al año y {num(medio.escenario.p1, 1)} kW. Con otro consumo el orden cambia: <a href="/comparador/">calcúlalo con el tuyo</a>.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Las 10 tarifas más baratas">
+          <table class="inf-tabla">
+            <thead><tr><th scope="col" class="r">Puesto</th><th scope="col">Tarifa</th><th scope="col">Tipo</th><th scope="col" class="r">Al año</th><th scope="col" class="r">Frente a la PVPC</th></tr></thead>
+            <tbody>
+              {
+                top.map((f, n) => (
+                  <tr>
+                    <td class="r num">{n + 1}</td>
+                    <th scope="row">{fichaDe(f) ? <a href={fichaDe(f)}>{nombreFila(f)}</a> : nombreFila(f)}</th>
+                    <td>{tipoTexto(f.tarifa)}{f.tarifa.permanencia_meses ? ", con permanencia" : ""}</td>
+                    <td class="r num">{eur(f.anual)}</td>
+                    <td class="r num">{f.tarifa.tipo === "pvpc" ? "—" : `${f.anual > medio.pvpc ? "+" : "−"}${eur(Math.abs(f.anual - medio.pvpc))}`}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="inf-h">Descarga los datos</h2>
+        <p>Las {i.foto.tarifas.length} tarifas con sus precios, a quién van dirigidas y su coste anual en tres hogares tipo. Puedes usarlos y publicarlos citando la fuente ({LICENCIA.nombre}).</p>
+        <p class="btn-row" style="margin-top:16px"><a class="btn btn--mint" href={i.csv} download>Descargar CSV</a><a class="btn btn--ghost" href={i.json} download>Descargar JSON</a></p>
+        <p class="small muted inf-cita">Cómo citarlo: «{SITIO.nombre}, informe de tarifas de luz de {i.mesTexto}», con enlace a {url}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white section--tight">
+    <div class="wrap wrap--narrow prose">
+      <h2>Cómo está hecho</h2>
+      <ul>
+        <li><strong>Catálogo:</strong> ofertas del <a href="https://comparador.cnmc.gob.es/" rel="noopener">comparador de la CNMC</a> y algunas copiadas de la web de cada compañía, a {fechaMedia(i.foto.fecha)}.</li>
+        <li><strong>Cálculo:</strong> 365 días hora a hora, del {fechaCorta(desde)} al {fechaCorta(i.foto.fecha)}, con un reparto de consumo de hogar tipo e impuestos y peajes vigentes cada día.</li>
+        <li><strong>Qué queda fuera de las cuentas:</strong> ofertas solo para negocios, con requisitos o plazas limitadas, para placas solares o coche eléctrico, y las que no publican su precio completo. Siguen en la descarga, marcadas.</li>
+        <li><strong>Qué no sabemos:</strong> no están las tarifas planas personalizadas ni las compañías que no publican sus precios. Por eso hablamos de las ofertas de nuestro catálogo, no de todo el mercado.</li>
+        <li><strong>Independencia:</strong> el orden es solo por precio. Ninguna comisión ni publicidad cambia estos resultados. <a href="/como-funciona/">Cómo ganamos dinero</a></li>
+      </ul>
+      <p>
+        {anterior && <><a href={anterior.ruta}>← Informe de {anterior.mesTexto}</a> · </>}
+        {siguiente && <><a href={siguiente.ruta}>Informe de {siguiente.mesTexto} →</a> · </>}
+        <a href="/tarifas/">Ranking de hoy</a> · <a href="/datos/">Todos los datos abiertos</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .inf-h {
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .inf-h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .inf-nota {
+    max-width: 75ch;
+    margin-bottom: 14px;
+  }
+  .inf-nota--pie {
+    margin: 12px 0 0;
+  }
+  .inf-grupos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .inf-tabla tbody th {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-bark);
+    min-width: 200px;
+  }
+  .inf-oferta {
+    min-width: 200px;
+  }
+  .inf-cita {
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+  }
+  .inf-tabla .num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+</style>
