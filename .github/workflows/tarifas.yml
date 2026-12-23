@@ -32,7 +32,7 @@ jobs:
           git diff --quiet data/tarifas.json && exit 0
           rama="tarifas-$(date +%F)"
           git checkout -b "$rama"
-          git add data/tarifas.json data/cnmc
+          git add data/tarifas.json data/cnmc data/catalogos
           git commit -m "Catálogo de tarifas CNMC $(date +%F)"
           git push origin "$rama"
           gh pr create --title "Catálogo de tarifas CNMC $(date +%F)" --body "Importación automática del comparador oficial de la CNMC. Revisa las diferencias de precios antes de fusionar."

@@ -1,0 +1,74 @@
+---
+import Base from "../../layouts/Base.astro";
+import { informes } from "../../lib/informes";
+import { eur, fechaMedia, num } from "../../lib/formato";
+import { SITIO } from "../../config";
+
+const u = informes[0];
+const e = u.medio.escenario;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Informes de tarifas de luz",
+  url: new URL("/informes/", SITIO.url).href,
+  inLanguage: "es-ES",
+  hasPart: informes.map((i) => ({ "@type": "Report", name: `Informe de tarifas de luz de ${i.mesTexto}`, url: new URL(i.ruta, SITIO.url).href, datePublished: i.foto.fecha })),
+};
+---
+
+<Base
+  titulo="Informes de tarifas de luz en España, mes a mes"
+  descripcion="Qué ofertas de luz suben, cuáles bajan y cuántas ganan a la tarifa regulada PVPC. Un informe por mes, con los datos para descargar."
+  schema={schema}
+  migas={[["Informes"]]}
+>
+  <section class="hero hero--compacto">
+    <div class="wrap">
+      <span class="eyebrow">Informes</span>
+      <h1>Informes de tarifas de luz, mes a mes</h1>
+      <p class="lead">Qué ofertas suben, cuáles bajan y cuántas ganan a la tarifa regulada. Calculado con los precios reales de cada hora y con los datos para descargar.</p>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Evolución de las tarifas de luz por mes">
+        <table class="inf-tabla">
+          <thead>
+            <tr><th scope="col">Informe</th><th scope="col" class="r">PVPC</th><th scope="col" class="r">Oferta mediana</th><th scope="col" class="r">Más barata</th><th scope="col" class="r">Ganan a la PVPC</th><th scope="col" class="r">Suben · bajan</th></tr>
+          </thead>
+          <tbody>
+            {
+              informes.map((i) => (
+                <tr>
+                  <th scope="row"><a href={i.ruta}>{i.mesTexto[0].toUpperCase() + i.mesTexto.slice(1)}</a><br /><span class="caption">Datos a {fechaMedia(i.foto.fecha)}</span></th>
+                  <td class="r num">{eur(i.medio.pvpc)}</td>
+                  <td class="r num">{eur(i.medio.mediana)}</td>
+                  <td class="r num">{eur(i.medio.masBarata.anual)}</td>
+                  <td class="r num">{i.medio.ganan.length} de {i.medio.ofertas}</td>
+                  <td class="r num">{i.cambios ? `${i.cambios.suben.length} · ${i.cambios.bajan.length} (de ${i.cambios.todos.length})` : "—"}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="caption" style="margin-top:12px">Coste de un año para un hogar de {num(e.anual)} kWh y {num(e.p1, 1)} kW, impuestos incluidos. Suben y bajan: respecto al informe anterior.</p>
+      <p class="btn-row" style="margin-top:20px"><a class="btn btn--mint" href={u.ruta}>Leer el último informe</a><a class="btn btn--ghost" href="/datos/">Datos abiertos</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .inf-tabla tbody th {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-bark);
+    min-width: 180px;
+  }
+  .inf-tabla .num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+</style>

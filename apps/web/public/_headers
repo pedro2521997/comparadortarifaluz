@@ -17,6 +17,10 @@
 https://:worker.:cuenta.workers.dev/*
   X-Robots-Tag: noindex
 
+# Datos abiertos: cualquier web o programa puede leerlos.
+/datos/abiertos/*
+  Access-Control-Allow-Origin: *
+
 # llms.txt es para asistentes de IA, no una página para el buscador: así no sale como «Rastreada: sin indexar».
 /llms.txt
   X-Robots-Tag: noindex
