@@ -64,6 +64,10 @@ const MARCAS: [RegExp, string][] = [
   [/NOBE SOLUCIONES/i, "Nobe Energía"],
   [/QUANTUM LUX/i, "Quantum Lux"],
   [/^niba$/i, "niba"],
+  [/^IBERDROLA/i, "Iberdrola"],
+  [/^NATURGY/i, "Naturgy"],
+  [/^TELECOR/i, "Energía El Corte Inglés"],
+  [/ELECTRICIDAD ELEIA/i, "Eleia Energía"],
   [/Comercializadora de referencia/i, "Tarifa regulada"],
 ];
 
@@ -113,6 +117,7 @@ export const slug = (s: string) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
+    .replace(/\+/g, " mas ") // «Benefíciate» y «Benefíciate +» son dos tarifas
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 export const slugMarca = (m: string) => slug(m.replace(/\(.*?\)/g, ""));

@@ -158,7 +158,7 @@ console.log();
     const k = `${t.comercializadora}|${t.nombre}`;
     grupos.set(k, [...(grupos.get(k) ?? []), t]);
   }
-  const miles = (n) => n.toLocaleString("es-ES");
+  const miles = (n) => n.toLocaleString("es-ES", { useGrouping: "always" }); // «5.000», no «5000»: va en la dirección de la ficha
   for (const g of grupos.values()) {
     if (g.length < 2) continue;
     for (const t of g) {
