@@ -37,6 +37,16 @@ export const TELEGRAM_LUZ_URL: string | null = "https://t.me/comparadortarifaluz
 /** Bot de Telegram (apps/worker/src/bot.ts). Con null, sin botón «Abrir el bot». */
 export const BOT_LUZ_URL: string | null = null;
 
+/** La web como organización en los datos estructurados: la misma identidad (@id) en todas las páginas. */
+export const ORGANIZACION = {
+  "@type": "Organization",
+  "@id": `${SITIO.url}/#organizacion`,
+  name: SITIO.nombre,
+  url: SITIO.url,
+  logo: `${SITIO.url}/logo.png`,
+  ...(TELEGRAM_LUZ_URL ? { sameAs: [TELEGRAM_LUZ_URL] } : {}),
+};
+
 /**
  * Instalador colaborador de placas (§5). Apagado hasta tener el acuerdo: con `activo: false` no se muestra
  * el formulario de estudio, no se recoge ningún dato y los textos legales no lo mencionan. Al activarlo,

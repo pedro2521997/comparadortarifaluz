@@ -7,6 +7,7 @@ import { compararTarifas, generarLecturas } from "@lst/tarifa";
 import { tarifas, regulados, festivos, dias, ajustesMercado, aparatos, kwhUsoAparato, factorImpuestos } from "../../lib/datos";
 import { hoyMadrid, sumarDias } from "../../lib/formato";
 import { aFilas, marca, nombrePlan, urlTarifa, urlMarca } from "../../lib/ranking";
+import { contratable } from "../../lib/uso";
 import { guias } from "../../lib/guias";
 
 /** Consumos anuales (kWh) y potencias (kW) que ofrece el bot. */
@@ -28,11 +29,13 @@ export const GET: APIRoute = () => {
     const lecturas = generarLecturas({ desde, hasta: ultimo, anualKwh: anual, tipo: "estandar", festivos: fest });
     return aFilas(compararTarifas(lecturas, tarifas, { p1: potencia, p2: potencia }, ctx, hoy), null).filter((f) => !f.porRevisar && !f.incompleta);
   };
+  // Las clasificaciones, solo con ofertas que puede contratar cualquier hogar; el catálogo para buscar las lleva todas.
+  const paraHogar = (anual: number, potencia: number) => ranking(anual, potencia).filter((f) => contratable(f.tarifa, { anual, p1: potencia, p2: potencia }));
 
   const rankings: Record<string, { n: string; m: string; url: string; anual: number }[]> = {};
   for (const c of CONSUMOS)
     for (const p of POTENCIAS)
-      rankings[`${c}-${p}`] = ranking(c, p)
+      rankings[`${c}-${p}`] = paraHogar(c, p)
         .slice(0, 8)
         .map((f) => ({ n: nombrePlan(f.tarifa.nombre), m: marca(f.tarifa.comercializadora), url: urlTarifa(f.tarifa), anual: Math.round(f.factura.total) }));
 

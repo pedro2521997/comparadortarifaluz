@@ -1,13 +1,13 @@
 ---
 titulo: "Cortes de luz y reclamaciones: a quién acudir"
 resumen: "Si se va la luz, te facturan mal o te cambian de compañía sin permiso: con quién hablar primero, plazos y dónde reclamar si no te hacen caso."
-respuesta: "Por cortes o averías llama a tu distribuidora (teléfono en la factura). Por la factura, a tu comercializadora, por escrito: tiene un mes para responder. Si no te hacen caso, acude a la oficina de consumo o al arbitraje de consumo."
+respuesta: "Por cortes o averías llama a tu distribuidora (teléfono en la factura). Por la factura, a tu comercializadora, por escrito: tiene 15 días hábiles para responder. Si no te hacen caso, acude a la oficina de consumo o al arbitraje de consumo."
 categoria: "Tu factura"
-revisado: "2026-11-26"
+revisado: "2026-12-24"
 orden: 18
 herramienta: { href: "/comparador/", texto: "¿Crees que te cobran de más? Calcula con tu fichero de consumos lo que deberías estar pagando." }
 fuentes:
-  - { nombre: "CNMC: reclamaciones de consumidores de energía", url: "https://www.cnmc.es/" }
+  - { nombre: "Real Decreto 88/2026, Reglamento general de suministro eléctrico (BOE)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-3212" }
   - { nombre: "Ministerio de Derechos Sociales, Consumo: arbitraje de consumo", url: "https://www.consumo.gob.es/" }
 ---
 
@@ -27,14 +27,15 @@ fuentes:
 ## Si te facturan mal
 
 1. **Reclama por escrito** a la comercializadora (web, correo o formulario) y guarda el número de reclamación.
-2. Tienen **un mes** para responderte.
+2. Tienen **15 días hábiles** para responderte (artículo 55 del Reglamento del Real Decreto 88/2026).
+   Si te cobraron de más, deben devolvértelo de una vez en la siguiente factura, con intereses.
 3. Si no responden o no estás de acuerdo:
    - **Oficina Municipal de Información al Consumidor (OMIC)** o el servicio de consumo de tu comunidad autónoma.
    - **Arbitraje de consumo**, si la empresa está adherida: gratuito y vinculante.
 
 ## Si te han cambiado de compañía sin pedirlo
 
-Reclama a la compañía nueva y a la anterior: un cambio sin tu consentimiento no es válido y tienen que devolverte a tu contrato sin coste.
+Reclama a la compañía nueva y a la anterior: un cambio sin tu consentimiento no es válido. No tienes que pagar el suministro que no has pedido (artículo 18.7 del Reglamento).
 
 ## Lo que ayuda
 

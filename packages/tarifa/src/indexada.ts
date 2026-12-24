@@ -60,6 +60,23 @@ export interface PrecioHora {
   sinAjuste: boolean;
 }
 
+/** Valores regulados que necesitan las indexadas en una fecha (son los mismos las 24 horas). */
+export interface ReguladosIndexada {
+  mes: string;
+  perdidas: { p1: number; p2: number; p3: number };
+  fnee: number;
+  peajes: { p1: number; p2: number; p3: number };
+}
+
+export function reguladosIndexada(fecha: string, regulados: Regulados): ReguladosIndexada {
+  return {
+    mes: fecha.slice(0, 7),
+    perdidas: regulados.perdidas_2_0td ? vigenteEn(regulados.perdidas_2_0td, fecha).valor : { p1: 0.167, p2: 0.163, p3: 0.18 },
+    fnee: regulados.fnee_eur_kwh ? vigenteEn(regulados.fnee_eur_kwh, fecha).valor.valor : 0,
+    peajes: regulados.peajes_cargos_energia_eur_kwh ? vigenteEn(regulados.peajes_cargos_energia_eur_kwh, fecha).valor : { p1: 0, p2: 0, p3: 0 },
+  };
+}
+
 /** Precio de la energía (€/kWh, sin impuestos) de una hora con una tarifa indexada. */
 export function precioIndexado(
   fecha: string,
@@ -68,20 +85,18 @@ export function precioIndexado(
   p: ParamsIndexada,
   m: MercadoPreparado,
   regulados: Regulados,
+  r: ReguladosIndexada = reguladosIndexada(fecha, regulados),
 ): PrecioHora {
-  const spotDia = m.spot[fecha];
-  const s = spotDia?.[hora];
+  const s = m.spot[fecha]?.[hora];
   const sinSpot = s === null || s === undefined || !Number.isFinite(s);
   const spot = sinSpot ? m.mediaSpot : (s as number);
-  const aj = m.ajustes[fecha.slice(0, 7)];
+  const aj = m.ajustes[r.mes];
   const sinAjuste = aj === undefined;
   const ajuste = sinAjuste ? m.mediaAjustes : aj;
 
-  const perd = regulados.perdidas_2_0td ? vigenteEn(regulados.perdidas_2_0td, fecha).valor : { p1: 0.167, p2: 0.163, p3: 0.18 };
-  const kPerd = (periodo === 1 ? perd.p1 : periodo === 2 ? perd.p2 : perd.p3) * p.factor_perdidas;
-  const fnee = p.fnee && regulados.fnee_eur_kwh ? vigenteEn(regulados.fnee_eur_kwh, fecha).valor.valor : 0;
-  const atr = regulados.peajes_cargos_energia_eur_kwh ? vigenteEn(regulados.peajes_cargos_energia_eur_kwh, fecha).valor : { p1: 0, p2: 0, p3: 0 };
-  const peajes = periodo === 1 ? atr.p1 : periodo === 2 ? atr.p2 : atr.p3;
+  const kPerd = (periodo === 1 ? r.perdidas.p1 : periodo === 2 ? r.perdidas.p2 : r.perdidas.p3) * p.factor_perdidas;
+  const fnee = p.fnee ? r.fnee : 0;
+  const peajes = periodo === 1 ? r.peajes.p1 : periodo === 2 ? r.peajes.p2 : r.peajes.p3;
 
   const precio = ((spot + ajuste) * (1 + kPerd) + fnee + p.extra_kwh) * p.factor_tm + peajes + p.margen_kwh;
   return { precio, sinSpot, sinAjuste };

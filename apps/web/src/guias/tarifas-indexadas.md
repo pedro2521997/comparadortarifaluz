@@ -35,7 +35,7 @@ Lucera y Gana Energía publican su fórmula completa; otras solo la resumen. En 
 
 ## Indexada frente a PVPC y precio fijo
 
-| | Indexada | PVPC | Precio fijo |
+| Concepto | Indexada | PVPC | Precio fijo |
 |---|---|---|---|
 | Sigue el mercado | Diario | Diario + a plazo | No |
 | Quién la ofrece | Mercado libre | Comercializadoras de referencia | Mercado libre |

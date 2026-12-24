@@ -1,7 +1,13 @@
 // Formato de números y fechas en español. Se usa en el servidor y en el navegador.
 
-const nf = (min: number, max = min) =>
-  new Intl.NumberFormat("es-ES", { minimumFractionDigits: min, maximumFractionDigits: max, useGrouping: true });
+// Crear un formateador es caro (una tabla del ranking usa cientos): se guarda uno por número de decimales.
+const formateadores = new Map<string, Intl.NumberFormat>();
+function nf(min: number, max = min): Intl.NumberFormat {
+  const k = `${min}-${max}`;
+  let f = formateadores.get(k);
+  if (!f) formateadores.set(k, (f = new Intl.NumberFormat("es-ES", { minimumFractionDigits: min, maximumFractionDigits: max, useGrouping: true })));
+  return f;
+}
 
 const euro0 = nf(0);
 const euro2 = nf(2);

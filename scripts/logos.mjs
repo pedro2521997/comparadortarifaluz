@@ -2,6 +2,9 @@
 // a apps/web/public/logos/ y escribe data/logos.json { dominio: ruta }. Se sirven desde nuestro dominio:
 // la web no carga nada de terceros. Los logotipos son de sus titulares y solo identifican cada oferta.
 //
+// Los que hay en el repositorio están reducidos a 112 px en WebP (se ven a 40-56 px): si se vuelven a descargar
+// con --forzar, hay que reducirlos otra vez (el de TotalEnergies pesaba 214 KB).
+//
 // Uso: node scripts/logos.mjs [--forzar]
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";

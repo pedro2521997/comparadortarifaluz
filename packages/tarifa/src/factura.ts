@@ -3,7 +3,7 @@
 
 import { periodoEnergia, type PeriodoEnergia, sumarDias, diasEntre } from "./periodos";
 import { vigenteEn, type Regulados } from "./regulados";
-import { precioIndexado, prepararMercado, type Mercado, type ParamsIndexada } from "./indexada";
+import { precioIndexado, prepararMercado, reguladosIndexada, type Mercado, type MercadoPreparado, type ParamsIndexada, type ReguladosIndexada } from "./indexada";
 import { precioExcedentes } from "./excedentes";
 
 export interface Lectura {
@@ -162,30 +162,94 @@ export function rango(lecturas: Lectura[]): { desde: string; hasta: string } {
   return { desde, hasta };
 }
 
+/** Un día del periodo con todo lo que no depende de la tarifa: periodos de cada hora y valores regulados. */
+interface DiaPreparado {
+  fecha: string;
+  lecturas: Lectura[];
+  /** Periodo de energía de cada lectura, en el mismo orden */
+  periodos: PeriodoEnergia[];
+  kwh: number;
+  potenciaPvpc: { valor: { p1: number; p2: number }; exacto: boolean };
+  bono: number;
+  iee: { valor: number; minimo_eur_mwh: number };
+  alquiler: number;
+  iva: number;
+  /** Todos los impuestos y costes regulados tienen valor vigente ese día */
+  exacto: boolean;
+  indexada: ReguladosIndexada;
+}
+
+/** Parte común a todas las tarifas. Comparar 100 tarifas de un año sin esto repetiría 100 veces el mismo trabajo. */
+export interface Preparado {
+  desde: string;
+  hasta: string;
+  dias: DiaPreparado[];
+  kwhPorPeriodo: Record<PeriodoEnergia, number>;
+  mediaPvpc: number;
+  mercado: MercadoPreparado | null;
+  excedentes: Map<string, Lectura[]> | null;
+}
+
+export function prepararCalculo(lecturas: Lectura[], ctx: Contexto): Preparado {
+  if (lecturas.length === 0) throw new Error("No hay lecturas de consumo");
+  const { desde, hasta } = rango(lecturas);
+  const porDia = agruparPorDia(lecturas);
+  const kwhPorPeriodo: Record<PeriodoEnergia, number> = { 1: 0, 2: 0, 3: 0 };
+  const n = diasEntre(desde, hasta);
+  const dias: DiaPreparado[] = [];
+  for (let i = 0; i < n; i++) {
+    const fecha = sumarDias(desde, i);
+    const delDia = porDia.get(fecha) ?? [];
+    // El periodo solo depende del día y de la hora: se calcula una vez por hora.
+    const porHora = delDia.length ? Array.from({ length: 24 }, (_, h) => periodoEnergia(fecha, h, ctx.festivos)) : [];
+    const periodos: PeriodoEnergia[] = [];
+    let kwh = 0;
+    for (const l of delDia) {
+      const p = porHora[l.hora] ?? periodoEnergia(fecha, l.hora, ctx.festivos);
+      periodos.push(p);
+      kwhPorPeriodo[p] += l.kwh;
+      kwh += l.kwh;
+    }
+    const bono = vigenteEn(ctx.regulados.bono_social_eur_dia, fecha);
+    const iee = vigenteEn(ctx.regulados.iee, fecha);
+    const alquiler = vigenteEn(ctx.regulados.alquiler_contador_eur_dia, fecha);
+    const iva = vigenteEn(ctx.regulados.iva, fecha);
+    dias.push({
+      fecha, lecturas: delDia, periodos, kwh,
+      potenciaPvpc: vigenteEn(ctx.regulados.pvpc_potencia_eur_kw_dia, fecha),
+      bono: bono.valor.valor, iee: iee.valor, alquiler: alquiler.valor.valor, iva: iva.valor.valor,
+      exacto: bono.exacto && iee.exacto && alquiler.exacto && iva.exacto,
+      indexada: reguladosIndexada(fecha, ctx.regulados),
+    });
+  }
+  // Media PVPC disponible, para rellenar huecos de forma explícita.
+  let suma = 0;
+  let horas = 0;
+  for (const dia of Object.values(ctx.pvpc ?? {})) for (const x of dia) if (Number.isFinite(x)) { suma += x; horas++; }
+  return {
+    desde, hasta, dias, kwhPorPeriodo,
+    mediaPvpc: horas ? suma / horas : 0,
+    mercado: ctx.mercado ? prepararMercado(ctx.mercado) : null,
+    excedentes: ctx.excedentes?.length ? agruparPorDia(ctx.excedentes) : null,
+  };
+}
+
 /**
  * Calcula la factura de `lecturas` con `tarifa`.
  * Los regulados (IVA, IEE, bono social, alquiler) se aplican día a día con el valor vigente en cada fecha.
+ * `previo`: lo común a todas las tarifas (prepararCalculo), para no repetirlo al comparar muchas.
  */
-export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: Potencias, ctx: Contexto): Factura {
-  if (lecturas.length === 0) throw new Error("No hay lecturas de consumo");
-  const { desde, hasta } = rango(lecturas);
-  const dias = diasEntre(desde, hasta);
-  const porDia = agruparPorDia(lecturas);
+export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: Potencias, ctx: Contexto, previo: Preparado = prepararCalculo(lecturas, ctx)): Factura {
+  const { desde, hasta, mediaPvpc } = previo;
+  const dias = previo.dias.length;
   const avisos = new Set<string>();
 
-  // Media PVPC disponible, para rellenar huecos de forma explícita.
-  let mediaPvpc = 0;
-  if (tarifa.tipo === "pvpc") {
-    if (!ctx.pvpc) throw new Error("Faltan los precios PVPC para calcular esta tarifa");
-    const todos = Object.values(ctx.pvpc).flat().filter((n) => Number.isFinite(n));
-    mediaPvpc = todos.length ? todos.reduce((a, b) => a + b, 0) / todos.length : 0;
-  }
-
-  const mercado = tarifa.tipo === "indexada" ? (ctx.mercado ? prepararMercado(ctx.mercado) : null) : null;
+  if (tarifa.tipo === "pvpc" && !ctx.pvpc) throw new Error("Faltan los precios PVPC para calcular esta tarifa");
+  const mercado = tarifa.tipo === "indexada" ? previo.mercado : null;
   if (tarifa.tipo === "indexada" && (!mercado || !tarifa.indexada)) throw new Error("Faltan los precios de mercado para calcular esta tarifa indexada");
   let horasSinAjuste = 0;
 
-  const kwhPorPeriodo: Record<PeriodoEnergia, number> = { 1: 0, 2: 0, 3: 0 };
+  const kwhPorPeriodo = { ...previo.kwhPorPeriodo };
   let servicios = 0;
   let kwh = 0, potencia = 0, energia = 0, cuotaFija = 0, bonoSocial = 0, iee = 0, alquiler = 0, iva = 0;
   let horasSinPrecio = 0;
@@ -196,38 +260,43 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
   let descuentoBonoSocial = 0;
 
   // Autoconsumo: valor de los excedentes y energía de cada mes, para aplicar el tope mensual al final.
-  const exc = ctx.excedentes?.length ? agruparPorDia(ctx.excedentes) : null;
+  const exc = previo.excedentes;
   const precioExc = exc ? precioExcedentes(tarifa) : null;
-  const mercadoExc = precioExc?.tipo === "mercado" && ctx.mercado ? prepararMercado(ctx.mercado) : null;
+  const mercadoExc = precioExc?.tipo === "mercado" ? previo.mercado : null;
   let excedentesKwh = 0;
   const meses = new Map<string, { energia: number; valor: number; iee: number; iva: number }>();
 
+  const cuotaDia = (tarifa.cuota_fija_mes * 12) / 365;
+  const servicioDia = ((tarifa.servicio_mes ?? 0) * 12) / 365;
+
   for (let i = 0; i < dias; i++) {
-    const fecha = sumarDias(desde, i);
-    const lecturasDia = porDia.get(fecha) ?? [];
+    const dia = previo.dias[i];
+    const { fecha, lecturas: lecturasDia, periodos, kwh: kwhDia } = dia;
 
     let energiaDia = 0;
-    let kwhDia = 0;
-    for (const l of lecturasDia) {
-      const p = periodoEnergia(l.fecha, l.hora, ctx.festivos);
-      kwhPorPeriodo[p] += l.kwh;
-      kwhDia += l.kwh;
-      if (tarifa.tipo === "pvpc") {
-        const precio = ctx.pvpc![l.fecha]?.[l.hora];
+    if (tarifa.tipo === "pvpc") {
+      const precios = ctx.pvpc![fecha];
+      for (const l of lecturasDia) {
+        const precio = precios?.[l.hora];
         if (precio === undefined || !Number.isFinite(precio)) {
           horasSinPrecio++;
           energiaDia += l.kwh * mediaPvpc;
         } else {
           energiaDia += l.kwh * precio;
         }
-      } else if (tarifa.tipo === "indexada") {
-        const h = precioIndexado(l.fecha, l.hora, p, tarifa.indexada!, mercado!, ctx.regulados);
+      }
+    } else if (tarifa.tipo === "indexada") {
+      for (let j = 0; j < lecturasDia.length; j++) {
+        const h = precioIndexado(fecha, lecturasDia[j].hora, periodos[j], tarifa.indexada!, mercado!, ctx.regulados, dia.indexada);
         if (h.sinSpot) horasSinPrecio++;
         if (h.sinAjuste) horasSinAjuste++;
-        energiaDia += l.kwh * h.precio;
-      } else {
-        const e = tarifa.energia!;
-        energiaDia += l.kwh * (p === 1 ? e.p1 : p === 2 ? e.p2 : e.p3);
+        energiaDia += lecturasDia[j].kwh * h.precio;
+      }
+    } else {
+      const { p1, p2, p3 } = tarifa.energia!;
+      for (let j = 0; j < lecturasDia.length; j++) {
+        const p = periodos[j];
+        energiaDia += lecturasDia[j].kwh * (p === 1 ? p1 : p === 2 ? p2 : p3);
       }
     }
     kwh += kwhDia;
@@ -244,23 +313,16 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
     }
 
     const precioPot = tarifa.tipo === "pvpc"
-      ? vigenteEn(ctx.regulados.pvpc_potencia_eur_kw_dia, fecha)
+      ? dia.potenciaPvpc
       : { valor: tarifa.potencia!, exacto: true };
     if (!precioPot.exacto) avisos.add("Hay días sin precio de potencia PVPC vigente; se ha usado el más cercano.");
     const potenciaDia = potencias.p1 * precioPot.valor.p1 + potencias.p2 * precioPot.valor.p2;
     let descuentoDia = 0;
-    const cuotaDia = (tarifa.cuota_fija_mes * 12) / 365;
-    const servicioDia = ((tarifa.servicio_mes ?? 0) * 12) / 365;
-
-    const bono = vigenteEn(ctx.regulados.bono_social_eur_dia, fecha);
-    const ieeV = vigenteEn(ctx.regulados.iee, fecha);
-    const alq = vigenteEn(ctx.regulados.alquiler_contador_eur_dia, fecha);
-    const ivaV = vigenteEn(ctx.regulados.iva, fecha);
-    if (!bono.exacto || !ieeV.exacto || !alq.exacto || !ivaV.exacto) {
+    if (!dia.exacto) {
       avisos.add("Parte del periodo queda fuera de las fechas de impuestos que tenemos; se han usado los valores más cercanos.");
     }
 
-    const bonoDia = cobraBono ? bono.valor.valor : 0;
+    const bonoDia = cobraBono ? dia.bono : 0;
     // Bono social: descuento sobre la potencia y la energía de los kWh dentro del límite (prorrateado por día).
     if (bonoSocial_ && kwhDia > 0) {
       const dentro = Math.min(1, bonoSocial_.limiteAnualKwh / 365 / kwhDia);
@@ -269,10 +331,10 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
       descuentoDia = d;
     }
     const ieeDia = Math.max(
-      ieeV.valor.valor * (potenciaDia + energiaDia - descuentoDia + bonoDia),
-      (kwhDia / 1000) * ieeV.valor.minimo_eur_mwh,
+      dia.iee.valor * (potenciaDia + energiaDia - descuentoDia + bonoDia),
+      (kwhDia / 1000) * dia.iee.minimo_eur_mwh,
     );
-    const baseDia = potenciaDia + energiaDia - descuentoDia + cuotaDia + bonoDia + ieeDia + alq.valor.valor + servicioDia;
+    const baseDia = potenciaDia + energiaDia - descuentoDia + cuotaDia + bonoDia + ieeDia + dia.alquiler + servicioDia;
 
     potencia += potenciaDia;
     energia += energiaDia;
@@ -280,14 +342,14 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
     servicios += servicioDia;
     bonoSocial += bonoDia;
     iee += ieeDia;
-    alquiler += alq.valor.valor;
-    const ivaDia = impuestoZona(ctx.zona, ivaV.valor.valor, potencias);
+    alquiler += dia.alquiler;
+    const ivaDia = impuestoZona(ctx.zona, dia.iva, potencias);
     iva += baseDia * ivaDia;
     if (exc) {
       const m = meses.get(fecha.slice(0, 7)) ?? { energia: 0, valor: 0, iee: 0, iva: 0 };
       m.energia += energiaDia;
       m.valor += valorExcDia;
-      m.iee = ieeV.valor.valor;
+      m.iee = dia.iee.valor;
       m.iva = ivaDia;
       meses.set(fecha.slice(0, 7), m);
     }
@@ -394,12 +456,13 @@ export function compararTarifas(
   hoy: string,
 ): Comparacion[] {
   const resultados: Comparacion[] = [];
+  const previo = prepararCalculo(lecturas, ctx);
   for (const tarifa of tarifas) {
     if (tarifa.tipo === "pvpc" && !ctx.pvpc) continue;
     if (tarifa.tipo === "indexada" && !ctx.mercado) continue;
     resultados.push({
       tarifa,
-      factura: calcularFactura(lecturas, tarifa, potencias, ctx),
+      factura: calcularFactura(lecturas, tarifa, potencias, ctx, previo),
       porRevisar: porRevisar(tarifa, hoy),
       incompleta: Boolean(tarifa.info?.servicio_sin_precio),
     });

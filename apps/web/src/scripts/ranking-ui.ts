@@ -2,8 +2,8 @@
 // Lo usan el comparador (con tu fichero o tu factura) y la página /tarifas/.
 
 import { compararTarifas, type Contexto, type Lectura, type Potencias, type Tarifa, type Comparacion } from "@lst/tarifa";
-import { aFilas, ordenar, tablaRanking, detalleHtml, csvRanking, marca, type ColumnaOrden, type Fila } from "../lib/ranking";
-import { num, kwh } from "../lib/formato";
+import { aFilas, ordenar, tablaRanking, detalleHtml, csvRanking, marca, marcoRanking, textoMas, textoResumen, type ColumnaOrden, type Fila } from "../lib/ranking";
+import { contratable } from "../lib/uso";
 
 export interface EntradaRanking {
   lecturas: Lectura[];
@@ -12,6 +12,11 @@ export interface EntradaRanking {
   tarifas: Tarifa[];
   hoy: string;
   idActual?: string | null;
+  /** Con placas o coche eléctrico entran también las ofertas pensadas para ellos */
+  placas?: boolean;
+  coche?: boolean;
+  /** Comparación ya hecha (sin promociones), para no repetirla */
+  lista?: Comparacion[];
 }
 
 interface Estado {
@@ -35,39 +40,33 @@ const INICIAL: Estado = {
   ocultarRevisar: false, soloAptas: true, texto: "", comercializadora: "", orden: "total", asc: true, limite: 25,
 };
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-
-/** Monta el ranking en `raiz`. Devuelve una función para recalcular con nuevos datos. */
-export function montarRanking(raiz: HTMLElement, entrada: EntradaRanking) {
-  let e = entrada;
+/**
+ * Monta el ranking en `raiz`. Con una función en lugar de datos, `raiz` ya trae la tabla hecha en el HTML y los
+ * datos solo se piden y se calculan cuando el visitante toca algo.
+ */
+export function montarRanking(raiz: HTMLElement, inicial: EntradaRanking | (() => Promise<EntradaRanking>)) {
+  let e = typeof inicial === "function" ? null : inicial;
+  let pedir = typeof inicial === "function" ? inicial : null;
   const estado: Estado = { ...INICIAL };
   const abiertas = new Set<string>();
-  let calculadas: { promociones: boolean; lista: Comparacion[] } | null = null;
+  let calculadas: { promociones: boolean; lista: Comparacion[]; kwh: number; dias: number } | null = null;
   let visibles: Fila[] = [];
 
-  const calcular = () => {
+  function calcular(e: EntradaRanking) {
     if (!calculadas || calculadas.promociones !== estado.promociones) {
-      calculadas = { promociones: estado.promociones, lista: compararTarifas(e.lecturas, e.tarifas, e.potencias, { ...e.ctx, promociones: estado.promociones }, e.hoy) };
+      const lista = !estado.promociones && e.lista ? e.lista : compararTarifas(e.lecturas, e.tarifas, e.potencias, { ...e.ctx, promociones: estado.promociones }, e.hoy);
+      calculadas = { promociones: estado.promociones, lista, kwh: e.lecturas.reduce((a, l) => a + l.kwh, 0), dias: lista[0]?.factura.dias ?? 0 };
     }
-    return calculadas.lista;
-  };
-
-  const kwhTotal = () => e.lecturas.reduce((a, l) => a + l.kwh, 0);
-
-  function apta(t: Tarifa) {
-    const i = t.info ?? {};
-    const potMax = Math.max(e.potencias.p1, e.potencias.p2);
-    if (i.potencia_max_kw && potMax > i.potencia_max_kw) return false;
-    if (t.tipo === "pvpc" && potMax > 10) return false;
-    const anual = (kwhTotal() / Math.max(1, new Set(e.lecturas.map((l) => l.fecha)).size)) * 365;
-    if (i.consumo_max_kwh && anual > i.consumo_max_kwh) return false;
-    if (i.consumo_min_kwh && anual < i.consumo_min_kwh) return false;
-    return true;
+    return calculadas;
   }
 
-  function filtrar(lista: Comparacion[]): Comparacion[] {
+  /** Aplica filtros y orden. Devuelve lo necesario para pintar. */
+  function preparar(e: EntradaRanking) {
+    const { lista, kwh, dias } = calcular(e);
+    const hogar = { anual: (kwh / Math.max(1, dias)) * 365, ...e.potencias, placas: e.placas, coche: e.coche };
     const q = estado.texto.trim().toLowerCase();
-    return lista.filter((c) => {
+    let noAptas = 0;
+    const filtradas = lista.filter((c) => {
       const t = c.tarifa;
       const i = t.info ?? {};
       if (t.id === e.idActual) return true; // tu tarifa siempre se ve, como referencia
@@ -77,110 +76,131 @@ export function montarRanking(raiz: HTMLElement, entrada: EntradaRanking) {
       if (estado.verde && !i.verde) return false;
       if (estado.online && !i.contratacion?.internet) return false;
       if (estado.ocultarRevisar && c.porRevisar && t.tipo !== "pvpc") return false;
-      if (estado.soloAptas && !apta(t)) return false;
       if (estado.comercializadora && marca(t.comercializadora) !== estado.comercializadora) return false;
       if (q && !`${marca(t.comercializadora)} ${t.comercializadora} ${t.nombre}`.toLowerCase().includes(q)) return false;
+      if (estado.soloAptas && !contratable(t, hogar)) {
+        noAptas++;
+        return false;
+      }
       return true;
     });
+    visibles = ordenar(aFilas(filtradas, e.idActual), estado.orden, estado.asc).map((f, i) => ({ ...f, pos: i + 1 }));
+    return { total: lista.length, kwh, dias, noAptas, conActual: Boolean(e.idActual) && lista.some((c) => c.tarifa.id === e.idActual) };
   }
 
-  function pintarTabla() {
-    const lista = calcular();
-    const filtradas = filtrar(lista);
-    const todas = aFilas(filtradas, e.idActual);
-    visibles = ordenar(todas, estado.orden, estado.asc).map((f, i) => ({ ...f, pos: i + 1 }));
+  function pintarTabla(e: EntradaRanking) {
+    const r = preparar(e);
     const mostradas = visibles.slice(0, estado.limite);
     // Tu tarifa siempre se ve, aunque quede fuera de las primeras.
     const tuya = visibles.find((f) => f.tarifa.id === e.idActual);
     if (tuya && !mostradas.includes(tuya)) mostradas.push(tuya);
     const resto = visibles.length - Math.min(visibles.length, estado.limite);
-    const ref = e.idActual && lista.some((c) => c.tarifa.id === e.idActual) ? "tu tarifa" : "la más barata";
-    const dias = lista[0]?.factura.dias ?? 0;
-    raiz.querySelector<HTMLElement>("[data-rk-resumen]")!.innerHTML =
-      `<strong>${visibles.length}</strong> de ${lista.length} tarifas · ${new Set(visibles.map((f) => marca(f.tarifa.comercializadora))).size} comercializadoras · ${dias} días · ${kwh(kwhTotal())} · potencia ${num(e.potencias.p1, 2)} / ${num(e.potencias.p2, 2)} kW${estado.promociones ? " · <strong>con promociones del primer año</strong>" : ""}`;
-    raiz.querySelector<HTMLElement>("[data-rk-tabla]")!.innerHTML =
-      mostradas.length ? tablaRanking(mostradas, { idActual: e.idActual, referencia: ref, orden: estado.orden, asc: estado.asc, abiertas, hoy: e.hoy })
+    $("[data-rk-resumen]").innerHTML = textoResumen(visibles, r.total, { dias: r.dias, kwh: r.kwh, ...e.potencias, promociones: estado.promociones, noAptas: r.noAptas });
+    $("[data-rk-tabla]").innerHTML =
+      mostradas.length ? tablaRanking(mostradas, { idActual: e.idActual, referencia: r.conActual ? "tu tarifa" : "la más barata", orden: estado.orden, asc: estado.asc, abiertas, hoy: e.hoy })
         : `<div class="notice"><p>Ninguna tarifa cumple los filtros. Quita alguno para ver más.</p></div>`;
-    const mas = raiz.querySelector<HTMLElement>("[data-rk-mas]")!;
+    const mas = $("[data-rk-mas]");
     mas.hidden = resto <= 0;
-    mas.querySelector("button")!.textContent = `Ver ${Math.min(resto, 25)} tarifas más (quedan ${resto})`;
+    mas.querySelector("button")!.textContent = textoMas(resto);
+    const activos = [estado.comercializadora, estado.tipo !== "todas", !estado.soloAptas, estado.sinPermanencia, estado.sinServicios, estado.online, estado.verde, estado.ocultarRevisar, estado.promociones].filter(Boolean).length;
+    $("[data-rk-abrir]").firstChild!.textContent = activos ? `Filtros (${activos})` : "Filtros";
   }
+
+  /** Ejecuta `hacer` con los datos: al momento si ya están o en cuanto lleguen. */
+  async function conDatos(hacer: (e: EntradaRanking) => void) {
+    if (!e && pedir) {
+      const esta = pedir;
+      const tabla = $("[data-rk-tabla]");
+      tabla.setAttribute("aria-busy", "true");
+      try {
+        const datos = await esta();
+        if (esta !== pedir) return; // mientras tanto han cambiado el consumo: vale el cálculo nuevo
+        e = datos;
+      } catch {
+        $("[data-rk-resumen]").innerHTML = "<strong>No hemos podido recalcular el ranking.</strong> Comprueba tu conexión y vuelve a intentarlo.";
+        return;
+      } finally {
+        tabla.removeAttribute("aria-busy");
+      }
+    }
+    if (e) hacer(e);
+  }
+  const pintar = () => conDatos(pintarTabla);
+
+  if (e) raiz.innerHTML = marcoRanking([...new Set(e.tarifas.map((t) => marca(t.comercializadora)))].sort((a, b) => a.localeCompare(b, "es")));
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => raiz.querySelector<T>(s)!;
 
   // ---------- Controles ----------
-  const comercializadoras = [...new Set(e.tarifas.map((t) => marca(t.comercializadora)))].sort((a, b) => a.localeCompare(b, "es"));
-  raiz.innerHTML = `
-  <div class="rk">
-    <div class="rk-ctrl" role="group" aria-label="Filtros del ranking">
-      <div class="rk-ctrl__fila">
-        <div class="field rk-buscar"><label for="rk-q">Buscar</label><input id="rk-q" type="search" placeholder="Comercializadora o tarifa" autocomplete="off" /></div>
-        <div class="field"><label for="rk-com">Comercializadora</label><select id="rk-com"><option value="">Todas</option>${comercializadoras.map((c) => `<option>${esc(c)}</option>`).join("")}</select></div>
-        <div class="field"><label for="rk-tipo">Tipo de tarifa</label><select id="rk-tipo"><option value="todas">Todas</option><option value="fijo">Precio único 24 h</option><option value="periodos">3 periodos</option><option value="indexada">Indexada al mercado</option><option value="pvpc">Regulada (PVPC)</option></select></div>
-      </div>
-      <div class="rk-ctrl__checks">
-        <label class="check"><input type="checkbox" data-f="sinPermanencia" /> <span>Sin permanencia</span></label>
-        <label class="check"><input type="checkbox" data-f="sinServicios" /> <span>Sin servicios añadidos</span></label>
-        <label class="check"><input type="checkbox" data-f="online" /> <span>Contratación online</span></label>
-        <label class="check"><input type="checkbox" data-f="verde" /> <span>100 % renovable</span></label>
-        <label class="check"><input type="checkbox" data-f="soloAptas" checked /> <span>Solo las que admiten mi potencia y consumo</span></label>
-        <label class="check"><input type="checkbox" data-f="ocultarRevisar" /> <span>Ocultar precios por revisar</span></label>
-        <label class="check rk-promo"><input type="checkbox" data-f="promociones" /> <span>Aplicar promociones del primer año</span></label>
-      </div>
-    </div>
-    <div class="rk-barra">
-      <p class="rk-resumen" data-rk-resumen aria-live="polite"></p>
-      <button type="button" class="btn btn--ghost btn--small" data-rk-csv>Descargar en CSV</button>
-    </div>
-    <div data-rk-tabla></div>
-    <p class="center" data-rk-mas hidden><button type="button" class="btn btn--ghost"></button></p>
-    <p class="caption rk-pie">Ordenado por lo que habrías pagado; puedes reordenar pulsando en las columnas. Precios sin promociones salvo que marques la casilla. La comisión nunca cambia el orden. Catálogo: comparador oficial de la CNMC y webs de las comercializadoras.</p>
-  </div>`;
-
-  const ctrl = raiz.querySelector<HTMLElement>(".rk")!;
-  ctrl.querySelector<HTMLInputElement>("#rk-q")!.addEventListener("input", (ev) => {
+  $("[data-rk-abrir]").addEventListener("click", () => {
+    const abrir = $("[data-rk-abrir]").getAttribute("aria-expanded") !== "true";
+    $("[data-rk-abrir]").setAttribute("aria-expanded", String(abrir));
+    $(".rk-filtros").classList.toggle("is-open", abrir);
+  });
+  let espera: number | undefined;
+  $<HTMLInputElement>("#rk-q").addEventListener("input", (ev) => {
     estado.texto = (ev.target as HTMLInputElement).value;
-    pintarTabla();
+    clearTimeout(espera);
+    espera = window.setTimeout(pintar, 120);
   });
-  ctrl.querySelector<HTMLSelectElement>("#rk-com")!.addEventListener("change", (ev) => {
+  $<HTMLSelectElement>("#rk-com").addEventListener("change", (ev) => {
     estado.comercializadora = (ev.target as HTMLSelectElement).value;
-    pintarTabla();
+    void pintar();
   });
-  ctrl.querySelector<HTMLSelectElement>("#rk-tipo")!.addEventListener("change", (ev) => {
+  $<HTMLSelectElement>("#rk-tipo").addEventListener("change", (ev) => {
     estado.tipo = (ev.target as HTMLSelectElement).value as Estado["tipo"];
-    pintarTabla();
+    void pintar();
   });
-  for (const c of ctrl.querySelectorAll<HTMLInputElement>("[data-f]")) {
+  const selOrden = $<HTMLSelectElement>("#rk-orden");
+  selOrden.addEventListener("change", () => {
+    const [col, asc] = selOrden.value.split(":");
+    estado.orden = col as ColumnaOrden;
+    estado.asc = asc === "1";
+    void pintar();
+  });
+  for (const c of raiz.querySelectorAll<HTMLInputElement>("[data-f]")) {
     c.addEventListener("change", () => {
       (estado as unknown as Record<string, boolean>)[c.dataset.f!] = c.checked;
-      pintarTabla();
+      void pintar();
     });
   }
-  ctrl.querySelector("[data-rk-mas] button")!.addEventListener("click", () => {
+  $("[data-rk-mas] button").addEventListener("click", () => {
+    const primera = estado.limite;
     estado.limite += 25;
-    pintarTabla();
+    void conDatos((e) => {
+      pintarTabla(e);
+      // El foco sigue en la primera de las nuevas: con teclado no se vuelve al principio.
+      raiz.querySelectorAll<HTMLElement>(".rk-plan[href]")[primera]?.focus({ preventScroll: true });
+    });
   });
-  ctrl.querySelector("[data-rk-csv]")!.addEventListener("click", () => {
-    const blob = new Blob([csvRanking(visibles)], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `ranking-tarifas-luz-${e.hoy}.csv`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $("[data-rk-csv]").addEventListener("click", () => {
+    void conDatos((e) => {
+      if (!visibles.length) preparar(e);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csvRanking(visibles)], { type: "text/csv;charset=utf-8" }));
+      a.download = `ranking-tarifas-luz-${e.hoy}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
   });
   // Delegación: ordenar y abrir detalle.
-  ctrl.querySelector("[data-rk-tabla]")!.addEventListener("click", (ev) => {
+  $("[data-rk-tabla]").addEventListener("click", (ev) => {
     const el = ev.target as HTMLElement;
     const ord = el.closest<HTMLButtonElement>("[data-orden]");
     if (ord) {
       const col = ord.dataset.orden as ColumnaOrden;
-      estado.asc = estado.orden === col ? !estado.asc : col === "nombre" || col === "total" || col === "eurKwh" || col === "potencia" || col === "energia" || col === "otros";
-      if (col === "fecha") estado.asc = false;
+      estado.asc = estado.orden === col ? !estado.asc : col !== "fecha";
       estado.orden = col;
-      pintarTabla();
-      raiz.querySelector<HTMLButtonElement>(`[data-orden="${col}"]`)?.focus();
+      selOrden.value = `${col}:${estado.asc ? 1 : 0}`; // si no está en la lista, se queda en blanco
+      void conDatos((e) => {
+        pintarTabla(e);
+        raiz.querySelector<HTMLButtonElement>(`[data-orden="${col}"]`)?.focus();
+      });
       return;
     }
     const ver = el.closest<HTMLButtonElement>("[data-ver]");
-    if (ver) {
+    if (!ver) return;
+    void conDatos((e) => {
+      if (!visibles.length) preparar(e);
       const id = ver.dataset.ver!;
       const fila = visibles.find((f) => f.tarifa.id === id);
       const det = raiz.querySelector<HTMLTableRowElement>(`#rk-d-${CSS.escape(id)}`);
@@ -192,18 +212,19 @@ export function montarRanking(raiz: HTMLElement, entrada: EntradaRanking) {
       det.firstElementChild!.innerHTML = abrir ? detalleHtml(fila, e.idActual) : "";
       ver.setAttribute("aria-expanded", String(abrir));
       ver.firstElementChild!.textContent = abrir ? "Ocultar" : "Detalle";
-    }
+    });
   });
 
-  pintarTabla();
+  if (e) pintarTabla(e);
 
   return {
-    actualizar(nueva: EntradaRanking) {
-      e = nueva;
+    /** Cambia los datos (otro consumo o potencia) y repinta. Acepta una función que los prepare. */
+    async actualizar(nueva: () => Promise<EntradaRanking>) {
+      e = null;
       calculadas = null;
-      pintarTabla();
+      visibles = [];
+      pedir = nueva;
+      await pintar();
     },
-    filas: () => visibles,
   };
 }
-

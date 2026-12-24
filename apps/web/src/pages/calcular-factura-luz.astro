@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import SubirFichero from "../components/SubirFichero.astro";
 import DondeEnFactura from "../components/DondeEnFactura.astro";
-import { tarifas, regulados, festivos, dias } from "../lib/datos";
+import { tarifas, festivos } from "../lib/datos";
 import { hoyMadrid, sumarDias } from "../lib/formato";
 import { marca, nombrePlan } from "../lib/ranking";
 import AyudaHerramienta from "../components/AyudaHerramienta.astro";
@@ -16,8 +16,7 @@ for (const t of tarifas.filter((x) => x.tipo !== "pvpc")) {
   grupos.set(m, [...(grupos.get(m) ?? []), t]);
 }
 const gruposOrdenados = [...grupos.entries()].sort((a, b) => a[0].localeCompare(b[0], "es"));
-const datos = { tarifas, regulados, festivos, hoy };
-void dias;
+const datos = { festivos, hoy }; // el catálogo va aparte (/datos/catalogo.json)
 // Para el modo sin fichero: por defecto, el mes pasado completo.
 const finMesPasado = sumarDias(hoy.slice(0, 8) + "01", -1);
 const iniMesPasado = finMesPasado.slice(0, 8) + "01";
@@ -25,7 +24,7 @@ const preguntas: Pregunta[] = [
   { p: "¿Cómo simulo mi factura de luz sin el fichero de consumos?", r: "Elige «Escribo los kWh de mi factura», pon las fechas y los kWh de punta, llano y valle que vienen en tu factura (o solo el total) y tu tarifa. Calculamos la factura con los mismos conceptos que tu comercializadora." },
   { p: "¿Por qué mi factura no coincide exactamente?", r: "Diferencias de céntimos son normales por redondeos. Si la diferencia es de más del 2–3 %, revisa los precios de tu tarifa (pueden haber cambiado), los días del periodo y si hay servicios añadidos o descuentos." },
   { p: "¿Qué es mejor, el fichero o escribir los kWh?", r: "El fichero, si tienes PVPC o una indexada: el precio cambia cada hora y con el fichero sabemos a qué hora gastaste. Con tarifa fija o por periodos, escribir los kWh da el mismo resultado." },
-  { p: "¿Qué hago si me han cobrado mal?", r: "Reclama primero a tu comercializadora por escrito y guarda el número de reclamación. Si en un mes no te responden o no estás de acuerdo, acude a consumo de tu comunidad autónoma." },
+  { p: "¿Qué hago si me han cobrado mal?", r: "Reclama primero a tu comercializadora por escrito y guarda el número de reclamación. Si en 15 días hábiles no te responden o no estás de acuerdo, acude a consumo de tu comunidad autónoma." },
 ];
 const schema = [
   esquemaHerramienta("Simulador de factura de luz", "Calcula tu factura de luz con tu tarifa, escribiendo los kWh de tu factura o con el fichero de consumos.", "/calcular-factura-luz/", SITIO.url),
@@ -196,14 +195,15 @@ const schema = [
 </Base>
 
 <script>
-  import { facturasPorCiclo, calcularFactura, generarLecturas, diasEntre, type Lectura, type Regulados, type Tarifa, type TipoPerfil } from "@lst/tarifa";
+  import { facturasPorCiclo, calcularFactura, generarLecturas, diasEntre, type Lectura, type Tarifa, type TipoPerfil } from "@lst/tarifa";
   import { montarSubida } from "../scripts/fichero-ui";
   import { cargarRango, cargarMercado } from "../lib/precios-cliente";
+  import { adelantarDatos, cargarCatalogo, SIN_CATALOGO } from "../lib/catalogo-cliente";
   import { barras } from "../lib/graficas";
   import { eur2, eur, kwh, num, fechaCorta } from "../lib/formato";
   import { marca, nombrePlan } from "../lib/ranking";
 
-  interface Datos { tarifas: Tarifa[]; regulados: Regulados; festivos: string[]; hoy: string }
+  interface Datos { festivos: string[]; hoy: string }
   const datos: Datos = JSON.parse(document.getElementById("datos-cf")!.textContent!);
   const festivos = new Set(datos.festivos);
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -231,6 +231,7 @@ const schema = [
     cambiarModo();
   });
   cambiarModo();
+  adelantarDatos();
 
   /** Consumo hora a hora del periodo de la factura, repartiendo los kWh que escribe el usuario. */
   function lecturasManuales(): { ls: Lectura[]; desde: string; hasta: string } | string {
@@ -255,8 +256,8 @@ const schema = [
     return { ls, desde, hasta };
   }
 
-  function tarifaElegida(): Tarifa | null {
-    if (sel.value !== "otra") return datos.tarifas.find((t) => t.id === sel.value) ?? null;
+  function tarifaElegida(tarifas: Tarifa[]): Tarifa | null {
+    if (sel.value !== "otra") return tarifas.find((t) => t.id === sel.value) ?? null;
     const e1 = v("cf-e1"), p1 = v("cf-p1");
     if (!(e1 > 0) || !(p1 >= 0)) return null;
     const e2 = v("cf-e2") > 0 ? v("cf-e2") : e1, e3 = v("cf-e3") > 0 ? v("cf-e3") : e1;
@@ -284,14 +285,21 @@ const schema = [
       if (!lecturas) return;
       lsCalc = lecturas;
     }
-    const t = tarifaElegida();
     res.hidden = false;
+    boton.disabled = true;
+    res.innerHTML = `<div class="notice" role="status"><p>Calculando…</p></div>`;
+    const catalogo = await cargarCatalogo().catch(() => null);
+    if (!catalogo) {
+      res.innerHTML = `<div class="notice notice--error"><p>${SIN_CATALOGO}</p></div>`;
+      boton.disabled = false;
+      return;
+    }
+    const t = tarifaElegida(catalogo.tarifas);
     if (!t) {
+      boton.disabled = false;
       res.innerHTML = `<div class="notice notice--error"><p>Escribe al menos el precio de la energía en punta y el de la potencia P1.</p></div>`;
       return;
     }
-    boton.disabled = true;
-    res.innerHTML = `<div class="notice" role="status"><p>Calculando…</p></div>`;
     const desde = lsCalc.reduce((a, l) => (l.fecha < a ? l.fecha : a), lsCalc[0].fecha);
     const hasta = lsCalc.reduce((a, l) => (l.fecha > a ? l.fecha : a), lsCalc[0].fecha);
     const [pvpc, mercado] = await Promise.all([
@@ -300,7 +308,7 @@ const schema = [
     ]);
     const bono = $<HTMLSelectElement>("cf-bono").value;
     const ctx = {
-      regulados: datos.regulados, festivos, pvpc, mercado,
+      regulados: catalogo.regulados, festivos, pvpc, mercado,
       zona: $<HTMLSelectElement>("cf-zona").value as "peninsula" | "canarias" | "ceuta_melilla",
       bonoSocial: bono ? { descuento: Number(bono), limiteAnualKwh: Number($<HTMLSelectElement>("cf-bono-lim").value) } : null,
     };

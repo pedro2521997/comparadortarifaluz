@@ -3,7 +3,7 @@ titulo: "¿Por qué me ha llegado la factura de la luz tan alta? 9 causas y qué
 titulo_seo: "¿Por qué me ha llegado la factura de la luz tan alta? 9 causas"
 resumen: "Lecturas estimadas, regularizaciones, más días facturados, fin de una promoción, cambios de IVA, aparatos nuevos… Cómo encontrar la causa y cuándo reclamar."
 respuesta: "Las causas más habituales de una factura de luz alta son: más días facturados que otros meses, una regularización tras lecturas estimadas, el fin de una promoción o una subida de precios de tu tarifa, un cambio de impuestos (como la vuelta del IVA al 21 % en junio de 2026), más consumo por frío o calor, o un aparato que gasta de más. Compara los kWh y los precios con la factura anterior, y si no cuadra, reclama a tu comercializadora."
-revisado: "2026-10-22"
+revisado: "2026-12-24"
 publicado: "2026-10-22"
 orden: 37
 categoria: "Tu factura"
@@ -12,7 +12,7 @@ fuentes:
   - { nombre: "CNMC: reclamaciones de consumidores", url: "https://www.cnmc.es/" }
 faq:
   - { p: "¿Qué es una lectura estimada?", r: "Cuando la distribuidora no tiene la lectura real del contador, factura un consumo calculado. Cuando llega la lectura real, se regulariza: si te estimaron de menos, la siguiente factura sube." }
-  - { p: "¿Cuánto tiempo tengo para reclamar?", r: "Reclama cuanto antes a tu comercializadora, por escrito. Tiene un mes para responder; si no, puedes acudir a consumo o al arbitraje." }
+  - { p: "¿Cuánto tiempo tengo para reclamar?", r: "Reclama cuanto antes a tu comercializadora, por escrito. Tiene 15 días hábiles para responder; si no, puedes acudir a consumo o al arbitraje." }
   - { p: "¿Pueden cobrarme consumos de hace tiempo?", r: "Sí puede haber regularizaciones de consumos pasados, con límites legales. Pide siempre el detalle de las lecturas." }
 ---
 

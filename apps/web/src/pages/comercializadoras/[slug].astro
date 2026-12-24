@@ -4,8 +4,10 @@
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import { esquemaFaq, type Pregunta } from "../../lib/faq";
-import { ESCENARIOS, filaDe, filasEscenario, referencia, filaPvpc, marcas, urlTarifa, urlMarca, tipoTexto, dominioWeb, ALIAS } from "../../lib/catalogo";
+import "../../styles/ranking.css";
+import { ESCENARIOS, filaDe, mejorDe, puestoTexto, referencia, filaPvpc, marcas, urlTarifa, urlMarca, tipoTexto, dominioWeb, ALIAS } from "../../lib/catalogo";
 import { logoHtml, nombrePlan } from "../../lib/ranking";
+import { usoDe, USO_TEXTO } from "../../lib/uso";
 import { catalogoActualizado } from "../../lib/datos";
 import { eur, eur2, num, fechaMedia, fechaCorta, hoyMadrid, nombreMes } from "../../lib/formato";
 import { SITIO } from "../../config";
@@ -18,12 +20,11 @@ const { m } = Astro.props as { m: ReturnType<typeof marcas>[number] };
 const medio = ESCENARIOS[1];
 const alias = ALIAS[m.marca];
 const nombreLargo = alias ? `${m.marca} (${alias})` : m.marca;
-const todas = filasEscenario(medio);
 const propias = m.tarifas.map((t) => filaDe(t, medio)).sort((a, b) => a.factura.total - b.factura.total);
-const mejor = propias[0];
+const mejor = mejorDe(m.tarifas, medio);
+const puesto = puestoTexto(mejor, medio);
 const ref = referencia(medio);
 const pvpc = filaPvpc(medio);
-const total = todas.length;
 const mes = nombreMes(hoyMadrid().slice(0, 7)).replace(" de ", " ");
 const web = dominioWeb(mejor.tarifa);
 const conPermanencia = m.tarifas.filter((t) => t.permanencia_meses > 0).length;
@@ -42,13 +43,13 @@ const veredicto =
 // Otras compañías con precio parecido, para comparar.
 const parecidas = marcas()
   .filter((x) => x.slug !== m.slug)
-  .map((x) => ({ x, f: x.tarifas.map((t) => filaDe(t, medio)).sort((a, b) => a.anual - b.anual)[0] }))
+  .map((x) => ({ x, f: mejorDe(x.tarifas, medio) }))
   .sort((a, b) => Math.abs(a.f.anual - mejor.anual) - Math.abs(b.f.anual - mejor.anual))
   .slice(0, 6);
 
 const preguntas: Pregunta[] = [
   { p: `¿Cuál es la tarifa de luz más barata de ${m.marca}?`, r: `Para un hogar medio (${num(medio.anual)} kWh al año y ${num(medio.p1, 1)} kW), «${nombrePlan(mejor.tarifa.nombre)}», con unos ${eur(mejor.anual)} al año (${eur2(mejor.mensual)} al mes) impuestos incluidos. Con otro consumo puede cambiar.` },
-  { p: `¿${m.marca} es una compañía de luz barata?`, r: `Con nuestros cálculos, su mejor tarifa ${veredicto}. Ocupa el puesto ${mejor.pos} de ${total} tarifas del ranking para un hogar medio${difPvpc !== null ? `, y sale ${eur(Math.abs(difPvpc))} al año ${difPvpc > 0 ? "más cara" : "más barata"} que la tarifa regulada (PVPC)` : ""}.` },
+  { p: `¿${m.marca} es una compañía de luz barata?`, r: `Con nuestros cálculos, su mejor tarifa ${veredicto}. ${mejor.pos ? `Ocupa el ${puesto}` : `Está ${puesto}`} para un hogar medio${difPvpc !== null ? `, y sale ${eur(Math.abs(difPvpc))} al año ${difPvpc > 0 ? "más cara" : "más barata"} que la tarifa regulada (PVPC)` : ""}.` },
   { p: `¿Las tarifas de ${m.marca} tienen permanencia?`, r: conPermanencia ? `${conPermanencia} de sus ${m.tarifas.length} tarifas tienen permanencia: si te vas antes de tiempo te pueden cobrar una penalización. Revisa las condiciones de cada una en su ficha.` : `Ninguna de sus ${m.tarifas.length} tarifas del catálogo tiene permanencia, según los datos publicados.` },
   { p: `¿Cómo me cambio a ${m.marca}?`, r: `Contratas la tarifa en su web${web ? ` (${web})` : ""} con tu DNI, el CUPS de tu factura y tu cuenta bancaria. ${m.marca} se encarga de dar de baja a tu compañía actual: no hay corte de luz ni cambio de contador, y el cambio es gratis.` },
   { p: `¿Cómo me doy de baja de ${m.marca}?`, r: `Lo más sencillo es contratar con otra compañía: la nueva tramita la baja por ti, sin corte y sin coste (salvo penalización si tu tarifa tiene permanencia). Solo tienes que pedir tú la baja si te vas de la vivienda.` },
@@ -76,7 +77,7 @@ const schema = [
 
 <Base
   titulo={`${nombreLargo}: tarifas de luz y precios en ${mes}`.length <= 68 ? `${nombreLargo}: tarifas de luz y precios en ${mes}` : `${nombreLargo}: tarifas de luz y precios`}
-  descripcion={`${m.tarifas.length === 1 ? "La tarifa" : `Las ${m.tarifas.length} tarifas`} de luz de ${nombreLargo} con lo que pagarías al año. La más barata, ${nombrePlan(mejor.tarifa.nombre)}: ${eur(mejor.anual)}/año. Puesto ${mejor.pos} de ${total}.`.slice(0, 158)}
+  descripcion={`${m.tarifas.length === 1 ? "La tarifa" : `Las ${m.tarifas.length} tarifas`} de luz de ${nombreLargo} con lo que pagarías al año. La más barata, ${nombrePlan(mejor.tarifa.nombre)}: ${eur(mejor.anual)}/año. ${puesto[0].toUpperCase()}${puesto.slice(1)}.`.slice(0, 158)}
   schema={schema}
   migas={[["Comercializadoras", "/comercializadoras/"], [m.marca]]}
 >
@@ -88,7 +89,7 @@ const schema = [
         <h1>Tarifas de luz de {m.marca}{alias && <span class="cm-alias"> · {alias}</span>}</h1>
       </div>
       <p class="lead">
-        {m.tarifas.length === 1 ? "Su tarifa" : `Sus ${m.tarifas.length} tarifas`} ({tipos.join(", ")}) calculadas con los precios reales del último año. Para un hogar medio, la más barata es <strong>{nombrePlan(mejor.tarifa.nombre)}</strong>: unos <strong>{eur(mejor.anual)} al año</strong>, puesto {mejor.pos} de {total} en el ranking.
+        {m.tarifas.length === 1 ? "Su tarifa" : `Sus ${m.tarifas.length} tarifas`} ({tipos.join(", ")}) calculadas con los precios reales del último año. Para un hogar medio, la más barata es <strong>{nombrePlan(mejor.tarifa.nombre)}</strong>: unos <strong>{eur(mejor.anual)} al año</strong>, {puesto}{mejor.pos ? ` en el ranking de ${mes}` : ""}.
       </p>
     </div>
   </section>
@@ -122,7 +123,7 @@ const schema = [
                   <tr>
                     <th scope="row"><a href={urlTarifa(f.tarifa)}>{nombrePlan(f.tarifa.nombre)}</a><br /><span class="caption">{tipoTexto(f.tarifa)}{f.tarifa.permanencia_meses ? " · permanencia" : ""}{f.porRevisar ? " · precio por revisar" : ""}</span></th>
                     {ESCENARIOS.map((e) => <td class="r num">{eur(filaDe(f.tarifa, e).anual)}</td>)}
-                    <td class="r num">{f.pos}º de {total}</td>
+                    <td class="r">{f.pos ? `${f.pos}º` : USO_TEXTO[usoDe(f.tarifa)]}</td>
                   </tr>
                 ))
               }

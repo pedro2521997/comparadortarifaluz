@@ -2,23 +2,23 @@
 titulo: "Cambiar de compañía de luz: gratis, sin corte y sin permiso del casero"
 titulo_seo: "Cambiar de compañía de luz: pasos, plazos y sin corte"
 resumen: "Cómo funciona el cambio de comercializadora, qué datos necesitas, cuánto tarda y qué mirar antes de firmar."
-respuesta: "Cambiar de compañía de luz es gratis, no corta el suministro y lo gestiona la nueva compañía: solo necesitas DNI, CUPS e IBAN. No necesitas permiso del casero si eres el titular. Antes de firmar, revisa permanencias y servicios añadidos."
+respuesta: "Cambiar de compañía de luz es gratis, no corta el suministro, tarda como máximo 10 días hábiles y lo gestiona la nueva compañía: solo necesitas DNI, CUPS e IBAN. No necesitas permiso del casero si eres el titular. Antes de firmar, revisa permanencias y servicios añadidos."
 categoria: "Tarifas y compañías"
-revisado: "2026-11-26"
+revisado: "2026-12-24"
 orden: 6
 herramienta: { href: "/comparador/", texto: "Antes de cambiar, comprueba con tu consumo real cuánto ahorrarías con cada tarifa." }
 fuentes:
-  - { nombre: "CNMC: cambio de comercializador", url: "https://www.cnmc.es/" }
+  - { nombre: "Real Decreto 88/2026, Reglamento general de suministro eléctrico (BOE)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-3212" }
   - { nombre: "Comparador oficial de la CNMC", url: "https://comparador.cnmc.gob.es/" }
 ---
 
 ## Lo que tienes que saber
 
-- **Es gratis.** Ni la nueva compañía ni la distribuidora pueden cobrarte por el cambio.
+- **Es gratis.** Ni la nueva compañía ni la distribuidora pueden cobrarte por el cambio. Solo puede haber penalización si dejas un contrato a precio fijo antes de su primera renovación anual.
 - **No hay corte de luz.** Los cables y el contador son de la distribuidora, que no cambia.
 - **Lo gestiona la nueva compañía.** Tú no tienes que dar de baja la anterior.
 - **No necesitas permiso del propietario** si eres el titular del contrato. Si eres inquilino y el contrato está a nombre del casero, sí necesitas cambiar antes la titularidad o su autorización.
-- **Tarda** normalmente unos días o pocas semanas; la nueva compañía te dice la fecha de activación.
+- **Tarda como máximo 10 días hábiles** desde que firmas (15 si hay que hacer trabajos complejos en la instalación). Puedes pedir una fecha concreta.
 
 ## Lo que necesitas
 
@@ -36,7 +36,7 @@ fuentes:
 
 ## Cuidado con las ventas puerta a puerta y por teléfono
 
-Nadie de «la compañía de la luz» tiene que ir a tu casa a revisar la factura. Si te llaman, pide la oferta por escrito y compárala antes de dar ningún dato. Tienes **14 días** para desistir de un contrato firmado a distancia o fuera del establecimiento.
+Nadie de «la compañía de la luz» tiene que ir a tu casa a revisar la factura. Las llamadas comerciales que no has pedido están prohibidas desde 2026. Si te llaman, no des ningún dato. Tienes **14 días** para desistir de un contrato firmado a distancia o fuera del establecimiento.
 
 ## Cómo es el proceso, paso a paso
 

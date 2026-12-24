@@ -5,6 +5,7 @@ import CalculadoraAparato from "../../components/CalculadoraAparato.astro";
 import Tarjeta from "../../components/Tarjeta.astro";
 import { aparatos, dias, factorImpuestos, kwhMesAparato } from "../../lib/datos";
 import { resumen } from "../../lib/grafico";
+import { sinTildes } from "../../lib/buscar";
 import { ICONO_APARATO, ilustracion } from "../../lib/iconos";
 import { eur2, fechaCorta, hoyMadrid, kwh } from "../../lib/formato";
 
@@ -39,10 +40,12 @@ const grupos = [...new Set(aparatos.map((a) => a.grupo))].map((g) => ({ nombre: 
         <span class="eyebrow">Aparato por aparato</span>
         <h2 style="margin-top:12px">Valores típicos ya cargados</h2>
         <p class="muted" style="margin-top:8px">Pulsa una tarjeta para darle la vuelta y ver lo que cuesta al mes con el precio de hoy.</p>
+        <div class="field ap-buscar"><label for="ap-q">Busca un aparato</label><input id="ap-q" type="search" placeholder="Ej.: horno, lavadora, estufa" autocomplete="off" /></div>
+        <p id="ap-estado" class="muted" role="status" hidden></p>
       </div>
       {
         grupos.map((g) => (
-          <div>
+          <div data-grupo>
             <h3 class="grupo">{g.nombre}</h3>
             {(() => {
               const il = ilustracion(g.nombre);
@@ -50,7 +53,7 @@ const grupos = [...new Set(aparatos.map((a) => a.grupo))].map((g) => ({ nombre: 
             })()}
             <ul class="flip-rejilla">
               {g.lista.map((a, k) => (
-                <li>
+                <li data-buscar={sinTildes(`${a.nombre} ${g.nombre}`)}>
                   <Tarjeta etiqueta={a.nombre} tono={TONOS[k % 3]}>
                     <Fragment slot="frente">
                       <span class="flip__img" aria-hidden="true">{ICONO_APARATO[a.slug] ?? "🔌"}</span>
@@ -74,12 +77,40 @@ const grupos = [...new Set(aparatos.map((a) => a.grupo))].map((g) => ({ nombre: 
   </section>
 </Base>
 
+<script>
+  import { sinTildes } from "../../lib/buscar";
+
+  const q = document.getElementById("ap-q") as HTMLInputElement;
+  const estado = document.getElementById("ap-estado")!;
+  q.addEventListener("input", () => {
+    const palabras = sinTildes(q.value).split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const f of document.querySelectorAll<HTMLElement>("[data-buscar]")) {
+      f.hidden = !palabras.every((p) => f.dataset.buscar!.includes(p));
+      if (!f.hidden) n++;
+    }
+    for (const g of document.querySelectorAll<HTMLElement>("[data-grupo]")) g.hidden = !g.querySelector("[data-buscar]:not([hidden])");
+    estado.hidden = !palabras.length;
+    estado.textContent = n ? `${n} ${n === 1 ? "aparato" : "aparatos"}` : "No tenemos ese aparato: escribe su potencia en la calculadora de arriba.";
+  });
+</script>
+
 <style>
+  .ap-buscar {
+    max-width: 420px;
+    margin-top: 16px;
+  }
   .grupo {
     margin-bottom: 16px;
   }
   .ap-truco {
     font-size: 14px;
     line-height: 1.4;
+  }
+  /* Con dos tarjetas por fila no cabe: está en la página del aparato. */
+  @media (max-width: 767px) {
+    .ap-truco {
+      display: none;
+    }
   }
 </style>

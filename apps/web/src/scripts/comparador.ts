@@ -12,12 +12,13 @@ import {
   escalarConsumo,
   generarExcedentes,
   type Tarifa,
-  type Regulados,
   type Comparacion,
   type TipoPerfil,
   type PeriodoEnergia,
 } from "@lst/tarifa";
 import { cargarRango, cargarMercado, type DatosMercado } from "../lib/precios-cliente";
+import { adelantarDatos, cargarCatalogo, SIN_CATALOGO, type Catalogo } from "../lib/catalogo-cliente";
+import { contratable } from "../lib/uso";
 import { eur, eur2, kwh, pct, fechaCorta, num, sumarDias } from "../lib/formato";
 import { guardarPerfil, perfilDesdeLecturas } from "../lib/consumo-local";
 import { marca, nombrePlan } from "../lib/ranking";
@@ -26,8 +27,6 @@ import { compartir } from "../lib/compartir";
 import { ficheroEjemplo, ficheroDeSesion, guardarSesion } from "./fichero-ui";
 
 interface Datos {
-  tarifas: Tarifa[];
-  regulados: Regulados;
   festivos: string[];
   hoy: string;
   /** Último día con precios PVPC en el build (para el modo factura) */
@@ -57,7 +56,6 @@ let excedentesFichero: Lectura[] | null = null;
 let avisoEstimacion = "";
 let textoFichero = "";
 let modo: "fichero" | "factura" = "fichero";
-let ranking: ReturnType<typeof montarRanking> | null = null;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
@@ -79,7 +77,7 @@ function actualizarBoton() {
   ayudaCalcular.textContent = listo
     ? modo === "factura"
       ? "Repartimos tu consumo en las horas del último año con un perfil tipo y los precios reales de cada hora."
-      : "El cálculo se hace en tu navegador. Tarda unos segundos si hay que traer los precios PVPC."
+      : "El cálculo se hace en tu navegador."
     : "Primero sube tu fichero, prueba con el de ejemplo o usa los datos de tu factura.";
 }
 
@@ -336,44 +334,43 @@ form.addEventListener("submit", async (e) => {
   const p2 = valor("p2");
   if (!(p1 > 0 && p2 > 0)) return;
 
-  let catalogo = [...datos.tarifas];
   const idActual = selActual.value;
+  let tuya: Tarifa | null = null;
   if (idActual === "otra") {
-    const t = tarifaOtra();
-    if (!t) {
+    tuya = tarifaOtra();
+    if (!tuya) {
       resultado.hidden = false;
       resultado.innerHTML = `<div class="notice notice--error"><p>Escribe al menos el precio de la energía en punta y el de la potencia P1 de tu tarifa.</p></div>`;
       return;
     }
-    catalogo = [t, ...catalogo];
   }
 
   botonCalcular.disabled = true;
   botonCalcular.textContent = "Calculando…";
   resultado.hidden = false;
-  resultado.innerHTML = `<div class="notice" role="status"><p>Trayendo los precios PVPC y del mercado mayorista de Red Eléctrica para tus fechas…</p></div>`;
+  resultado.innerHTML = `<div class="notice" role="status"><p>Calculando tu factura con cada tarifa, hora a hora…</p></div>`;
 
   const desde = lecturas.reduce((a, l) => (l.fecha < a ? l.fecha : a), lecturas[0].fecha);
   const hasta = lecturas.reduce((a, l) => (l.fecha > a ? l.fecha : a), lecturas[0].fecha);
-  let pvpc: Record<string, number[]> | undefined;
-  try {
-    pvpc = await cargarRango(desde, hasta);
-    if (Object.keys(pvpc).length === 0) pvpc = undefined;
-  } catch {
-    pvpc = undefined;
+  // Sin precios PVPC o de mercado se sigue adelante sin esas tarifas; sin catálogo no hay nada que comparar.
+  const [cat, precios, spot] = await Promise.all([
+    cargarCatalogo().catch(() => null),
+    cargarRango(desde, hasta).catch(() => ({}) as Record<string, number[]>),
+    cargarMercado(desde, hasta).catch((): DatosMercado => ({ spot: {}, ajustes: {} })),
+  ]);
+  if (!cat) {
+    resultado.innerHTML = `<div class="notice notice--error"><p>${SIN_CATALOGO}</p></div>`;
+    botonCalcular.disabled = false;
+    botonCalcular.textContent = "Ver el ranking de tarifas";
+    return;
   }
-
-  let mercado: DatosMercado | undefined;
-  try {
-    mercado = await cargarMercado(desde, hasta);
-    if (Object.keys(mercado.spot).length === 0) mercado = undefined;
-  } catch {
-    mercado = undefined;
-  }
+  const catalogo = tuya ? [tuya, ...cat.tarifas] : cat.tarifas;
+  const pvpc = Object.keys(precios).length ? precios : undefined;
+  const mercado = Object.keys(spot.spot).length ? spot : undefined;
 
   const bono = $<HTMLSelectElement>("bono").value;
   const ctx = {
-    regulados: datos.regulados,
+    regulados: cat.regulados,
     festivos,
     pvpc,
     mercado,
@@ -387,7 +384,8 @@ form.addEventListener("submit", async (e) => {
   }
   const potencias = { p1, p2 };
   const lista = compararTarifas(lecturas, catalogo, potencias, ctx, datos.hoy);
-  pintar(lista, idActual, lecturas, potencias, ctx, catalogo, Boolean(pvpc), descripcion);
+  const extra = { placas: chkPlacas.checked, coche: modo === "factura" && $<HTMLSelectElement>("perfil").value === "coche" };
+  pintar(lista, idActual, lecturas, potencias, ctx, cat.regulados, catalogo, extra, Boolean(pvpc), descripcion);
 
   botonCalcular.disabled = false;
   botonCalcular.textContent = "Volver a calcular";
@@ -401,14 +399,18 @@ function pintar(
   lecturas: Lectura[],
   potencias: { p1: number; p2: number },
   ctx: Parameters<typeof calcularFactura>[3],
+  regulados: Catalogo["regulados"],
   catalogo: Tarifa[],
+  extra: { placas: boolean; coche: boolean },
   hayPvpc: boolean,
   descripcion: string,
 ) {
   const actual = lista.find((c) => c.tarifa.id === idActual) ?? null;
-  // La mejor alternativa: la más barata con el precio comprobado (las "por revisar" van detrás).
-  const mejor = lista.find((c) => c.tarifa.id !== idActual) ?? lista[0];
   const f0 = lista[0].factura;
+  // La mejor alternativa: la más barata que puedes contratar, con el precio comprobado (las "por revisar" van detrás).
+  const hogar = { anual: (f0.kwh / f0.dias) * 365, ...potencias, ...extra };
+  const otras = lista.filter((c) => c.tarifa.id !== idActual);
+  const mejor = otras.find((c) => contratable(c.tarifa, hogar)) ?? otras[0] ?? lista[0];
   const anual = (x: number) => (x / f0.dias) * 365;
   const mensual = (x: number) => (x / f0.dias) * 30.4;
   const nombre = (t: Tarifa) => `${esc(marca(t.comercializadora))} · ${esc(nombrePlan(t.nombre))}`;
@@ -435,7 +437,7 @@ function pintar(
   const sobra = potencias.p1 > picos.sugerida + 0.3;
   const tarifaBase = actual?.tarifa ?? mejor.tarifa;
   const base = actual?.factura ?? mejor.factura;
-  const pot = tarifaBase.potencia ?? datos.regulados.pvpc_potencia_eur_kw_dia[datos.regulados.pvpc_potencia_eur_kw_dia.length - 1];
+  const pot = tarifaBase.potencia ?? regulados.pvpc_potencia_eur_kw_dia[regulados.pvpc_potencia_eur_kw_dia.length - 1];
   const precioPotencia = pot.p1 + pot.p2;
   let desplazarHtml: string;
   if (tarifaBase.tipo === "fijo") {
@@ -467,7 +469,7 @@ function pintar(
         <li><strong>Llano:</strong> ${kwh(rep.kwh[2])} (${pct(rep.porcentaje[2])})</li>
         <li><strong>Valle:</strong> ${kwh(rep.kwh[3])} (${pct(rep.porcentaje[3])})</li>
       </ul>
-      <p class="small muted">${rep.porcentaje[3] > 0.45 ? "Consumes mucho en valle: las tarifas de tres periodos te favorecen." : rep.porcentaje[1] > 0.35 ? "Mucho consumo en punta: un precio único o mover consumo a la noche te conviene." : "Reparto equilibrado: compara bien precio único y tres periodos."} <a href="/guias/periodos-2-0td/">Qué son los periodos</a></p>
+      <p class="small muted">${rep.porcentaje[3] > 0.55 ? "Consumes mucho en valle: las tarifas de tres periodos te pueden favorecer." : rep.porcentaje[1] > 0.35 ? "Mucho consumo en punta: un precio único o mover consumo a la noche te conviene." : "Reparto equilibrado: compara bien precio único y tres periodos."} <a href="/guias/periodos-2-0td/">Qué son los periodos</a></p>
     </div>
     <div class="card stack" style="--stack:12px">
       <span class="eyebrow">Potencia contratada</span>
@@ -513,11 +515,11 @@ function pintar(
     : `He comparado ${lista.length} tarifas de luz con mi consumo real, gratis y sin registro. Compara la tuya:`;
   $("compartir-res").addEventListener("click", () => compartir(textoCompartir, `${location.origin}/comparador/`, $("compartir-estado")));
 
-  ranking = montarRanking($("ranking"), { lecturas, potencias, ctx, tarifas: catalogo, hoy: datos.hoy, idActual: actual ? idActual : null });
-  void ranking;
+  montarRanking($("ranking"), { lecturas, potencias, ctx, tarifas: catalogo, hoy: datos.hoy, idActual: actual ? idActual : null, lista, ...extra });
 }
 
 ponerModo("fichero");
+adelantarDatos();
 
 // Fichero cargado antes en esta sesión (analizador, calculador…): se ofrece reutilizarlo.
 const previo = ficheroDeSesion();

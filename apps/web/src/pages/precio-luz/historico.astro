@@ -52,6 +52,7 @@ const schema = {
   titulo={"Histórico del precio de la luz mes a mes, desde 2021"}
   descripcion={`Precio medio de la luz de cada mes desde 2021: PVPC en punta, llano y valle y mercado mayorista. En ${anioActual}, media de ${v(mActual)} €/kWh.`}
   schema={schema}
+  migas={[["Archivo de precios", "/precio-luz/"], ["Histórico"]]}
 >
   <section class="hero hero--compacto">
     <div class="wrap">
@@ -189,7 +190,7 @@ const schema = {
   }
   .hist__p {
     display: block;
-    font-size: 10.5px;
+    font-size: 12px;
     color: var(--color-slate);
     white-space: nowrap;
   }

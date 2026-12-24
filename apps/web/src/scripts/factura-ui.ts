@@ -3,14 +3,14 @@
 // con otras tarifas. Nada sale del navegador.
 
 import { leerFactura, lineasDesdeTrozos, cupsValido, conceptosEn, type DatosFactura, type TrozoTexto, type ConceptoDetectado, type TipoConcepto } from "@lst/factura";
-import { calcularFactura, compararTarifas, generarLecturas, diasEntre, sumarDias, type Factura, type Regulados, type Tarifa, type Contexto } from "@lst/tarifa";
+import { calcularFactura, compararTarifas, generarLecturas, diasEntre, sumarDias, type Factura, type Tarifa, type Contexto } from "@lst/tarifa";
 import { cargarRango, cargarMercado } from "../lib/precios-cliente";
+import { adelantarDatos, cargarCatalogo, SIN_CATALOGO, type Catalogo } from "../lib/catalogo-cliente";
+import { contratable } from "../lib/uso";
 import { eur, eur2, kwh, num, pct, fechaCorta } from "../lib/formato";
 import { marca, nombrePlan, logoHtml } from "../lib/ranking";
 
 interface Datos {
-  tarifas: Tarifa[];
-  regulados: Regulados;
   festivos: string[];
   hoy: string;
   medianaFijo: number;
@@ -221,11 +221,16 @@ form.addEventListener("submit", async (e) => {
 
   res.hidden = false;
   res.innerHTML = `<div class="notice" role="status"><p>Preparando la explicación…</p></div>`;
+  const catalogo = await cargarCatalogo().catch(() => null);
+  if (!catalogo) {
+    res.innerHTML = `<div class="notice notice--error"><p>${SIN_CATALOGO}</p></div>`;
+    return;
+  }
 
   // Tu tarifa, tal como sale en la factura.
   const e1 = val("e1"), pp1 = val("pp1");
   let tuya: Tarifa | null = null;
-  if (pvpc) tuya = datos.tarifas.find((t) => t.tipo === "pvpc") ?? null;
+  if (pvpc) tuya = catalogo.tarifas.find((t) => t.tipo === "pvpc") ?? null;
   else if (e1 && pp1 !== undefined) {
     tuya = {
       id: "tuya", comercializadora: txt("comercializadora") || "Tu compañía", nombre: "Tu tarifa", tipo: val("e2") === undefined && val("e3") === undefined ? "fijo" : "periodos",
@@ -233,17 +238,9 @@ form.addEventListener("submit", async (e) => {
       cuota_fija_mes: imp.servicios ? (imp.servicios / dias) * 30.4 : 0, permanencia_meses: 0, servicios_obligatorios: [], url_fuente: "", fecha_comprobacion: datos.hoy, comision: false, url_contratar: "",
     };
   }
-  const ctx: Contexto = { regulados: datos.regulados, festivos };
-  try {
-    ctx.pvpc = await cargarRango(desde, hasta);
-  } catch {
-    /* sin PVPC: no se compara con ella */
-  }
-  try {
-    ctx.mercado = await cargarMercado(desde, hasta);
-  } catch {
-    /* sin mercado: sin indexadas */
-  }
+  const ctx: Contexto = { regulados: catalogo.regulados, festivos };
+  // Sin PVPC no se compara con ella; sin mercado, sin indexadas.
+  [ctx.pvpc, ctx.mercado] = await Promise.all([cargarRango(desde, hasta).catch(() => undefined), cargarMercado(desde, hasta).catch(() => undefined)]);
   let calculada: Factura | null = null;
   try {
     if (tuya && (tuya.tipo !== "pvpc" || ctx.pvpc)) calculada = calcularFactura(lecturas, tuya, potencias, ctx);
@@ -252,7 +249,8 @@ form.addEventListener("submit", async (e) => {
   }
   let alternativas: ReturnType<typeof compararTarifas> = [];
   try {
-    alternativas = compararTarifas(lecturas, datos.tarifas, potencias, ctx, datos.hoy).filter((c) => !c.porRevisar && !c.incompleta);
+    alternativas = compararTarifas(lecturas, catalogo.tarifas, potencias, ctx, datos.hoy)
+      .filter((c) => !c.porRevisar && !c.incompleta && contratable(c.tarifa, { anual: (ktotal * 365) / dias, ...potencias }));
   } catch {
     alternativas = [];
   }
@@ -340,7 +338,7 @@ function pintar(c: Contexto2) {
   if (c.conPeriodos && c.ktotal > 0) {
     const valle = (c.k.p3 ?? 0) / c.ktotal;
     const punta = (c.k.p1 ?? 0) / c.ktotal;
-    obs.push(`Gastas el ${pct(punta)} en punta y el ${pct(valle)} en valle.${valle >= 0.45 ? " Consumes mucho en valle: te puede convenir una tarifa con el valle barato." : punta >= 0.35 ? " Mucho consumo en punta: una tarifa de precio único suele salir mejor que una de tres periodos." : ""}`);
+    obs.push(`Gastas el ${pct(punta)} en punta y el ${pct(valle)} en valle.${valle >= 0.55 ? " Consumes mucho en valle: te puede convenir una tarifa con el valle barato." : punta >= 0.35 ? " Mucho consumo en punta: una tarifa de precio único suele salir mejor que una de tres periodos." : ""}`);
   }
   const mes = (c.ktotal / c.dias) * 30.4;
   obs.push(`Consumes unos ${kwh(mes)} al mes${mes > 350 ? ", más que un hogar medio (200–300 kWh)" : mes < 150 ? ", menos que un hogar medio (200–300 kWh)" : ", como un hogar medio"}.`);
@@ -406,8 +404,8 @@ function detalleConcepto(clave: string, c: Contexto2): string {
 // ---------- Ejemplo ----------
 
 /** Factura de ejemplo calculada con el motor, para enseñar cómo funciona sin subir nada. */
-function facturaEjemplo(): string[] {
-  const t = datos.tarifas.find((x) => x.tipo === "fijo" && x.potencia && x.energia && !x.servicios_obligatorios.length)!;
+function facturaEjemplo({ tarifas, regulados }: Catalogo): string[] {
+  const t = tarifas.find((x) => x.tipo === "fijo" && x.potencia && x.energia && !x.servicios_obligatorios.length)!;
   const pot = t.potencia!;
   const ene = t.energia!;
   const fin = sumarDias(datos.hoy.slice(0, 8) + "01", -1);
@@ -416,7 +414,7 @@ function facturaEjemplo(): string[] {
   const ls = generarLecturas({ desde: ini, hasta: fin, anualKwh: (221 * 365) / diasEntre(ini, fin), tipo: "estandar", festivos, porPeriodo: { ...k } });
   // Solo con sus precios (sin promociones ni condiciones), que es lo que la factura de ejemplo cuenta.
   const limpia: Tarifa = { ...t, tipo: "fijo", potencia: pot, energia: ene, cuota_fija_mes: 0, servicio_mes: undefined, servicios_obligatorios: [], info: undefined };
-  const f = calcularFactura(ls, limpia, { p1: 3.45, p2: 3.45 }, { regulados: datos.regulados, festivos });
+  const f = calcularFactura(ls, limpia, { p1: 3.45, p2: 3.45 }, { regulados, festivos });
   const e = (n: number) => n.toFixed(2).replace(".", ",");
   const fecha = (s: string) => s.split("-").reverse().join("/");
   return [
@@ -457,8 +455,13 @@ zona.addEventListener("drop", (e) => {
   const f = e.dataTransfer?.files[0];
   if (f) procesar(f);
 });
-$("ef-ejemplo").addEventListener("click", () => {
-  const lineas = facturaEjemplo();
+$("ef-ejemplo").addEventListener("click", async () => {
+  const catalogo = await cargarCatalogo().catch(() => null);
+  if (!catalogo) {
+    estado.innerHTML = `<div class="notice notice--error"><p>${SIN_CATALOGO}</p></div>`;
+    return;
+  }
+  const lineas = facturaEjemplo(catalogo);
   const d = leerFactura(lineas);
   conceptos = conceptosEn(lineas);
   estado.innerHTML = `<div class="notice"><p><strong>Factura de ejemplo cargada.</strong> Así se ve una factura leída: los conceptos explicados aquí abajo y los datos para revisar. Pulsa «Explicar mi factura» para ver si cuadra.</p></div>`;
@@ -471,3 +474,5 @@ $("ef-manual").addEventListener("click", () => {
   pintarConceptos();
   mostrarFormulario(null);
 });
+
+adelantarDatos();

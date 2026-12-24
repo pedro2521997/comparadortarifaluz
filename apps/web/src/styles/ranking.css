@@ -23,18 +23,50 @@
 }
 @media (min-width: 720px) {
   .rk-ctrl__fila {
-    grid-template-columns: 2fr 1.2fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+.rk-ctrl__buscar {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.rk-buscar {
+  flex: 1;
+}
+/* En pantallas anchas los filtros están siempre a la vista; en el móvil, tras el botón «Filtros». */
+.rk .rk-abrir {
+  display: none;
+}
+.rk-filtros {
+  display: grid;
+  gap: 16px;
+}
+@media (max-width: 760px) {
+  .rk-ctrl {
+    padding: 14px;
+  }
+  .rk .rk-abrir {
+    display: inline-flex;
+    padding-inline: 16px;
+  }
+  .rk-filtros:not(.is-open) {
+    display: none;
+  }
+}
+[data-rk-tabla][aria-busy="true"] {
+  opacity: 0.55;
+  transition: opacity 0.2s 0.15s;
 }
 .rk-ctrl__checks {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 0 20px;
 }
 .rk-ctrl__checks .check {
   font-size: 14px;
   align-items: center;
-  min-height: 32px;
+  min-height: 40px;
 }
 .rk-ctrl__checks .check input {
   width: 18px;
@@ -96,9 +128,9 @@
   top: 0;
   background: var(--color-cream-paper);
   color: var(--color-slate);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.07em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   border-bottom: 2px solid var(--color-canopy);
   padding-block: 14px;
@@ -109,6 +141,7 @@
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  min-height: 28px;
   gap: 4px;
   color: inherit;
   font: inherit;
@@ -128,11 +161,11 @@
   justify-content: flex-end;
 }
 .rk-flecha {
-  font-size: 10px;
+  font-size: 12px;
   opacity: 0.8;
 }
 .rk-ord[aria-pressed="false"] .rk-flecha {
-  opacity: 0.4;
+  opacity: 0.6;
 }
 .rk-c-rep__t {
   display: block;
@@ -240,6 +273,7 @@ tbody .rk-fila:first-child .rk-pos span {
   min-width: 0;
 }
 .rk-nombre a {
+  padding-block: 3px;
   color: inherit;
   text-decoration: none;
 }
@@ -254,7 +288,7 @@ tbody .rk-fila:first-child .rk-pos span {
   line-height: 1.25;
 }
 .rk-plan {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-charcoal);
   line-height: 1.3;
 }
@@ -268,9 +302,11 @@ tbody .rk-fila:first-child .rk-pos span {
   display: none;
 }
 .rk-badges .pill {
-  font-size: 10px;
-  padding: 1px 7px;
-  letter-spacing: 0.04em;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  padding: 1px 8px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .rk-precios {
@@ -362,8 +398,7 @@ tbody .rk-fila:first-child .rk-pos span {
   gap: 2px;
 }
 .rk-ord--sec {
-  font-size: 10px;
-  opacity: 0.85;
+  font-size: 12px;
 }
 
 .rk-dif {
@@ -377,7 +412,7 @@ tbody .rk-fila:first-child .rk-pos span {
   font-variant-numeric: tabular-nums;
 }
 .rk-dif__t {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -396,7 +431,7 @@ tbody .rk-fila:first-child .rk-pos span {
 }
 .rk-ref {
   display: inline-block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -429,13 +464,6 @@ tbody .rk-fila:first-child .rk-pos span {
 }
 .rk-ver:hover {
   border-color: var(--color-canopy);
-}
-.rk-ver__f {
-  font-size: 11px;
-  transition: transform 0.15s;
-}
-.rk-ver[aria-expanded="true"] .rk-ver__f {
-  transform: rotate(180deg);
 }
 .rk-ver:focus-visible {
   outline: 3px solid var(--color-orb-violet);
@@ -602,6 +630,7 @@ tbody .rk-fila:first-child .rk-pos span {
     width: auto;
   }
   .rk-ver {
+    min-height: 44px;
     width: 100%;
     justify-content: center;
     box-sizing: border-box;

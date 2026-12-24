@@ -5,6 +5,7 @@
 import { compararTarifas, generarLecturas, type Regulados, type Tarifa } from "@lst/tarifa";
 import { aFilas, type Fila } from "./ranking";
 import { sumarDias } from "./formato";
+import { contratable } from "./uso";
 
 export interface Foto {
   /** Día en que se tomó (YYYY-MM-DD) */
@@ -25,35 +26,11 @@ export interface DatosPrecio {
   ajustes: Record<string, number>;
 }
 
-/** A quién va dirigida una oferta, según lo que declara la comercializadora en la CNMC y su nombre. */
-export type Uso = "hogar" | "negocio" | "requisitos" | "solar" | "coche";
-export const USO_TEXTO: Record<Uso, string> = {
-  hogar: "Cualquier hogar",
-  negocio: "Solo negocios",
-  requisitos: "Con requisitos o plazas limitadas",
-  solar: "Con placas solares",
-  coche: "Con coche eléctrico",
-};
-export function usoDe(t: Tarifa): Uso {
-  const limite = t.info?.limitaciones ?? "";
-  if (/no dom[eé]sticos|solo para comercios/i.test(limite) || /\b(pyme|empresas?)\b/i.test(t.nombre)) return "negocio";
-  if (/ciertos requisitos/i.test(limite)) return "requisitos";
-  if (/\bsolar\b/i.test(t.nombre)) return "solar";
-  if (/veh[ií]culo el[eé]ctrico|recarga/i.test(t.nombre)) return "coche";
-  return "hogar";
-}
+export { usoDe, USO_TEXTO, type Uso } from "./uso";
 
 /** ¿Puede contratarla un hogar normal con ese consumo y potencia, y sabemos su precio completo? */
 export function comparable(f: Fila, e: EscenarioInforme): boolean {
-  const t = f.tarifa;
-  if (t.tipo === "pvpc") return true;
-  const i = t.info ?? {};
-  return (
-    usoDe(t) === "hogar" && !f.incompleta && !f.porRevisar &&
-    !(i.consumo_min_kwh && e.anual < i.consumo_min_kwh) &&
-    !(i.consumo_max_kwh && e.anual > i.consumo_max_kwh) &&
-    !(i.potencia_max_kw && Math.max(e.p1, e.p2) > i.potencia_max_kw)
-  );
+  return f.tarifa.tipo === "pvpc" || (contratable(f.tarifa, e) && !f.incompleta && !f.porRevisar);
 }
 
 /** Todas las tarifas de la foto con el coste de un año (los 365 días que acaban en `hasta`), de menor a mayor. */

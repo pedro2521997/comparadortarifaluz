@@ -3,6 +3,7 @@
 
 import type { Comparacion, Factura, Tarifa } from "@lst/tarifa";
 import { eur2, eur, num, fechaCorta } from "./formato";
+import { usoDe } from "./uso";
 import logos from "../../../../data/logos.json";
 
 export interface Fila extends Comparacion {
@@ -218,13 +219,16 @@ export function insignias(t: Tarifa, porRevisar: boolean, esActual: boolean, inc
   if (i.descuento_energia || i.promo_primer_anio_eur) b.push(`<span class="pill pill--barata">Promo 1.er año</span>`);
   if (i.horario_propio) b.push(`<span class="pill pill--aviso">Horario propio</span>`);
   if (t.indexada && t.indexada.formula !== "oficial") b.push(`<span class="pill pill--aviso">Fórmula aproximada</span>`);
+  const uso = usoDe(t);
+  if (uso === "negocio") b.push(`<span class="pill pill--aviso">Solo negocios</span>`);
+  if (uso === "requisitos") b.push(`<span class="pill pill--aviso">Plazas o requisitos</span>`);
   if (i.verde) b.push(`<span class="pill">100 % renovable</span>`);
   return b.join("");
 }
 
 function difHtml(f: Fila, esActual: boolean, referencia: string): string {
   if (esActual) return `<span class="rk-ref">Referencia</span>`;
-  if (Math.abs(f.dif) < 0.5) return `<span class="rk-ref">Igual que ${referencia}</span>`;
+  if (Math.abs(f.dif) < 0.5) return `<span class="rk-ref">${referencia === "la más barata" ? "La más barata" : `Igual que ${referencia}`}</span>`;
   const mas = f.dif > 0;
   return `<span class="rk-dif ${mas ? "rk-dif--mas" : "rk-dif--menos"}"><span class="rk-dif__t">${mas ? "Más cara" : "Más barata"}</span> <strong>${eur(Math.abs(f.dif))}</strong>/año <span class="rk-mini">${eur2(Math.abs(f.dif) / 12)}/mes</span></span>`;
 }
@@ -316,6 +320,53 @@ const ord = (k: ColumnaOrden, texto: string, o: OpcionesTabla, clase = "") => {
 };
 const sortAria = (ks: ColumnaOrden[], o: OpcionesTabla) => (ks.includes(o.orden) ? `aria-sort="${o.asc ? "ascending" : "descending"}"` : "");
 
+// ---------- Filtros y resumen (iguales en el build y en el navegador) ----------
+
+const ORDENES: [ColumnaOrden, boolean, string][] = [
+  ["total", true, "Lo que pagarías (menos a más)"],
+  ["total", false, "Lo que pagarías (más a menos)"],
+  ["nombre", true, "Compañía (A-Z)"],
+  ["energia", true, "Coste de la energía"],
+  ["potencia", true, "Coste de la potencia"],
+];
+
+/** Filtros, resumen y hueco de la tabla. En /tarifas/ viene ya en el HTML con la tabla hecha; en el comparador lo pinta el navegador. */
+export function marcoRanking(marcas: string[], o: { resumen?: string; tabla?: string; restantes?: number } = {}): string {
+  const casilla = (f: string, texto: string, extra = "") => `<label class="check${extra}"><input type="checkbox" data-f="${f}"${f === "soloAptas" ? " checked" : ""} /> <span>${texto}</span></label>`;
+  return `<div class="rk">
+    <div class="rk-ctrl" role="group" aria-label="Filtros del ranking">
+      <div class="rk-ctrl__buscar">
+        <div class="field rk-buscar"><label for="rk-q">Buscar</label><input id="rk-q" type="search" placeholder="Compañía o tarifa" autocomplete="off" /></div>
+        <button type="button" class="btn btn--ghost rk-abrir" aria-expanded="false" aria-controls="rk-filtros" data-rk-abrir>Filtros<span aria-hidden="true" class="flecha"></span></button>
+      </div>
+      <div class="rk-filtros" id="rk-filtros">
+        <div class="rk-ctrl__fila">
+          <div class="field"><label for="rk-com">Compañía</label><select id="rk-com"><option value="">Todas</option>${marcas.map((c) => `<option>${esc(c)}</option>`).join("")}</select></div>
+          <div class="field"><label for="rk-tipo">Tipo de tarifa</label><select id="rk-tipo"><option value="todas">Todas</option><option value="fijo">Precio único 24 h</option><option value="periodos">3 periodos</option><option value="indexada">Indexada al mercado</option><option value="pvpc">Regulada (PVPC)</option></select></div>
+          <div class="field"><label for="rk-orden">Ordenar por</label><select id="rk-orden">${ORDENES.map(([k, asc, t]) => `<option value="${k}:${asc ? 1 : 0}">${t}</option>`).join("")}</select></div>
+        </div>
+        <div class="rk-ctrl__checks">
+          ${casilla("sinPermanencia", "Sin permanencia")}${casilla("sinServicios", "Sin servicios añadidos")}${casilla("online", "Contratación online")}${casilla("verde", "100 % renovable")}${casilla("soloAptas", "Solo las que puede contratar mi hogar")}${casilla("ocultarRevisar", "Ocultar precios por revisar")}${casilla("promociones", "Aplicar promociones del primer año", " rk-promo")}
+        </div>
+      </div>
+    </div>
+    <div class="rk-barra">
+      <p class="rk-resumen" data-rk-resumen aria-live="polite">${o.resumen ?? ""}</p>
+      <button type="button" class="btn btn--ghost btn--small" data-rk-csv>Descargar en CSV</button>
+    </div>
+    <div data-rk-tabla>${o.tabla ?? ""}</div>
+    <p class="center" data-rk-mas${o.restantes ? "" : " hidden"}><button type="button" class="btn btn--ghost">${textoMas(o.restantes ?? 0)}</button></p>
+    <p class="caption rk-pie">Ordenado por lo que habrías pagado, salvo que elijas otro orden. Precios sin promociones salvo que marques la casilla. La comisión nunca cambia el orden. Catálogo: comparador oficial de la CNMC y webs de las comercializadoras.</p>
+  </div>`;
+}
+
+export const textoMas = (resto: number) => `Ver ${Math.min(resto, 25)} tarifas más (quedan ${resto})`;
+
+export function textoResumen(filas: Fila[], total: number, o: { dias: number; kwh: number; p1: number; p2: number; promociones?: boolean; noAptas?: number }): string {
+  const n = new Set(filas.map((f) => marca(f.tarifa.comercializadora))).size;
+  return `<strong>${filas.length}</strong> de ${total} tarifas · ${n} compañías · ${o.dias} días · ${num(o.kwh)} kWh · potencia ${num(o.p1, 2)} / ${num(o.p2, 2)} kW${o.promociones ? " · <strong>con promociones del primer año</strong>" : ""}${o.noAptas ? `<br />${o.noAptas} no se muestran: son para negocios, placas o coche eléctrico, tienen plazas limitadas o no admiten tu consumo o potencia.` : ""}`;
+}
+
 export function tablaRanking(filas: Fila[], o: OpcionesTabla): string {
   const abiertas = o.abiertas ?? new Set<string>();
   const cab = `
@@ -342,7 +393,7 @@ export function tablaRanking(filas: Fila[], o: OpcionesTabla): string {
       <td class="rk-c-rep" data-label="Reparto">${reparto(f)}</td>
       <td class="r num rk-total" data-label="Total"><strong>${eur(f.anual)}<small>/año</small></strong><span class="rk-mini"><span>${eur2(f.mensual)}/mes · ${num(f.eurKwh, 3)} €/kWh</span>${f.factura.dias !== 365 ? `<span>${eur2(f.factura.total)} en ${f.factura.dias} días</span>` : ""}</span></td>
       <td class="rk-c-dif" data-label="Frente a ${esc(o.referencia)}">${difHtml(f, esActual, o.referencia)}</td>
-      <td class="rk-c-ver"><button type="button" class="rk-ver" aria-expanded="${abierta}" aria-controls="rk-d-${esc(t.id)}" data-ver="${esc(t.id)}"><span>${abierta ? "Ocultar" : "Detalle"}</span><span aria-hidden="true" class="rk-ver__f">▾</span><span class="sr-only"> de ${esc(m)} ${esc(nombrePlan(t.nombre))}</span></button></td>
+      <td class="rk-c-ver"><button type="button" class="rk-ver" aria-expanded="${abierta}" aria-controls="rk-d-${esc(t.id)}" data-ver="${esc(t.id)}"><span>${abierta ? "Ocultar" : "Detalle"}</span><span aria-hidden="true" class="flecha"></span><span class="sr-only"> de ${esc(m)} ${esc(nombrePlan(t.nombre))}</span></button></td>
     </tr>
     <tr class="rk-det" id="rk-d-${esc(t.id)}"${abierta ? "" : " hidden"}><td colspan="7">${abierta ? detalle(f, esActual) : ""}</td></tr>`;
   }).join("");

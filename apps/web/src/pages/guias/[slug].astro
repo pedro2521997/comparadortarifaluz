@@ -5,7 +5,8 @@ import Anuncio from "../../components/Anuncio.astro";
 import { guias, preguntasDe, relacionadas, conAnuncios, minutosLectura, type Guia } from "../../lib/guias";
 import { anuncioHtml } from "../../lib/anuncios-html.mjs";
 import { fechaMedia } from "../../lib/formato";
-import { SITIO } from "../../config";
+import { ORGANIZACION, SITIO } from "../../config";
+import { rellenar } from "../../lib/datos-guias";
 import { ilustracion } from "../../lib/iconos";
 
 export function getStaticPaths() {
@@ -13,7 +14,12 @@ export function getStaticPaths() {
 }
 const { g } = Astro.props as { g: Guia };
 // Las tablas de las guías van en un contenedor desplazable para que no ensanchen la página en el móvil.
-const conTablas = (await g.md.compiledContent()).replace(/<table>([\s\S]*?)<\/table>/g, '<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla"><table>$1</table></div>');
+let apartado = "Tabla";
+const conTablas = rellenar(await g.md.compiledContent()).replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>|<table>([\s\S]*?)<\/table>/g, (todo, titulo?: string, tabla?: string) => {
+  // Cada tabla se anuncia a los lectores de pantalla con el nombre de su apartado.
+  if (tabla === undefined) return (apartado = titulo!.replace(/<[^>]+>|"/g, "")), todo;
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla: ${apartado}"><table>${tabla}</table></div>`;
+});
 const html = conAnuncios(conTablas, anuncioHtml("articulo", { dev: import.meta.env.DEV }));
 const indice = g.md.getHeadings().filter((h) => h.depth === 2);
 const faqs = preguntasDe(g);
@@ -30,8 +36,8 @@ const articulo = {
   dateModified: g.revisado,
   inLanguage: "es-ES",
   mainEntityOfPage: url,
-  author: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url },
-  publisher: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url },
+  author: ORGANIZACION,
+  publisher: ORGANIZACION,
   citation: g.fuentes.map((f) => f.url),
 };
 const schema = faqs.length && g.faq !== true
@@ -41,7 +47,7 @@ const schema = faqs.length && g.faq !== true
     : articulo;
 ---
 
-<Base titulo={g.titulo_seo ?? g.titulo} descripcion={g.resumen} schema={schema} migas={[["Guías", "/guias/"], [g.titulo]]}>
+<Base titulo={g.titulo_seo ?? g.titulo} descripcion={g.resumen} schema={schema} articulo={{ publicado: g.publicado ?? g.revisado, revisado: g.revisado }} migas={[["Guías", "/guias/"], [g.titulo]]}>
   <section class="hero hero--compacto">
     <div class="wrap guia-wrap">
       <p class="breadcrumbs"><a href="/guias/">Guías</a>{g.categoria && <> / {g.categoria}</>}</p>
@@ -211,6 +217,15 @@ const schema = faqs.length && g.faq !== true
     display: grid;
     gap: 4px;
     font-size: 15px;
+  }
+  @media (max-width: 767px) {
+    .indice ol {
+      gap: 0;
+    }
+    .indice a {
+      display: block;
+      padding: 5px 0;
+    }
   }
   .faqs {
     margin-top: 40px;

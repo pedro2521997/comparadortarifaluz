@@ -1,17 +1,20 @@
 // Cálculos del catálogo en el build para las páginas de cada comercializadora y de cada tarifa:
 // lo que pagaría un hogar en tres situaciones típicas, con los mismos datos y motor que el ranking.
 
-import { compararTarifas, generarLecturas, type Tarifa } from "@lst/tarifa";
+import { calcularFactura, compararTarifas, generarLecturas, type Tarifa, type TipoPerfil } from "@lst/tarifa";
 import { tarifas, regulados, festivos, dias, ajustesMercado } from "./datos";
 import { hoyMadrid, sumarDias } from "./formato";
+import { contratable, usoDe, USO_TEXTO } from "./uso";
 import { aFilas, marca, nombrePlan, slugMarca, slugTarifa, type Fila } from "./ranking";
 
 export interface Escenario {
-  id: "bajo" | "medio" | "alto";
+  id: string;
   nombre: string;
   anual: number;
   p1: number;
   p2: number;
+  /** Cuándo consume; por defecto, un hogar tipo */
+  tipo?: TipoPerfil;
 }
 
 export const ESCENARIOS: Escenario[] = [
@@ -36,10 +39,25 @@ const cache = new Map<string, Fila[]>();
 export function filasEscenario(e: Escenario): Fila[] {
   const hit = cache.get(e.id);
   if (hit) return hit;
-  const lecturas = generarLecturas({ desde, hasta: ultimoPvpc, anualKwh: e.anual, tipo: "estandar", festivos: fest });
-  const filas = aFilas(compararTarifas(lecturas, tarifas, { p1: e.p1, p2: e.p2 }, { regulados, festivos: fest, pvpc, mercado }, hoy), null).map((f, i) => ({ ...f, pos: i + 1 }));
+  const lecturas = generarLecturas({ desde, hasta: ultimoPvpc, anualKwh: e.anual, tipo: e.tipo ?? "estandar", festivos: fest });
+  const filas = aFilas(compararTarifas(lecturas, tarifas, { p1: e.p1, p2: e.p2 }, { regulados, festivos: fest, pvpc, mercado }, hoy), null);
+  // El puesto cuenta solo ofertas que puede contratar un hogar, como el ranking de /tarifas/. Las demás llevan 0.
+  let pos = 0;
+  for (const f of filas) f.pos = contratable(f.tarifa, e) ? ++pos : 0;
   cache.set(e.id, filas);
   return filas;
+}
+
+/** Factura de los últimos 30 días con la primera tarifa de precio único sin cuotas ni servicios: el ejemplo de «Cómo funciona». */
+export function facturaEjemplo() {
+  const e = ESCENARIOS[1];
+  const { tarifa } = filasEscenario(e).find((f) => f.pos && f.tarifa.tipo === "fijo" && !f.tarifa.servicio_mes && !f.tarifa.cuota_fija_mes && !f.tarifa.info?.incluye_bono_social)!;
+  const desde = sumarDias(ultimoPvpc, -29);
+  // 250 kWh justos, para que la cuenta se pueda repetir a mano.
+  const lecturas = generarLecturas({ desde, hasta: ultimoPvpc, anualKwh: e.anual, tipo: "estandar", festivos: fest });
+  const k = 250 / lecturas.reduce((s, l) => s + l.kwh, 0);
+  const factura = calcularFactura(lecturas.map((l) => ({ ...l, kwh: l.kwh * k })), tarifa, { p1: e.p1, p2: e.p2 }, { regulados, festivos: fest, pvpc });
+  return { tarifa, factura, kw: e.p1, nombre: `${marca(tarifa.comercializadora)} · ${nombrePlan(tarifa.nombre)}` };
 }
 
 export const PERIODO_PRECIOS = { desde, hasta: ultimoPvpc };
@@ -73,8 +91,22 @@ export function marcas(): { marca: string; slug: string; razon: string; tarifas:
 /** Fila de una tarifa en un escenario. */
 export const filaDe = (t: Tarifa, e: Escenario) => filasEscenario(e).find((f) => f.tarifa.id === t.id)!;
 
-/** La más barata con precio completo y comprobado (la referencia del ranking). */
-export const referencia = (e: Escenario) => filasEscenario(e).find((f) => !f.incompleta && !(f.porRevisar && f.tarifa.tipo !== "pvpc"))!;
+/** ¿Puede contratarla un hogar normal y tiene el precio completo y comprobado? */
+export const paraHogar = (f: Fila, e: Escenario) => !f.incompleta && !(f.porRevisar && f.tarifa.tipo !== "pvpc") && contratable(f.tarifa, e);
+/** La más barata que puede contratar un hogar (la referencia del ranking). */
+export const referencia = (e: Escenario) => filasEscenario(e).find((f) => paraHogar(f, e))!;
+const totalHogar = (e: Escenario) => filasEscenario(e).filter((f) => f.pos).length;
+/** «puesto 5 de 84», o por qué no está en el ranking de los hogares. */
+export function puestoTexto(f: Fila, e: Escenario): string {
+  if (f.pos) return `puesto ${f.pos} de ${totalHogar(e)}`;
+  const uso = usoDe(f.tarifa);
+  return `fuera del ranking para hogares (${uso === "hogar" ? "no admite este consumo o potencia" : USO_TEXTO[uso].toLowerCase()})`;
+}
+/** La tarifa más barata de una compañía para ese hogar (si solo tiene ofertas para otros, la más barata de ellas). */
+export function mejorDe(ts: Tarifa[], e: Escenario): Fila {
+  const filas = ts.map((t) => filaDe(t, e)).sort((a, b) => a.anual - b.anual);
+  return filas.find((f) => paraHogar(f, e)) ?? filas[0];
+}
 export const filaPvpc = (e: Escenario) => filasEscenario(e).find((f) => f.tarifa.tipo === "pvpc");
 
 /** Otros nombres con los que se conoce a una comercializadora (marca comercial o grupo). */

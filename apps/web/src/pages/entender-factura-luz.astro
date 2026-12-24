@@ -1,15 +1,16 @@
 ---
+import "../styles/ranking.css";
 import Base from "../layouts/Base.astro";
 import AyudaHerramienta from "../components/AyudaHerramienta.astro";
 import DondeEnFactura from "../components/DondeEnFactura.astro";
 import { esquemaFaq, esquemaHerramienta, type Pregunta } from "../lib/faq";
-import { tarifas, regulados, festivos } from "../lib/datos";
+import { tarifas, festivos } from "../lib/datos";
 import { hoyMadrid } from "../lib/formato";
 import { SITIO } from "../config";
 
 const hoy = hoyMadrid();
 const fijos = tarifas.filter((t) => t.tipo === "fijo" && t.energia?.p1).map((t) => t.energia!.p1 as number).sort((a, b) => a - b);
-const datos = { tarifas, regulados, festivos, hoy, medianaFijo: fijos[Math.floor(fijos.length / 2)] ?? 0.14 };
+const datos = { festivos, hoy, medianaFijo: fijos[Math.floor(fijos.length / 2)] ?? 0.14 };
 
 const preguntas: Pregunta[] = [
   { p: "¿Es seguro subir mi factura?", r: "Sí. El PDF se abre y se lee en tu navegador, como si lo abrieras en tu ordenador: no se envía a ningún servidor ni se guarda. Puedes comprobarlo desconectando internet después de cargar la página." },
@@ -270,7 +271,7 @@ const schema = [
     width: 32px;
     height: 32px;
     border-radius: 9px;
-    font-size: 11px;
+    font-size: 12px;
     padding: 4px;
   }
   .ef-alt li {

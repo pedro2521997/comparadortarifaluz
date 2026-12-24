@@ -44,7 +44,7 @@ Lo sensato suele ser **instalar primero las placas** con un inversor que admita 
 
 ## Batería física o batería virtual
 
-| | Batería física | Batería virtual |
+| Concepto | Batería física | Batería virtual |
 |---|---|---|
 | Coste inicial | 3.000–4.500 € | Ninguno o una cuota mensual |
 | Qué hace | Guarda los kWh en casa | Convierte los excedentes en euros de descuento |

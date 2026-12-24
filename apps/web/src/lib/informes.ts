@@ -4,7 +4,7 @@ import { ESCENARIOS } from "./catalogo";
 import { marca, nombrePlan, urlTarifa, type Fila } from "./ranking";
 import { nombreMes } from "./formato";
 import { aCsv, calcular, comparable, compararFotos, resumir, usoDe, USO_TEXTO, type Cambios, type DatosPrecio, type Foto, type Resumen } from "./informe-calculo";
-import { SITIO } from "../config";
+import { ORGANIZACION, SITIO } from "../config";
 
 const ficheros = import.meta.glob<Foto>("../../../../data/catalogos/*.json", { eager: true, import: "default" });
 const fotos = Object.values(ficheros).sort((a, b) => a.fecha.localeCompare(b.fecha));
@@ -128,7 +128,7 @@ export function esquemaDatos(o: { nombre: string; descripcion: string; ruta: str
     dateModified: o.modificado,
     inLanguage: "es-ES",
     spatialCoverage: "España",
-    creator: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url },
+    creator: ORGANIZACION,
     isBasedOn: "https://comparador.cnmc.gob.es/",
     license: LICENCIA.url,
     isAccessibleForFree: true,
