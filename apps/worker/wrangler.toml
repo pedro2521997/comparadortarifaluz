@@ -37,8 +37,8 @@ ZONA_INSTALADOR = "28,45,19"
 
 # Secretos (npx wrangler secret put NOMBRE), nunca en el código:
 #   ESIOS_TOKEN          token de ESIOS (opcional; sin él se usa REData, que es pública)
-#   TELEGRAM_BOT_TOKEN   bot que publica en el canal
-#   TELEGRAM_CANAL       @canal o id del canal público
+#   BOT_LUZ_TOKEN        bot de la luz: responde y publica en el canal (lo pone .github/workflows/bots.yml)
+#   TELEGRAM_BOT_TOKEN   bot que avisa al instalador de cada contacto
 #   TELEGRAM_AVISOS      chat del instalador para avisarle de cada contacto nuevo
 #   PANEL_USUARIO        usuario del panel de contactos
 #   PANEL_CLAVE          contraseña del panel de contactos

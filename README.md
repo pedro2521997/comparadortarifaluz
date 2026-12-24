@@ -62,7 +62,7 @@ Todo corre en Cloudflare (plan gratuito): un Worker sirve la web estática (`app
 1. **Dominio a Cloudflare.** Crea la cuenta en dash.cloudflare.com → *Agregar un dominio* → `comparadortarifaluz.es` → plan *Free*. Apunta los dos nameservers que te da. En OVH (*Web Cloud → Nombres de dominio → comparadortarifaluz.es*): desactiva **DNSSEC** si está activo y, en *Servidores DNS → Modificar*, sustituye `dns103.ovh.net` y `ns103.ovh.net` por los de Cloudflare. Espera al correo de «dominio activo» (minutos u horas). Si tienes el `.com`, lo mismo con él.
 2. **Entrar en Cloudflare desde el ordenador:** `npx wrangler login`.
 3. **Base de datos:** `npx wrangler d1 create comparadortarifaluz` y copia el `database_id` que imprime en `apps/worker/wrangler.toml` (donde pone `PENDIENTE`). Después, `npm run db:init`.
-4. **Secretos** (opcionales para empezar; `npx wrangler secret put NOMBRE` dentro de `apps/worker`): `ESIOS_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CANAL`; y `TELEGRAM_AVISOS`, `PANEL_USUARIO`, `PANEL_CLAVE` cuando se active el instalador.
+4. **Secretos** (opcionales para empezar; `npx wrangler secret put NOMBRE` dentro de `apps/worker`): `ESIOS_TOKEN`, `BOT_LUZ_TOKEN` (lo pone el flujo «Bot de Telegram»); y `TELEGRAM_BOT_TOKEN`, `TELEGRAM_AVISOS`, `PANEL_USUARIO`, `PANEL_CLAVE` cuando se active el instalador.
 
 ### Primer despliegue
 
@@ -155,7 +155,7 @@ En X los tuits van sin enlace: X los enseña menos y, con la API de pago por uso
 
 Lo publicado se apunta por red en `data/redes.json`: no se repite nada y, si una red falla, se reintenta en la siguiente ejecución. Para ver qué saldría sin publicar: `node scripts/redes.mjs --simular` (deja las imágenes en `redes-prueba/`).
 
-No pongas `TELEGRAM_BOT_TOKEN` ni `TELEGRAM_CANAL` en el Worker (`apps/worker`): su cron publicaría la luz otra vez en el canal.
+En el canal de Telegram, «la luz de hoy» y «la luz de mañana» las publica el Worker a su hora (`apps/worker/src/canal.ts`): GitHub lanza sus horarios con horas de retraso y algún mensaje de la tarde se perdía. `scripts/redes.mjs` queda de reserva: antes de publicarlos pregunta a `/api/canal` si ya han salido, y el Worker mira `data/redes.json`.
 
 ### Canal de Telegram: calendario
 
@@ -163,10 +163,10 @@ No pongas `TELEGRAM_BOT_TOKEN` ni `TELEGRAM_CANAL` en el Worker (`apps/worker`):
 
 | Hora (Madrid) | Qué sale |
 |---|---|
-| ~8 h | ☀️ La luz de hoy, con gráfico |
+| 7:30 (Worker) | ☀️ La luz de hoy, con la tabla de las 24 horas |
 | ~13 h | 💡 Consejo: lunes y jueves tarifas más baratas, martes y viernes cuánto cuesta un aparato hoy, miércoles y sábado una guía, domingo la semana |
 | ~18 h o con la luz de mañana | 🚗 Viernes: invitación al canal de gasolina de powerpricenow.com |
-| ~21 h | 🌙 La luz de mañana |
+| ~20:30 (Worker) | 🌙 La luz de mañana, en cuanto la publica Red Eléctrica |
 
 La web promociona el canal en las páginas de precio, comparador, aparatos y guías, y en `/telegram/`. Los enlaces están en `apps/web/src/config.ts` (`TELEGRAM_LUZ_URL`, `TELEGRAM_URL`, `BOT_LUZ_URL`).
 
