@@ -17,6 +17,12 @@
 https://:worker.:cuenta.workers.dev/*
   X-Robots-Tag: noindex
 
+# Catálogo y precios para calcular en el navegador: cambian una vez al día.
+/datos/catalogo.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/datos/horas.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
 # Datos abiertos: cualquier web o programa puede leerlos.
 /datos/abiertos/*
   Access-Control-Allow-Origin: *
