@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../components/Dibujo.astro";
 import "../styles/ranking.css";
 import Base from "../layouts/Base.astro";
 import AyudaHerramienta from "../components/AyudaHerramienta.astro";
@@ -33,9 +34,10 @@ const schema = [
 >
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/herramientas/">Herramientas</a> / Entender tu factura</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/herramientas/">Herramientas</a> / Entender tu factura</nav>
       <h1>Entiende tu factura de la luz: súbela y te la explicamos</h1>
       <p class="lead">Leemos el PDF, te explicamos cada línea en palabras normales, comprobamos si te cobran bien y te decimos cuánto pagarías con otras tarifas. <strong>El PDF no sale de tu navegador.</strong></p>
+      <Dibujo de="paginas/entender-factura-luz" modo="cabecera-ancha" />
     </div>
   </section>
 
@@ -115,13 +117,13 @@ const schema = [
           </form>
         </li>
       </ol>
-      <div id="ef-res" class="ef-res" hidden tabindex="-1" aria-live="polite"></div>
+      <div id="ef-res" class="ef-res" hidden tabindex="-1" role="region" aria-label="Resultado" data-voz=".answer"></div>
     </div>
   </section>
 
   <script type="application/json" id="datos-ef" set:html={JSON.stringify(datos)} />
 
-  <AyudaHerramienta
+  <AyudaHerramienta dibujo="paginas/entender-factura-luz"
     titulo="Cómo leemos tu factura"
     preguntas={preguntas}
     guias={[
@@ -170,7 +172,6 @@ const schema = [
     display: grid;
     gap: 24px;
     margin-top: 48px;
-    scroll-margin-top: 88px;
   }
   .ef-res:focus {
     outline: none;

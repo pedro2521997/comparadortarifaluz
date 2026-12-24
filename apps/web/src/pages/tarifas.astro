@@ -1,6 +1,7 @@
 ---
 // Ranking público de todas las tarifas con un consumo tipo editable. Se calcula en el build
 // (contenido indexable) y el navegador lo recalcula cuando cambias el consumo o la potencia.
+import Dibujo from "../components/Dibujo.astro";
 import "../styles/ranking.css";
 import Base from "../layouts/Base.astro";
 import Anuncio from "../components/Anuncio.astro";
@@ -93,6 +94,7 @@ const schema = [
           : `Solo ${ganan.length} de las ${libres.length} ofertas abiertas a cualquier hogar ${ganan.length === 1 ? "sale" : "salen"} más ${ganan.length === 1 ? "barata" : "baratas"} que la tarifa regulada (PVPC: ${num(pvpcFila.anual)} €); la oferta mediana cuesta ${num(costeMediano)} €.`}
       </p>
       <p class="caption" style="margin-top:12px">Catálogo actualizado el {fechaMedia(catalogoActualizado)} · Precios PVPC del {fechaCorta(desde)} al {fechaCorta(ultimoPvpc)}</p>
+      <Dibujo de="paginas/tarifas" modo="cabecera-ancha" />
     </div>
   </section>
 
@@ -132,6 +134,7 @@ const schema = [
 
   <section class="section" id="mejores">
     <div class="wrap">
+      <Dibujo de="paginas/tarifas" modo="movil" />
       <h2 style="margin:0 0 8px">Las mejores tarifas de luz de {nombreMes(hoy.slice(0, 7))}, según lo que buscas</h2>
       <p class="muted" style="max-width:70ch">Coste anual con impuestos y sin promociones, calculado hora a hora con los precios del último año. Solo cuentan ofertas que puede contratar ese hogar y nadie paga por salir aquí. <a href="/como-funciona/">Cómo lo calculamos</a></p>
       <div class="mejores">
@@ -191,7 +194,7 @@ const schema = [
                       ].filter(Boolean).join(" · ")}
                     </td>
                     <td class="small">
-                      <a href={t.url_fuente} rel="noopener" target="_blank">{t.origen === "cnmc" ? "CNMC" : t.origen === "regulada" ? "REE/BOE" : "Web oficial"}</a>{t.indexada?.url_formula ? <> · <a href={t.indexada.url_formula} rel="noopener" target="_blank">fórmula</a></> : null}
+                      <a href={t.url_fuente} rel="noopener" target="_blank">{t.origen === "cnmc" ? "CNMC" : t.origen === "regulada" ? "REE/BOE" : "Web oficial"}<span class="sr-only">: precios de {nombrePlan(t.nombre)}, de {g.marca}</span></a>{t.indexada?.url_formula ? <> · <a href={t.indexada.url_formula} rel="noopener" target="_blank">fórmula<span class="sr-only"> de {nombrePlan(t.nombre)}, de {g.marca}</span></a></> : null}
                       {t.fecha_comprobacion ? ` · ${fechaCorta(t.fecha_comprobacion)}` : ""}
                     </td>
                   </tr>
@@ -231,6 +234,7 @@ const schema = [
 </Base>
 
 <script>
+  import { anunciar } from "../scripts/voz";
   import { generarLecturas, type TipoPerfil } from "@lst/tarifa";
   import { cargarRango, cargarMercado } from "../lib/precios-cliente";
   import { cargarCatalogo, adelantarDatos } from "../lib/catalogo-cliente";
@@ -273,9 +277,13 @@ const schema = [
   const filtro = $<HTMLInputElement>("filtro-precios");
   filtro.addEventListener("input", () => {
     const q = filtro.value.trim().toLowerCase();
+    let n = 0;
     for (const tr of document.querySelectorAll<HTMLTableRowElement>(".precios tbody tr")) {
-      tr.classList.toggle("oculta", Boolean(q) && !tr.dataset.texto!.includes(q));
+      const fuera = Boolean(q) && !tr.dataset.texto!.includes(q);
+      tr.classList.toggle("oculta", fuera);
+      if (!fuera) n++;
     }
+    anunciar(n === 1 ? "1 tarifa en la tabla" : `${n} tarifas en la tabla`);
   });
 </script>
 

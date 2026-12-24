@@ -19,7 +19,11 @@ function seleccionar(gb: HTMLElement, h: number) {
   const nivel = (["barata", "normal", "cara"] as Nivel[]).find((n) => barra.classList.contains(`gb__b--${n}`)) ?? "normal";
   const uso = gb.dataset.uso ? { texto: gb.dataset.uso, kwh: Number(gb.dataset.kwh), factor: Number(gb.dataset.factor) } : null;
   const txt = gb.querySelector(".gb__txt");
-  if (txt) txt.textContent = textoLectura(h, Number(barra.dataset.p), nivel, uso);
+  const lectura = textoLectura(h, Number(barra.dataset.p), nivel, uso);
+  if (txt) txt.textContent = lectura;
+  const area = gb.querySelector(".gb__area");
+  area?.setAttribute("aria-valuenow", String(h));
+  area?.setAttribute("aria-valuetext", lectura);
   const tit = gb.querySelector(".gb__tit");
   if (tit) tit.textContent = barra.classList.contains("gb__b--ahora") ? "Ahora" : "Hora elegida";
 }
@@ -31,16 +35,15 @@ const desde = (e: Event) => {
 };
 document.addEventListener("pointermove", desde);
 document.addEventListener("pointerdown", desde);
+const PASO: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 6, PageDown: -6 };
 document.addEventListener("keydown", (e) => {
-  const gb = (e.target as Element | null)?.closest?.(".gb") as HTMLElement | null;
-  if (!gb || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+  const gb = (e.target as Element | null)?.closest?.(".gb__area")?.closest<HTMLElement>(".gb");
+  if (!gb || !(e.key in PASO || e.key === "Home" || e.key === "End")) return;
   e.preventDefault();
   const n = gb.querySelectorAll(".gb__hit").length;
-  let h = Number(gb.dataset.sel ?? 0);
+  const paso = e.key === "Home" ? 1 : e.key === "End" ? -1 : PASO[e.key]!;
+  let h = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : (Number(gb.dataset.sel ?? 0) + paso + n) % n;
   // Salta la hora que no existe el día del cambio de hora.
-  for (let i = 0; i < n; i++) {
-    h = (h + (e.key === "ArrowRight" ? 1 : -1) + n) % n;
-    if (gb.querySelector(`.gb__b[data-h="${h}"]`)) break;
-  }
+  while (!gb.querySelector(`.gb__b[data-h="${h}"]`)) h = (h + Math.sign(paso) + n) % n;
   seleccionar(gb, h);
 });

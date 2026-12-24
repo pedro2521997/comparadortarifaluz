@@ -45,7 +45,7 @@ async function procesar(fichero: File) {
     estado.innerHTML = `<div class="notice notice--error"><p>Eso no parece un PDF. Descarga la factura en PDF desde el área de clientes de tu compañía.</p></div>`;
     return;
   }
-  estado.innerHTML = `<div class="notice" role="status"><p>Leyendo tu factura en tu navegador…</p></div>`;
+  estado.innerHTML = `<div class="notice"><p>Leyendo tu factura en tu navegador…</p></div>`;
   let lineas: string[];
   try {
     lineas = await lineasPdf(fichero);
@@ -220,7 +220,7 @@ form.addEventListener("submit", async (e) => {
   };
 
   res.hidden = false;
-  res.innerHTML = `<div class="notice" role="status"><p>Preparando la explicación…</p></div>`;
+  res.innerHTML = `<div class="notice"><p>Preparando la explicación…</p></div>`;
   const catalogo = await cargarCatalogo().catch(() => null);
   if (!catalogo) {
     res.innerHTML = `<div class="notice notice--error"><p>${SIN_CATALOGO}</p></div>`;

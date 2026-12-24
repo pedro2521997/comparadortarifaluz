@@ -46,7 +46,7 @@ const semana = NOMBRES.map((nombre, k) => {
             El día más barato del mes fue el <a href={`/precio-luz/${orden[0].f}/`}>{Number(orden[0].f.slice(8))}</a> ({ekwh(orden[0].m)}) y el más caro el{" "}
             <a href={`/precio-luz/${orden.at(-1)!.f}/`}>{Number(orden.at(-1)!.f.slice(8))}</a> ({ekwh(orden.at(-1)!.m)}).
           </p>
-          <p style="margin-top:12px"><a href="/precio-luz/historico/">Histórico del precio mes a mes →</a></p>
+          <p style="margin-top:12px"><a href="/precio-luz/historico/">Histórico del precio mes a mes <span aria-hidden="true">→</span></a></p>
         </div>
         <div>
           <h2 class="cx-h">Su semana, día a día</h2>

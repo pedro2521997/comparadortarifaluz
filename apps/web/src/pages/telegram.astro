@@ -1,5 +1,6 @@
 ---
 // /telegram/: el canal y el bot de Telegram de la web, para enlazar desde cualquier sitio (y que Google lo encuentre).
+import Dibujo from "../components/Dibujo.astro";
 import Base from "../layouts/Base.astro";
 import { SITIO, TELEGRAM_LUZ_URL, TELEGRAM_URL, BOT_LUZ_URL } from "../config";
 
@@ -21,17 +22,18 @@ const preguntas = [
         {TELEGRAM_LUZ_URL && <a class="btn" href={TELEGRAM_LUZ_URL} target="_blank" rel="noopener">Unirme al canal</a>}
         {BOT_LUZ_URL && <a class="btn btn--ghost" href={BOT_LUZ_URL} target="_blank" rel="noopener">Abrir el bot</a>}
       </p>
+      <Dibujo de="paginas/telegram" modo="cabecera" />
     </div>
   </section>
   <section class="section section--white section--tight">
     <div class="wrap wrap--narrow prose">
       <h2>Qué publica el canal</h2>
-      <table>
-        <thead><tr><th>Cuándo</th><th>Qué</th></tr></thead>
+      <table aria-label="Qué publica el canal y cuándo">
+        <thead><tr><th scope="col">Cuándo</th><th scope="col">Qué</th></tr></thead>
         <tbody>
-          <tr><td>Por la mañana</td><td>☀️ El precio de la luz de hoy hora a hora, con las horas más baratas y más caras y cuándo poner la lavadora.</td></tr>
-          <tr><td>A mediodía</td><td>💡 Un consejo: las tarifas más baratas (lunes y jueves), cuánto cuesta hoy un aparato según la hora (martes y viernes), una guía (miércoles y sábado) y el resumen de la semana (domingo).</td></tr>
-          <tr><td>Por la tarde</td><td>🌙 El precio de mañana en cuanto lo publica Red Eléctrica, hacia las 20:30.</td></tr>
+          <tr><th scope="row">Por la mañana</th><td><span aria-hidden="true">☀️</span> El precio de la luz de hoy hora a hora, con las horas más baratas y más caras y cuándo poner la lavadora.</td></tr>
+          <tr><th scope="row">A mediodía</th><td><span aria-hidden="true">💡</span> Un consejo: las tarifas más baratas (lunes y jueves), cuánto cuesta hoy un aparato según la hora (martes y viernes), una guía (miércoles y sábado) y el resumen de la semana (domingo).</td></tr>
+          <tr><th scope="row">Por la tarde</th><td><span aria-hidden="true">🌙</span> El precio de mañana en cuanto lo publica Red Eléctrica, hacia las 20:30.</td></tr>
         </tbody>
       </table>
 

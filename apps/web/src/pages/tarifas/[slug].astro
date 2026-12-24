@@ -78,7 +78,7 @@ const titulo = primeroQueQuepa([`${nombreCompleto}: precio del kWh y opinión`, 
 >
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/tarifas/">Tarifas</a> / <a href={urlMarca(m)}>{m}</a> / {plan}</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/tarifas/">Tarifas</a> / <a href={urlMarca(m)}>{m}</a> / {plan}</nav>
       <div class="tf-cab">
         <Fragment set:html={logoHtml(t)} />
         <h1>{plan}{nombreCompleto !== plan && <span class="tf-de"> de {m}</span>}</h1>

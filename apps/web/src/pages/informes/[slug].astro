@@ -1,5 +1,6 @@
 ---
 // Informe mensual de tarifas: sale solo de la foto del catálogo de ese mes (data/catalogos/AAAA-MM.json).
+import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import { informes, esquemaDatos, fichaDe, nombreFila, LICENCIA, type Informe } from "../../lib/informes";
@@ -68,11 +69,12 @@ const grupos: [string, Cambio[]][] = c ? ([["Las que más suben", c.suben.slice(
 <Base titulo={titulo} descripcion={descripcion} schema={schema} migas={[["Informes", "/informes/"], [i.mesTexto]]}>
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/informes/">Informes</a> / {i.mesTexto}</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/informes/">Informes</a> / {i.mesTexto}</nav>
       <h1>Informe de tarifas de luz: {i.mesTexto}</h1>
       <p class="lead">{frasePrincipal}</p>
       {fraseCambios && <p class="lead" style="margin-top:12px"><strong>{fraseCambios}</strong></p>}
       <p class="caption" style="margin-top:12px">Precios a <time datetime={i.foto.fecha}>{fechaMedia(i.foto.fecha)}</time> · {i.foto.tarifas.length} tarifas en el catálogo · Fuentes: CNMC{conWebs ? ", webs de las compañías" : ""} y Red Eléctrica</p>
+      <Dibujo de="paginas/informes" modo="cabecera" />
     </div>
   </section>
 
@@ -183,7 +185,7 @@ const grupos: [string, Cambio[]][] = c ? ([["Las que más suben", c.suben.slice(
       </ul>
       <p>
         {anterior && <><a href={anterior.ruta}>← Informe de {anterior.mesTexto}</a> · </>}
-        {siguiente && <><a href={siguiente.ruta}>Informe de {siguiente.mesTexto} →</a> · </>}
+        {siguiente && <><a href={siguiente.ruta}>Informe de {siguiente.mesTexto} <span aria-hidden="true">→</span></a> · </>}
         <a href="/tarifas/">Ranking de hoy</a> · <a href="/datos/">Todos los datos abiertos</a>
       </p>
     </div>

@@ -34,13 +34,13 @@ const canonica = i.etiqueta === "hoy" || i.etiqueta === "mañana" ? enVivo! : un
 <Base noindex={!diaIndexable(dia.fecha)} canonica={canonica} titulo={tituloDia(i, "archivo")} descripcion={descripcionDia(i, "archivo")} schema={schema} migas={[["Precio de la luz", "/precio-luz/"], [fechaCorta(dia.fecha)]]}>
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/precio-luz/">Archivo de precios</a> / {fechaCorta(dia.fecha)}</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/precio-luz/">Archivo de precios</a> / {fechaCorta(dia.fecha)}</nav>
       {/* Siempre como archivo, aunque sea hoy o mañana: el «hoy» tiene su propia página con otro contenido. */}
       <h1>Precio de la luz del {fechaLarga(dia.fecha)}</h1>
       <p class="lead">{entradillaDia({ ...i, etiqueta: null })}</p>
       <div class="btn-row">
-        {fechas.has(anterior) && <a class="btn btn--ghost btn--small" href={`/precio-luz/${anterior}/`}>← {fechaCorta(anterior)}</a>}
-        {fechas.has(siguiente) && <a class="btn btn--ghost btn--small" href={`/precio-luz/${siguiente}/`}>{fechaCorta(siguiente)} →</a>}
+        {fechas.has(anterior) && <a class="btn btn--ghost btn--small" href={`/precio-luz/${anterior}/`}><span aria-hidden="true">←</span> {fechaCorta(anterior)}</a>}
+        {fechas.has(siguiente) && <a class="btn btn--ghost btn--small" href={`/precio-luz/${siguiente}/`}>{fechaCorta(siguiente)} <span aria-hidden="true">→</span></a>}
         <a class="btn btn--ghost btn--small" href={enVivo ?? "/precio-luz-hoy/"}>{enVivo ? "Con la hora actual" : "Hoy"}</a>
       </div>
     </div>

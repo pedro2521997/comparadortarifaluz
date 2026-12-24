@@ -177,7 +177,7 @@ const aviso = ultimo && barata
                           </div>
                         ))}
                       </div>
-                      <a class="nav__todas" href="/herramientas/">Ver todas las herramientas →</a>
+                      <a class="nav__todas" href="/herramientas/">Ver todas las herramientas <span aria-hidden="true">→</span></a>
                     </div>
                   </li>
                 ) : (
@@ -199,10 +199,12 @@ const aviso = ultimo && barata
       </div>
     </header>
 
-    <main id="contenido">
+    <main id="contenido" tabindex="-1">
       <slot />
       {anuncioFinal && <Anuncio tipo="multiplex" seccion />}
     </main>
+    {/* Lo que se dice en voz alta cuando cambia un resultado (scripts/voz.ts) */}
+    <div id="voz" class="sr-only" role="status"></div>
 
     <footer class="pie">
       <div class="wrap">
@@ -216,7 +218,7 @@ const aviso = ultimo && barata
             </p>
           </div>
           <div>
-            <p class="pie__titulo">Herramientas</p>
+            <h2 class="pie__titulo">Herramientas</h2>
             <ul>
               {HERRAMIENTAS.map((h) => <li><a href={h.href}>{h.t}</a></li>)}
               <li><a href="/precio-luz-ayer/">Precio de la luz ayer</a></li>
@@ -226,7 +228,7 @@ const aviso = ultimo && barata
             </ul>
           </div>
           <div>
-            <p class="pie__titulo">Aprende</p>
+            <h2 class="pie__titulo">Aprende</h2>
             <ul>
               <li><a href="/guias/">Todas las guías</a></li>
               <li><a href="/guias/periodos-2-0td/">Punta, llano y valle</a></li>
@@ -237,7 +239,7 @@ const aviso = ultimo && barata
             </ul>
           </div>
           <div>
-            <p class="pie__titulo">Gasolina y gasoil</p>
+            <h2 class="pie__titulo">Gasolina y gasoil</h2>
             <ul>
               <li><a href={CARBURANTES.gasolina}>Precio de la gasolina hoy</a></li>
               <li><a href={CARBURANTES.gasoil}>Precio del gasoil hoy</a></li>
@@ -246,10 +248,11 @@ const aviso = ultimo && barata
             </ul>
           </div>
           <div>
-            <p class="pie__titulo">Transparencia</p>
+            <h2 class="pie__titulo">Transparencia</h2>
             <ul>
               <li><a href="/como-funciona/">Cómo funciona y cómo ganamos dinero</a></li>
               <li><a href="/contacto/">Contacto</a></li>
+              <li><a href="/accesibilidad/">Accesibilidad</a></li>
               <li><a href="/aviso-legal/">Aviso legal</a></li>
               <li><a href="/condiciones-de-uso/">Condiciones de uso</a></li>
               <li><a href="/privacidad/">Privacidad</a></li>
@@ -299,6 +302,7 @@ const aviso = ultimo && barata
     <script>
       import "../scripts/grafico-interactivo";
       import "../scripts/tarjetas";
+      import "../scripts/voz";
     </script>
     <script>
       // Enlaces a otras webs: en una pestaña nueva, para no perder la página (ni el cálculo hecho en ella).

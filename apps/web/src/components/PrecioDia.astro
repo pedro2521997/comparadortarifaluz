@@ -16,7 +16,7 @@ const mejores = modo === "hoy" || modo === "manana";
 const html = dia ? bloquePrecios(fecha, dia.precios, null, mejores) : prevision ? bloquePrevision(fecha, prevision.precios, prevision.base) : bloqueNoPublicado(fecha, modo === "manana");
 ---
 
-<div class="precio-dia" data-modo={modo} data-fecha={fecha} data-prevision={!dia && prevision ? "" : undefined} aria-live="polite">
+<div class="precio-dia" data-modo={modo} data-fecha={fecha} data-prevision={!dia && prevision ? "" : undefined}>
   <div data-contenido set:html={html} />
 </div>
 

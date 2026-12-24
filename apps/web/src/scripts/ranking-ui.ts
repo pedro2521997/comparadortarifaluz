@@ -4,6 +4,7 @@
 import { compararTarifas, type Contexto, type Lectura, type Potencias, type Tarifa, type Comparacion } from "@lst/tarifa";
 import { aFilas, ordenar, tablaRanking, detalleHtml, csvRanking, marca, marcoRanking, textoMas, textoResumen, type ColumnaOrden, type Fila } from "../lib/ranking";
 import { contratable } from "../lib/uso";
+import { anunciar } from "./voz";
 
 export interface EntradaRanking {
   lecturas: Lectura[];
@@ -156,6 +157,7 @@ export function montarRanking(raiz: HTMLElement, inicial: EntradaRanking | (() =
     estado.orden = col as ColumnaOrden;
     estado.asc = asc === "1";
     void pintar();
+    anunciar(`Ordenado por: ${selOrden.selectedOptions[0]!.text}`);
   });
   for (const c of raiz.querySelectorAll<HTMLInputElement>("[data-f]")) {
     c.addEventListener("change", () => {
@@ -193,7 +195,9 @@ export function montarRanking(raiz: HTMLElement, inicial: EntradaRanking | (() =
       selOrden.value = `${col}:${estado.asc ? 1 : 0}`; // si no está en la lista, se queda en blanco
       void conDatos((e) => {
         pintarTabla(e);
-        raiz.querySelector<HTMLButtonElement>(`[data-orden="${col}"]`)?.focus();
+        const boton = raiz.querySelector<HTMLButtonElement>(`[data-orden="${col}"]`);
+        boton?.focus();
+        anunciar(`Ordenado por ${boton?.firstChild?.nodeType === 3 ? boton.firstChild.textContent : col}, de ${col === "nombre" ? (estado.asc ? "la A a la Z" : "la Z a la A") : estado.asc ? "menor a mayor" : "mayor a menor"}`);
       });
       return;
     }

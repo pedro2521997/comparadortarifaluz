@@ -1,5 +1,6 @@
 ---
 // Histórico mensual del precio de la luz (PVPC y OMIE) desde 2021 y de peajes, cargos e impuestos.
+import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import historico from "../../../../../data/historico-mensual.json";
@@ -56,11 +57,12 @@ const schema = {
 >
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/precio-luz/">Precio de la luz</a> / Histórico</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/precio-luz/">Precio de la luz</a> / Histórico</nav>
       <h1>Histórico del precio de la luz, mes a mes desde 2021</h1>
       <p class="lead">
         La PVPC de {anioActual} lleva una media de <strong>{v(mActual)} €/kWh</strong>{mPasado ? <> frente a {v(mPasado)} en {anioPasado} ({mActual && mPasado ? `${mActual > mPasado ? "+" : ""}${num(((mActual - mPasado) / mPasado) * 100)} %` : ""})</> : null}. El mes más caro fue {nombreMes(masCaro[0])} ({v(masCaro[1].pvpc)}) y el más barato, {nombreMes(masBarato[0])} ({v(masBarato[1].pvpc)}).
       </p>
+      <Dibujo de="paginas/precio-luz-historico" modo="cabecera" />
     </div>
   </section>
 

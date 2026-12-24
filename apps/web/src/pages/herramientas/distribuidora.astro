@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import AyudaHerramienta from "../../components/AyudaHerramienta.astro";
 import DondeEnFactura from "../../components/DondeEnFactura.astro";
@@ -26,9 +27,10 @@ const schema = [
 >
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/herramientas/">Herramientas</a> / Distribuidora</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/herramientas/">Herramientas</a> / Distribuidora</nav>
       <h1>¿Cuál es mi distribuidora eléctrica?</h1>
       <p class="lead">Escribe el <strong>CUPS</strong> de tu factura y te decimos qué empresa lleva los cables de tu casa, si el código está bien escrito y dónde descargar tu consumo hora a hora.</p>
+      <Dibujo de="paginas/herramientas-distribuidora" modo="cabecera-ancha" />
     </div>
   </section>
 
@@ -46,7 +48,7 @@ const schema = [
         </p>
       </form>
 
-      <div class="herr__res" aria-live="polite" id="r-cups">
+      <div class="herr__res" role="region" aria-label="Resultado" data-voz=".eyebrow, .answer, .muted" id="r-cups">
         <p class="eyebrow">Tu distribuidora</p>
         <p class="answer" data-o="nombre">Escribe tu CUPS</p>
         <p class="muted" data-o="estado">Te lo decimos en cuanto lo escribas. Nada sale de tu navegador.</p>
@@ -55,7 +57,7 @@ const schema = [
     </div>
   </section>
 
-  <AyudaHerramienta
+  <AyudaHerramienta dibujo="paginas/herramientas-distribuidora"
     titulo="Distribuidora y comercializadora: no son lo mismo"
     preguntas={preguntas}
     guias={[

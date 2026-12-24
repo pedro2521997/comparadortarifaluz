@@ -65,3 +65,6 @@ export const GRUPOS_HERRAMIENTAS: GrupoHerramientas[] = [
 ];
 
 export const HERRAMIENTAS = GRUPOS_HERRAMIENTAS.flatMap((g) => g.items);
+
+/** Dibujo de una herramienta por su dirección: /herramientas/termo/ → paginas/herramientas-termo. */
+export const dibujoDe = (href: string) => `paginas/${href.slice(1, -1).replace("/", "-")}`;

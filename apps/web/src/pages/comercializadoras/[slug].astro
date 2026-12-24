@@ -83,7 +83,7 @@ const schema = [
 >
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/comercializadoras/">Comercializadoras</a> / {m.marca}</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/comercializadoras/">Comercializadoras</a> / {m.marca}</nav>
       <div class="cm-cab">
         <Fragment set:html={logoHtml(mejor.tarifa)} />
         <h1>Tarifas de luz de {m.marca}{alias && <span class="cm-alias"> · {alias}</span>}</h1>
@@ -185,7 +185,7 @@ const schema = [
             ))
           }
         </div>
-        <p style="margin-top:16px"><a href="/comercializadoras/">Todas las comercializadoras →</a></p>
+        <p style="margin-top:16px"><a href="/comercializadoras/">Todas las comercializadoras <span aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </section>

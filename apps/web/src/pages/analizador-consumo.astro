@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../components/Dibujo.astro";
 import Base from "../layouts/Base.astro";
 import AyudaHerramienta from "../components/AyudaHerramienta.astro";
 import { esquemaFaq } from "../lib/faq";
@@ -25,6 +26,7 @@ const faqAnalizador = esquemaFaq(preguntasAyuda);
       <span class="eyebrow">Analizador de consumo</span>
       <h1>Analiza tu consumo de luz, hora a hora</h1>
       <p class="lead">Gráficas de tu consumo por horas, días y meses, tu consumo fantasma, tus picos y consejos concretos para tu caso. Todo se calcula en tu navegador.</p>
+      <Dibujo de="paginas/analizador-consumo" modo="cabecera-ancha" />
     </div>
   </section>
 
@@ -38,13 +40,13 @@ const faqAnalizador = esquemaFaq(preguntasAyuda);
           <span class="hint">kW. Para decirte si te sobra.</span>
         </div>
       </div>
-      <div id="an-res" class="an-res" hidden tabindex="-1" aria-live="polite"></div>
+      <div id="an-res" class="an-res" hidden tabindex="-1" role="region" aria-label="Resultado" data-voz=".answer"></div>
     </div>
   </section>
 
   <script type="application/json" id="datos-an" set:html={JSON.stringify({ festivos })} />
 
-  <AyudaHerramienta
+  <AyudaHerramienta dibujo="paginas/analizador-consumo"
     titulo="Qué te dice el analizador"
     preguntas={preguntasAyuda}
     guias={[
@@ -157,7 +159,6 @@ const faqAnalizador = esquemaFaq(preguntasAyuda);
     display: grid;
     gap: 24px;
     margin-top: 48px;
-    scroll-margin-top: 88px;
   }
   .an-res:focus {
     outline: none;

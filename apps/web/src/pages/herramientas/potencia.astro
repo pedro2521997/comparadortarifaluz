@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import AyudaHerramienta from "../../components/AyudaHerramienta.astro";
 import DondeEnFactura from "../../components/DondeEnFactura.astro";
@@ -57,9 +58,10 @@ const schema = [
 >
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/herramientas/">Herramientas</a> / Potencia</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/herramientas/">Herramientas</a> / Potencia</nav>
       <h1>¿Qué potencia de luz necesito?</h1>
       <p class="lead">Marca los aparatos que pueden estar encendidos <strong>a la vez</strong> en el peor momento del día (por ejemplo, cocinando con el aire puesto). Te decimos qué potencia contratar y cuánto pagas de más si te sobra.</p>
+      <Dibujo de="paginas/herramientas-potencia" modo="cabecera-ancha" />
     </div>
   </section>
 
@@ -112,7 +114,7 @@ const schema = [
         </fieldset>
       </form>
 
-      <div class="herr__res" aria-live="polite">
+      <div class="herr__res" role="region" aria-label="Resultado" data-voz=".eyebrow, .answer, .muted">
         <p class="eyebrow">Te recomendamos</p>
         <p class="answer"><strong data-o="rec">—</strong></p>
         <p class="muted" data-o="pico"></p>
@@ -125,7 +127,7 @@ const schema = [
     </div>
   </section>
 
-  <AyudaHerramienta
+  <AyudaHerramienta dibujo="paginas/herramientas-potencia"
     titulo="Cómo elegir la potencia sin pasarte"
     preguntas={preguntas}
     guias={[
@@ -155,7 +157,8 @@ const schema = [
   }
   .pot-fila {
     display: grid;
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    overflow-wrap: anywhere;
     gap: 12px;
     align-items: center;
     min-height: 44px;

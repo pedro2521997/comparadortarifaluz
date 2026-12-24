@@ -76,7 +76,7 @@ export function graficoHoras(precios: (number | null)[], ahora: number | null = 
 </li>`;
     })
     .join("");
-  return `<ol class="horas" aria-label="Precio de cada hora, de 00:00 a 24:00">${filas}</ol>`;
+  return `<ol role="list" class="horas" aria-label="Precio de cada hora, de 00:00 a 24:00">${filas}</ol>`;
 }
 
 const USOS = [
@@ -97,7 +97,7 @@ export function mejoresHoras(precios: (number | null)[]): string {
   const evitarHtml = evitar
     ? `<li class="uso uso--evitar"><span class="uso__que">Evita</span><span class="uso__cuando">${franja(evitar.inicio, evitar.horas)}</span><span class="uso__precio num">media ${ekwh(evitar.media)}</span></li>`
     : "";
-  return `<ul class="usos">${items}${evitarHtml}</ul>`;
+  return `<ul role="list" class="usos">${items}${evitarHtml}</ul>`;
 }
 
 /** Frase tipo Telegram: "La hora más barata es de 14:00 a 15:00 (0,080 €/kWh). Evita de 20:00 a 22:00." */
@@ -111,7 +111,8 @@ export function frase(precios: (number | null)[]): string {
 // SVG de 24 barras verticales que se pinta en el build (Google lo ve) y en el navegador. Al pasar el
 // ratón, tocar una barra o moverse con las flechas, la línea de lectura dice el precio de esa hora y, si
 // se indica un aparato, lo que cuesta usarlo a esa hora. La lista de horas (graficoHoras) sigue siendo
-// la versión accesible con todos los datos: aquí el SVG va oculto a los lectores de pantalla.
+// la versión en texto con todos los datos; aquí el SVG va oculto a los lectores de pantalla y la zona de las
+// barras se anuncia como un control deslizante que dice la hora y su precio.
 
 export interface OpcionesGrafico {
   ahora?: number | null;
@@ -176,11 +177,11 @@ export function graficoBarras(precios: (number | null)[], o: OpcionesGrafico = {
   const inicial = o.ahora != null && precios[o.ahora] != null ? o.ahora : r.min.h;
   const lectura = textoLectura(inicial, precios[inicial]!, niv[inicial]!, o.uso);
   const uso = o.uso ? ` data-uso="${esc(o.uso.texto)}" data-kwh="${o.uso.kwh}" data-factor="${o.uso.factor}"` : "";
-  return `<figure class="gb" tabindex="0" data-sel="${inicial}"${uso} aria-label="Gráfico del precio de cada hora. Usa las flechas izquierda y derecha para recorrer las horas.">
-<p class="gb__lectura" aria-live="polite"><span class="gb__tit">${o.ahora === inicial ? "Ahora" : "Hora más barata"}</span> <span class="gb__txt">${esc(lectura)}</span></p>
-<div class="gb__area"><div class="gb__ejey" aria-hidden="true">${etiquetasY.join("")}</div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${lineas.join("")}${zona}${barras}<line class="gb__guia" x1="0" x2="0" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/></svg></div>
+  return `<figure class="gb" data-sel="${inicial}"${uso} aria-label="Gráfico del precio de cada hora">
+<p class="gb__lectura"><span class="gb__tit">${o.ahora === inicial ? "Ahora" : "Hora más barata"}</span> <span class="gb__txt">${esc(lectura)}</span></p>
+<div class="gb__area" tabindex="0" role="slider" aria-label="Hora del gráfico" aria-valuemin="0" aria-valuemax="${precios.length - 1}" aria-valuenow="${inicial}" aria-valuetext="${esc(lectura)}"><div class="gb__ejey" aria-hidden="true">${etiquetasY.join("")}</div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${lineas.join("")}${zona}${barras}<line class="gb__guia" x1="0" x2="0" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/></svg></div>
 <div class="gb__ejex" aria-hidden="true">${ejeX}</div>
-<figcaption class="gb__pie"><span><i class="gb__c gb__c--barata"></i>barata</span><span><i class="gb__c gb__c--normal"></i>normal</span><span><i class="gb__c gb__c--cara"></i>cara</span>${o.resaltar ? `<span><i class="gb__c gb__c--zona"></i>mejor franja</span>` : ""}<span class="gb__ayuda">Toca o pasa el ratón por una barra</span></figcaption>
+<figcaption class="gb__pie"><span><i class="gb__c gb__c--barata"></i>barata</span><span><i class="gb__c gb__c--normal"></i>normal</span><span><i class="gb__c gb__c--cara"></i>cara</span>${o.resaltar ? `<span><i class="gb__c gb__c--zona"></i>mejor franja</span>` : ""}<span class="gb__ayuda">Toca una barra, pasa el ratón o usa las flechas</span></figcaption>
 </figure>`;
 }
 

@@ -348,7 +348,7 @@ form.addEventListener("submit", async (e) => {
   botonCalcular.disabled = true;
   botonCalcular.textContent = "Calculando…";
   resultado.hidden = false;
-  resultado.innerHTML = `<div class="notice" role="status"><p>Calculando tu factura con cada tarifa, hora a hora…</p></div>`;
+  resultado.innerHTML = `<div class="notice"><p>Calculando tu factura con cada tarifa, hora a hora…</p></div>`;
 
   const desde = lecturas.reduce((a, l) => (l.fecha < a ? l.fecha : a), lecturas[0].fecha);
   const hasta = lecturas.reduce((a, l) => (l.fecha > a ? l.fecha : a), lecturas[0].fecha);

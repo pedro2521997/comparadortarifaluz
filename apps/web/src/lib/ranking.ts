@@ -234,19 +234,19 @@ function difHtml(f: Fila, esActual: boolean, referencia: string): string {
 }
 
 function desglose(f: Factura): string {
-  const fila = (t: string, v: number) => `<tr><td>${t}</td><td class="r num">${eur2(v)}</td></tr>`;
+  const fila = (t: string, v: number) => `<tr><th scope="row">${t}</th><td class="r num">${eur2(v)}</td></tr>`;
   return `<table class="desglose"><caption class="sr-only">Desglose de la factura</caption><tbody>
     ${fila("Potencia", f.potencia)}
     ${fila("Energía", f.energia)}
     ${f.compensacion ? fila(`Compensación de excedentes (${num(f.excedentesKwh)} kWh)`, -f.compensacion) : ""}
     ${f.cuotaFija ? fila("Cuota fija", f.cuotaFija) : ""}
     ${f.servicios ? fila("Servicios obligatorios", f.servicios) : ""}
-    ${f.bonoSocial ? fila("Financiación del bono social", f.bonoSocial) : `<tr><td>Financiación del bono social</td><td class="r">incluida en el precio</td></tr>`}
+    ${f.bonoSocial ? fila("Financiación del bono social", f.bonoSocial) : `<tr><th scope="row">Financiación del bono social</th><td class="r">incluida en el precio</td></tr>`}
     ${fila("Impuesto eléctrico", f.iee)}
     ${fila("Alquiler del contador", f.alquiler)}
     ${fila("IVA", f.iva)}
     ${f.promociones ? fila("Promoción primer año", -f.promociones) : ""}
-    <tr class="total"><td>Total (${f.dias} días, ${num(f.kwh)} kWh)</td><td class="r num">${eur2(f.total)}</td></tr>
+    <tr class="total"><th scope="row">Total (${f.dias} días, ${num(f.kwh)} kWh)</th><td class="r num">${eur2(f.total)}</td></tr>
   </tbody></table>`;
 }
 
@@ -316,7 +316,7 @@ function reparto(f: Fila): string {
 
 const ord = (k: ColumnaOrden, texto: string, o: OpcionesTabla, clase = "") => {
   const activa = k === o.orden;
-  return `<button type="button" class="rk-ord ${clase}" data-orden="${k}" aria-pressed="${activa}">${texto}<span class="rk-flecha" aria-hidden="true">${activa ? (o.asc ? "▲" : "▼") : "↕"}</span></button>`;
+  return `<button type="button" class="rk-ord ${clase}" data-orden="${k}" data-activa="${activa}">${texto}<span class="rk-flecha" aria-hidden="true">${activa ? (o.asc ? "▲" : "▼") : "↕"}</span></button>`;
 };
 const sortAria = (ks: ColumnaOrden[], o: OpcionesTabla) => (ks.includes(o.orden) ? `aria-sort="${o.asc ? "ascending" : "descending"}"` : "");
 
@@ -370,38 +370,40 @@ export function textoResumen(filas: Fila[], total: number, o: { dias: number; kw
 export function tablaRanking(filas: Fila[], o: OpcionesTabla): string {
   const abiertas = o.abiertas ?? new Set<string>();
   const cab = `
-    <th scope="col" class="rk-c-pos">#</th>
-    <th scope="col" class="rk-c-tarifa" ${sortAria(["nombre"], o)}>${ord("nombre", "Tarifa", o)}</th>
-    <th scope="col" class="rk-c-precios">Tipo y precios</th>
-    <th scope="col" class="rk-c-rep" ${sortAria(["potencia", "energia", "otros"], o)}><span class="rk-c-rep__t">Reparto de la factura</span><span class="rk-leyenda">${ord("potencia", '<i class="rk-rep--pot"></i>Potencia', o)}${ord("energia", '<i class="rk-rep--ene"></i>Energía', o)}${ord("otros", '<i class="rk-rep--otr"></i>Impuestos', o)}</span></th>
-    <th scope="col" class="r rk-c-total" ${sortAria(["total", "eurKwh"], o)}><span class="rk-c-total__b">${ord("total", "Total", o)}${ord("eurKwh", "€/kWh", o, "rk-ord--sec")}</span></th>
-    <th scope="col" class="rk-c-dif">Frente a ${esc(o.referencia)}</th>
-    <th scope="col" class="rk-c-ver"><span class="sr-only">Detalle</span></th>`;
+    <th role="columnheader" scope="col" class="rk-c-pos"><span aria-hidden="true">#</span><span class="sr-only">Puesto</span></th>
+    <th role="columnheader" scope="col" class="rk-c-tarifa" ${sortAria(["nombre"], o)}>${ord("nombre", "Tarifa", o)}</th>
+    <th role="columnheader" scope="col" class="rk-c-precios">Tipo y precios</th>
+    <th role="columnheader" scope="col" class="rk-c-rep" ${sortAria(["potencia", "energia", "otros"], o)}><span class="rk-c-rep__t">Reparto de la factura</span><span class="rk-leyenda">${ord("potencia", '<i class="rk-rep--pot"></i>Potencia', o)}${ord("energia", '<i class="rk-rep--ene"></i>Energía', o)}${ord("otros", '<i class="rk-rep--otr"></i>Impuestos', o)}</span></th>
+    <th role="columnheader" scope="col" class="r rk-c-total" ${sortAria(["total", "eurKwh"], o)}><span class="rk-c-total__b">${ord("total", "Total", o)}${ord("eurKwh", "€/kWh", o, "rk-ord--sec")}</span></th>
+    <th role="columnheader" scope="col" class="rk-c-dif">Frente a ${esc(o.referencia)}</th>
+    <th role="columnheader" scope="col" class="rk-c-ver"><span class="sr-only">Detalle</span></th>`;
 
   const cuerpo = filas.map((f, i) => {
     const t = f.tarifa;
     const esActual = t.id === o.idActual;
     const abierta = abiertas.has(t.id);
     const m = marca(t.comercializadora);
-    return `<tr class="rk-fila${esActual ? " rk-fila--actual" : ""}${(f.porRevisar && t.tipo !== "pvpc") || f.incompleta ? " rk-fila--revisar" : ""}" data-id="${esc(t.id)}">
-      <td class="rk-pos" data-label="Puesto"><span>${f.pos ?? i + 1}º</span></td>
-      <th scope="row" class="rk-tarifa" data-label="Tarifa"><div class="rk-tarifa__in">
+    return `<tr role="row" class="rk-fila${esActual ? " rk-fila--actual" : ""}${(f.porRevisar && t.tipo !== "pvpc") || f.incompleta ? " rk-fila--revisar" : ""}" data-id="${esc(t.id)}">
+      <td role="cell" class="rk-pos" data-label="Puesto"><span>${f.pos ?? i + 1}º</span></td>
+      <th role="rowheader" scope="row" class="rk-tarifa" data-label="Tarifa"><div class="rk-tarifa__in">
         ${logoHtml(t)}
         <span class="rk-nombre">${conFicha(t) && t.tipo !== "pvpc" ? `<a class="rk-marca" href="${urlMarca(m)}">${esc(m)}</a>` : `<span class="rk-marca">${esc(m)}</span>`}${conFicha(t) ? `<a class="rk-plan" href="${urlTarifa(t)}">${esc(nombrePlan(t.nombre))}</a>` : `<span class="rk-plan">${esc(nombrePlan(t.nombre))}</span>`}<span class="rk-badges">${insignias(t, f.porRevisar, esActual, f.incompleta, f.factura.excedentesSinPrecio)}</span></span>
       </div></th>
-      <td class="rk-precios" data-label="Tipo y precios"><span class="rk-tipo">${tipoTexto(t)}</span>${precios(t, f.factura)}</td>
-      <td class="rk-c-rep" data-label="Reparto">${reparto(f)}</td>
-      <td class="r num rk-total" data-label="Total"><strong>${eur(f.anual)}<small>/año</small></strong><span class="rk-mini"><span>${eur2(f.mensual)}/mes · ${num(f.eurKwh, 3)} €/kWh</span>${f.factura.dias !== 365 ? `<span>${eur2(f.factura.total)} en ${f.factura.dias} días</span>` : ""}</span></td>
-      <td class="rk-c-dif" data-label="Frente a ${esc(o.referencia)}">${difHtml(f, esActual, o.referencia)}</td>
-      <td class="rk-c-ver"><button type="button" class="rk-ver" aria-expanded="${abierta}" aria-controls="rk-d-${esc(t.id)}" data-ver="${esc(t.id)}"><span>${abierta ? "Ocultar" : "Detalle"}</span><span aria-hidden="true" class="flecha"></span><span class="sr-only"> de ${esc(m)} ${esc(nombrePlan(t.nombre))}</span></button></td>
+      <td role="cell" class="rk-precios" data-label="Tipo y precios"><span class="rk-tipo">${tipoTexto(t)}</span>${precios(t, f.factura)}</td>
+      <td role="cell" class="rk-c-rep" data-label="Reparto">${reparto(f)}</td>
+      <td role="cell" class="r num rk-total" data-label="Total"><strong>${eur(f.anual)}<small>/año</small></strong><span class="rk-mini"><span>${eur2(f.mensual)}/mes · ${num(f.eurKwh, 3)} €/kWh</span>${f.factura.dias !== 365 ? `<span>${eur2(f.factura.total)} en ${f.factura.dias} días</span>` : ""}</span></td>
+      <td role="cell" class="rk-c-dif" data-label="Frente a ${esc(o.referencia)}">${difHtml(f, esActual, o.referencia)}</td>
+      <td role="cell" class="rk-c-ver"><button type="button" class="rk-ver" aria-expanded="${abierta}" aria-controls="rk-d-${esc(t.id)}" data-ver="${esc(t.id)}"><span>${abierta ? "Ocultar" : "Detalle"}</span><span aria-hidden="true" class="flecha"></span><span class="sr-only"> de ${esc(m)} ${esc(nombrePlan(t.nombre))}</span></button></td>
     </tr>
-    <tr class="rk-det" id="rk-d-${esc(t.id)}"${abierta ? "" : " hidden"}><td colspan="7">${abierta ? detalle(f, esActual) : ""}</td></tr>`;
+    <tr role="row" class="rk-det" id="rk-d-${esc(t.id)}"${abierta ? "" : " hidden"}><td role="cell" colspan="7">${abierta ? detalle(f, esActual) : ""}</td></tr>`;
   }).join("");
 
-  return `<div class="rk-scroll"><table class="rk-tabla">
+  // Los role van escritos porque en el móvil las filas se colocan con grid y, sin ellos, Safari (VoiceOver) deja de
+  // anunciarla como tabla.
+  return `<div class="rk-scroll"><table role="table" class="rk-tabla">
     <caption class="sr-only">Ranking de tarifas, ordenado por ${o.orden === "total" ? "precio total" : o.orden}</caption>
-    <thead><tr>${cab}</tr></thead>
-    <tbody>${cuerpo}</tbody>
+    <thead role="rowgroup"><tr role="row">${cab}</tr></thead>
+    <tbody role="rowgroup">${cuerpo}</tbody>
   </table></div>`;
 }
 

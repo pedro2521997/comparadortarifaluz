@@ -150,7 +150,7 @@
   border-radius: 6px;
 }
 .rk-ord:hover,
-.rk-ord[aria-pressed="true"] {
+.rk-ord[data-activa="true"] {
   color: var(--color-canopy);
 }
 .rk-ord:focus-visible {
@@ -164,7 +164,7 @@
   font-size: 12px;
   opacity: 0.8;
 }
-.rk-ord[aria-pressed="false"] .rk-flecha {
+.rk-ord[data-activa="false"] .rk-flecha {
   opacity: 0.6;
 }
 .rk-c-rep__t {
@@ -364,6 +364,7 @@ tbody .rk-fila:first-child .rk-pos span {
 }
 .rk-rep__n {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
   margin-top: 6px;
@@ -490,10 +491,19 @@ tbody .rk-fila:first-child .rk-pos span {
   padding: 8px 12px;
   border-collapse: separate;
 }
+.rk-detalle .desglose th {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  color: inherit;
+}
+.rk-detalle .desglose th,
 .rk-detalle .desglose td {
   padding: 5px 4px;
   border: 0;
 }
+.rk-detalle .desglose tr.total th,
 .rk-detalle .desglose tr.total td {
   border-top: 1px solid var(--color-pale-sage);
   font-weight: var(--font-weight-medium);

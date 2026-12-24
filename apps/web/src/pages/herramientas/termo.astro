@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import AyudaHerramienta from "../../components/AyudaHerramienta.astro";
 import { esquemaFaq, esquemaHerramienta, type Pregunta } from "../../lib/faq";
@@ -27,9 +28,10 @@ const schema = [
 >
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/herramientas/">Herramientas</a> / Termo eléctrico</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/herramientas/">Herramientas</a> / Termo eléctrico</nav>
       <h1>¿Cuánto gasta tu termo y cuánto puedes ahorrar?</h1>
       <p class="lead">El termo eléctrico suele ser lo que más luz gasta en casa. Con un temporizador y la temperatura justa, la factura baja sin quedarte sin agua caliente.</p>
+      <Dibujo de="paginas/herramientas-termo" modo="cabecera-ancha" />
     </div>
   </section>
 
@@ -92,7 +94,7 @@ const schema = [
         </fieldset>
       </form>
 
-      <div class="herr__res" aria-live="polite">
+      <div class="herr__res" role="region" aria-label="Resultado" data-voz=".eyebrow, .answer, .muted">
         <p class="eyebrow">Tu termo te cuesta</p>
         <p class="answer"><strong data-o="anio">—</strong> al año</p>
         <p class="muted" data-o="kwh"></p>
@@ -104,7 +106,7 @@ const schema = [
     </div>
   </section>
 
-  <AyudaHerramienta
+  <AyudaHerramienta dibujo="paginas/herramientas-termo"
     titulo="Tres cambios que más ahorran con el termo"
     preguntas={preguntas}
     guias={[

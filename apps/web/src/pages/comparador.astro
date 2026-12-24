@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../components/Dibujo.astro";
 import CanalTelegram from "../components/CanalTelegram.astro";
 import "../styles/ranking.css";
 import Base from "../layouts/Base.astro";
@@ -47,6 +48,7 @@ const faqComparador = esquemaFaq(preguntasAyuda);
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6z"></path></svg>
         <span><strong>Tu fichero se procesa en tu navegador y nunca sale de tu ordenador.</strong> No lo subimos a ningún servidor.</span>
       </p>
+      <Dibujo de="paginas/comparador" modo="cabecera-ancha" />
     </div>
   </section>
 
@@ -233,7 +235,7 @@ const faqComparador = esquemaFaq(preguntasAyuda);
         </li>
       </ol>
 
-      <div id="resultado" class="resultado" hidden tabindex="-1" aria-live="polite"></div>
+      <div id="resultado" class="resultado" hidden tabindex="-1" role="region" aria-label="Resultado" data-voz=".answer"></div>
     </div>
   </section>
 
@@ -242,7 +244,7 @@ const faqComparador = esquemaFaq(preguntasAyuda);
   <section class="section section--tight">
     <div class="wrap" style="max-width:900px"><CanalTelegram tema="luz" /></div>
   </section>
-  <AyudaHerramienta
+  <AyudaHerramienta dibujo="paginas/comparador"
     titulo="Cómo comparamos las tarifas"
     preguntas={preguntasAyuda}
     guias={[
@@ -408,7 +410,6 @@ const faqComparador = esquemaFaq(preguntasAyuda);
   }
   .resultado {
     margin-top: 64px;
-    scroll-margin-top: 88px;
   }
   .resultado:focus {
     outline: none;

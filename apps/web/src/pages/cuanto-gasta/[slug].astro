@@ -92,7 +92,7 @@ const faq = {
 >
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/cuanto-gasta/">Cuánto gasta</a> / {aparato.nombre}</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/cuanto-gasta/">Cuánto gasta</a> / {aparato.nombre}</nav>
       <h1>¿Cuánto gasta {articulo(aparato)} {nombreMin}?</h1>
       <p class="lead">
         Con valores típicos, <strong>{eur2(costeMes)} al mes</strong> ({eur2(costeUso)} {usoTexto}) con el precio de la luz del {fechaCorta(dia.fecha)}. Cambia los valores para tu caso.
@@ -198,7 +198,7 @@ const faq = {
               <a class="card card--link" href={`/cuanto-gasta/${a.slug}/`}>
                 <strong>{a.nombre}</strong>
                 <span class="caption">≈ {kwh(kwhMesAparato(a))} al mes</span>
-                <span class="arrow">Calcular →</span>
+                <span class="arrow">Calcular <span aria-hidden="true">→</span></span>
               </a>
             ))}
           </div>

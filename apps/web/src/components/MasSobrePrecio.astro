@@ -3,6 +3,7 @@
 // Da contexto a quien llega desde Google y separa los anuncios con contenido útil.
 // En las páginas en vivo (`vivo`) no lleva la lista de días (ya comparan con los de al lado) y enlaza
 // herramientas en lugar de lecturas, para no repetir el mismo bloque que la página de cada fecha.
+import Dibujo from "./Dibujo.astro";
 import { dias } from "../lib/datos";
 import { resumen } from "../lib/grafico";
 import { ekwh, fechaCorta, sumarDias } from "../lib/formato";
@@ -10,8 +11,10 @@ import { ekwh, fechaCorta, sumarDias } from "../lib/formato";
 interface Props {
   fecha: string;
   vivo?: boolean;
+  /** Dibujo de la página: en el móvil sale aquí, después del precio. */
+  dibujo?: string;
 }
-const { fecha, vivo = false } = Astro.props;
+const { fecha, vivo = false, dibujo } = Astro.props;
 const porFecha = new Map(dias.map((d) => [d.fecha, d]));
 const alrededor = Array.from({ length: 7 }, (_, i) => sumarDias(fecha, i - 3))
   .filter((f) => f !== fecha && porFecha.has(f))
@@ -34,6 +37,7 @@ const LEER = [
 
 <section class="section section--white section--tight">
   <div class="wrap grid grid--2" style="gap:40px">
+    {dibujo && <Dibujo de={dibujo} modo="movil" />}
     {
       !vivo && alrededor.length > 0 && (
         <div>
@@ -46,7 +50,7 @@ const LEER = [
               </li>
             ))}
           </ul>
-          <p style="margin-top:12px"><a href="/precio-luz/">Todos los días →</a></p>
+          <p style="margin-top:12px"><a href="/precio-luz/">Todos los días <span aria-hidden="true">→</span></a></p>
         </div>
       )
     }

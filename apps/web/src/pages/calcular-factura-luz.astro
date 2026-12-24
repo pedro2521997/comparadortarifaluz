@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../components/Dibujo.astro";
 import Base from "../layouts/Base.astro";
 import SubirFichero from "../components/SubirFichero.astro";
 import DondeEnFactura from "../components/DondeEnFactura.astro";
@@ -43,6 +44,7 @@ const schema = [
       <span class="eyebrow">Simulador de factura</span>
       <h1>Calcula tu factura de la luz y comprueba si te cobran bien</h1>
       <p class="lead">Escribe los kWh de tu factura o sube tu fichero de consumos, elige tu tarifa y la calculamos como lo hace tu comercializadora: potencia, energía, bono social, impuesto eléctrico, contador e IVA. Si no coincide con la tuya, algo pasa.</p>
+      <Dibujo de="paginas/calcular-factura-luz" modo="cabecera-ancha" />
     </div>
   </section>
 
@@ -166,13 +168,13 @@ const schema = [
           </form>
         </li>
       </ol>
-      <div id="cf-res" class="cf-res" hidden tabindex="-1" aria-live="polite"></div>
+      <div id="cf-res" class="cf-res" hidden tabindex="-1" role="region" aria-label="Resultado" data-voz=".answer"></div>
     </div>
   </section>
 
   <script type="application/json" id="datos-cf" set:html={JSON.stringify(datos)} />
 
-  <AyudaHerramienta
+  <AyudaHerramienta dibujo="paginas/calcular-factura-luz"
     titulo="Cómo se calcula una factura de luz"
     preguntas={preguntas}
     guias={[
@@ -287,7 +289,7 @@ const schema = [
     }
     res.hidden = false;
     boton.disabled = true;
-    res.innerHTML = `<div class="notice" role="status"><p>Calculando…</p></div>`;
+    res.innerHTML = `<div class="notice"><p>Calculando…</p></div>`;
     const catalogo = await cargarCatalogo().catch(() => null);
     if (!catalogo) {
       res.innerHTML = `<div class="notice notice--error"><p>${SIN_CATALOGO}</p></div>`;
@@ -360,7 +362,6 @@ const schema = [
     display: grid;
     gap: 24px;
     margin-top: 48px;
-    scroll-margin-top: 88px;
   }
   .cf-res:focus {
     outline: none;

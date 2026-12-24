@@ -1,6 +1,7 @@
 ---
 // Horas con precio negativo en el mercado mayorista (OMIE, España) en los últimos 12 meses, mes a mes.
 // El PVPC nunca baja de cero (lleva peajes y cargos), pero las tarifas indexadas sí lo notan.
+import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import { esquemaFaq } from "../../lib/faq";
@@ -60,6 +61,7 @@ const preguntas = [
         <a class="btn btn--ghost" href="/precio-luz-hoy/">Precio de la luz hoy</a>
         <a class="btn btn--ghost" href="/precio-luz/historico/">Histórico mes a mes</a>
       </div>
+      <Dibujo de="paginas/precio-luz-precios-negativos" modo="cabecera" />
     </div>
   </section>
   <section class="section section--tight">

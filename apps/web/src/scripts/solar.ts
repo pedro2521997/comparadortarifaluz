@@ -94,7 +94,7 @@ $("form-solar").addEventListener("submit", async (e) => {
   const boton = $<HTMLButtonElement>("calcular-solar");
   boton.disabled = true;
   boton.textContent = "Calculando…";
-  res.innerHTML = `<div class="notice" role="status"><p>Consultando la radiación solar de ${esc(u.provincia)} en PVGIS (Comisión Europea)…</p></div>`;
+  res.innerHTML = `<div class="notice"><p>Consultando la radiación solar de ${esc(u.provincia)} en PVGIS (Comisión Europea)…</p></div>`;
 
   const { matriz, fuente } = await produccion(u, Number($<HTMLSelectElement>("inclinacion").value), Number($<HTMLSelectElement>("orientacion").value));
   const teletrabajo = $<HTMLInputElement>("teletrabajo").checked;

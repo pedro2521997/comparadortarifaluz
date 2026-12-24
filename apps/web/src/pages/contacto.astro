@@ -1,5 +1,6 @@
 ---
 // Contacto y quién está detrás de la web: lo que esperan ver los usuarios (y los revisores de AdSense).
+import Dibujo from "../components/Dibujo.astro";
 import Base from "../layouts/Base.astro";
 import { SITIO } from "../config";
 ---
@@ -10,6 +11,7 @@ import { SITIO } from "../config";
       <span class="eyebrow">Contacto</span>
       <h1>Contacto y quiénes somos</h1>
       <p class="lead">{SITIO.nombre} es un proyecto independiente para que cualquiera pueda entender y pagar menos luz, con datos públicos y sin vender nada.</p>
+      <Dibujo de="paginas/contacto" modo="cabecera" />
     </div>
   </section>
   <section class="section section--white section--tight">

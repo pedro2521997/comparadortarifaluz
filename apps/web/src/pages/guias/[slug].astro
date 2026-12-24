@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../../components/Dibujo.astro";
 import CanalTelegram from "../../components/CanalTelegram.astro";
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
@@ -7,7 +8,7 @@ import { anuncioHtml } from "../../lib/anuncios-html.mjs";
 import { fechaMedia } from "../../lib/formato";
 import { ORGANIZACION, SITIO } from "../../config";
 import { rellenar } from "../../lib/datos-guias";
-import { ilustracion } from "../../lib/iconos";
+import { dibujo } from "../../lib/iconos";
 
 export function getStaticPaths() {
   return guias.map((g) => ({ params: { slug: g.slug }, props: { g } }));
@@ -18,14 +19,17 @@ let apartado = "Tabla";
 const conTablas = rellenar(await g.md.compiledContent()).replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>|<table>([\s\S]*?)<\/table>/g, (todo, titulo?: string, tabla?: string) => {
   // Cada tabla se anuncia a los lectores de pantalla con el nombre de su apartado.
   if (tabla === undefined) return (apartado = titulo!.replace(/<[^>]+>|"/g, "")), todo;
-  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla: ${apartado}"><table>${tabla}</table></div>`;
+  const accesible = tabla
+    .replace(/<th(?![^>]*scope)(?=[\s>])/g, '<th scope="col"')
+    .replace(/(<tr[^>]*>\s*)<td([^>]*)>([\s\S]*?)<\/td>/g, '$1<th scope="row"$2>$3</th>');
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla: ${apartado}"><table>${accesible}</table></div>`;
 });
 const html = conAnuncios(conTablas, anuncioHtml("articulo", { dev: import.meta.env.DEV }));
 const indice = g.md.getHeadings().filter((h) => h.depth === 2);
 const faqs = preguntasDe(g);
 const otras = relacionadas(g);
 const url = new URL(`/guias/${g.slug}/`, SITIO.url).href;
-const ilus = ilustracion(g.categoria ?? "Tu factura");
+const ilus = dibujo(`guias/${g.slug}`);
 
 const articulo = {
   "@context": "https://schema.org",
@@ -50,7 +54,7 @@ const schema = faqs.length && g.faq !== true
 <Base titulo={g.titulo_seo ?? g.titulo} descripcion={g.resumen} schema={schema} articulo={{ publicado: g.publicado ?? g.revisado, revisado: g.revisado }} migas={[["Guías", "/guias/"], [g.titulo]]}>
   <section class="hero hero--compacto">
     <div class="wrap guia-wrap">
-      <p class="breadcrumbs"><a href="/guias/">Guías</a>{g.categoria && <> / {g.categoria}</>}</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/guias/">Guías</a>{g.categoria && <> / {g.categoria}</>}</nav>
       <h1 class="guia-h1">{g.titulo}</h1>
       <p class="lead">{g.resumen}</p>
       <p class="caption guia-meta">Actualizada el <time datetime={g.revisado}>{fechaMedia(g.revisado)}</time> · {minutosLectura(g.md)} min de lectura · Por el equipo de {SITIO.nombre}</p>
@@ -59,13 +63,9 @@ const schema = faqs.length && g.faq !== true
   <section class="section section--white section--tight">
     <div class="wrap guia-grid">
       <article class="guia-art">
-        {
-          ilus && (
-            <figure class="ilus">
-              <img src={ilus.src} alt={ilus.alt} width="960" height="320" decoding="async" />
-            </figure>
-          )
-        }
+        <figure class="ilus">
+          <img src={ilus.src} alt={ilus.alt} width="960" height="320" decoding="async" />
+        </figure>
         {
           g.respuesta && (
             <div class="respuesta" role="note">
@@ -134,7 +134,7 @@ const schema = faqs.length && g.faq !== true
     <div class="wrap">
       <h2 style="font-size:28px;margin-bottom:16px">Sigue leyendo</h2>
       <div class="grid grid--3">
-        {otras.map((o) => <a class="card card--link" href={`/guias/${o.slug}/`}><strong>{o.titulo}</strong><span class="muted small">{o.resumen}</span><span class="arrow">Leer →</span></a>)}
+        {otras.map((o) => <a class="card card--link" href={`/guias/${o.slug}/`}><Dibujo de={`guias/${o.slug}`} modo="miniatura" /><strong>{o.titulo}</strong><span class="muted small">{o.resumen}</span><span class="arrow">Leer <span aria-hidden="true">→</span></span></a>)}
       </div>
       <div style="margin-top:24px"><CanalTelegram tema="luz" /></div>
     </div>

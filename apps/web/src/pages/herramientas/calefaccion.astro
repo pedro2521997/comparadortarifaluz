@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import AyudaHerramienta from "../../components/AyudaHerramienta.astro";
 import { esquemaFaq, esquemaHerramienta, type Pregunta } from "../../lib/faq";
@@ -39,9 +40,10 @@ const schema = [
 >
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/herramientas/">Herramientas</a> / Calefacción</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/herramientas/">Herramientas</a> / Calefacción</nav>
       <h1>¿Qué calefacción te sale más barata?</h1>
       <p class="lead">Dinos cómo es tu casa y dónde está. Te decimos cuánto cuesta al año calentarla con cada sistema y cuánto ahorrarías cambiando.</p>
+      <Dibujo de="paginas/herramientas-calefaccion" modo="cabecera-ancha" />
     </div>
   </section>
 
@@ -111,7 +113,7 @@ const schema = [
         </details>
       </form>
 
-      <div class="herr__res" aria-live="polite">
+      <div class="herr__res" role="region" aria-label="Resultado" data-voz=".eyebrow, .answer, .muted">
         <p class="eyebrow">Lo más barato para tu casa</p>
         <p class="answer"><strong data-o="mejor">—</strong></p>
         <p data-o="ahorro"></p>
@@ -121,7 +123,7 @@ const schema = [
     </div>
   </section>
 
-  <AyudaHerramienta
+  <AyudaHerramienta dibujo="paginas/herramientas-calefaccion"
     titulo="Cómo lo calculamos"
     preguntas={preguntas}
     guias={[
