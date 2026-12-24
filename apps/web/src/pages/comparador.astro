@@ -113,7 +113,9 @@ const faqComparador = esquemaFaq(preguntasAyuda);
               <div class="field"><label for="fp-p2">kWh en llano (P2)</label><input id="fp-p2" type="number" inputmode="numeric" min="0" step="1" value="65" /></div>
               <div class="field"><label for="fp-p3">kWh en valle (P3)</label><input id="fp-p3" type="number" inputmode="numeric" min="0" step="1" value="115" /></div>
               <div class="field"><label for="fp-dias">Días de la factura</label><input id="fp-dias" type="number" inputmode="numeric" min="7" max="400" step="1" value="30" /></div>
-              <p class="notice notice--warn small aviso-una-factura" style="grid-column:1/-1">Con una sola factura pasamos ese consumo a un año entero, y una factura de invierno o de verano no se parece a la media. Para un resultado fiable, usa el <strong>consumo anual</strong> o tu <strong>fichero de Datadis</strong>.</p>
+              <div id="mas-facturas" class="stack" style="grid-column:1/-1;--stack:12px"></div>
+              <p style="grid-column:1/-1"><button type="button" class="btn btn--ghost btn--small" id="otra-factura">Añadir otra factura</button> <span class="caption" id="facturas-suma" role="status"></span></p>
+              <p class="notice notice--warn small aviso-una-factura" style="grid-column:1/-1">Con una sola factura pasamos ese consumo a un año entero, y una factura de invierno o de verano no se parece a la media. Añade varias, mejor de estaciones distintas. Lo más fiable es el <strong>consumo anual</strong> o tu <strong>fichero de Datadis</strong>.</p>
             </div>
             <DondeEnFactura datos={["anual", "kwh", "potencia", "total"]} />
             <div class="field" style="max-width:420px">

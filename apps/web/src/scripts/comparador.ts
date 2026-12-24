@@ -96,6 +96,36 @@ for (const r of document.querySelectorAll<HTMLInputElement>("input[name=fact-dat
   });
 }
 
+// Varias facturas: cada una es una fila con sus kWh y sus días, y se suman. Con facturas de distintas épocas del año el
+// consumo anual sale mucho más real que con una sola.
+const MAX_FACTURAS = 12;
+const masFacturas = $("mas-facturas");
+function sumaFacturas() {
+  const filas = [...masFacturas.querySelectorAll<HTMLElement>("[data-factura]")].map((f) => [...f.querySelectorAll("input")].map((i) => parseFloat(i.value.replace(",", ".")) || 0));
+  const todas = [[valor("fp-p1"), valor("fp-p2"), valor("fp-p3"), valor("fp-dias")], ...filas];
+  // Una fila añadida y dejada en blanco no cuenta.
+  const llenas = todas.filter((f, i) => i === 0 || (f[3]! > 0 && f[0]! + f[1]! + f[2]! > 0));
+  const s = (k: number) => llenas.reduce((a, f) => a + f[k]!, 0);
+  return { p: { 1: s(0), 2: s(1), 3: s(2) } as Record<PeriodoEnergia, number>, dias: s(3), n: llenas.length };
+}
+function pintarSuma() {
+  const { p, dias, n } = sumaFacturas();
+  $("facturas-suma").textContent = n > 1 ? `${n} facturas: ${kwh(p[1] + p[2] + p[3])} en ${num(dias)} días.` : "";
+}
+$("otra-factura").addEventListener("click", () => {
+  const n = masFacturas.children.length + 2;
+  const f = document.createElement("fieldset");
+  f.dataset.factura = "";
+  f.className = "otra";
+  f.innerHTML = `<legend>Factura ${n}</legend><div class="form-grid form-grid--2">${[["p1", "kWh en punta (P1)"], ["p2", "kWh en llano (P2)"], ["p3", "kWh en valle (P3)"], ["dias", "Días de la factura"]]
+    .map(([k, t]) => `<div class="field"><label for="f${n}-${k}">${t}</label><input id="f${n}-${k}" type="number" inputmode="numeric" min="0" step="1" /></div>`)
+    .join("")}</div>`;
+  masFacturas.append(f);
+  f.querySelector("input")!.focus();
+  $("otra-factura").hidden = n >= MAX_FACTURAS;
+});
+$("fact-periodos").addEventListener("input", pintarSuma);
+
 function lecturasFactura(): { lecturas: Lectura[]; descripcion: string } | { error: string } {
   const dato = document.querySelector<HTMLInputElement>("input[name=fact-dato]:checked")!.value;
   const porPeriodos = dato === "periodos";
@@ -103,18 +133,17 @@ function lecturasFactura(): { lecturas: Lectura[]; descripcion: string } | { err
   const hasta = datos.ultimoPvpc < datos.hoy ? datos.ultimoPvpc : sumarDias(datos.hoy, -1);
   const desde = sumarDias(hasta, -364);
   if (porPeriodos) {
-    const p = { 1: valor("fp-p1"), 2: valor("fp-p2"), 3: valor("fp-p3") } as Record<PeriodoEnergia, number>;
-    const dias = valor("fp-dias");
+    const { p, dias, n } = sumaFacturas();
     if (![p[1], p[2], p[3]].every((x) => x >= 0) || !(p[1] + p[2] + p[3] > 0) || !(dias >= 7)) {
       return { error: "Escribe los kWh de punta, llano y valle de tu factura y los días que cubre." };
     }
     const anual = ((p[1] + p[2] + p[3]) / dias) * 365;
     avisoEstimacion = dias < 330
-      ? `Calculado con una sola factura de ${dias} días: hemos pasado ese consumo a un año con un perfil tipo. Si es de invierno o de verano, el ahorro puede salir inflado o quedarse corto. Para un resultado fiable, usa tu consumo anual (viene en la factura) o el fichero de Datadis de los últimos 12 meses.`
+      ? `Calculado con ${n === 1 ? `una sola factura de ${dias} días` : `${n} facturas que suman ${dias} días`}: hemos pasado ese consumo a un año con un perfil tipo. ${n === 1 ? "Si es de invierno o de verano, el ahorro puede salir inflado o quedarse corto. " : "Cuantos más meses distintos, más se acerca a la realidad. "}Para un resultado fiable, usa tu consumo anual (viene en la factura) o el fichero de Datadis de los últimos 12 meses.`
       : "";
     return {
       lecturas: generarLecturas({ desde, hasta, anualKwh: anual, tipo, festivos, porPeriodo: p }),
-      descripcion: `${kwh(anual)} al año estimados con tu factura (${pct(p[1] / (p[1] + p[2] + p[3]))} en punta, ${pct(p[3] / (p[1] + p[2] + p[3]))} en valle)`,
+      descripcion: `${kwh(anual)} al año estimados con ${n === 1 ? "tu factura" : `tus ${n} facturas`} (${pct(p[1] / (p[1] + p[2] + p[3]))} en punta, ${pct(p[3] / (p[1] + p[2] + p[3]))} en valle)`,
     };
   }
   if (dato === "euros") {
@@ -322,7 +351,9 @@ form.addEventListener("submit", async (e) => {
     if (!lecturasFichero) return;
     lecturas = recortar(lecturasFichero);
     descripcion = "tu fichero de consumos hora a hora";
-    avisoEstimacion = "";
+    // Lo que se enseña «al año» sale de multiplicar: con pocos meses, la estación pesa mucho.
+    const dias = new Set(lecturas.map((l) => l.fecha)).size;
+    avisoEstimacion = dias < 330 ? `Estos datos cubren ${dias} días y lo pasamos a un año. Si son solo de invierno o de verano, el ahorro puede salir inflado o quedarse corto. Descarga los últimos 12 meses para un resultado fiable.` : "";
   }
   const habitos = Number($<HTMLInputElement>("habitos").value);
   if (habitos) {
