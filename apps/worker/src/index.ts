@@ -2,13 +2,15 @@
 //  - Sirve la web estática (binding ASSETS).
 //  - Cron: trae el PVPC de mañana (ESIOS si hay token, si no REData), lo guarda en D1 y publica en el canal de Telegram la luz de hoy y la de mañana (canal.ts).
 //  - GET  /api/precios/AAAA-MM-DD  precios de un día (404 si aún no se han publicado).
+//  - GET  /widget/precio-luz    recuadro con el precio de hoy para otras webs (widget.ts, /insertar/).
 //  - GET  /api/pvgis?…             proxy de PVGIS con caché en D1 por coordenadas redondeadas.
 //  - POST /api/contacto            petición de estudio solar con consentimiento → D1 + aviso al instalador.
 //  - GET/POST /panel               panel protegido con el estado de cada contacto.
 
-import { hoyMadrid, sumarDias } from "../../web/src/lib/formato";
+import { hoyMadrid, horaMadrid, sumarDias } from "../../web/src/lib/formato";
 import { ponerPrecioManana } from "./precio-manana";
 import { lanzar, tareaDe } from "./tareas";
+import { widgetPrecio } from "./widget";
 import { MARCA, minutosMadrid, publicarCanal, type Clave } from "./canal";
 import { atender, mensajeAviso, mensajeHoraBarata, secretoWebhook, telegram as llamarTelegram, type DatosBot, type EntornoBot } from "./bot";
 
@@ -380,6 +382,13 @@ export default {
         return json({ fecha: fecha[1], precios: JSON.parse(fila.precios), fuente: fila.fuente, descargado: fila.descargado }, 200, { "Cache-Control": "public, max-age=600" });
       }
       if (url.pathname === "/api/telegram/luz") return await webhookBot(req, env, ctx);
+      if (/^\/widget\/precio-luz\/?$/.test(url.pathname)) {
+        const fecha = hoyMadrid();
+        const precios = await entornoBot(env, req.url).precios(fecha).catch(() => null);
+        return new Response(widgetPrecio(fecha, precios, horaMadrid(), url.searchParams.get("tema") === "oscuro"), {
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": precios ? "public, max-age=300" : "no-store", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors *" },
+        });
+      }
       if (url.pathname === "/api/canal") return await estadoCanal(env);
       if (url.pathname === "/api/pvgis") return await pvgis(url, env);
       if (url.pathname === "/api/contacto" && req.method === "POST") return await contacto(req, env);
