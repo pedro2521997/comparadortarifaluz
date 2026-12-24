@@ -1,16 +1,19 @@
 // Cifras propias dentro de las guías. En el Markdown (o en su cabecera) se escribe {{clave}} y aquí se calcula en cada
 // build con el catálogo y los precios del día: la guía nunca se queda con números viejos y cada tabla lleva su fecha.
-import { repartoPorPeriodos, generarLecturas, type TipoPerfil } from "@lst/tarifa";
+import { precioExcedentes, repartoPorPeriodos, generarLecturas, type TipoPerfil } from "@lst/tarifa";
 import { dias, factorImpuestos, festivos, regulados, catalogoActualizado } from "./datos";
-import { ESCENARIOS, PERIODO_PRECIOS, filaPvpc, filasEscenario, paraHogar, tipoTexto, urlTarifa, type Escenario } from "./catalogo";
-import { eur, eur2, fechaMedia, hoyMadrid, num, pct } from "./formato";
+import { ESCENARIOS, PERIODO_PRECIOS, filaPvpc, filasEscenario, paraHogar, tipoTexto, urlMarca, urlTarifa, type Escenario } from "./catalogo";
+import { eur, eur2, fechaMedia, hoyMadrid, nombreMes, num, pct } from "./formato";
 import { mediana } from "./informe-calculo";
 import { marca, nombrePlan, type Fila } from "./ranking";
 
 const hoy = hoyMadrid();
 const medio = ESCENARIOS[1];
 const libres = (e: Escenario) => filasEscenario(e).filter((f) => f.tarifa.tipo !== "pvpc" && paraHogar(f, e)).sort((a, b) => a.anual - b.anual);
-const nombre = (f: Fila) => `${marca(f.tarifa.comercializadora)} · ${nombrePlan(f.tarifa.nombre)}`;
+const nombre = (f: Fila) => {
+  const [m, plan] = [marca(f.tarifa.comercializadora), nombrePlan(f.tarifa.nombre)];
+  return plan.toLowerCase().startsWith(m.toLowerCase()) ? plan : `${m} · ${plan}`; // «niba Tres», no «niba · niba Tres»
+};
 const enlace = (f: Fila) => (f.tarifa.tipo === "pvpc" ? `<a href="/precio-luz-hoy/">PVPC (tarifa regulada)</a>` : `<a href="${urlTarifa(f.tarifa)}">${nombre(f)}</a>`);
 
 const tabla = (cab: string[], filas: string[][]) =>
@@ -171,9 +174,88 @@ function repartoFrase(): string {
   return `De cada 100 € de una factura con la tarifa regulada (PVPC), ${num(p(0))} € pagan la energía en sí, ${num(p(1) + p(2))} € son potencia, peajes y cargos regulados, ${num(p(3) + p(4))} € son impuestos (IVA e impuesto eléctrico) y ${num(p(5) + p(6))} € son el contador y el bono social. Es el cálculo de un hogar de ${num(medio.anual)} kWh al año.`;
 }
 
+// ---------- La mejor según lo que buscas ----------
+
+const COCHE: Escenario = { id: "con-coche", nombre: "Hogar con coche eléctrico", anual: 5500, p1: 4.6, p2: 4.6, tipo: "coche", coche: true };
+const SOLAR: Escenario = { id: "con-placas", nombre: "Hogar con placas solares", anual: 2000, p1: 4.6, p2: 4.6, placas: true, vertido: 2500 };
+const MES = nombreMes(hoy.slice(0, 7));
+const perfilTexto = (e: Escenario) => `${num(e.anual)} kWh al año y ${num(e.p1, 2)} kW`;
+const tipoCorto = (f: Fila) => mayus(tipoTexto(f.tarifa).replace(/^de /, ""));
+const filaTarifa = (f: Fila) => [enlace(f) + (f.tarifa.tipo === "pvpc" ? "" : nota(tipoCorto(f))), eur(f.anual), eur2(f.mensual)];
+/** «A, con unos 800 € al año. Después van B (820 €) y C (850 €)» */
+function podio(l: Fila[], n: (f: Fila) => string): string {
+  const [a, ...resto] = l.slice(0, 3);
+  return `${n(a)}, con unos ${eur(a.anual)} al año${resto.length ? `. Después ${resto.length > 1 ? "van" : "va"} ${resto.map((f) => `${n(f)} (${eur(f.anual)})`).join(" y ")}` : ""}`;
+}
+const fijas = () => libres(medio).filter((f) => f.tarifa.tipo === "fijo");
+const sinAtaduras = (f: Fila) => !f.tarifa.permanencia_meses && !f.tarifa.servicio_mes;
+
+/** Preguntas de /tarifas/: cada una con su respuesta completa, para que se entienda sin leer el resto de la página. */
+export function mejores(): { p: string; r: string }[] {
+  const n = enlace;
+  const conPvpc = (e: Escenario) => ` La tarifa regulada (PVPC) saldría por ${eur(filaPvpc(e)!.anual)}${filaPvpc(e)!.anual < libres(e)[0].anual ? ", menos que todas ellas" : ""}.`;
+  const l = libres(medio);
+  const [bajo, , alto] = ESCENARIOS;
+  const marcasVistas = new Set<string>();
+  const porMarca = l.filter((f) => !marcasVistas.has(marca(f.tarifa.comercializadora)) && marcasVistas.add(marca(f.tarifa.comercializadora)));
+  const m = (f: Fila) => `<a href="${urlMarca(marca(f.tarifa.comercializadora))}">${marca(f.tarifa.comercializadora)}</a>`;
+  return [
+    { p: `¿Cuál es la compañía de luz más barata en ${MES}?`, r: `${podio(porMarca, m)}. Es lo que pagaría un hogar medio (${perfilTexto(medio)}) con la mejor oferta de cada una.` },
+    { p: "¿Cuál es la mejor tarifa de precio fijo las 24 horas?", r: `Sin permanencia ni servicios obligatorios, ${podio(fijas().filter(sinAtaduras), n)}.` },
+    { p: "¿Cuál es la mejor tarifa con discriminación horaria?", r: `Entre las de tres periodos, ${podio(l.filter((f) => f.tarifa.tipo === "periodos"), n)}. Es el cálculo de un hogar medio; si gastas más de noche o en fin de semana, bajan.` },
+    { p: "¿Cuál es la tarifa más barata si gasto poca luz?", r: `Para ${perfilTexto(bajo)}, ${podio(libres(bajo), n)}.${conPvpc(bajo)}` },
+    { p: "¿Cuál es la tarifa más barata si gasto mucha luz?", r: `Para ${perfilTexto(alto)}, ${podio(libres(alto), n)}.${conPvpc(alto)}` },
+    { p: "¿Cuál es la más barata para cargar un coche eléctrico?", r: `Para ${perfilTexto(COCHE)}, cargando de madrugada, ${podio(libres(COCHE), n)}.${conPvpc(COCHE)} <a href="/guias/coche-electrico/">Tarifas para coche eléctrico</a>` },
+    { p: "¿Cuál es la más barata con placas solares?", r: `Comprando ${num(SOLAR.anual)} kWh al año a la red y vertiendo ${num(SOLAR.vertido!)}, ${podio(libres(SOLAR), n)}.${conPvpc(SOLAR)} <a href="/guias/tarifas-placas-solares-excedentes/">Cuánto paga cada una por los excedentes</a>` },
+    { p: "¿Cuál es la más barata con energía 100 % renovable?", r: `Entre las que la CNMC marca como verdes, ${podio(l.filter((f) => f.tarifa.info?.verde), n)}.` },
+  ].map((x) => ({ p: x.p, r: mayusHtml(x.r).replace(/ €/g, "\u00a0€") }));
+}
+/** Primera letra en mayúscula, aunque el texto empiece por una etiqueta. */
+const mayusHtml = (t: string) => t.replace(/^((?:<[^>]+>)*)(.)/, (_, e: string, c: string) => e + c.toUpperCase());
+
+function fijasTabla(): string {
+  return tabla(["Tarifa de precio fijo", "€/kWh", "Al año", "Al mes"], fijas().slice(0, 10).map((f) => {
+    const t = f.tarifa;
+    const cond = [t.permanencia_meses ? "Con permanencia" : "Sin permanencia", t.servicio_mes ? "servicio obligatorio incluido en el total" : null, t.info?.revision ? `revisión: ${t.info.revision.toLowerCase()}` : null, t.info?.consumo_max_kwh && t.info.consumo_max_kwh <= 15000 ? `hasta ${num(t.info.consumo_max_kwh)} kWh al año` : null];
+    return [enlace(f) + nota(cond.filter(Boolean).join(" · ")), num(t.energia!.p1, 4), eur(f.anual), eur2(f.mensual)];
+  })) + pie(`Hogar de ${perfilTexto(medio)}. El €/kWh va sin impuestos.`);
+}
+function cocheTabla(): string {
+  return tabla(["Tarifa", "Al año", "Al mes"], [...libres(COCHE).slice(0, 8), filaPvpc(COCHE)!].sort((a, b) => a.anual - b.anual).map(filaTarifa)) +
+    pie(`Casa con coche eléctrico: ${perfilTexto(COCHE)}, recarga de 1 a 6 de la madrugada.`);
+}
+/** Ofertas para hogares que dicen en la CNMC cuánto pagan por cada kWh vertido. */
+const conExcedentes = () => libres(SOLAR).flatMap((f) => {
+  const x = precioExcedentes(f.tarifa);
+  return x?.tipo === "fijo" ? [{ f, paga: x.eurKwh }] : [];
+});
+function solarTabla(): string {
+  return tabla(["Tarifa", "Paga por kWh vertido", "Al año"], [...conExcedentes().map(({ f, paga }) => ({ f, paga: `${num(paga, 2)} €` })), { f: filaPvpc(SOLAR)!, paga: "Precio de mercado" }].sort((a, b) => a.f.anual - b.f.anual).map(({ f, paga }) => [enlace(f) + (f.tarifa.tipo === "pvpc" ? "" : nota(tipoCorto(f))), paga, eur(f.anual)])) +
+    pie(`Casa con placas: compra ${num(SOLAR.anual)} kWh al año a la red, vierte ${num(SOLAR.vertido!)} y tiene ${num(SOLAR.p1, 1)} kW. El precio de los excedentes va sin impuestos.`);
+}
+
 // ---------- Claves ----------
 
 const frases: Record<string, () => string> = {
+  "fecha-mes": () => MES.replace(" de ", " "),
+  "fecha-anio": () => hoy.slice(0, 4),
+  "fijas-tabla": fijasTabla,
+  "fijas-frase": () => `A ${fechaMedia(hoy)}, la tarifa de precio fijo las 24 horas más barata para un hogar medio (${perfilTexto(medio)}), sin permanencia ni servicios obligatorios, es ${podio(fijas().filter(sinAtaduras), nombre)}, impuestos incluidos.`,
+  "coche-tabla": cocheTabla,
+  "coche-frase": () => {
+    const p = filaPvpc(COCHE)!;
+    return `A ${fechaMedia(hoy)}, la tarifa más barata para una casa que carga un coche eléctrico de madrugada (${perfilTexto(COCHE)}) es ${podio(libres(COCHE), nombre)}. Con la tarifa regulada (PVPC) serían ${eur(p.anual)}, impuestos incluidos.`;
+  },
+  "solar-tabla": solarTabla,
+  "solar-frase": () => {
+    const xs = conExcedentes().map((x) => x.paga);
+    const p = filaPvpc(SOLAR)!, gana = p.anual < libres(SOLAR)[0].anual;
+    return `A ${fechaMedia(hoy)}, la oferta del mercado libre más barata para una casa con placas que compra ${num(SOLAR.anual)} kWh al año a la red y vierte ${num(SOLAR.vertido!)} es ${podio(libres(SOLAR), nombre)}. Con la tarifa regulada (PVPC) serían ${eur(p.anual)}${gana ? ", menos que con cualquiera de ellas" : ""}, impuestos incluidos. Las ofertas que publican lo que pagan por los excedentes dan entre ${num(Math.min(...xs), 2)} y ${num(Math.max(...xs), 2)} € por kWh.`;
+  },
+  "pvpc-libre-frase": () => {
+    const l = libres(medio), p = filaPvpc(medio)!, g = l.filter((f) => f.anual < p.anual).length;
+    return `Con los precios del último año, la PVPC sale por ${eur(p.anual)} al año para un hogar medio (${perfilTexto(medio)}) y ${g === 0 ? `ninguna de las ${l.length} ofertas del mercado libre la mejora` : `${g === 1 ? "solo una" : g} de las ${l.length} ofertas del mercado libre ${g === 1 ? "la mejora" : "la mejoran"}`}: la mejor cuesta ${eur(l[0].anual)} y la mediana, ${eur(mediana(l.map((f) => f.anual)))}.`;
+  },
   baratas,
   "gasto-mes": gastoMes,
   "fijo-periodos": fijoPeriodos,

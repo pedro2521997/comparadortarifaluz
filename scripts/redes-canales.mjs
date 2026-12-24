@@ -90,7 +90,8 @@ function guias() {
       const campo = (k) => t.match(new RegExp(`^${k}: "(.*)"$`, "m"))?.[1]?.replace(/\\"/g, '"');
       return { slug: f.slice(0, -3), titulo: campo("titulo"), respuesta: campo("respuesta") };
     })
-    .filter((g) => g.titulo && g.respuesta);
+    // Las guías con cifras del día ({{clave}}) solo se resuelven en el build de la web: aquí saldría la clave tal cual.
+    .filter((g) => g.titulo && g.respuesta && !`${g.titulo}${g.respuesta}`.includes("{{"));
 }
 
 function consejoTarifa(hoy, bot, consumo, potencia, quien) {

@@ -1,7 +1,7 @@
 ---
 titulo: "Potencia contratada: cómo saber si te sobra y cómo bajarla"
 resumen: "Qué potencia necesitas de verdad, cómo comprobarlo con tu consumo y cuánto ahorras al año por cada kW que bajas."
-respuesta: "Cada kW contratado cuesta unos 30–40 € al año. Para saber si te sobra, mira tu hora de más consumo en tu fichero horario o el maxímetro: si nunca pasas de 2–3 kW y tienes 5,75 kW, puedes bajarla. Se pide a tu comercializadora y normalmente se puede cambiar una vez al año."
+respuesta: "{{kw-frase}} Para saber si te sobra, mira tu hora de más consumo en tu fichero horario o el maxímetro: si nunca pasas de 2–3 kW y tienes 5,75 kW, puedes bajarla. Se pide a tu comercializadora y normalmente se puede cambiar una vez al año."
 categoria: "Tu factura"
 revisado: "2026-11-26"
 orden: 3
@@ -15,7 +15,9 @@ La potencia es **cuántos aparatos puedes tener encendidos a la vez** sin que sa
 
 ## Cuánto cuesta cada kW
 
-Con precios habituales de unos **0,08–0,10 €/kW·día** en P1 más unos céntimos en P2, cada kW contratado cuesta unos **30–40 € al año** con impuestos. Bajar de 5,75 a 4,6 kW puede ahorrar unos 40 € al año.
+{{kw-frase}}
+
+Multiplica ese precio por los kW que bajes: pasar de 5,75 a 4,6 kW son 1,15 kW menos. La tabla con cada tarifa está en [cuánto cuesta un kW de potencia](/guias/cuanto-cuesta-kw-potencia/).
 
 ## Cómo saber si te sobra
 
@@ -39,7 +41,7 @@ Desde 2021 puedes contratar **una potencia en punta y llano (P1) y otra en valle
 
 ## Un ejemplo
 
-Una casa con 5,75 kW revisa su fichero: el máximo del año es **3,1 kWh** en una hora de invierno con el horno y la lavadora a la vez. Baja a **4,6 kW**, deja margen para los picos y ahorra unos **40 € al año** sin notar nada. Si después salta el limitador alguna vez, basta con no poner el horno y la lavadora a la vez.
+Una casa con 5,75 kW revisa su fichero: el máximo del año es **3,1 kWh** en una hora de invierno con el horno y la lavadora a la vez. Baja a **4,6 kW**, deja margen para los picos y paga 1,15 kW menos cada día sin notar nada. Si después salta el limitador alguna vez, basta con no poner el horno y la lavadora a la vez.
 
 ## Si te quedas corto
 

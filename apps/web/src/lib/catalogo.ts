@@ -1,7 +1,7 @@
 // Cálculos del catálogo en el build para las páginas de cada comercializadora y de cada tarifa:
 // lo que pagaría un hogar en tres situaciones típicas, con los mismos datos y motor que el ranking.
 
-import { calcularFactura, compararTarifas, generarLecturas, type Tarifa, type TipoPerfil } from "@lst/tarifa";
+import { calcularFactura, compararTarifas, generarExcedentes, generarLecturas, type Tarifa, type TipoPerfil } from "@lst/tarifa";
 import { tarifas, regulados, festivos, dias, ajustesMercado } from "./datos";
 import { hoyMadrid, sumarDias } from "./formato";
 import { contratable, usoDe, USO_TEXTO } from "./uso";
@@ -15,6 +15,12 @@ export interface Escenario {
   p2: number;
   /** Cuándo consume; por defecto, un hogar tipo */
   tipo?: TipoPerfil;
+  /** Carga un coche eléctrico: entran las ofertas para recargarlo */
+  coche?: boolean;
+  /** Tiene placas solares: entran las ofertas solares */
+  placas?: boolean;
+  /** kWh al año que vierte a la red con sus placas */
+  vertido?: number;
 }
 
 export const ESCENARIOS: Escenario[] = [
@@ -40,7 +46,8 @@ export function filasEscenario(e: Escenario): Fila[] {
   const hit = cache.get(e.id);
   if (hit) return hit;
   const lecturas = generarLecturas({ desde, hasta: ultimoPvpc, anualKwh: e.anual, tipo: e.tipo ?? "estandar", festivos: fest });
-  const filas = aFilas(compararTarifas(lecturas, tarifas, { p1: e.p1, p2: e.p2 }, { regulados, festivos: fest, pvpc, mercado }, hoy), null);
+  const excedentes = e.vertido ? generarExcedentes({ desde, hasta: ultimoPvpc, anualKwh: e.vertido }) : null;
+  const filas = aFilas(compararTarifas(lecturas, tarifas, { p1: e.p1, p2: e.p2 }, { regulados, festivos: fest, pvpc, mercado, excedentes }, hoy), null);
   // El puesto cuenta solo ofertas que puede contratar un hogar, como el ranking de /tarifas/. Las demás llevan 0.
   let pos = 0;
   for (const f of filas) f.pos = contratable(f.tarifa, e) ? ++pos : 0;

@@ -1,16 +1,23 @@
 ---
-titulo: "Tarifas de luz para el coche eléctrico: cuánto cuesta cargar en casa"
-titulo_seo: "Tarifas de luz para coche eléctrico: cuánto cuesta cargarlo"
-resumen: "Cuánto cuestan 100 km cargando en casa, qué tarifa conviene, qué potencia contratar y cómo aprovechar el periodo valle."
-respuesta: "Para el coche eléctrico conviene una tarifa con valle barato (tres periodos, PVPC o específica para coche), cargar de madrugada y contratar más potencia solo en valle (P2), que es muy barata. 100 km en casa cuestan unos 2–3 €, frente a unos 10 € de gasolina."
+titulo: "Mejor tarifa de luz para coche eléctrico en {{fecha-mes}}"
+titulo_seo: "Mejor tarifa de luz para coche eléctrico, {{fecha-mes}}"
+resumen: "Las tarifas más baratas para una casa con coche eléctrico, cuánto cuestan 100 km cargando en casa, qué potencia contratar y cómo aprovechar el valle."
+respuesta: "{{coche-frase}} Carga de madrugada y, si necesitas más potencia, súbela solo en valle (P2). 100 km en casa cuestan unos 2–3 €, frente a unos 10 € de gasolina."
 categoria: "Coche eléctrico"
-revisado: "2026-10-21"
+revisado: "2026-12-24"
 orden: 12
 herramienta: { href: "/cuanto-gasta/cargador-coche-electrico/", texto: "Calcula lo que te cuesta cargar tu coche con el precio de hoy y a qué hora sale más barato." }
 fuentes:
+  - { nombre: "Comparador oficial de la CNMC (catálogo de ofertas)", url: "https://comparador.cnmc.gob.es/" }
   - { nombre: "CNMC: tarifa de acceso 2.0TD", url: "https://www.cnmc.es/" }
   - { nombre: "IDAE: movilidad eléctrica", url: "https://www.idae.es/" }
 ---
+
+## Las tarifas más baratas con coche eléctrico
+
+{{coche-tabla}}
+
+El orden sale solo del precio total de la casa, no solo del de la recarga: una tarifa con un valle muy barato puede perder si la punta o la potencia son caras. Se incluyen las ofertas que exigen tener coche eléctrico.
 
 ## Cuánto gasta un coche eléctrico
 
@@ -32,7 +39,7 @@ Calculado con 18 kWh/100 km desde el enchufe.
 
 ## Potencia: el truco de P2
 
-Desde 2021 puedes contratar **potencias distintas** en P1 (de 8 a 24 h laborables) y P2 (de 0 a 8 h y fines de semana). La potencia de P2 es mucho más barata.
+Desde 2021 puedes contratar **potencias distintas** en P1 (de 8 a 24 h laborables) y P2 (de 0 a 8 h y fines de semana). Con la PVPC, la potencia de P2 cuesta muy poco. En el mercado libre depende: muchas ofertas cobran por P2 casi lo mismo que por P1, así que míralo antes de subirla.
 
 - Ejemplo: 4,6 kW en P1 para el día y **6,9 kW en P2** para cargar el coche de noche con un cargador de 7,4 kW limitado a 6,9 kW.
 - Un cargador con **gestión dinámica de potencia** baja la carga si enciendes el horno, para que no salte el limitador.

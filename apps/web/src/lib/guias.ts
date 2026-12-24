@@ -41,19 +41,25 @@ export interface Frontmatter {
 
 const ficheros = import.meta.glob<MarkdownInstance<Frontmatter>>("../guias/*.md", { eager: true });
 
-const conCifras = (md: MarkdownInstance<Frontmatter>) => md.rawContent().includes("{{");
+// ¿Lleva cifras del día, en el texto o en la cabecera? El mes y el año ({{fecha-…}}) no son cifras.
+const conCifras = (md: MarkdownInstance<Frontmatter>) => /\{\{(?!fecha-)/.test(md.rawContent() + JSON.stringify(md.frontmatter));
 
 export const guias = Object.entries(ficheros)
   .map(([ruta, md]) => {
     const f = md.frontmatter;
+    // Un «diciembre de 2026» que cambia solo sería una fecha falsa si la guía no lleva cifras de hoy.
+    if (/\{\{fecha-/.test(JSON.stringify(f)) && !conCifras(md)) throw new Error(`${ruta}: solo puede llevar el mes o el año en curso una guía con cifras calculadas`);
     return {
       slug: ruta.split("/").pop()!.replace(/\.md$/, ""),
       ...f,
       // Con cifras propias, la guía cambia cuando cambia el catálogo: esa es su fecha.
       revisado: conCifras(md) && catalogoActualizado.slice(0, 10) > f.revisado ? catalogoActualizado.slice(0, 10) : f.revisado,
-      // Las cifras del día ({{clave}}) también valen en la respuesta corta y en las preguntas.
+      // Las cifras del día ({{clave}}) también valen en los títulos, la respuesta corta y las preguntas.
+      titulo: rellenar(f.titulo),
+      titulo_seo: f.titulo_seo && rellenar(f.titulo_seo),
+      resumen: rellenar(f.resumen),
       respuesta: f.respuesta && rellenar(f.respuesta),
-      faq: Array.isArray(f.faq) ? f.faq.map((x) => ({ p: x.p, r: rellenar(x.r) })) : f.faq,
+      faq: Array.isArray(f.faq) ? f.faq.map((x) => ({ p: rellenar(x.p), r: rellenar(x.r) })) : f.faq,
       md,
     };
   })

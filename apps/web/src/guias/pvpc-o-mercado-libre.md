@@ -1,7 +1,8 @@
 ---
-titulo: "PVPC o mercado libre: cuál te conviene"
+titulo: "¿PVPC o mercado libre en {{fecha-anio}}? Cuál sale más barata, con datos"
+titulo_seo: "¿PVPC o mercado libre en {{fecha-anio}}? Comparación con datos"
 resumen: "Diferencias entre la tarifa regulada y las del mercado libre, quién gana con cada una y por qué la respuesta depende de tu consumo."
-respuesta: "La PVPC es la tarifa regulada: precio distinto cada hora, sin permanencia y la única con bono social. El mercado libre ofrece precios fijos o por periodos que decide cada compañía. Ninguna es siempre más barata: depende de tu consumo y del año, y lo mejor es compararlas con tu consumo real."
+respuesta: "{{pvpc-libre-frase}} Con bono social conviene la PVPC, porque solo se aplica con ella. Si no lo tienes, elige la PVPC si puedes mover consumo a las horas baratas y un precio fijo si prefieres que la factura no dependa del mercado."
 categoria: "Tarifas y compañías"
 revisado: "2026-12-24"
 orden: 4
@@ -11,6 +12,12 @@ fuentes:
   - { nombre: "CNMC: comercializadoras de referencia", url: "https://www.cnmc.es/ambitos-de-actuacion/energia/comercializadoras-referencia" }
   - { nombre: "Comparador oficial de la CNMC", url: "https://comparador.cnmc.gob.es/" }
 ---
+
+## El último año, con números
+
+{{pvpc-libre}}
+
+Contamos solo las ofertas que puede contratar cualquier hogar. Otro año puede dar otro resultado.
 
 ## La PVPC (tarifa regulada)
 
@@ -39,12 +46,6 @@ La respuesta honesta es: **depende de tu consumo y del año**. Por eso lo mejor 
 ## Cómo se calcula el precio de la PVPC
 
 El precio de cada hora tiene tres partes: la **energía**, los **peajes y cargos** (iguales en todas las tarifas, también en el mercado libre) y otros costes del sistema. Desde 2024 la energía ya no sale solo del mercado diario: una parte se calcula con precios a plazo (mensuales, trimestrales y anuales), que cambian poco. Esa parte ha ido creciendo (un 25 % en 2024, un 40 % en 2025 y un 55 % desde 2026), así que la PVPC sube y baja menos que hace unos años.
-
-## El último año, con números
-
-{{pvpc-libre}}
-
-Contamos solo las ofertas que puede contratar cualquier hogar. Otro año puede dar otro resultado.
 
 ## Errores al comparar
 

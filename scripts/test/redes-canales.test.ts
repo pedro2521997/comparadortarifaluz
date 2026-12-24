@@ -25,6 +25,14 @@ describe("publicaciones de los canales", () => {
     expect(c.botones[0][0].url).toMatch(/\/guias\/[a-z0-9-]+\/$/);
   });
 
+  it("ningún consejo publica una clave de cifras sin resolver", async () => {
+    // Tres años de miércoles: pasa por todas las guías de la rotación.
+    for (let i = 0, d = Date.parse("2026-12-23T12:00:00Z"); i < 160; i++, d += 7 * 864e5) {
+      const c = await publicacionConsejo(new Date(d).toISOString().slice(0, 10));
+      expect(c.texto).not.toContain("{{");
+    }
+  });
+
   it("domingo: resumen de la semana si hay dos semanas de precios", async () => {
     let f = ultimo;
     while (diaSemana(f) !== 0) f = new Date(Date.parse(`${f}T12:00:00Z`) - 864e5).toISOString().slice(0, 10);

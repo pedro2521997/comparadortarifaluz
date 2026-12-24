@@ -44,11 +44,13 @@ const precioTexto =
 const valoracion =
   Math.abs(difRef) < 15 ? "Es de las más baratas del mercado" : difRef < 60 ? "Está cerca de las más baratas" : difRef < 150 ? "Está en la zona media del mercado" : "Es de las más caras del mercado";
 
+// «la tarifa Fácil Plus», nunca «la tarifa Tarifa Fácil Plus».
+const laTarifa = /^tarifa\b/i.test(plan) ? `la ${plan}` : `la tarifa ${plan}`;
 const preguntas: Pregunta[] = [
-  { p: `¿Cuánto cuesta la tarifa ${plan} de ${m}?`, r: `Para un hogar medio (${num(medio.anual)} kWh al año y ${num(medio.p1, 1)} kW), unos ${eur(f.anual)} al año, ${eur2(f.mensual)} al mes de media, impuestos incluidos. Precio de la energía: ${precioTexto}.${pot ? ` Potencia: ${num(pot.p1, 6)} €/kW·día en punta y ${num(pot.p2, 6)} en valle.` : ""}` },
-  { p: `¿Es buena la tarifa ${plan}?`, r: `${valoracion}: ${puesto} para un hogar medio${difRef >= 1 ? `, ${eur(difRef)} al año más que la más barata` : ""}${difPvpc !== null ? ` y ${eur(Math.abs(difPvpc))} al año ${difPvpc > 0 ? "más cara" : "más barata"} que la PVPC` : ""}. Con tu consumo real puede cambiar: compruébalo en el comparador.` },
+  { p: `¿Cuánto cuesta ${laTarifa} de ${m}?`, r: `Para un hogar medio (${num(medio.anual)} kWh al año y ${num(medio.p1, 1)} kW), unos ${eur(f.anual)} al año, ${eur2(f.mensual)} al mes de media, impuestos incluidos. Precio de la energía: ${precioTexto}.${pot ? ` Potencia: ${num(pot.p1, 6)} €/kW·día en punta y ${num(pot.p2, 6)} en valle.` : ""}` },
+  { p: `¿Es buena ${laTarifa}?`, r: `${valoracion}: ${puesto} para un hogar medio${difRef >= 1 ? `, ${eur(difRef)} al año más que la más barata` : ""}${difPvpc !== null ? ` y ${eur(Math.abs(difPvpc))} al año ${difPvpc > 0 ? "más cara" : "más barata"} que la PVPC` : ""}. Con tu consumo real puede cambiar: compruébalo en el comparador.` },
   { p: `¿${plan} tiene permanencia?`, r: t.permanencia_meses ? `Sí. ${t.info?.penalizacion ? t.info.penalizacion.split("\n")[0].slice(0, 220) : "Si te vas antes, pueden cobrarte una penalización."}` : "No, según las condiciones publicadas no tiene permanencia." },
-  { p: `¿Para quién compensa ${plan}?`, r: t.tipo === "periodos" ? "Al ser de tres periodos, compensa si concentras buena parte del consumo de 0 a 8 h y los fines de semana (termo programado, lavadora de noche, coche eléctrico)." : t.tipo === "indexada" ? "Al seguir al mercado, compensa si puedes mover consumo a las horas baratas y aceptas que la factura varíe de un mes a otro." : "Al tener el mismo precio a todas horas, compensa si no puedes o no quieres pendiente de la hora: la factura depende solo de cuánto gastas." },
+  { p: `¿Para quién compensa ${plan}?`, r: t.tipo === "periodos" ? "Al ser de tres periodos, compensa si concentras buena parte del consumo de 0 a 8 h y los fines de semana (termo programado, lavadora de noche, coche eléctrico)." : t.tipo === "indexada" ? "Al seguir al mercado, compensa si puedes mover consumo a las horas baratas y aceptas que la factura varíe de un mes a otro." : "Al tener el mismo precio a todas horas, compensa si no puedes o no quieres estar pendiente de la hora: la factura depende solo de cuánto gastas." },
 ];
 const schema = [
   esquemaFaq(preguntas),
