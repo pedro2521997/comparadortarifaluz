@@ -4,13 +4,15 @@ import Anuncio from "../../components/Anuncio.astro";
 import Tarjeta from "../../components/Tarjeta.astro";
 import { ESCENARIOS, mejorDe, marcas, urlMarca, tipoTexto } from "../../lib/catalogo";
 import { logoGrande, nombrePlan } from "../../lib/ranking";
-import { eur } from "../../lib/formato";
+import { eur, hoyMadrid, nombreMes } from "../../lib/formato";
 import { SITIO } from "../../config";
 
 const medio = ESCENARIOS[1];
 const lista = marcas()
   .map((m) => ({ m, mejor: mejorDe(m.tarifas, medio) }))
   .sort((a, b) => a.mejor.anual - b.mejor.anual);
+const mes = nombreMes(hoyMadrid().slice(0, 7));
+const [a, b, c] = lista.filter((x) => x.mejor.pos);
 const resumenMarca = (m: (typeof lista)[number]["m"]) => ({
   tipos: [...new Set(m.tarifas.map((t) => tipoTexto(t)))],
   permanencia: m.tarifas.filter((t) => t.permanencia_meses > 0).length,
@@ -25,7 +27,7 @@ const schema = {
 ---
 
 <Base
-  titulo="Compañías de luz en España: todas sus tarifas y precios"
+  titulo={`Compañías de luz más baratas de ${mes.replace(" de ", " ")}: las ${lista.length}`}
   descripcion={`Las ${lista.length} comercializadoras de luz del catálogo ordenadas por su tarifa más barata para un hogar medio, con todas sus tarifas y precios.`}
   schema={schema}
   migas={[["Comercializadoras"]]}
@@ -33,8 +35,8 @@ const schema = {
   <section class="hero hero--compacto">
     <div class="wrap">
       <span class="eyebrow">Comercializadoras</span>
-      <h1>Compañías de luz en España: tarifas y precios</h1>
-      <p class="lead">{lista.length} comercializadoras ordenadas por lo que pagaría un hogar medio con su tarifa más barata. Entra en cada una para ver todas sus tarifas, precios y condiciones.</p>
+      <h1>Las compañías de luz más baratas de {mes.replace(" de ", " ")}</h1>
+      <p class="lead">La compañía de luz más barata para un hogar medio es <strong>{a.m.marca}</strong>, con unos {eur(a.mejor.anual)} al año en su mejor oferta. Después van {b.m.marca} ({eur(b.mejor.anual)}) y {c.m.marca} ({eur(c.mejor.anual)}). Aquí están las {lista.length} comercializadoras del catálogo, con todas sus tarifas y precios.</p>
     </div>
   </section>
   <section class="section section--tight">

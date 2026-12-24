@@ -11,6 +11,7 @@ import { aFilas, tablaRanking, marca, nombrePlan, logoHtml, marcoRanking, textoR
 import { ORGANIZACION, SITIO } from "../config";
 import { contratable } from "../lib/uso";
 import { mediana } from "../lib/informe-calculo";
+import { mejores } from "../lib/datos-guias";
 
 const hoy = hoyMadrid();
 const ultimoPvpc = [...dias].reverse().find((d) => d.fecha <= hoy)?.fecha ?? hoy;
@@ -128,6 +129,21 @@ const schema = [
     </div>
   </section>
   <Anuncio tipo="horizontal" seccion />
+
+  <section class="section" id="mejores">
+    <div class="wrap">
+      <h2 style="margin:0 0 8px">Las mejores tarifas de luz de {nombreMes(hoy.slice(0, 7))}, según lo que buscas</h2>
+      <p class="muted" style="max-width:70ch">Coste anual con impuestos y sin promociones, calculado hora a hora con los precios del último año. Solo cuentan ofertas que puede contratar ese hogar y nadie paga por salir aquí. <a href="/como-funciona/">Cómo lo calculamos</a></p>
+      <div class="mejores">
+        {mejores().map((x) => (
+          <div>
+            <h3>{x.p}</h3>
+            <p set:html={x.r} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <section class="section section--white" id="precios">
     <div class="wrap">
@@ -288,6 +304,19 @@ const schema = [
   }
   .ranking-pub {
     margin-top: 24px;
+  }
+  .mejores {
+    display: grid;
+    gap: 24px 40px;
+    margin-top: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  }
+  .mejores h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+  }
+  .mejores p {
+    margin: 0;
   }
   .precios-wrap {
     max-height: 80vh;

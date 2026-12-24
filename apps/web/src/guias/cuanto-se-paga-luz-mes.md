@@ -1,6 +1,6 @@
 ---
-titulo: "¿Cuánto se paga de luz al mes en España? Por tipo de hogar y tarifa"
-titulo_seo: "¿Cuánto se paga de luz al mes en España? Tabla por hogar"
+titulo: "¿Cuánto se paga de luz al mes en España en {{fecha-anio}}? Por tipo de hogar y tarifa"
+titulo_seo: "¿Cuánto se paga de luz al mes en España en {{fecha-anio}}?"
 resumen: "Lo que paga de luz al mes una persona sola, una pareja, una familia o una casa grande, con la tarifa más barata, la PVPC y la más cara."
 respuesta: "{{gasto-frase}}"
 categoria: "Tu factura"

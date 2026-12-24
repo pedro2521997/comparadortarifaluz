@@ -1,6 +1,6 @@
 ---
-titulo: "¿Cuál es la tarifa de luz más barata? Según lo que gastas, con datos de hoy"
-titulo_seo: "¿Cuál es la tarifa de luz más barata hoy? Según tu consumo"
+titulo: "¿Cuál es la tarifa de luz más barata en {{fecha-mes}}? Según lo que gastas"
+titulo_seo: "¿Cuál es la tarifa de luz más barata en {{fecha-mes}}?"
 resumen: "Las tarifas de luz más baratas para un piso pequeño, un hogar medio y una casa grande, calculadas hora a hora y comparadas con la PVPC."
 respuesta: "{{baratas-frase}}"
 categoria: "Tarifas y compañías"
@@ -32,6 +32,13 @@ Tu factura tiene una parte que pagas aunque no enciendas nada (la **potencia**) 
 - **Gastas poco** (hasta unos 1.500 kWh al año): busca una potencia barata. La energía pesa menos.
 - **Gastas mucho** (más de 4.000 kWh al año): busca un kWh barato, aunque la potencia sea algo más cara.
 - **Gastas de noche o en fin de semana**: mira también las de tres periodos. Lo calculamos en [precio único o tres periodos](/guias/precio-unico-o-tres-periodos/).
+
+## Según lo que buscas
+
+- **Un solo precio todo el día y sin ataduras:** [mejor tarifa de precio fijo](/guias/mejor-tarifa-precio-fijo/).
+- **Coche eléctrico:** [tarifas para cargarlo en casa](/guias/coche-electrico/).
+- **Placas solares:** [cuánto paga cada una por los excedentes](/guias/tarifas-placas-solares-excedentes/).
+- **Dudas con la tarifa regulada:** [PVPC o mercado libre](/guias/pvpc-o-mercado-libre/).
 
 ## Qué comprobar antes de contratar la primera de la lista
 

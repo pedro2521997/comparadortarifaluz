@@ -26,6 +26,8 @@ Tus placas producen sobre todo a mediodía. Lo que consumes en ese momento **no 
 - **Nunca te pagan dinero**: como máximo, el término de energía del mes queda a cero. La potencia, el bono social, el alquiler del contador y los impuestos se siguen pagando.
 - Con la **PVPC**, los excedentes se valoran al precio horario que publica Red Eléctrica. En el mercado libre, al precio que fije tu contrato.
 
+Lo que paga cada compañía está en [tarifas con placas solares](/guias/tarifas-placas-solares-excedentes/).
+
 ## Batería virtual
 
 Algunas comercializadoras guardan en euros los excedentes que no caben en la factura del mes y los aplican después, a veces incluso en otros suministros. No está regulada como tal: **lee las condiciones**, porque suele ir ligada a una tarifa concreta, a veces con cuota mensual.
