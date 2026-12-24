@@ -3,17 +3,29 @@ import Base from "../layouts/Base.astro";
 import Anuncio from "../components/Anuncio.astro";
 import { INSTALADOR } from "../config";
 import { regulados, tarifas } from "../lib/datos";
-import { fechaCorta, num } from "../lib/formato";
+import { eur2, fechaCorta, num } from "../lib/formato";
+import { facturaEjemplo, urlTarifa } from "../lib/catalogo";
 
 const filasIva = regulados.iva.map((v) => ({ desde: v.vigente_desde, hasta: v.vigente_hasta, valor: `${num(v.valor * 100)} %` }));
 const filasBono = regulados.bono_social_eur_dia.map((v) => ({ desde: v.vigente_desde, hasta: v.vigente_hasta, valor: `${num(v.valor, 6)} €/día` }));
 const iee = regulados.iee[regulados.iee.length - 1];
 const alquiler = regulados.alquiler_contador_eur_dia[regulados.alquiler_contador_eur_dia.length - 1];
+const bono = regulados.bono_social_eur_dia[regulados.bono_social_eur_dia.length - 1];
 const pvpcPot = regulados.pvpc_potencia_eur_kw_dia[regulados.pvpc_potencia_eur_kw_dia.length - 1];
+const ej = facturaEjemplo();
+const [t, f] = [ej.tarifa, ej.factura];
+const cuentas: [string, string, number][] = [
+  ["Potencia", `${num(ej.kw, 1)} kW × (${num(t.potencia!.p1, 6)} + ${num(t.potencia!.p2, 6)}) €/kW y día × ${f.dias} días`, f.potencia],
+  ["Energía", `${num(f.kwh, 0)} kWh × ${num(t.energia!.p1, 6)} €/kWh`, f.energia],
+  ["Bono social", `${num(bono.valor, 6)} € × ${f.dias} días`, f.bonoSocial],
+  ["Impuesto eléctrico", `${num(iee.valor * 100, 8)} % de lo anterior`, f.iee],
+  ["Contador", `${num(alquiler.valor, 5)} € × ${f.dias} días`, f.alquiler],
+  ["IVA", `${num((f.iva / f.baseIva) * 100, 0)} % de ${eur2(f.baseIva)}`, f.iva],
+];
 const periodo = (d: string, h: string | null) => `${fechaCorta(d)} – ${h ? fechaCorta(h) : "hoy"}`;
 ---
 
-<Base titulo="Cómo funciona ComparadorTarifaLuz y cómo ganamos dinero" descripcion="Las reglas del comparador, cómo calculamos la factura, de dónde salen los datos y cómo se financia la web. Sin letra pequeña.">
+<Base titulo="Cómo funciona ComparadorTarifaLuz y cómo ganamos dinero" descripcion="Las reglas del comparador, cómo calculamos la factura, de dónde salen los datos y cómo se financia la web. Sin letra pequeña." migas={[["Cómo funciona"]]}>
   <section class="hero hero--compacto">
     <div class="wrap wrap--narrow">
       <span class="eyebrow">Transparencia</span>
@@ -45,7 +57,7 @@ const periodo = (d: string, h: string | null) => `${fechaCorta(d)} – ${h ? fec
         }
         <li><strong>Enlaces con comisión de comercializadoras</strong>, cuando existan programas que lo permitan. Siempre etiquetados.</li>
         <li><strong>Enlaces de afiliado a productos</strong> (por ejemplo, enchufes medidores), siempre indicados.</li>
-        <li><strong>Publicidad</strong>, solo cuando haya tráfico suficiente, y nunca dentro de los resultados de las calculadoras.</li>
+        <li><strong>Publicidad</strong> (Google AdSense), nunca dentro de los resultados de las calculadoras.</li>
       </ol>
 
       <h2 id="factura">Cómo calculamos una factura</h2>
@@ -60,6 +72,18 @@ const periodo = (d: string, h: string | null) => `${fechaCorta(d)} – ${h ? fec
       </ul>
       <p>Para la PVPC, la potencia se calcula con los peajes, cargos y margen regulados: {num(pvpcPot.p1, 6)} €/kW·día en P1 y {num(pvpcPot.p2, 6)} €/kW·día en P2.</p>
       <p>Antes de publicar el comparador comprobamos el cálculo con facturas reales: el total tiene que coincidir con un margen de ±2 %.</p>
+
+      <h3 id="ejemplo">Un ejemplo, línea a línea</h3>
+      <p>Una factura de {f.dias} días (del {fechaCorta(f.desde)} al {fechaCorta(f.hasta)}) con {num(ej.kw, 1)} kW y {num(f.kwh, 0)} kWh, con una tarifa de precio único del catálogo de hoy: <a href={urlTarifa(t)}>{ej.nombre}</a>.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Factura de ejemplo">
+        <table>
+          <thead><tr><th scope="col">Concepto</th><th scope="col">Cuenta</th><th scope="col" class="r">Importe</th></tr></thead>
+          <tbody>
+            {cuentas.map(([c, cuenta, x]) => <tr><td>{c}</td><td class="num">{cuenta}</td><td class="r num cifra">{eur2(x)}</td></tr>)}
+            <tr><td><strong>Total</strong></td><td></td><td class="r num cifra"><strong>{eur2(f.total)}</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 id="indexadas">Cómo calculamos las tarifas indexadas</h2>
       <p>Las tarifas indexadas (Lucera, Gana Energía, Octopus Flexi, Plan Ahora de TotalEnergies) cobran la energía al precio del mercado mayorista de cada hora. Para cada hora de tu consumo calculamos:</p>
@@ -86,7 +110,7 @@ const periodo = (d: string, h: string | null) => `${fechaCorta(d)} – ${h ? fec
         <thead><tr><th>Periodo</th><th class="r">Importe</th></tr></thead>
         <tbody>{filasBono.map((f) => <tr><td>{periodo(f.desde, f.hasta)}</td><td class="r">{f.valor}</td></tr>)}</tbody>
       </table>
-      <p class="small">Valores pendientes de confirmar con el BOE antes del lanzamiento. Si ves un error, escríbenos.</p>
+      <p class="small">Valores del BOE. El último cambio del bono social es de la <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-13759" rel="noopener">Orden TED/634/2026</a>. Si ves un error, <a href="/contacto/">escríbenos</a>.</p>
 
       <h2 id="datos">De dónde salen los datos</h2>
       <ul>

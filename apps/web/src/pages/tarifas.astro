@@ -1,12 +1,16 @@
 ---
 // Ranking público de todas las tarifas con un consumo tipo editable. Se calcula en el build
 // (contenido indexable) y el navegador lo recalcula cuando cambias el consumo o la potencia.
+import "../styles/ranking.css";
 import Base from "../layouts/Base.astro";
 import Anuncio from "../components/Anuncio.astro";
 import { tarifas, regulados, festivos, dias, catalogoActualizado, ajustesMercado } from "../lib/datos";
 import { hoyMadrid, sumarDias, fechaMedia, fechaCorta, num, nombreMes } from "../lib/formato";
 import { compararTarifas, generarLecturas, PERFILES } from "@lst/tarifa";
-import { aFilas, tablaRanking, marca, nombrePlan, logoHtml } from "../lib/ranking";
+import { aFilas, tablaRanking, marca, nombrePlan, logoHtml, marcoRanking, textoResumen, urlTarifa } from "../lib/ranking";
+import { ORGANIZACION, SITIO } from "../config";
+import { contratable } from "../lib/uso";
+import { mediana } from "../lib/informe-calculo";
 
 const hoy = hoyMadrid();
 const ultimoPvpc = [...dias].reverse().find((d) => d.fecha <= hoy)?.fecha ?? hoy;
@@ -21,9 +25,16 @@ const mercado = {
 const DEF = { anual: 3000, p1: 4.6, p2: 4.6, perfil: "estandar" as const };
 const lecturas = generarLecturas({ desde, hasta: ultimoPvpc, anualKwh: DEF.anual, tipo: DEF.perfil, festivos: fest });
 const lista = compararTarifas(lecturas, tarifas, { p1: DEF.p1, p2: DEF.p2 }, { regulados, festivos: fest, pvpc, mercado }, hoy);
-const filas = aFilas(lista, null);
-const tablaInicial = tablaRanking(filas.slice(0, 25), { referencia: "la más barata", orden: "total", asc: true, hoy });
-const mejor = filas[0];
+const todas = aFilas(lista, null);
+// El ranking empieza con las que puede contratar un hogar normal (lib/uso.ts); el resto se ve quitando el filtro.
+const filas = aFilas(lista.filter((c) => contratable(c.tarifa, DEF)), null);
+const fiables = filas.filter((f) => !f.incompleta && !(f.porRevisar && f.tarifa.tipo !== "pvpc"));
+const mejor = fiables[0];
+const pvpcFila = fiables.find((f) => f.tarifa.tipo === "pvpc")!;
+const libres = fiables.filter((f) => f.tarifa.tipo !== "pvpc");
+const ganan = libres.filter((f) => f.anual < pvpcFila.anual);
+const costeMediano = mediana(libres.map((f) => f.anual));
+const POR_PAGINA = 25;
 const comercializadoras = new Set(tarifas.map((t) => marca(t.comercializadora)));
 
 // Tabla de precios de todas las tarifas, agrupada por comercializadora.
@@ -33,22 +44,36 @@ const porMarca = [...comercializadoras].sort((a, b) => a.localeCompare(b, "es"))
 }));
 const n = (x: number, d: number) => num(x, d);
 // Precio medio de la energía de cada indexada con el consumo tipo (para la tabla de precios).
-const mediaIndexada = new Map(filas.filter((f) => f.tarifa.tipo === "indexada").map((f) => [f.tarifa.id, f.factura.energia / f.factura.kwh]));
-const datos = { tarifas, regulados, festivos, hoy, ultimoPvpc, def: DEF };
+const mediaIndexada = new Map(todas.filter((f) => f.tarifa.tipo === "indexada").map((f) => [f.tarifa.id, f.factura.energia / f.factura.kwh]));
+const marcoInicial = marcoRanking([...comercializadoras].sort((a, b) => a.localeCompare(b, "es")), {
+  resumen: textoResumen(filas, lista.length, { dias: 365, kwh: DEF.anual, p1: DEF.p1, p2: DEF.p2, noAptas: lista.length - filas.length }),
+  tabla: tablaRanking(filas.slice(0, POR_PAGINA), { referencia: "la más barata", orden: "total", asc: true, hoy }),
+  restantes: Math.max(0, filas.length - POR_PAGINA),
+});
 
-const schema = {
+const datos = {
   "@context": "https://schema.org",
   "@type": "Dataset",
   name: "Ranking de tarifas de luz 2.0TD",
   description: `Precio anual estimado de ${tarifas.length} tarifas de luz de ${comercializadoras.size} comercializadoras para un hogar tipo de ${DEF.anual} kWh al año y ${DEF.p1} kW.`,
   dateModified: catalogoActualizado,
-  creator: { "@type": "Organization", name: "ComparadorTarifaLuz" },
+  creator: ORGANIZACION,
   isBasedOn: "https://comparador.cnmc.gob.es/",
   url: "https://comparadortarifaluz.es/tarifas/",
   // Google pide una licencia en cada Dataset: este ranking es nuestro y se puede usar según las condiciones de uso.
   license: "https://comparadortarifaluz.es/condiciones-de-uso/",
   isAccessibleForFree: true,
 };
+const schema = [
+  datos,
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Tarifas de luz más baratas para un hogar medio",
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    itemListElement: libres.slice(0, 10).map((f, i) => ({ "@type": "ListItem", position: i + 1, name: `${marca(f.tarifa.comercializadora)} · ${nombrePlan(f.tarifa.nombre)}`, url: new URL(urlTarifa(f.tarifa), SITIO.url).href })),
+  },
+];
 ---
 
 <Base
@@ -61,7 +86,10 @@ const schema = {
       <span class="eyebrow">Ranking de tarifas</span>
       <h1>Las tarifas de luz más baratas de {nombreMes(hoy.slice(0, 7)).replace(" de ", " ")}</h1>
       <p class="lead">
-        {tarifas.length} tarifas de {comercializadoras.size} comercializadoras calculadas hora a hora con los precios del último año. Para un hogar de {num(DEF.anual)} kWh y {num(DEF.p1, 1)} kW, la más barata es <strong>{marca(mejor.tarifa.comercializadora)} · {nombrePlan(mejor.tarifa.nombre)}</strong>: unos {num(mejor.anual)} € al año.
+        Para un hogar de {num(DEF.anual)} kWh al año y {num(DEF.p1, 1)} kW, la más barata es <strong>{marca(mejor.tarifa.comercializadora)} · {nombrePlan(mejor.tarifa.nombre)}</strong>: unos {num(mejor.anual)} € al año con impuestos.{" "}
+        {ganan.length === 0
+          ? `Ninguna de las ${libres.length} ofertas abiertas a cualquier hogar gana a la tarifa regulada (PVPC), que cuesta ${num(pvpcFila.anual)} €.`
+          : `Solo ${ganan.length} de las ${libres.length} ofertas abiertas a cualquier hogar ${ganan.length === 1 ? "sale" : "salen"} más ${ganan.length === 1 ? "barata" : "baratas"} que la tarifa regulada (PVPC: ${num(pvpcFila.anual)} €); la oferta mediana cuesta ${num(costeMediano)} €.`}
       </p>
       <p class="caption" style="margin-top:12px">Catálogo actualizado el {fechaMedia(catalogoActualizado)} · Precios PVPC del {fechaCorta(desde)} al {fechaCorta(ultimoPvpc)}</p>
     </div>
@@ -69,7 +97,7 @@ const schema = {
 
   <section class="section section--tight">
     <div class="wrap">
-      <form id="perfil-form" class="card perfil-form" onsubmit="return false">
+      <form id="perfil-form" class="card perfil-form" onsubmit="return false" autocomplete="off" data-hoy={hoy} data-hasta={ultimoPvpc} data-festivos={festivos.join(",")}>
         <div class="field">
           <label for="t-anual">Consumo al año</label>
           <input id="t-anual" type="number" inputmode="numeric" min="300" max="50000" step="100" value={DEF.anual} />
@@ -96,11 +124,7 @@ const schema = {
         </div>
       </form>
 
-      <div id="ranking" class="ranking-pub" aria-live="polite">
-        <p class="rk-resumen" style="margin:16px 0 12px"><strong>{filas.length}</strong> tarifas · {comercializadoras.size} comercializadoras · 365 días · {num(DEF.anual)} kWh · potencia {num(DEF.p1, 2)} / {num(DEF.p2, 2)} kW</p>
-        <div set:html={tablaInicial} />
-        <p class="center" style="margin-top:16px"><a class="btn btn--ghost" href="#precios">Ver los precios de todas las tarifas</a></p>
-      </div>
+      <div id="ranking" class="ranking-pub" set:html={marcoInicial} />
     </div>
   </section>
   <Anuncio tipo="horizontal" seccion />
@@ -188,49 +212,45 @@ const schema = {
     </div>
   </section>
 
-  <script type="application/json" id="datos-tarifas" set:html={JSON.stringify(datos)} />
 </Base>
 
 <script>
-  import { generarLecturas, type Regulados, type Tarifa, type TipoPerfil } from "@lst/tarifa";
-  import { cargarRango, cargarMercado, type DatosMercado } from "../lib/precios-cliente";
+  import { generarLecturas, type TipoPerfil } from "@lst/tarifa";
+  import { cargarRango, cargarMercado } from "../lib/precios-cliente";
+  import { cargarCatalogo, adelantarDatos } from "../lib/catalogo-cliente";
   import { sumarDias } from "../lib/formato";
-  import { montarRanking } from "../scripts/ranking-ui";
+  import { montarRanking, type EntradaRanking } from "../scripts/ranking-ui";
 
-  interface Datos {
-    tarifas: Tarifa[];
-    regulados: Regulados;
-    festivos: string[];
-    hoy: string;
-    ultimoPvpc: string;
-  }
-  const datos: Datos = JSON.parse(document.getElementById("datos-tarifas")!.textContent!);
-  const festivos = new Set(datos.festivos);
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>("perfil-form");
   const v = (id: string) => parseFloat($<HTMLInputElement>(id).value.replace(",", "."));
-  const hasta = datos.ultimoPvpc;
+  const { hoy, hasta } = form.dataset as { hoy: string; hasta: string };
   const desde = sumarDias(hasta, -364);
+  const festivos = new Set(form.dataset.festivos!.split(","));
 
-  const entrada = (pvpc: Record<string, number[]>, mercado: DatosMercado) => {
+  const entrada = async (): Promise<EntradaRanking> => {
+    const [catalogo, pvpc, mercado] = await Promise.all([cargarCatalogo(), cargarRango(desde, hasta), cargarMercado(desde, hasta)]);
     const anual = Math.min(50000, Math.max(300, v("t-anual") || 3000));
     const p1 = Math.min(15, Math.max(1, v("t-p1") || 4.6));
     const p2 = Math.min(15, Math.max(1, v("t-p2") || p1));
+    const tipo = $<HTMLSelectElement>("t-perfil").value as TipoPerfil;
     return {
-      lecturas: generarLecturas({ desde, hasta, anualKwh: anual, tipo: $<HTMLSelectElement>("t-perfil").value as TipoPerfil, festivos }),
+      lecturas: generarLecturas({ desde, hasta, anualKwh: anual, tipo, festivos }),
       potencias: { p1, p2 },
-      ctx: { regulados: datos.regulados, festivos, pvpc, mercado },
-      tarifas: datos.tarifas,
-      hoy: datos.hoy,
+      ctx: { regulados: catalogo.regulados, festivos, pvpc, mercado },
+      tarifas: catalogo.tarifas,
+      hoy,
+      coche: tipo === "coche",
     };
   };
 
-  Promise.all([cargarRango(desde, hasta), cargarMercado(desde, hasta)]).then(([pvpc, mercado]) => {
-    const ranking = montarRanking($("ranking"), entrada(pvpc, mercado));
-    let t: number | undefined;
-    $("perfil-form").addEventListener("input", () => {
-      clearTimeout(t);
-      t = window.setTimeout(() => ranking.actualizar(entrada(pvpc, mercado)), 300);
-    });
+  // La tabla ya viene hecha: solo se recalcula si cambian el consumo o los filtros.
+  const ranking = montarRanking($("ranking"), entrada);
+  adelantarDatos();
+  let t: number | undefined;
+  form.addEventListener("input", () => {
+    clearTimeout(t);
+    t = window.setTimeout(() => void ranking.actualizar(() => entrada()), 300);
   });
 
   // Filtro de la tabla de precios
@@ -300,7 +320,7 @@ const schema = {
     width: 32px;
     height: 32px;
     border-radius: 9px;
-    font-size: 11px;
+    font-size: 12px;
     padding: 4px;
   }
   .precios__marca--rep .precios__m {

@@ -5,7 +5,8 @@ import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import { esquemaFaq, type Pregunta } from "../../lib/faq";
 import { tarifas } from "../../lib/datos";
-import { ESCENARIOS, filaDe, filasEscenario, referencia, filaPvpc, slugTarifa, urlTarifa, urlMarca, tipoTexto } from "../../lib/catalogo";
+import "../../styles/ranking.css";
+import { ESCENARIOS, filaDe, filasEscenario, paraHogar, puestoTexto, referencia, filaPvpc, slugTarifa, urlTarifa, urlMarca, tipoTexto } from "../../lib/catalogo";
 import { logoHtml, marca, nombrePlan, detalleHtml } from "../../lib/ranking";
 import { eur, eur2, num, fechaCorta } from "../../lib/formato";
 import { primeroQueQuepa } from "../../lib/textos-dia";
@@ -21,14 +22,14 @@ const m = marca(t.comercializadora);
 const plan = nombrePlan(t.nombre);
 const medio = ESCENARIOS[1];
 const f = filaDe(t, medio);
-const total = filasEscenario(medio).length;
+const puesto = puestoTexto(f, medio);
 const ref = referencia(medio);
 const pvpc = filaPvpc(medio);
 const difRef = f.anual - ref.anual;
 const difPvpc = pvpc ? f.anual - pvpc.anual : null;
 const hermanas = tarifas.filter((x) => x.id !== t.id && marca(x.comercializadora) === m).map((x) => filaDe(x, medio)).sort((a, b) => a.anual - b.anual);
 const masBaratas = filasEscenario(medio)
-  .filter((x) => x.anual < f.anual - 5 && !x.incompleta && !(x.porRevisar && x.tarifa.tipo !== "pvpc") && marca(x.tarifa.comercializadora) !== m)
+  .filter((x) => x.anual < f.anual - 5 && paraHogar(x, medio) && marca(x.tarifa.comercializadora) !== m)
   .slice(0, 3);
 const e = t.energia;
 const pot = t.potencia;
@@ -45,7 +46,7 @@ const valoracion =
 
 const preguntas: Pregunta[] = [
   { p: `¿Cuánto cuesta la tarifa ${plan} de ${m}?`, r: `Para un hogar medio (${num(medio.anual)} kWh al año y ${num(medio.p1, 1)} kW), unos ${eur(f.anual)} al año, ${eur2(f.mensual)} al mes de media, impuestos incluidos. Precio de la energía: ${precioTexto}.${pot ? ` Potencia: ${num(pot.p1, 6)} €/kW·día en punta y ${num(pot.p2, 6)} en valle.` : ""}` },
-  { p: `¿Es buena la tarifa ${plan}?`, r: `${valoracion}: puesto ${f.pos} de ${total} para un hogar medio${difRef >= 1 ? `, ${eur(difRef)} al año más que la más barata` : ""}${difPvpc !== null ? ` y ${eur(Math.abs(difPvpc))} al año ${difPvpc > 0 ? "más cara" : "más barata"} que la PVPC` : ""}. Con tu consumo real puede cambiar: compruébalo en el comparador.` },
+  { p: `¿Es buena la tarifa ${plan}?`, r: `${valoracion}: ${puesto} para un hogar medio${difRef >= 1 ? `, ${eur(difRef)} al año más que la más barata` : ""}${difPvpc !== null ? ` y ${eur(Math.abs(difPvpc))} al año ${difPvpc > 0 ? "más cara" : "más barata"} que la PVPC` : ""}. Con tu consumo real puede cambiar: compruébalo en el comparador.` },
   { p: `¿${plan} tiene permanencia?`, r: t.permanencia_meses ? `Sí. ${t.info?.penalizacion ? t.info.penalizacion.split("\n")[0].slice(0, 220) : "Si te vas antes, pueden cobrarte una penalización."}` : "No, según las condiciones publicadas no tiene permanencia." },
   { p: `¿Para quién compensa ${plan}?`, r: t.tipo === "periodos" ? "Al ser de tres periodos, compensa si concentras buena parte del consumo de 0 a 8 h y los fines de semana (termo programado, lavadora de noche, coche eléctrico)." : t.tipo === "indexada" ? "Al seguir al mercado, compensa si puedes mover consumo a las horas baratas y aceptas que la factura varíe de un mes a otro." : "Al tener el mismo precio a todas horas, compensa si no puedes o no quieres pendiente de la hora: la factura depende solo de cuánto gastas." },
 ];
@@ -69,7 +70,7 @@ const titulo = primeroQueQuepa([`${nombreCompleto}: precio del kWh y opinión`, 
 
 <Base
   titulo={titulo}
-  descripcion={`${/^tarifa/i.test(nombreCompleto) ? "" : "Tarifa "}${nombreCompleto}: ${precioTexto.slice(0, 70)}. Unos ${eur(f.anual)} al año para un hogar medio, puesto ${f.pos} de ${total}.`.slice(0, 158)}
+  descripcion={`${/^tarifa/i.test(nombreCompleto) ? "" : "Tarifa "}${nombreCompleto}: ${precioTexto.slice(0, 70)}. Unos ${eur(f.anual)} al año para un hogar medio, ${puesto}.`.slice(0, 158)}
   schema={schema}
   migas={[["Comercializadoras", "/comercializadoras/"], [m, urlMarca(m)], [plan]]}
 >
@@ -81,7 +82,7 @@ const titulo = primeroQueQuepa([`${nombreCompleto}: precio del kWh y opinión`, 
         <h1>{plan}{nombreCompleto !== plan && <span class="tf-de"> de {m}</span>}</h1>
       </div>
       <p class="lead">
-        Tarifa {tipoTexto(t)}. Para un hogar medio pagarías unos <strong>{eur(f.anual)} al año</strong> ({eur2(f.mensual)} al mes), impuestos incluidos: puesto <strong>{f.pos} de {total}</strong> en el ranking.
+        Tarifa {tipoTexto(t)}. Para un hogar medio pagarías unos <strong>{eur(f.anual)} al año</strong> ({eur2(f.mensual)} al mes), impuestos incluidos: <strong>{puesto}</strong>{f.pos ? " en el ranking" : ""}.
       </p>
       {f.porRevisar && <p class="notice notice--warn" style="margin-top:12px">Precio pendiente de comprobar: puede haber cambiado. Confírmalo en la web de la compañía.</p>}
     </div>
@@ -104,7 +105,7 @@ const titulo = primeroQueQuepa([`${nombreCompleto}: precio del kWh y opinión`, 
                 <div class="stat">
                   <span class="stat__label">{esc.nombre}</span>
                   <span class="stat__value">{eur(x.anual)}<small>/año</small></span>
-                  <span class="stat__sub">{eur2(x.mensual)}/mes · {num(esc.anual)} kWh · {num(esc.p1, 2)} kW · puesto {x.pos}</span>
+                  <span class="stat__sub">{eur2(x.mensual)}/mes · {num(esc.anual)} kWh · {num(esc.p1, 2)} kW {x.pos ? ` · puesto ${x.pos}` : ""}</span>
                 </div>
               );
             })

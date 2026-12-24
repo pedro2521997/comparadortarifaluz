@@ -2,14 +2,14 @@
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import Tarjeta from "../../components/Tarjeta.astro";
-import { ESCENARIOS, filaDe, marcas, urlMarca, tipoTexto } from "../../lib/catalogo";
+import { ESCENARIOS, mejorDe, marcas, urlMarca, tipoTexto } from "../../lib/catalogo";
 import { logoGrande, nombrePlan } from "../../lib/ranking";
 import { eur } from "../../lib/formato";
 import { SITIO } from "../../config";
 
 const medio = ESCENARIOS[1];
 const lista = marcas()
-  .map((m) => ({ m, mejor: m.tarifas.map((t) => filaDe(t, medio)).sort((a, b) => a.anual - b.anual)[0] }))
+  .map((m) => ({ m, mejor: mejorDe(m.tarifas, medio) }))
   .sort((a, b) => a.mejor.anual - b.mejor.anual);
 const resumenMarca = (m: (typeof lista)[number]["m"]) => ({
   tipos: [...new Set(m.tarifas.map((t) => tipoTexto(t)))],
@@ -56,7 +56,7 @@ const schema = {
                     </Fragment>
                     <Fragment slot="dorso">
                       <span class="flip__t">{m.marca}</span>
-                      <span class="flip__dato">
+                      <span class="flip__dato cm-tipos">
                         {m.tarifas.length} {m.tarifas.length === 1 ? "tarifa" : "tarifas"}: {r.tipos.join(", ")}
                       </span>
                       <span class="flip__dato">
@@ -96,6 +96,15 @@ const schema = {
   :global(.flip__frente) .flip__t,
   :global(.flip__frente) .flip__dato {
     text-align: center;
+  }
+  /* En el móvil el dorso marca la altura de la tarjeta: se queda lo que ayuda a elegir. */
+  @media (max-width: 767px) {
+    .cm-tipos {
+      display: none;
+    }
+    :global(.flip__frente) {
+      justify-content: center;
+    }
   }
   .cm-anuncio {
     grid-column: 1 / -1;

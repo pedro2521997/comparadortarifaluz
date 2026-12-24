@@ -1,17 +1,20 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
-import Tarjeta from "../../components/Tarjeta.astro";
 import { guias, CATEGORIAS } from "../../lib/guias";
-import { ICONO_CATEGORIA, ilustracion } from "../../lib/iconos";
-import { fechaCorta } from "../../lib/formato";
+import { ICONO_CATEGORIA } from "../../lib/iconos";
+import { SITIO } from "../../config";
+import { sinTildes } from "../../lib/buscar";
 
+const id = (c: string) => c.toLowerCase().replace(/[^a-záéíóúñ]+/g, "-");
 const grupos = CATEGORIAS.map((c) => ({ c, lista: guias.filter((g) => (g.categoria ?? "Tu factura") === c) })).filter((g) => g.lista.length);
 const schema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: "Guías sobre la factura de la luz",
-  hasPart: guias.map((g) => ({ "@type": "Article", headline: g.titulo, url: `/guias/${g.slug}/` })),
+  url: `${SITIO.url}/guias/`,
+  inLanguage: "es-ES",
+  hasPart: guias.map((g) => ({ "@type": "Article", headline: g.titulo, url: `${SITIO.url}/guias/${g.slug}/` })),
 };
 ---
 
@@ -25,44 +28,34 @@ const schema = {
     <div class="wrap">
       <span class="eyebrow">Guías</span>
       <h1>Guías de la luz: factura, tarifas y ahorro</h1>
-      <p class="lead">{guias.length} guías con datos y ejemplos en euros. Cada una termina en una herramienta o en una decisión, con fuentes oficiales y fecha de revisión. Pulsa una tarjeta para ver la respuesta corta.</p>
+      <p class="lead">{guias.length} guías con datos y ejemplos en euros, fuentes oficiales y fecha de revisión.</p>
+      <div class="field g-buscar">
+        <label for="g-q">Busca una guía</label>
+        <input id="g-q" type="search" placeholder="Ej.: potencia, bono social, coche" autocomplete="off" />
+      </div>
       <nav class="cats" aria-label="Temas">
-        {grupos.map((g) => <a class="pill" href={`#${g.c.toLowerCase().replace(/[^a-záéíóúñ]+/g, "-")}`}>{g.c}</a>)}
+        {grupos.map((g) => <a class="pill" href={`#${id(g.c)}`}>{g.c}</a>)}
       </nav>
     </div>
   </section>
   <section class="section section--tight">
-    <div class="wrap stack" style="--stack:48px">
+    <div class="wrap g-grupos">
+      <p id="g-estado" class="muted" role="status" hidden></p>
       {
         grupos.map((g, i) => (
           <>
-            <div id={g.c.toLowerCase().replace(/[^a-záéíóúñ]+/g, "-")}>
-              <h2 class="g-cat">{g.c}</h2>
-              {(() => {
-                const il = ilustracion(g.c);
-                return il && <img class="ilus-tema" src={il.src} alt={il.alt} width="960" height="320" loading="lazy" decoding="async" />;
-              })()}
-              <ul class="flip-rejilla g-rejilla">
+            <div id={id(g.c)} class="g-grupo" data-grupo>
+              <h2 class="g-cat"><span aria-hidden="true">{ICONO_CATEGORIA[g.c] ?? "📘"}</span> {g.c}</h2>
+              <ul class="g-lista">
                 {g.lista.map((x) => (
-                  <li>
-                    <Tarjeta etiqueta={x.titulo} tono="salvia">
-                      <Fragment slot="frente">
-                        <span class="flip__img" aria-hidden="true">{ICONO_CATEGORIA[g.c] ?? "📘"}</span>
-                        <h3 class="g__t">{x.titulo}</h3>
-                        <p class="muted small">{x.resumen}</p>
-                        <span class="caption g__rev">Revisada el {fechaCorta(x.revisado)}</span>
-                      </Fragment>
-                      <Fragment slot="dorso">
-                        <span class="flip__dato">En pocas palabras</span>
-                        <p class="g__resp">{x.respuesta ?? x.resumen}</p>
-                        <a href={`/guias/${x.slug}/`}>Leer la guía completa →</a>
-                      </Fragment>
-                    </Tarjeta>
+                  <li data-buscar={sinTildes(`${x.titulo} ${x.resumen}`)}>
+                    <a href={`/guias/${x.slug}/`}>{x.titulo}</a>
+                    <p>{x.resumen}</p>
                   </li>
                 ))}
               </ul>
             </div>
-            {i % 2 === 1 && i < grupos.length - 1 && <Anuncio tipo="horizontal" />}
+            {i % 3 === 2 && i < grupos.length - 1 && <div data-anuncio-guias><Anuncio tipo="horizontal" /></div>}
           </>
         ))
       }
@@ -70,37 +63,131 @@ const schema = {
   </section>
 </Base>
 
+<script>
+  import { sinTildes } from "../../lib/buscar";
+
+  const q = document.getElementById("g-q") as HTMLInputElement;
+  const estado = document.getElementById("g-estado")!;
+  const fichas = [...document.querySelectorAll<HTMLElement>("[data-buscar]")];
+  q.addEventListener("input", () => {
+    const palabras = sinTildes(q.value).split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const f of fichas) {
+      f.hidden = !palabras.every((p) => f.dataset.buscar!.includes(p));
+      if (!f.hidden) n++;
+    }
+    for (const g of document.querySelectorAll<HTMLElement>("[data-grupo]")) g.hidden = !g.querySelector("[data-buscar]:not([hidden])");
+    for (const a of document.querySelectorAll<HTMLElement>("[data-anuncio-guias]")) a.hidden = palabras.length > 0;
+    estado.hidden = !palabras.length;
+    estado.textContent = n ? `${n} ${n === 1 ? "guía encontrada" : "guías encontradas"}` : "Ninguna guía con esas palabras. Prueba con otra, por ejemplo «factura» o «tarifa».";
+  });
+</script>
+
 <style>
+  .g-buscar {
+    max-width: 520px;
+    margin-top: 20px;
+  }
   .cats {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 24px;
+    margin-top: 16px;
   }
   .cats .pill {
-    text-decoration: none;
-    font-size: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .g-grupos {
+    display: grid;
+    gap: 40px;
+  }
+  .g-grupo {
+    scroll-margin-top: 80px;
   }
   .g-cat {
-    font-size: 28px;
-    margin-bottom: 16px;
-    scroll-margin-top: 88px;
+    font-size: 26px;
+    margin-bottom: 12px;
   }
-  .g__t {
-    font-size: 19px;
-    font-weight: 500;
-    color: var(--color-bark);
-    letter-spacing: 0;
+  .g-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  .g-lista li {
+    position: relative;
+    padding: 16px 18px;
+    background: var(--color-sheet-white);
+    border: 1px solid var(--color-sage-mist);
+    border-radius: 16px;
+  }
+  .g-lista li:hover {
+    border-color: var(--color-canopy);
+  }
+  .g-lista a {
+    display: block;
+    font-weight: 600;
+    font-size: 17px;
     line-height: 1.3;
+    text-decoration: none;
   }
-  .g-rejilla {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  /* Toda la ficha es el enlace. */
+  .g-lista a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
   }
-  .g__rev {
-    margin-top: auto;
-  }
-  .g__resp {
-    font-size: 15px;
+  .g-lista p {
+    margin-top: 6px;
+    font-size: 14px;
     line-height: 1.45;
+    color: var(--color-slate);
+  }
+  @media (max-width: 767px) {
+    .cats {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: -16px;
+      padding: 4px 16px;
+      scrollbar-width: none;
+    }
+    .g-grupos {
+      gap: 28px;
+    }
+    /* Lista seguida en vez de fichas: caben el doble de guías en la pantalla. */
+    .g-lista {
+      gap: 0;
+      grid-template-columns: minmax(0, 1fr);
+      background: var(--color-sheet-white);
+      border: 1px solid var(--color-sage-mist);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .g-lista li {
+      border: 0;
+      border-radius: 0;
+      background: none;
+      padding: 12px 16px;
+    }
+    .g-lista li + li {
+      border-top: 1px solid var(--color-pale-sage);
+    }
+    .g-lista a {
+      font-size: 16px;
+    }
+    .g-lista p {
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+    }
   }
 </style>

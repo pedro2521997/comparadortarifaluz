@@ -1,11 +1,12 @@
 ---
 import "../styles/global.css";
 import "../styles/componentes.css";
+import fuente from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
 import Logo from "../components/Logo.astro";
-import { SITIO, NAV, TELEGRAM_LUZ_URL, CARBURANTES } from "../config";
+import { ORGANIZACION, SITIO, NAV, TELEGRAM_LUZ_URL, CARBURANTES } from "../config";
 import { dias } from "../lib/datos";
-import { frase } from "../lib/grafico";
-import { fechaCorta, hoyMadrid } from "../lib/formato";
+import { mejorFranja, resumen } from "../lib/grafico";
+import { ekwh, fechaCorta, franja, hoyMadrid } from "../lib/formato";
 import Anuncio from "../components/Anuncio.astro";
 import { GRUPOS_HERRAMIENTAS, HERRAMIENTAS } from "../lib/herramientas";
 import { codigoAdsense, clienteAdsense, cuentaAdsense } from "../lib/anuncios-html.mjs";
@@ -26,10 +27,12 @@ interface Props {
   alternativas?: { lang: string; href: string }[];
   /** Ruta pública si no es la del fichero (las versiones del día siguiente se sirven en otra dirección). */
   ruta?: string;
+  /** Artículo (guías, informes): fechas para las redes y los buscadores. */
+  articulo?: { publicado: string; revisado: string };
   /** «Hoy» de la página, si no es el día del build (versiones del día siguiente). */
   hoy?: string;
 }
-const { titulo, descripcion = SITIO.descripcion, schema, noindex = false, canonica, anuncioFinal = true, migas, alternativas = [], ruta: rutaPublica, hoy = hoyMadrid() } = Astro.props;
+const { titulo, descripcion = SITIO.descripcion, schema, noindex = false, canonica, anuncioFinal = true, migas, alternativas = [], articulo, ruta: rutaPublica, hoy = hoyMadrid() } = Astro.props;
 const adsense = codigoAdsense();
 // Datos estructurados comunes: la web y, si hay, las migas de pan (ayudan a Google y a los buscadores con IA).
 const esquemas = [
@@ -44,7 +47,7 @@ const esquemas = [
           url: SITIO.url,
           inLanguage: "es-ES",
           description: SITIO.descripcion,
-          publisher: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url, logo: new URL("/logo.png", SITIO.url).href },
+          publisher: ORGANIZACION,
         },
       ]
     : []),
@@ -63,9 +66,13 @@ const ruta = rutaPublica ?? Astro.url.pathname;
 
 // Barra de aviso: el último día publicado, siempre con su fecha para no presentar un dato viejo como nuevo.
 const ultimo = dias[dias.length - 1];
-const aviso = ultimo
+const barata = ultimo && resumen(ultimo.precios).min;
+const evitar = ultimo && mejorFranja(ultimo.precios, 2, true);
+const aviso = ultimo && barata
   ? {
-      texto: `${fechaCorta(ultimo.fecha)}: ${frase(ultimo.precios)}`,
+      texto: `${fechaCorta(ultimo.fecha).slice(0, 5)} · Más barata: ${franja(barata.h, 1)} (${ekwh(barata.p)})`,
+      // En el móvil no cabe en una línea.
+      mas: evitar ? ` · Evita ${franja(evitar.inicio, 2)}` : "",
       fecha: ultimo.fecha,
       href: ultimo.fecha > hoy ? "/precio-luz-manana/" : `/precio-luz/${ultimo.fecha}/`,
     }
@@ -92,6 +99,8 @@ const aviso = ultimo
         </>
       )
     }
+    {/* La letra de toda la web: se pide a la vez que los estilos, sin esperar a leerlos. */}
+    <link rel="preload" as="font" type="font/woff2" href={fuente} crossorigin />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
     {/* Las páginas noindex (la 404) no llevan canónica: apuntaría a una URL que no existe. */}
@@ -103,7 +112,9 @@ const aviso = ultimo
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#104336" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={articulo ? "article" : "website"} />
+    {articulo && <meta property="article:published_time" content={articulo.publicado} />}
+    {articulo && <meta property="article:modified_time" content={articulo.revisado} />}
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content={SITIO.nombre} />
     <meta property="og:title" content={tituloCompleto} />
@@ -128,7 +139,7 @@ const aviso = ultimo
       aviso && (
         <aside class="aviso-barra" aria-label="Precio de la luz">
           <a class="wrap aviso-barra__in" href={aviso.href} data-aviso-fecha={aviso.fecha}>
-            <span>{aviso.texto}</span>
+            <span>{aviso.texto}{aviso.mas && <span class="aviso-barra__mas">{aviso.mas}</span>}</span>
             <span aria-hidden="true">→</span>
           </a>
         </aside>
@@ -136,7 +147,7 @@ const aviso = ultimo
     }
     <header class="nav">
       <div class="wrap nav__in">
-        <a href="/" class="nav__logo" aria-label={`${SITIO.nombre}, inicio`}>
+        <a href="/" class="nav__logo">
           <Logo />
         </a>
         <nav aria-label="Principal" class="nav__links" id="menu">
@@ -146,7 +157,7 @@ const aviso = ultimo
                 n.href === "/herramientas/" ? (
                   <li class="nav__menu">
                     <button type="button" class="nav__desplegar" aria-expanded="false" aria-controls="menu-herramientas" aria-current={HERRAMIENTAS.some((h) => ruta.startsWith(h.href)) || ruta.startsWith("/herramientas/") ? "page" : undefined}>
-                      {n.texto} <span aria-hidden="true" class="nav__flecha">▾</span>
+                      {n.texto} <span aria-hidden="true" class="flecha"></span>
                     </button>
                     <div class="nav__panel" id="menu-herramientas" hidden>
                       <div class="nav__panel-in">

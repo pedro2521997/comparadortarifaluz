@@ -1,17 +1,18 @@
 ---
 import CanalTelegram from "../components/CanalTelegram.astro";
+import "../styles/ranking.css";
 import Base from "../layouts/Base.astro";
 import AyudaHerramienta from "../components/AyudaHerramienta.astro";
 import { esquemaFaq } from "../lib/faq";
 import DondeEnFactura from "../components/DondeEnFactura.astro";
-import { tarifas, regulados, festivos, dias } from "../lib/datos";
+import { tarifas, festivos, dias } from "../lib/datos";
 import { hoyMadrid } from "../lib/formato";
 import { marca, nombrePlan } from "../lib/ranking";
 import { PERFILES } from "@lst/tarifa";
 
 const hoy = hoyMadrid();
 const ultimoPvpc = [...dias].reverse().find((d) => d.fecha <= hoy)?.fecha ?? hoy;
-const datos = { tarifas, regulados, festivos, hoy, ultimoPvpc };
+const datos = { festivos, hoy, ultimoPvpc }; // el catálogo va aparte (/datos/catalogo.json)
 // Tarifa actual: agrupadas por comercializadora para encontrarla rápido.
 const grupos = new Map<string, typeof tarifas>();
 for (const t of tarifas.filter((x) => x.tipo !== "pvpc")) {
@@ -352,13 +353,6 @@ const faqComparador = esquemaFaq(preguntasAyuda);
   .privacidad svg {
     flex: none;
     margin-top: 1px;
-  }
-  .paso__t {
-    font-size: var(--text-heading-sm);
-    font-weight: var(--font-weight-medium);
-    color: var(--color-bark);
-    margin-bottom: 12px;
-    line-height: 1.3;
   }
   .paso > p + p {
     margin-top: 8px;

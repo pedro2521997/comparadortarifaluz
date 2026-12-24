@@ -5,7 +5,7 @@ import Anuncio from "../../components/Anuncio.astro";
 import { informes, esquemaDatos, fichaDe, nombreFila, LICENCIA, type Informe } from "../../lib/informes";
 import { tipoTexto } from "../../lib/catalogo";
 import { eur, fechaCorta, fechaMedia, num, sumarDias } from "../../lib/formato";
-import { SITIO } from "../../config";
+import { ORGANIZACION, SITIO } from "../../config";
 import type { Cambio } from "../../lib/informe-calculo";
 
 export function getStaticPaths() {
@@ -48,8 +48,8 @@ const schema = [
     url,
     temporalCoverage: i.foto.fecha,
     inLanguage: "es-ES",
-    author: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url },
-    publisher: { "@type": "Organization", name: SITIO.nombre, url: SITIO.url },
+    author: ORGANIZACION,
+    publisher: ORGANIZACION,
     license: LICENCIA.url,
   },
   esquemaDatos({
