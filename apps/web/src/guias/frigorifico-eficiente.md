@@ -9,7 +9,7 @@ categoria: "Hogar y aparatos"
 herramienta: { href: "/cuanto-gasta/nevera/", texto: "Calcula lo que te cuesta la nevera al mes con el precio de la luz de hoy." }
 fuentes:
   - { nombre: "Etiqueta energética europea (EPREL)", url: "https://eprel.ec.europa.eu/" }
-  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
 faq:
   - { p: "¿Qué temperatura debe tener la nevera?", r: "Entre 4 y 5 °C en la nevera y −18 °C en el congelador. Cada grado más frío sube el consumo alrededor de un 5 %." }
   - { p: "¿Cómo sé cuánto gasta mi nevera?", r: "Mira los kWh/año de su etiqueta energética o mídelo con un enchufe medidor durante 2–3 días y multiplica. Una nevera antigua suele gastar más de lo que pone su etiqueta original." }

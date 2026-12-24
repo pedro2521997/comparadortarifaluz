@@ -8,7 +8,7 @@ orden: 43
 categoria: "Hogar y aparatos"
 herramienta: { href: "/cuanto-gasta/bombilla-led/", texto: "Calcula lo que gasta una bombilla con el precio de la luz de hoy." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía (iluminación)", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía (iluminación)", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
   - { nombre: "Etiqueta energética de fuentes de luz (Reglamento UE 2019/2015)", url: "https://eur-lex.europa.eu/eli/reg_del/2019/2015/oj" }
 faq:
   - { p: "¿Cuántos vatios LED equivalen a 60 W?", r: "Unos 8–9 W LED, que dan alrededor de 806 lúmenes. Para 40 W, unos 5–6 W LED (470 lúmenes); para 100 W, unos 13–15 W LED (1.521 lúmenes)." }

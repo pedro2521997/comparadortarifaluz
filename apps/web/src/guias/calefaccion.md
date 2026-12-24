@@ -7,7 +7,7 @@ revisado: "2026-11-26"
 orden: 13
 herramienta: { href: "/herramientas/calefaccion/", texto: "Compara cuánto te cuesta al año cada sistema de calefacción en tu casa." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
 ---
 
 Lo que importa no es la potencia del aparato, sino **cuánto cuesta cada kWh de calor** que llega a la habitación.

@@ -15,7 +15,7 @@
    "url_fuente": "https://www.ree.es/es/apidatos",
    "fecha_comprobacion": "2026-10-21",
    "comision": false,
-   "url_contratar": "https://www.cnmc.es/ambitos-de-actuacion/energia/comercializadoras-referencia",
+   "url_contratar": "https://sede.cnmc.gob.es/listado/censo/16",
    "notas": "Precio de la energía hora a hora de Red Eléctrica (indicador 1001). Potencia según regulados.json.",
    "origen": "regulada"
   },

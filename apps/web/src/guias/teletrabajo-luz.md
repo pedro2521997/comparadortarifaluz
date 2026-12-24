@@ -9,7 +9,7 @@ orden: 51
 categoria: "Ahorrar luz"
 herramienta: { href: "/comparador/", texto: "Compara las tarifas con el perfil «En casa de día» o con tu fichero de consumos." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
   - { nombre: "Ley 10/2021 de trabajo a distancia (BOE)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2021-11472" }
 faq:
   - { p: "¿La empresa tiene que pagarme la luz del teletrabajo?", r: "La Ley 10/2021 de trabajo a distancia dice que la empresa debe compensar los gastos del trabajo a distancia regular, según lo pactado en el convenio o en el acuerdo de teletrabajo. Revisa tu acuerdo o pregunta a tu empresa." }

@@ -9,7 +9,7 @@ orden: 4
 herramienta: { href: "/comparador/", texto: "La única forma de saberlo de verdad: calcula tu último año con la PVPC real hora a hora y con cada tarifa del mercado libre." }
 fuentes:
   - { nombre: "Red Eléctrica: PVPC (REData)", url: "https://www.ree.es/es/apidatos" }
-  - { nombre: "CNMC: comercializadoras de referencia", url: "https://www.cnmc.es/ambitos-de-actuacion/energia/comercializadoras-referencia" }
+  - { nombre: "CNMC: comercializadoras de referencia de electricidad", url: "https://sede.cnmc.gob.es/listado/censo/16" }
   - { nombre: "Comparador oficial de la CNMC", url: "https://comparador.cnmc.gob.es/" }
 ---
 

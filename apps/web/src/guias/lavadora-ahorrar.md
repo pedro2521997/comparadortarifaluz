@@ -8,7 +8,7 @@ orden: 45
 categoria: "Hogar y aparatos"
 herramienta: { href: "/cuanto-gasta/lavadora/", texto: "Calcula lo que te cuesta cada lavado con el precio de la luz de hoy y la mejor hora." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
   - { nombre: "Etiqueta energética europea (EPREL)", url: "https://eprel.ec.europa.eu/" }
 faq:
   - { p: "¿Por qué el programa eco tarda tanto si gasta menos?", r: "Porque calienta menos el agua y lo compensa con más tiempo de remojo y movimiento. Calentar es lo que gasta; girar el tambor gasta muy poco." }

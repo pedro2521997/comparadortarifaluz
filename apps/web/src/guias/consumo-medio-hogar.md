@@ -9,7 +9,7 @@ orden: 39
 categoria: "Tu consumo y el fichero"
 herramienta: { href: "/analizador-consumo/", texto: "Sube tu fichero y mira tu consumo real por horas, días y meses." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
   - { nombre: "Red Eléctrica: demanda eléctrica", url: "https://www.ree.es/es/datos" }
 faq:
   - { p: "¿Cuántos kWh gasta una persona sola?", r: "En un piso sin calefacción eléctrica, normalmente entre 1.500 y 2.500 kWh al año." }

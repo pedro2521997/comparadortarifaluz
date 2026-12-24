@@ -9,7 +9,7 @@ orden: 50
 categoria: "Ahorrar luz"
 herramienta: { href: "/cuanto-gasta/aire-acondicionado/", texto: "Calcula lo que gasta tu aire acondicionado con el precio de la luz de hoy." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía (climatización)", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía (climatización)", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
 faq:
   - { p: "¿A qué temperatura poner el aire acondicionado?", r: "A 25–26 °C. Cada grado por debajo sube el consumo alrededor de un 7 %, y un salto de más de 12 °C con la calle no es bueno para la salud." }
   - { p: "¿El modo deshumidificar gasta menos?", r: "Suele gastar algo menos que el modo frío y con humedad alta da mucha sensación de alivio. En días muy calurosos, el modo frío a 26 °C es más eficaz." }
