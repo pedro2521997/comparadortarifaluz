@@ -302,6 +302,16 @@ function publicacionLuz(hoy) {
   };
 }
 
+/** Última fecha que el Worker ha publicado de ese mensaje, o null si no responde. */
+async function publicadoPorWorker(clave) {
+  try {
+    const r = await fetch(`${LUZ}/api/canal`, { signal: AbortSignal.timeout(10000) });
+    return r.ok ? (await r.json())[clave] : null;
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const simular = args.includes("--simular");
@@ -336,6 +346,14 @@ async function main() {
   for (const c of candidatas.filter(Boolean)) {
     const pendientes = activas.filter(([nombre]) => (!c.redes || c.redes.includes(nombre)) && estado[c.clave]?.[nombre] !== c.fecha);
     if (!pendientes.length) continue;
+    // El precio en Telegram lo publica el Worker a su hora (apps/worker/src/canal.ts). Aquí solo si él no ha podido.
+    if ((c.clave === "luz" || c.clave === "luz-hoy") && pendientes.some(([n]) => n === "telegramLuz") && (await publicadoPorWorker(c.clave)) === c.fecha) {
+      (estado[c.clave] ??= {}).telegramLuz = c.fecha;
+      writeFileSync(ESTADO, JSON.stringify(estado, null, 1) + "\n");
+      pendientes.splice(pendientes.findIndex(([n]) => n === "telegramLuz"), 1);
+      console.log(`Redes: ${c.clave} del ${c.fecha} ya lo ha publicado el Worker en Telegram.`);
+      if (!pendientes.length) continue;
+    }
     if (pendientes.some(([n]) => n === "x") && longitudX(c.texto) > 280) throw new Error(`Texto de ${c.clave} demasiado largo para X (${longitudX(c.texto)})`);
     const png = c.svg ? await sharp(Buffer.from(c.svg)).png().toBuffer() : null;
     for (const [nombre, red] of pendientes) {

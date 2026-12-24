@@ -42,7 +42,7 @@ La primavera suele ser barata (lluvia, viento, sol suave y poca demanda); el fin
 1. **El precio del gas** ([MIBGAS](https://www.mibgas.es/)): cuando sube, la luz sube en las horas en que el gas marca el precio.
 2. **El mercado a plazo** ([OMIP](https://www.omip.pt/)): allí se negocia hoy la electricidad de los próximos meses y años. Es la mejor estimación «del mercado» de lo que vendrá.
 3. **Las reservas hidráulicas y la previsión de viento**: más agua y viento, más barato.
-4. **La regulación**: peajes, cargos e impuestos cambian cada año. Ver el [histórico de peajes e impuestos](/precio-luz/historico/#peajes).
+4. **La regulación**: peajes, cargos e impuestos cambian cada año. Ver el [histórico de peajes e impuestos](/precio-luz/historico/#peajes) y [lo que cambia en 2027](/guias/factura-luz-2027/).
 
 ## Tendencias de fondo
 

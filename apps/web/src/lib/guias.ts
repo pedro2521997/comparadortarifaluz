@@ -5,6 +5,7 @@
 import { enRueda } from "./relacionados";
 import { rellenar } from "./datos-guias";
 import { catalogoActualizado } from "./datos";
+import cambios2027 from "../../../../data/cambios-2027.json";
 import type { MarkdownInstance } from "astro";
 
 export const CATEGORIAS = [
@@ -41,8 +42,9 @@ export interface Frontmatter {
 
 const ficheros = import.meta.glob<MarkdownInstance<Frontmatter>>("../guias/*.md", { eager: true });
 
-// ¿Lleva cifras del día, en el texto o en la cabecera? El mes y el año ({{fecha-…}}) no son cifras.
-const conCifras = (md: MarkdownInstance<Frontmatter>) => /\{\{(?!fecha-)/.test(md.rawContent() + JSON.stringify(md.frontmatter));
+// ¿Lleva cifras del día, en el texto o en la cabecera? El mes y el año ({{fecha-…}}), el bono social
+// ({{bono-…}}) y los cambios de 2027 ({{c27-…}}) no salen del catálogo.
+const conCifras = (md: MarkdownInstance<Frontmatter>) => /\{\{(?!fecha-|bono-|c27-)/.test(md.rawContent() + JSON.stringify(md.frontmatter));
 
 export const guias = Object.entries(ficheros)
   .map(([ruta, md]) => {
@@ -53,7 +55,7 @@ export const guias = Object.entries(ficheros)
       slug: ruta.split("/").pop()!.replace(/\.md$/, ""),
       ...f,
       // Con cifras propias, la guía cambia cuando cambia el catálogo: esa es su fecha.
-      revisado: conCifras(md) && catalogoActualizado.slice(0, 10) > f.revisado ? catalogoActualizado.slice(0, 10) : f.revisado,
+      revisado: /\{\{c27-/.test(md.rawContent()) && cambios2027.revisado > f.revisado ? cambios2027.revisado : conCifras(md) && catalogoActualizado.slice(0, 10) > f.revisado ? catalogoActualizado.slice(0, 10) : f.revisado,
       // Las cifras del día ({{clave}}) también valen en los títulos, la respuesta corta y las preguntas.
       titulo: rellenar(f.titulo),
       titulo_seo: f.titulo_seo && rellenar(f.titulo_seo),

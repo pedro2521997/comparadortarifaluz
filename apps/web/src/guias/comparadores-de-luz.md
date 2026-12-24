@@ -52,7 +52,7 @@ Lo que decimos de cada uno sale de su propia web, consultada el 24 de diciembre 
 ## Lo que nosotros no hacemos bien todavía
 
 - Tenemos menos ofertas que la CNMC: nos centramos en las de luz para hogares.
-- No comparamos tarifas planas personalizadas, porque su cuota depende de tu historial.
+- No comparamos [tarifas planas](/guias/tarifa-plana-luz/) personalizadas, porque su cuota depende de tu historial.
 - No atendemos por teléfono.
 
 Nuestras reglas y nuestras cuentas están en [cómo funciona](/como-funciona/), y los datos con los que calculamos se pueden [descargar](/datos/). Lo más seguro es mirar **dos comparadores**: si los dos ponen arriba las mismas tarifas, vas bien.

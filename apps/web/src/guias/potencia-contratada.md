@@ -50,3 +50,5 @@ Una casa con 5,75 kW revisa su fichero: el máximo del año es **3,1 kWh** en un
 - Antes de subirla, prueba a **programar** la lavadora, el lavavajillas o el termo para que no coincidan con el horno o la vitrocerámica.
 
 Con nuestra [calculadora de potencia](/herramientas/potencia/) puedes calcular qué potencia necesitas a partir de tus aparatos o de tu fichero de consumos.
+
+Si te piden un certificado para subirla, comprueba antes [cuándo hace falta el boletín eléctrico](/guias/boletin-electrico/).

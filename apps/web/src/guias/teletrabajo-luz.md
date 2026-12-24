@@ -58,3 +58,5 @@ Las tarifas de tres periodos cobran más caro de **10 a 14 h y de 18 a 22 h** (p
 - **Trabaja junto a la ventana** y aprovecha la luz natural.
 - **Regleta con interruptor** para apagar del todo al terminar.
 - **Calienta solo tu espacio** y cierra la puerta del despacho.
+
+Si eres autónomo, mira [qué parte de la luz puedes desgravar](/guias/luz-negocio-autonomos/#si-trabajas-en-casa).

@@ -32,6 +32,7 @@ export const GET: APIRoute = () => {
     "## Informes y datos abiertos",
     "",
     `- [Datos abiertos de tarifas de luz](${u("/datos/")}): CSV y JSON con licencia CC BY 4.0, una foto del catálogo por mes.`,
+    `- [Recuadro para insertar](${u("/insertar/")}): el precio de la luz de hoy en cualquier web, gratis y sin registro.`,
     ...informes.map((i) => `- [Informe de tarifas de luz de ${i.mesTexto}](${u(i.ruta)}): ${i.medio.ganan.length} de ${i.medio.ofertas} ofertas más baratas que la PVPC para un hogar medio${i.cambios ? `; suben ${i.cambios.suben.length} de ${i.cambios.todos.length} desde el informe anterior` : ""}.`),
     "",
     "## Comercializadoras",

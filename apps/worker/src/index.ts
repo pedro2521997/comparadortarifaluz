@@ -1,16 +1,18 @@
 // Worker de ComparadorTarifaLuz.
 //  - Sirve la web estática (binding ASSETS).
-//  - Cron: trae el PVPC de mañana (ESIOS si hay token, si no REData), lo guarda en D1 y lo publica en Telegram.
+//  - Cron: trae el PVPC de mañana (ESIOS si hay token, si no REData), lo guarda en D1 y publica en el canal de Telegram la luz de hoy y la de mañana (canal.ts).
 //  - GET  /api/precios/AAAA-MM-DD  precios de un día (404 si aún no se han publicado).
+//  - GET  /widget/precio-luz    recuadro con el precio de hoy para otras webs (widget.ts, /insertar/).
 //  - GET  /api/pvgis?…             proxy de PVGIS con caché en D1 por coordenadas redondeadas.
 //  - POST /api/contacto            petición de estudio solar con consentimiento → D1 + aviso al instalador.
 //  - GET/POST /panel               panel protegido con el estado de cada contacto.
 
-import { mejorFranja, resumen } from "../../web/src/lib/grafico";
-import { ekwh, franja, fechaLarga, hoyMadrid, sumarDias } from "../../web/src/lib/formato";
+import { hoyMadrid, horaMadrid, sumarDias } from "../../web/src/lib/formato";
 import { ponerPrecioManana } from "./precio-manana";
 import { lanzar, tareaDe } from "./tareas";
-import { atender, mensajeAviso, secretoWebhook, telegram as llamarTelegram, type DatosBot, type EntornoBot } from "./bot";
+import { widgetPrecio } from "./widget";
+import { MARCA, minutosMadrid, publicarCanal, type Clave } from "./canal";
+import { atender, mensajeAviso, mensajeHoraBarata, secretoWebhook, telegram as llamarTelegram, type DatosBot, type EntornoBot } from "./bot";
 
 // Tipos mínimos de Cloudflare (sin dependencia de @cloudflare/workers-types).
 interface D1Result<T> { results: T[] }
@@ -27,7 +29,6 @@ interface Env {
   ZONA_INSTALADOR: string;
   ESIOS_TOKEN?: string;
   TELEGRAM_BOT_TOKEN?: string;
-  TELEGRAM_CANAL?: string;
   TELEGRAM_AVISOS?: string;
   PANEL_USUARIO?: string;
   PANEL_CLAVE?: string;
@@ -109,33 +110,39 @@ async function telegram(env: Env, chat: string | undefined, texto: string) {
   return r.ok;
 }
 
-export function mensajeDiario(fecha: string, precios: Precios): string {
-  const barata = mejorFranja(precios, 2)!;
-  const cara = mejorFranja(precios, 2, true)!;
-  const r = resumen(precios);
-  return [
-    `💡 Precio de la luz para mañana, ${fechaLarga(fecha)}`,
-    ``,
-    `Mañana, la franja más barata es ${franja(barata.inicio, 2)} (${ekwh(barata.media)}). Evita ${franja(cara.inicio, 2)} (${ekwh(cara.media)}).`,
-    `Media del día: ${ekwh(r.media)}. PVPC sin impuestos.`,
-    ``,
-    `Hora a hora: https://comparadortarifaluz.es/precio-luz-manana/`,
-  ].join("\n");
-}
-
 // ---------------- Cron ----------------
 
+/** Trae y guarda el precio de mañana. Si aún no está publicado, se reintenta en el siguiente disparo. */
 async function cron(env: Env) {
   const manana = sumarDias(hoyMadrid(), 1);
-  const ya = await env.DB.prepare("SELECT publicado_telegram FROM precios WHERE fecha = ?1").bind(manana).first<{ publicado_telegram: number }>();
-  if (ya?.publicado_telegram) return;
-  const dia = ya ? null : await obtenerDia(env, manana);
-  if (!ya && !dia) return; // aún no publicado: se reintenta en el siguiente disparo
+  if (await env.DB.prepare("SELECT 1 AS si FROM precios WHERE fecha = ?1").bind(manana).first()) return;
+  const dia = await obtenerDia(env, manana);
   if (dia) await guardarDia(env, manana, dia.precios, dia.fuente);
-  const fila = await env.DB.prepare("SELECT precios FROM precios WHERE fecha = ?1").bind(manana).first<{ precios: string }>();
-  if (fila && (await telegram(env, env.TELEGRAM_CANAL, mensajeDiario(manana, JSON.parse(fila.precios))))) {
-    await env.DB.prepare("UPDATE precios SET publicado_telegram = 1 WHERE fecha = ?1").bind(manana).run();
-  }
+}
+
+/** El precio de hoy y el de mañana, en el canal de Telegram (canal.ts). */
+async function canal(env: Env, momento: Date) {
+  if (!env.BOT_LUZ_TOKEN) return;
+  const e = entornoBot(env, "https://comparadortarifaluz.es/");
+  await publicarCanal({
+    token: env.BOT_LUZ_TOKEN,
+    precios: e.precios,
+    festivos: async () => (await e.datos()).festivos,
+    reclamar: async (fecha, m) => !!(await env.DB.prepare("UPDATE precios SET publicado_telegram = publicado_telegram | ?2 WHERE fecha = ?1 AND (publicado_telegram & ?2) = 0 RETURNING fecha").bind(fecha, m).first()),
+    soltar: async (fecha, m) => void (await env.DB.prepare("UPDATE precios SET publicado_telegram = publicado_telegram & ~?2 WHERE fecha = ?1").bind(fecha, m).run()),
+    enGithub: async (clave, fecha) => {
+      const r = await fetch("https://raw.githubusercontent.com/pedro2521997/comparadortarifaluz/main/data/redes.json").catch(() => null);
+      const j = r?.ok ? ((await r.json().catch(() => null)) as Record<string, { telegramLuz?: string }> | null) : null;
+      return j?.[clave]?.telegramLuz === fecha;
+    },
+  }, momento);
+}
+
+/** GET /api/canal: la última fecha publicada de cada mensaje, para que GitHub no lo repita. */
+async function estadoCanal(env: Env): Promise<Response> {
+  const { results } = await env.DB.prepare("SELECT fecha, publicado_telegram AS p FROM precios ORDER BY fecha DESC LIMIT 5").all<{ fecha: string; p: number }>();
+  const ultima = (k: Clave) => results.find((x) => x.p & MARCA[k])?.fecha ?? null;
+  return json({ luz: ultima("luz"), "luz-hoy": ultima("luz-hoy") }, 200, { "Cache-Control": "no-store" });
 }
 
 /** Lanza en GitHub lo que toca a esta hora: publicar en Telegram, construir la web o el catálogo de la CNMC. */
@@ -175,6 +182,15 @@ function entornoBot(env: Env, origen: string): EntornoBot {
       baja: async (chat) => void (await env.DB.prepare("DELETE FROM bot_avisos WHERE chat = ?1").bind(chat).run()),
       esta: async (chat) => !!(await env.DB.prepare("SELECT 1 AS si FROM bot_avisos WHERE chat = ?1").bind(chat).first()),
     },
+    // La tabla se crea con la primera alta; mientras no existe, nadie está apuntado.
+    hora: {
+      alta: async (chat) => {
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS bot_hora (chat INTEGER PRIMARY KEY, alta TEXT NOT NULL, ultimo TEXT NOT NULL DEFAULT '')").run();
+        await env.DB.prepare("INSERT INTO bot_hora (chat, alta, ultimo) VALUES (?1, ?2, '') ON CONFLICT(chat) DO NOTHING").bind(chat, new Date().toISOString()).run();
+      },
+      baja: async (chat) => void (await env.DB.prepare("DELETE FROM bot_hora WHERE chat = ?1").bind(chat).run().catch(() => {})),
+      esta: async (chat) => !!(await env.DB.prepare("SELECT 1 AS si FROM bot_hora WHERE chat = ?1").bind(chat).first().catch(() => null)),
+    },
   };
 }
 
@@ -193,14 +209,28 @@ async function avisosBot(env: Env) {
   const manana = sumarDias(hoyMadrid(), 1);
   const e = entornoBot(env, "https://comparadortarifaluz.es/");
   if (!(await env.DB.prepare("SELECT 1 AS si FROM precios WHERE fecha = ?1").bind(manana).first())) return;
-  const { results } = await env.DB.prepare("SELECT chat FROM bot_avisos WHERE ultimo < ?1 LIMIT 35").bind(manana).all<{ chat: number }>();
+  await repartir(env, "bot_avisos", manana, () => mensajeAviso(e));
+}
+
+/** Aviso de la hora barata a quien lo ha pedido, un cuarto de hora antes de que empiece. */
+async function avisosHora(env: Env, momento: Date) {
+  if (!env.BOT_LUZ_TOKEN) return;
+  const hoy = hoyMadrid(momento);
+  const e = entornoBot(env, "https://comparadortarifaluz.es/");
+  const p = await e.precios(hoy);
+  const m = p && mensajeHoraBarata(e, p, minutosMadrid(momento));
+  if (m) await repartir(env, "bot_hora", hoy, async () => m);
+}
+
+async function repartir(env: Env, tabla: "bot_avisos" | "bot_hora", fecha: string, mensaje: () => ReturnType<typeof mensajeAviso>) {
+  const { results } = await env.DB.prepare(`SELECT chat FROM ${tabla} WHERE ultimo < ?1 LIMIT 35`).bind(fecha).all<{ chat: number }>();
   if (!results.length) return;
-  const r = await mensajeAviso(e);
+  const r = await mensaje();
   for (const { chat } of results) {
-    const envio = await llamarTelegram(env.BOT_LUZ_TOKEN, "sendMessage", { chat_id: chat, text: r.texto, parse_mode: "HTML", link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: r.teclado } });
+    const envio = await llamarTelegram(env.BOT_LUZ_TOKEN!, "sendMessage", { chat_id: chat, text: r.texto, parse_mode: "HTML", link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: r.teclado } });
     // 403: el usuario ha bloqueado el bot → se borra. Otros errores: se reintenta en el siguiente disparo.
-    if (envio.status === 403) await env.DB.prepare("DELETE FROM bot_avisos WHERE chat = ?1").bind(chat).run();
-    else if (envio.ok) await env.DB.prepare("UPDATE bot_avisos SET ultimo = ?2 WHERE chat = ?1").bind(chat, manana).run();
+    if (envio.status === 403) await env.DB.prepare(`DELETE FROM ${tabla} WHERE chat = ?1`).bind(chat).run();
+    else if (envio.ok) await env.DB.prepare(`UPDATE ${tabla} SET ultimo = ?2 WHERE chat = ?1`).bind(chat, fecha).run();
   }
 }
 
@@ -352,6 +382,14 @@ export default {
         return json({ fecha: fecha[1], precios: JSON.parse(fila.precios), fuente: fila.fuente, descargado: fila.descargado }, 200, { "Cache-Control": "public, max-age=600" });
       }
       if (url.pathname === "/api/telegram/luz") return await webhookBot(req, env, ctx);
+      if (/^\/widget\/precio-luz\/?$/.test(url.pathname)) {
+        const fecha = hoyMadrid();
+        const precios = await entornoBot(env, req.url).precios(fecha).catch(() => null);
+        return new Response(widgetPrecio(fecha, precios, horaMadrid(), url.searchParams.get("tema") === "oscuro"), {
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": precios ? "public, max-age=300" : "no-store", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors *" },
+        });
+      }
+      if (url.pathname === "/api/canal") return await estadoCanal(env);
       if (url.pathname === "/api/pvgis") return await pvgis(url, env);
       if (url.pathname === "/api/contacto" && req.method === "POST") return await contacto(req, env);
       if (url.pathname.startsWith("/panel")) return await panel(req, env);
@@ -371,6 +409,6 @@ export default {
     // El precio de mañana y los avisos del bot, solo por la tarde (18:00-22:45 UTC); las tareas, a cualquier hora.
     const tarde = momento.getUTCHours() >= 18 && momento.getUTCHours() <= 22;
     const precio = tarde ? cron(env).catch(() => {}) : Promise.resolve();
-    ctx.waitUntil(precio.then(() => Promise.allSettled([tarde ? avisosBot(env) : null, tareas(env, momento)])));
+    ctx.waitUntil(precio.then(() => Promise.allSettled([canal(env, momento), avisosHora(env, momento), tarde ? avisosBot(env) : null, tareas(env, momento)])));
   },
 };

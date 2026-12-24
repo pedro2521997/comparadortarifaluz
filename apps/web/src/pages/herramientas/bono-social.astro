@@ -5,15 +5,18 @@ import AyudaHerramienta from "../../components/AyudaHerramienta.astro";
 import { esquemaFaq, esquemaHerramienta, type Pregunta } from "../../lib/faq";
 import bono from "../../../../../data/bono-social.json";
 import { SITIO } from "../../config";
-import { num, fechaCorta } from "../../lib/formato";
+import { descuentosBono, despuesBono, fraseBono } from "../../lib/bono";
+import { num, fechaCorta, hoyMadrid } from "../../lib/formato";
 
 const pct = (x: number) => `${num(x * 100, 1)} %`;
+const desc = descuentosBono();
+const anio = hoyMadrid().slice(0, 4);
 const IPREM = bono.iprem_anual_14_pagas;
 const eurosUmbral = (m: number) => `${num(m * IPREM)} €`;
 
 const preguntas: Pregunta[] = [
   { p: "¿Quién tiene derecho al bono social de la luz?", r: `Quien tenga la PVPC, hasta 10 kW de potencia en su vivienda habitual y cumpla uno de estos: renta de la unidad de convivencia por debajo del umbral (1,5 veces el IPREM para una persona sola, ${eurosUmbral(1.5)} al año, más 0,3 por adulto y 0,5 por menor), familia numerosa, pensionistas de jubilación o incapacidad con pensión mínima, o beneficiarios del Ingreso Mínimo Vital.` },
-  { p: "¿Cuánto descuenta el bono social en 2026?", r: `Un ${pct(bono.descuentos.vulnerable)} para consumidores vulnerables y un ${pct(bono.descuentos.severo)} para vulnerables severos hasta el ${fechaCorta(bono.descuentos.vigente_hasta)}. Después, salvo prórroga, ${pct(bono.descuentos.despues.vulnerable)} y ${pct(bono.descuentos.despues.severo)}. Se aplica a la potencia y a la energía hasta un límite de kWh al año.` },
+  { p: `¿Cuánto descuenta el bono social en ${anio}?`, r: `Descuenta ${fraseBono()}. ${despuesBono()} Se aplica a la potencia y a la energía hasta un límite de kWh al año.` },
   { p: "¿Dónde se pide?", r: "Solo a las comercializadoras de referencia (las que ofrecen la PVPC): Curenergía, Energía XXI, Comercializadora Regulada, Baser COR, Régsiti y, en Ceuta y Melilla, sus comercializadoras de referencia. Por teléfono, correo, web o en sus oficinas." },
   { p: "¿Tengo que cambiarme de compañía?", r: "Sí, si no tienes ya la PVPC con una comercializadora de referencia. El cambio es gratis y sin corte de luz, y puedes pedir el bono social a la vez." },
   { p: "¿Hay que renovarlo?", r: "Cada dos años, o antes si cambia tu situación. Las familias numerosas, cuando caduque su título. La comercializadora avisa antes de que caduque." },
@@ -22,12 +25,12 @@ const schema = [
   esquemaHerramienta("¿Tengo derecho al bono social de la luz?", "Comprueba si cumples los requisitos del bono social eléctrico, qué descuento te corresponde y cómo pedirlo.", "/herramientas/bono-social/", SITIO.url),
   esquemaFaq(preguntas),
 ];
-const config = { iprem: IPREM, u: bono.umbral, d: bono.descuentos, limites: bono.limites_kwh_anuales };
+const config = { iprem: IPREM, u: bono.umbral, d: desc, limites: bono.limites_kwh_anuales };
 ---
 
 <Base
   titulo="¿Tengo derecho al bono social de la luz? Compruébalo"
-  descripcion={`¿Tienes derecho al bono social de la luz? Comprueba si eres vulnerable o severo, tu descuento (${pct(bono.descuentos.vulnerable)} o ${pct(bono.descuentos.severo)} en 2026) y cómo pedirlo.`}
+  descripcion={`¿Tienes derecho al bono social de la luz? Comprueba si eres vulnerable o severo, tu descuento (${pct(desc.vulnerable)} o ${pct(desc.severo)}) y cómo pedirlo.`}
   schema={schema}
   migas={[["Herramientas", "/herramientas/"], ["Bono social"]]}
 >
@@ -113,7 +116,7 @@ const config = { iprem: IPREM, u: bono.umbral, d: bono.descuentos, limites: bono
       { href: "/guias/cambiar-de-compania/", t: "Cómo cambiar de compañía" },
     ]}
   >
-    <h3>Los umbrales de renta en 2026</h3>
+    <h3>Los umbrales de renta en {anio}</h3>
     <p>Se calculan con el IPREM de 14 pagas ({num(IPREM)} € al año):</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Umbrales de renta">
       <table>
@@ -142,7 +145,7 @@ const config = { iprem: IPREM, u: bono.umbral, d: bono.descuentos, limites: bono
   const cfg = JSON.parse(raiz.dataset.bono!) as {
     iprem: number;
     u: { base: number; por_adulto_adicional: number; por_menor: number; circunstancias_especiales: number; severo_fraccion: number; severo_pensionistas_iprem: number; severo_familia_numerosa_iprem: number };
-    d: { vulnerable: number; severo: number; exclusion: number; vigente_hasta: string };
+    d: { vulnerable: number; severo: number; exclusion: number };
     limites: { kwh: number; caso: string }[];
   };
   const form = raiz.querySelector("form")!;

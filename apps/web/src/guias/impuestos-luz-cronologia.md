@@ -36,6 +36,8 @@ fuentes:
 | Segundo trimestre de 2024 | 3,8 % |
 | Desde julio de 2024 | 5,11 % |
 
+Lo que cambia el 1 de enero está en [la factura de la luz en 2027](/guias/factura-luz-2027/).
+
 ## Por qué importa
 
 - Si comparas tu factura de **abril de 2026** con la de **junio**, parte de la diferencia es solo el IVA: del 10 % al 21 %.

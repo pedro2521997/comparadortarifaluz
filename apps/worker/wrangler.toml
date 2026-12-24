@@ -18,7 +18,7 @@ directory = "../web/dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
 # Hoy, mañana y ayer pasan por el Worker para servir desde medianoche la versión del día siguiente.
-run_worker_first = ["/api/*", "/panel*", "/__scheduled", "/precio-luz-hoy/", "/precio-luz-manana/", "/precio-luz-ayer/", "/dia-siguiente/*"]
+run_worker_first = ["/api/*", "/panel*", "/widget/*", "/__scheduled", "/precio-luz-hoy/", "/precio-luz-manana/", "/precio-luz-ayer/", "/dia-siguiente/*"]
 
 # Red Eléctrica publica el día siguiente por la tarde [verificar hora exacta, ~20:15 Madrid].
 # El Worker lo pide cada 15 minutos de 18:00 a 22:45 UTC hasta conseguirlo (cubre horario de verano e invierno).
@@ -37,8 +37,8 @@ ZONA_INSTALADOR = "28,45,19"
 
 # Secretos (npx wrangler secret put NOMBRE), nunca en el código:
 #   ESIOS_TOKEN          token de ESIOS (opcional; sin él se usa REData, que es pública)
-#   TELEGRAM_BOT_TOKEN   bot que publica en el canal
-#   TELEGRAM_CANAL       @canal o id del canal público
+#   BOT_LUZ_TOKEN        bot de la luz: responde y publica en el canal (lo pone .github/workflows/bots.yml)
+#   TELEGRAM_BOT_TOKEN   bot que avisa al instalador de cada contacto
 #   TELEGRAM_AVISOS      chat del instalador para avisarle de cada contacto nuevo
 #   PANEL_USUARIO        usuario del panel de contactos
 #   PANEL_CLAVE          contraseña del panel de contactos

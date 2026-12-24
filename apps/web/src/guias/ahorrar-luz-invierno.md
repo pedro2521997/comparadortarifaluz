@@ -48,4 +48,4 @@ Con el agua de la red más fría, el termo trabaja más. Programa el [termo elé
 
 - **Revisa la potencia**: si usas radiadores, puede que la tengas justa o, al revés, que te sobre en verano. Calcúlala con la [calculadora de potencia](/herramientas/potencia/).
 - **Si tienes PVPC**, en invierno el precio suele subir; una tarifa de precio fijo te da estabilidad. Compara con tu consumo en el [comparador](/comparador/).
-- **Si cumples los requisitos**, el [bono social](/herramientas/bono-social/) descuenta un 42,5 % o más en 2026.
+- **Si cumples los requisitos**, el [bono social](/herramientas/bono-social/) descuenta {{bono-descuento}}.

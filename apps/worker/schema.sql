@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS precios (
   precios TEXT NOT NULL,               -- JSON: 24 valores €/kWh (null en la hora inexistente de marzo)
   fuente TEXT NOT NULL,                -- 'redata' | 'esios'
   descargado TEXT NOT NULL,            -- ISO
-  publicado_telegram INTEGER NOT NULL DEFAULT 0
+  publicado_telegram INTEGER NOT NULL DEFAULT 0 -- 1 = «la luz de mañana», 2 = «la luz de hoy», 3 = las dos
 );
 
 CREATE TABLE IF NOT EXISTS contactos (
@@ -36,4 +36,11 @@ CREATE TABLE IF NOT EXISTS bot_avisos (
   chat INTEGER PRIMARY KEY,            -- id del chat privado de Telegram
   alta TEXT NOT NULL,                  -- ISO
   ultimo TEXT NOT NULL DEFAULT ''      -- AAAA-MM-DD del último aviso enviado
+);
+
+-- Quién quiere el aviso de la hora barata del día (el Worker la crea solo con la primera alta).
+CREATE TABLE IF NOT EXISTS bot_hora (
+  chat INTEGER PRIMARY KEY,
+  alta TEXT NOT NULL,
+  ultimo TEXT NOT NULL DEFAULT ''
 );

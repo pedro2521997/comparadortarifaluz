@@ -9,7 +9,7 @@
 import { ekwh, fechaLarga, hoyMadrid, horaMadrid, sumarDias } from "../../web/src/lib/formato";
 import { periodoEnergia, NOMBRE_PERIODO } from "../../../packages/tarifa/src/periodos";
 
-type Precios = (number | null)[];
+export type Precios = (number | null)[];
 
 export interface DatosBot {
   referencia: { anual: number; potencia: number };
@@ -29,9 +29,13 @@ export interface EntornoBot {
   web: string;
   datos: () => Promise<DatosBot>;
   precios: (fecha: string) => Promise<Precios | null>;
-  avisos: { alta: (chat: number) => Promise<void>; baja: (chat: number) => Promise<void>; esta: (chat: number) => Promise<boolean> };
+  /** Aviso de la tarde con el precio de mañana. */
+  avisos: Suscripcion;
+  /** Aviso cuando va a empezar la franja barata del día. */
+  hora: Suscripcion;
 }
 
+interface Suscripcion { alta: (chat: number) => Promise<void>; baja: (chat: number) => Promise<void>; esta: (chat: number) => Promise<boolean> }
 type Boton = { text: string; url?: string; callback_data?: string };
 type Teclado = Boton[][];
 interface Respuesta { texto: string; teclado?: Teclado }
@@ -76,6 +80,22 @@ function franja(p: Precios, horas: number, desde = 0, cara = false) {
   return mejor;
 }
 
+export const mejorFranjaBot = franja;
+
+/** Las 2 horas seguidas más baratas de las que uno está despierto (de 8 a 23 h): a las 4 de la mañana nadie pone la lavadora. */
+export const franjaDeDia = (p: Precios, horas = 2) => franja(p.slice(0, 23), horas, 8);
+
+/** Lo que cambia de un día a otro y sirve para decidir. */
+export function notasDia(fecha: string, p: Precios, festivos: string[]): string[] {
+  const d = franjaDeDia(p, 3);
+  const bajas = p.filter((x) => x != null && x < 0.08).length;
+  return [
+    d ? `🧺 Lavadora, sin madrugar: de ${hh(d.inicio)} a ${hh(d.inicio + 3)}` : "",
+    bajas ? `⚡ ${bajas === 1 ? "Una hora" : `${bajas} horas`} por debajo de 0,08 €/kWh` : "",
+    festivos.includes(fecha) ? "🎉 Festivo nacional: peajes de valle las 24 horas" : "",
+  ].filter(Boolean);
+}
+
 /** Tabla de 24 horas en monoespaciado: color por tercio, precio y barra. */
 export function tablaHoras(p: Precios, ahora: number | null): string {
   const v = p.filter((x): x is number => x != null);
@@ -114,6 +134,7 @@ async function precioDia(e: EntornoBot, cual: "hoy" | "manana"): Promise<Respues
       `🟢 Más barato: ${hh(barata.inicio)}–${hh(barata.inicio + 2)} (${ekwh(barata.media)})`,
       `🔴 Más caro: ${hh(cara.inicio)}–${hh(cara.inicio + 2)} (${ekwh(cara.media)})`,
       `📊 Media del día: ${ekwh(media)}`,
+      ...notasDia(fecha, p, await e.datos().then((d) => d.festivos).catch(() => [])),
       tablaHoras(p, cual === "hoy" ? horaMadrid() : null),
     ].join("\n"),
     teclado: [
@@ -217,6 +238,49 @@ function tarifasDeMarca(e: EntornoBot, d: DatosBot, m: { m: string; url: string 
   };
 }
 
+/** «Pago 80 € al mes»: lo que pagaría cada tipo de casa con la tarifa más barata, para ver si hay margen. */
+async function pago(e: EntornoBot, euros: number): Promise<Respuesta> {
+  const d = await e.datos();
+  const potencia = d.referencia.potencia;
+  const filas = d.consumos.map((c) => ({ c, t: d.rankings[`${c}-${potencia}`]?.[0] })).filter((x) => x.t);
+  return {
+    texto: [
+      `<b>💶 Pagas unos ${eur(euros, 0)} al mes. ¿Es mucho?</b>`,
+      ``,
+      `Depende de lo que gastes. Con la tarifa más barata de hoy y ${potencia.toLocaleString("es-ES")} kW, impuestos incluidos:`,
+      ...filas.map(({ c, t }) => {
+        const mes = t!.anual / 12;
+        return `• ${nombreConsumo(c)}: ${eur(mes, 0)}/mes ${euros > mes * 1.1 ? `→ te sobran unos ${eur(euros - mes, 0)}` : "→ vas bien"}`;
+      }),
+      ``,
+      `Tu consumo anual viene en la factura. Con ella te decimos línea a línea si pagas de más: se lee en tu navegador, no se sube a ningún sitio.`,
+    ].join("\n"),
+    teclado: [[{ text: "🧾 Revisar mi factura", url: utm(e, "/entender-factura-luz/", "bot-pago") }], [{ text: "🏆 Mejor tarifa para mí", callback_data: "t" }, MENU]],
+  };
+}
+
+// ---------------- La semana ----------------
+
+async function semana(e: EntornoBot): Promise<Respuesta> {
+  const hoy = hoyMadrid();
+  const dias = (await Promise.all(Array.from({ length: 7 }, async (_, i) => {
+    const f = sumarDias(hoy, i - 6);
+    const v = ((await e.precios(f).catch(() => null)) ?? []).filter((x): x is number => x != null);
+    return v.length >= 23 ? { f, m: v.reduce((a, b) => a + b, 0) / v.length } : null;
+  }))).filter((x): x is { f: string; m: number } => !!x);
+  if (dias.length < 2) return { texto: "No tengo todavía los precios de la semana. Prueba en unos minutos.", teclado: [[MENU]] };
+  const min = Math.min(...dias.map((d) => d.m)), max = Math.max(...dias.map((d) => d.m));
+  const corto = (f: string) => new Intl.DateTimeFormat("es-ES", { timeZone: "UTC", weekday: "short", day: "2-digit" }).format(new Date(`${f}T12:00:00Z`)).replace(",", "").padEnd(6);
+  return {
+    texto: [
+      `<b>📅 La luz en los últimos ${dias.length} días</b>`,
+      `Media de cada día (PVPC, sin impuestos)`,
+      `<pre>${dias.map((d) => `${d.m === min ? "🟢" : d.m === max ? "🔴" : "🟡"} ${corto(d.f)} ${d.m.toFixed(3).replace(".", ",")} ${"█".repeat(Math.max(1, Math.round((d.m / max) * 10)))}`).join("\n")}</pre>`,
+    ].join("\n"),
+    teclado: [[{ text: "📈 Histórico del precio", url: utm(e, "/precio-luz/historico/", "bot-semana") }], [{ text: "💡 Hoy", callback_data: "hoy" }, MENU]],
+  };
+}
+
 // ---------------- Aparatos ----------------
 
 function aparatoEn(d: DatosBot, texto: string) {
@@ -279,12 +343,21 @@ async function guias(e: EntornoBot): Promise<Respuesta> {
 async function avisos(e: EntornoBot, chat: number, accion: string | undefined): Promise<Respuesta> {
   if (accion === "si") await e.avisos.alta(chat);
   if (accion === "no") await e.avisos.baja(chat);
-  const activo = await e.avisos.esta(chat);
+  if (accion === "hora-si") await e.hora.alta(chat);
+  if (accion === "hora-no") await e.hora.baja(chat);
+  const [diario, hora] = await Promise.all([e.avisos.esta(chat), e.hora.esta(chat)]);
   return {
-    texto: activo
-      ? "🔔 <b>Aviso diario activado.</b> Cada tarde, en cuanto Red Eléctrica publique el precio de mañana, te mando la tabla con las horas más baratas."
-      : "🔕 Aviso diario desactivado. Si quieres recibir cada tarde el precio de mañana, actívalo.",
-    teclado: [[activo ? { text: "🔕 Desactivar aviso", callback_data: "avisos:no" } : { text: "🔔 Activar aviso diario", callback_data: "avisos:si" }], [MENU]],
+    texto: [
+      `<b>🔔 Tus avisos</b>`,
+      ``,
+      `${diario ? "✅" : "▫️"} <b>Precio de mañana</b>: cada tarde, en cuanto lo publica Red Eléctrica, con la tabla de las 24 horas.`,
+      `${hora ? "✅" : "▫️"} <b>Hora barata</b>: un mensaje al día, un cuarto de hora antes de las dos horas más baratas entre las 8:00 y las 23:00.`,
+    ].join("\n"),
+    teclado: [
+      [diario ? { text: "🔕 Quitar el precio de mañana", callback_data: "avisos:no" } : { text: "🔔 Activar el precio de mañana", callback_data: "avisos:si" }],
+      [hora ? { text: "🔕 Quitar la hora barata", callback_data: "avisos:hora-no" } : { text: "⏰ Avisarme de la hora barata", callback_data: "avisos:hora-si" }],
+      [MENU],
+    ],
   };
 }
 
@@ -301,7 +374,8 @@ function menu(e: EntornoBot, saludo = false): Respuesta {
       [{ text: "⏰ ¿Ahora es buen momento?", callback_data: "ahora" }],
       [{ text: "🏆 Mejor tarifa para mí", callback_data: "t" }, { text: "🔎 Una compañía", callback_data: "companias" }],
       [{ text: "🧺 ¿Cuánto cuesta usar…?", callback_data: "aparatos" }, { text: "📚 Guías", callback_data: "guias" }],
-      [{ text: "🔔 Aviso diario", callback_data: "avisos" }, { text: "🌐 Abrir la web", url: utm(e, "/", "bot-menu") }],
+      [{ text: "🔔 Avisos", callback_data: "avisos" }, { text: "📅 La semana", callback_data: "semana" }],
+      [{ text: "🌐 Abrir la web", url: utm(e, "/", "bot-menu") }],
     ],
   };
 }
@@ -323,10 +397,14 @@ async function textoLibre(e: EntornoBot, chat: number, texto: string): Promise<R
   if (comando === "hoy") return precioDia(e, "hoy");
   if (comando === "manana") return precioDia(e, "manana");
   if (comando === "ahora") return ahora(e);
+  if (comando === "semana") return semana(e);
   if (comando === "tarifa") return tarifa(e, []);
   if (comando === "avisos") return avisos(e, chat, undefined);
   if (comando === "guias") return guias(e);
   if (comando === "aparatos") return aparato(e, null);
+
+  const euros = t.match(/(\d{2,4})(?:[.,]\d+)?\s*(?:€|euros?\b|eur\b)/)?.[1];
+  if (euros && Number(euros) >= 10 && Number(euros) <= 1500) return pago(e, Number(euros));
 
   const d = await e.datos();
   const m = marcaEn(d, t);
@@ -334,6 +412,7 @@ async function textoLibre(e: EntornoBot, chat: number, texto: string): Promise<R
   if (m.length > 1) return { texto: "¿Cuál de estas?", teclado: [...m.slice(0, 6).map((x) => [{ text: x.m, callback_data: `m:${d.marcas.indexOf(x)}` }]), [MENU]] };
   const a = aparatoEn(d, t);
   if (a) return aparato(e, a.slug);
+  if (/\bsemana\b/.test(t)) return semana(e);
   if (/\bmanana\b/.test(t)) return precioDia(e, "manana");
   if (/\bahora\b|\bmomento\b|\bya\b/.test(t)) return ahora(e);
   if (/\bhoy\b|precio|cuesta la luz|cuanto esta/.test(t)) return precioDia(e, "hoy");
@@ -349,6 +428,7 @@ async function boton(e: EntornoBot, chat: number, dato: string): Promise<Respues
   if (accion === "hoy") return precioDia(e, "hoy");
   if (accion === "manana") return precioDia(e, "manana");
   if (accion === "ahora") return ahora(e);
+  if (accion === "semana") return semana(e);
   if (accion === "t") return tarifa(e, resto);
   if (accion === "companias") return companias(e);
   if (accion === "m") {
@@ -366,7 +446,7 @@ async function boton(e: EntornoBot, chat: number, dato: string): Promise<Respues
 // ---------------- Entrada ----------------
 
 interface Update {
-  message?: { chat: { id: number; type: string }; text?: string };
+  message?: { chat: { id: number; type: string }; text?: string; photo?: unknown; document?: unknown; voice?: unknown };
   callback_query?: { id: string; data?: string; message?: { chat: { id: number; type: string }; message_id: number } };
 }
 
@@ -380,8 +460,16 @@ export async function atender(e: EntornoBot, u: Update) {
     return;
   }
   const m = u.message;
-  if (!m?.text || m.chat.type !== "private") return;
-  const r = await textoLibre(e, m.chat.id, m.text);
+  if (!m || m.chat.type !== "private") return;
+  // Mucha gente manda la foto o el PDF de la factura: antes se quedaba sin respuesta.
+  const r = m.text
+    ? await textoLibre(e, m.chat.id, m.text)
+    : m.photo || m.document
+      ? { texto: "🧾 ¿Es tu factura? Por privacidad, aquí no abro ficheros ni fotos.\n\nSúbela en la web y te explica cada línea: se lee en tu navegador y no sale de tu móvil.", teclado: [[{ text: "🧾 Entender mi factura", url: utm(e, "/entender-factura-luz/", "bot-factura") }], [MENU]] }
+      : m.voice
+        ? { texto: "🎙️ No entiendo los audios. Escríbeme, por ejemplo «hoy», «mañana» o «lavadora».", teclado: menu(e).teclado }
+        : null;
+  if (!r) return;
   await telegram(e.token, "sendMessage", { chat_id: m.chat.id, text: r.texto, parse_mode: "HTML", link_preview_options: { is_disabled: true }, reply_markup: r.teclado ? { inline_keyboard: r.teclado } : undefined });
 }
 
@@ -390,4 +478,16 @@ export async function mensajeAviso(e: EntornoBot): Promise<Respuesta> {
   const r = await precioDia(e, "manana");
   r.teclado = [...(r.teclado ?? []).slice(0, 2), [{ text: "🔕 Desactivar aviso", callback_data: "avisos:no" }]];
   return r;
+}
+
+/** Aviso de la hora barata: el texto si a este minuto del día toca avisar (de 15 minutos antes a 30 después de empezar). */
+export function mensajeHoraBarata(e: EntornoBot, p: Precios, minutos: number): Respuesta | null {
+  const f = franjaDeDia(p);
+  if (!f || minutos < f.inicio * 60 - 15 || minutos >= f.inicio * 60 + 30) return null;
+  const v = p.filter((x): x is number => x != null);
+  const ahorro = Math.round((1 - f.media / Math.max(...v)) * 100);
+  return {
+    texto: `⏰ <b>Hora barata: de ${hh(f.inicio)} a ${hh(f.inicio + 2)}</b>\n\n${ekwh(f.media)} con la tarifa regulada (PVPC), un ${ahorro} % menos que en la hora más cara de hoy. Buen momento para la lavadora, el lavavajillas o el horno.`,
+    teclado: [[{ text: "💡 Ver todas las horas de hoy", callback_data: "hoy" }], [{ text: "🔕 Quitar este aviso", callback_data: "avisos:hora-no" }]],
+  };
 }

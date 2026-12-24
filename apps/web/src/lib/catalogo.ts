@@ -15,6 +15,8 @@ export interface Escenario {
   p2: number;
   /** Cuándo consume; por defecto, un hogar tipo */
   tipo?: TipoPerfil;
+  /** Parte del consumo en punta (1), llano (2) y valle (3), para lo que no gasta como un hogar */
+  reparto?: Record<1 | 2 | 3, number>;
   /** Carga un coche eléctrico: entran las ofertas para recargarlo */
   coche?: boolean;
   /** Tiene placas solares: entran las ofertas solares */
@@ -45,7 +47,7 @@ const cache = new Map<string, Fila[]>();
 export function filasEscenario(e: Escenario): Fila[] {
   const hit = cache.get(e.id);
   if (hit) return hit;
-  const lecturas = generarLecturas({ desde, hasta: ultimoPvpc, anualKwh: e.anual, tipo: e.tipo ?? "estandar", festivos: fest });
+  const lecturas = generarLecturas({ desde, hasta: ultimoPvpc, anualKwh: e.anual, tipo: e.tipo ?? "estandar", festivos: fest, porPeriodo: e.reparto ?? null });
   const excedentes = e.vertido ? generarExcedentes({ desde, hasta: ultimoPvpc, anualKwh: e.vertido }) : null;
   const filas = aFilas(compararTarifas(lecturas, tarifas, { p1: e.p1, p2: e.p2 }, { regulados, festivos: fest, pvpc, mercado, excedentes }, hoy), null);
   // El puesto cuenta solo ofertas que puede contratar un hogar, como el ranking de /tarifas/. Las demás llevan 0.
@@ -100,6 +102,13 @@ export const filaDe = (t: Tarifa, e: Escenario) => filasEscenario(e).find((f) =>
 
 /** ¿Puede contratarla un hogar normal y tiene el precio completo y comprobado? */
 export const paraHogar = (f: Fila, e: Escenario) => !f.incompleta && !(f.porRevisar && f.tarifa.tipo !== "pvpc") && contratable(f.tarifa, e);
+/** ¿Puede contratarla un negocio o una comunidad de vecinos? Fuera las que la compañía declara «solo para domésticos». */
+export function paraNegocio(f: Fila, e: Escenario, comunidad = false): boolean {
+  const limite = f.tarifa.info?.limitaciones ?? "", uso = usoDe(f.tarifa), i = f.tarifa.info ?? {};
+  if (f.incompleta || f.porRevisar || f.tarifa.tipo === "pvpc" || uso === "requisitos" || uso === "solar" || uso === "coche") return false;
+  if (/s[oó]lo para consumidores dom[eé]sticos|y consumidores dom[eé]sticos$/i.test(limite) || (comunidad && /comercios o negocios/i.test(limite)) || /\bhogar\b/i.test(f.tarifa.nombre)) return false;
+  return !(i.potencia_max_kw && Math.max(e.p1, e.p2) > i.potencia_max_kw) && !(i.consumo_max_kwh && e.anual > i.consumo_max_kwh) && !(i.consumo_min_kwh && e.anual < i.consumo_min_kwh);
+}
 /** La más barata que puede contratar un hogar (la referencia del ranking). */
 export const referencia = (e: Escenario) => filasEscenario(e).find((f) => paraHogar(f, e))!;
 const totalHogar = (e: Escenario) => filasEscenario(e).filter((f) => f.pos).length;

@@ -44,6 +44,6 @@ Lo pagan las **comunidades autónomas**, normalmente en el primer semestre del a
 
 ## Otras ayudas con la energía
 
-- **Bono social de la luz**: descuento en la factura (42,5 % o 57,5 % en 2026). Ver [bono social](/guias/bono-social/).
+- **Bono social de la luz**: descuento en la factura ({{bono-descuento}}). Ver [bono social](/guias/bono-social/).
 - **TUR de gas**: la tarifa regulada del gas, normalmente de las más baratas. Ver [tarifa de gas TUR](/guias/tarifa-gas-tur/) y [calculadora de la factura del gas](/herramientas/factura-gas/).
 - **Suministro mínimo vital y prohibición de cortes**: si tienes dificultades para pagar, consulta las protecciones vigentes en [cortes y reclamaciones](/guias/cortes-y-reclamaciones/).

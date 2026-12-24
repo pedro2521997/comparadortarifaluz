@@ -33,7 +33,7 @@ Es lo habitual en los pisos que llevan tiempo vacíos, como muchos **pisos de ba
 - **Dirección exacta** y, si lo tienes, el **CUPS** (aparece en facturas antiguas o te lo da la distribuidora). Ver [qué es el CUPS](/guias/que-es-el-cups/).
 - **Cuenta bancaria** para domiciliar.
 - **Potencia** que quieres contratar: calcúlala con la [calculadora de potencia](/herramientas/potencia/).
-- **Certificado de instalación eléctrica (boletín)** si es alta nueva, si la instalación es antigua o si llevaba mucho tiempo sin suministro: la distribuidora te dirá si lo necesitas.
+- **[Certificado de instalación eléctrica (boletín)](/guias/boletin-electrico/)** si es alta nueva, si la instalación es antigua o si llevaba mucho tiempo sin suministro: la distribuidora te dirá si lo necesitas.
 
 ## Cuánto cuesta
 
@@ -46,7 +46,7 @@ Además de la primera factura, la distribuidora puede cobrar los **derechos de a
 | Derechos de acceso | Por cada kW nuevo (alta nueva o subida de potencia) | unos 19,70 € por kW |
 | Derechos de extensión | Si hay que ampliar la red | unos 17,37 € por kW |
 
-El **boletín** lo cobra el instalador (normalmente entre 80 y 200 € según la instalación) y, si hay que adaptar el cuadro eléctrico, aparte.
+El **[boletín](/guias/boletin-electrico/)** lo cobra el instalador (lo habitual son 100 o 150 €) y, si hay que adaptar el cuadro eléctrico, aparte.
 
 ## Paso a paso
 

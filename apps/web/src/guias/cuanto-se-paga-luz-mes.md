@@ -40,7 +40,7 @@ Si estás por encima de la oferta mediana, las causas más habituales son estas:
 
 ## Qué parte puedes bajar
 
-Unos impuestos y unos peajes son iguales con cualquier compañía. Lo que depende de ti es la tarifa, la potencia y el consumo. En [a dónde va cada euro de la factura](/guias/reparto-factura-luz/) está el reparto completo.
+Unos impuestos y unos peajes son iguales con cualquier compañía. Lo que depende de ti es la tarifa, la potencia y el consumo. En [a dónde va cada euro de la factura](/guias/reparto-factura-luz/) está el reparto completo, y en [la factura de 2027](/guias/factura-luz-2027/), lo que bajan los peajes y los cargos en enero.
 
 ## De dónde salen estas cifras
 

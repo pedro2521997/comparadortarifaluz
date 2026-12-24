@@ -32,7 +32,8 @@ fuentes:
 - **Permanencia** y penalización por baja anticipada. Ver [permanencias y servicios](/guias/permanencias-y-servicios/).
 - **Servicios añadidos** que vengan marcados por defecto.
 - Si el precio es **fijo 12 meses** o tiene **una promoción** que caduca.
-- Si cambias **desde la PVPC**, pierdes el bono social si lo tenías.
+- Si cambias **desde la PVPC**, pierdes el bono social si lo tenías. La CNMC encontró 54 hogares que lo perdieron así, sin que la compañía se lo explicara bien.
+- Si tienes **facturas sin pagar**, mira antes [qué pasa con la deuda](/guias/cambiar-de-compania-con-deuda/).
 
 ## Cuidado con las ventas puerta a puerta y por teléfono
 

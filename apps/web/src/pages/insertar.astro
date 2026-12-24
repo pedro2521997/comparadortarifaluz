@@ -1,0 +1,87 @@
+---
+// /insertar/: recuadro gratis con el precio de la luz para poner en otra web. Lo sirve el Worker (apps/worker/src/widget.ts).
+import Base from "../layouts/Base.astro";
+import { SITIO } from "../config";
+
+const codigo = (oscuro: boolean) => `<iframe src="${SITIO.url}/widget/precio-luz${oscuro ? "?tema=oscuro" : ""}" title="Precio de la luz hoy" width="100%" height="330" style="max-width:360px;border:0" loading="lazy"></iframe>
+<p>Datos: <a href="${SITIO.url}/">${SITIO.nombre}</a></p>`;
+const versiones = [
+  { id: "claro", nombre: "Fondo claro", texto: codigo(false), src: "/widget/precio-luz" },
+  { id: "oscuro", nombre: "Fondo oscuro", texto: codigo(true), src: "/widget/precio-luz?tema=oscuro" },
+];
+const preguntas = [
+  ["¿Cuesta algo?", "No. Es gratis para cualquier web, también de empresas y ayuntamientos, sin registro ni límite de visitas."],
+  ["¿Tengo que actualizarlo?", "No. Cambia solo: a medianoche pasa al día nuevo y marca la hora actual cada vez que alguien abre la página."],
+  ["¿Es obligatorio dejar el enlace?", "No. Agradecemos que cites la fuente, pero el recuadro funciona igual sin la última línea."],
+  ["¿Recoge datos de mis visitantes?", "No usa cookies, ni JavaScript, ni anuncios. Como con cualquier contenido de otra web, el navegador de tu visitante pide el recuadro a nuestro servidor."],
+  ["¿Funciona en WordPress?", "Sí. Añade un bloque «HTML personalizado» y pega el código. En Blogger, un gadget «HTML/JavaScript»."],
+];
+const schema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: preguntas.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+---
+
+<Base titulo="Widget del precio de la luz para tu web, gratis" descripcion="Pon en tu web o blog el precio de la luz de hoy hora a hora, con las horas más baratas. Gratis, sin registro, sin cookies y se actualiza solo." schema={schema} migas={[["Insertar en tu web"]]}>
+  <section class="hero hero--compacto">
+    <div class="wrap wrap--narrow">
+      <span class="eyebrow">Para tu web</span>
+      <h1>El precio de la luz de hoy, en tu web</h1>
+      <p class="lead">Un recuadro gratis con el precio de cada hora y las horas más baratas. Copias dos líneas, las pegas y se actualiza solo cada día. Sin registro, sin cookies y sin anuncios.</p>
+    </div>
+  </section>
+  <section class="section section--white section--tight">
+    <div class="wrap">
+      <div class="in-dos">
+        {versiones.map((v) => (
+          <div>
+            <h2 class="in-h">{v.nombre}</h2>
+            <iframe src={v.src} title={`Ejemplo del recuadro, ${v.nombre.toLowerCase()}`} width="100%" height="330" loading="lazy" class="in-marco"></iframe>
+            <div class="field">
+              <label for={`in-${v.id}`}>Código para copiar</label>
+              <textarea id={`in-${v.id}`} rows="6" readonly spellcheck="false">{v.texto}</textarea>
+            </div>
+            <button class="btn" type="button" data-copiar={`in-${v.id}`}>Copiar el código<span class="sr-only"> ({v.nombre.toLowerCase()})</span></button>
+          </div>
+        ))}
+      </div>
+      <p id="in-estado" role="status" class="caption"></p>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap wrap--narrow prose">
+      <h2>Qué enseña</h2>
+      <p>El precio por horas de la tarifa regulada (<a href="/guias/pvpc-o-mercado-libre/">PVPC</a>), que publica Red Eléctrica: el de ahora mismo, las dos horas seguidas más baratas y más caras, y la media del día. Son los mismos datos de <a href="/precio-luz-hoy/">el precio de la luz hoy</a>.</p>
+      <h2>Para quién es útil</h2>
+      <ul>
+        <li><strong>Ayuntamientos y asociaciones</strong> de vecinos o de consumidores.</li>
+        <li><strong>Periódicos locales y blogs</strong> que cuentan cada día el precio de la luz.</li>
+        <li><strong>Instaladores y tiendas</strong> de electrodomésticos, placas solares o cargadores.</li>
+      </ul>
+      <h2>Preguntas frecuentes</h2>
+      {preguntas.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
+      <p>Si prefieres los datos de las tarifas en CSV o JSON, están en <a href="/datos/">datos abiertos</a>. Y si necesitas otro tamaño u otro formato, <a href="/contacto/">escríbenos</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const estado = document.getElementById("in-estado")!;
+  document.querySelectorAll<HTMLButtonElement>("[data-copiar]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const t = document.getElementById(b.dataset.copiar!) as HTMLTextAreaElement;
+      t.select();
+      try {
+        await navigator.clipboard.writeText(t.value);
+        estado.textContent = "Código copiado. Pégalo en tu web.";
+      } catch {
+        estado.textContent = "No se ha podido copiar solo. El código está seleccionado: cópialo tú.";
+      }
+    }),
+  );
+</script>
+
+<style>
+  .in-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; }
+  .in-h { font-size: 22px; font-weight: 400; margin-bottom: 12px; }
+  .in-marco { border: 0; max-width: 360px; display: block; margin-bottom: 16px; }
+  .in-dos textarea { width: 100%; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+  .in-dos .btn { margin-top: 12px; }
+</style>

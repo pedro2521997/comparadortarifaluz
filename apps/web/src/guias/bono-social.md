@@ -1,24 +1,24 @@
 ---
 titulo: "Bono social de la luz: requisitos y cómo pedirlo"
-resumen: "Quién puede pedir el bono social eléctrico, qué descuento tiene en 2026 y los pasos para solicitarlo."
-respuesta: "El bono social de la luz descuenta un 42,5 % (vulnerables) o un 57,5 % (vulnerables severos) en 2026, solo con la PVPC de una comercializadora de referencia. Pueden pedirlo hogares con rentas bajas, familias numerosas, ciertos pensionistas y perceptores del Ingreso Mínimo Vital."
+resumen: "Quién puede pedir el bono social eléctrico, qué descuento tiene ahora mismo y los pasos para solicitarlo."
+respuesta: "El bono social de la luz descuenta {{bono-descuento}}, solo con la PVPC de una comercializadora de referencia. Pueden pedirlo hogares con rentas bajas, familias numerosas, ciertos pensionistas y perceptores del Ingreso Mínimo Vital."
 categoria: "Tarifas y compañías"
-revisado: "2026-11-26"
+revisado: "2026-12-24"
 orden: 7
 herramienta: { href: "/herramientas/bono-social/", texto: "Comprueba en un minuto si tienes derecho al bono social y qué descuento te toca." }
 fuentes:
+  - { nombre: "Real Decreto-ley 49/2026: prórroga de los descuentos (BOE)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26787" }
   - { nombre: "Ministerio: bonosocial.gob.es", url: "https://www.bonosocial.gob.es/" }
   - { nombre: "OCU: financiación del bono social 2026", url: "https://www.ocu.org/vivienda-y-energia/gas-luz/noticias/financiacion-bono-social-2026" }
 ---
 
-El bono social es un **descuento en la factura** para hogares vulnerables. Solo se aplica con la **PVPC** contratada con una **comercializadora de referencia**.
+El bono social es un **descuento en la factura** para hogares vulnerables. Solo se aplica con la **PVPC** contratada con una [**comercializadora de referencia**](/guias/comercializadoras-de-referencia/).
 
-## Descuento en 2026
+## Cuánto descuenta
 
-- **42,5 %** para consumidores vulnerables.
-- **57,5 %** para vulnerables severos.
+Hoy el bono social descuenta **{{bono-descuento}}**. {{bono-despues}}
 
-Los porcentajes se han mantenido de forma excepcional durante 2026. El descuento se aplica sobre la potencia y la energía hasta un límite de kWh al año que depende de tu situación. **Comprueba las cifras vigentes en [bonosocial.gob.es](https://www.bonosocial.gob.es/).**
+Si ya lo tienes, no hay que hacer ningún trámite por estos cambios: la compañía aplica el porcentaje de cada momento. El descuento se aplica sobre la potencia y la energía hasta un límite de kWh al año que depende de tu situación. **Comprueba las cifras vigentes en [bonosocial.gob.es](https://www.bonosocial.gob.es/).**
 
 ## ¿Quién puede pedirlo?
 

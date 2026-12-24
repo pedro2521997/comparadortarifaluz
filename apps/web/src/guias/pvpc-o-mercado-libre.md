@@ -21,7 +21,7 @@ Contamos solo las ofertas que puede contratar cualquier hogar. Otro año puede d
 
 ## La PVPC (tarifa regulada)
 
-- Solo la ofrecen las **comercializadoras de referencia** y solo hasta 10 kW.
+- Solo la ofrecen las [**comercializadoras de referencia**](/guias/comercializadoras-de-referencia/) y solo hasta 10 kW.
 - El precio de la energía **cambia cada hora** y cada día, según el mercado. Desde 2024 incluye además una parte de precios a plazo que suaviza los picos.
 - **Sin permanencia** ni servicios añadidos.
 - Es la única con la que puedes pedir el **bono social**.

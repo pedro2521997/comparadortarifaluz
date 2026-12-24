@@ -29,6 +29,7 @@ const PRECIOS = Array.from({ length: 24 }, (_, h) => 0.1 + h / 100);
 
 let enviados: { metodo: string; cuerpo: { text?: string; reply_markup?: { inline_keyboard: { text: string; url?: string; callback_data?: string }[][] } } }[] = [];
 let suscritos: Set<number>;
+let deHora: Set<number>;
 
 function entorno(conManana = false): EntornoBot {
   return {
@@ -37,6 +38,7 @@ function entorno(conManana = false): EntornoBot {
     datos: async () => DATOS,
     precios: async (f) => (f === new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(new Date()) || conManana ? PRECIOS : null),
     avisos: { alta: async (c) => void suscritos.add(c), baja: async (c) => void suscritos.delete(c), esta: async (c) => suscritos.has(c) },
+    hora: { alta: async (c) => void deHora.add(c), baja: async (c) => void deHora.delete(c), esta: async (c) => deHora.has(c) },
   };
 }
 const texto = (t: string) => ({ message: { chat: { id: 7, type: "private" }, text: t } });
@@ -47,6 +49,7 @@ const botones = () => ultimo().reply_markup!.inline_keyboard.flat();
 beforeEach(() => {
   enviados = [];
   suscritos = new Set();
+  deHora = new Set();
   vi.stubGlobal("fetch", async (url: string, init: { body: string }) => {
     enviados.push({ metodo: String(url).split("/").pop()!, cuerpo: JSON.parse(init.body) });
     return new Response("{}", { status: 200 });
@@ -100,6 +103,33 @@ describe("bot de Telegram de la luz", () => {
     expect(ultimo().text).toContain("Bono social");
     await atender(entorno(), texto("qwerty"));
     expect(ultimo().text).toContain("No te he entendido");
+  });
+
+  it("activa y quita el aviso de la hora barata sin tocar el otro", async () => {
+    await atender(entorno(), boton("avisos:hora-si"));
+    expect(deHora.has(7)).toBe(true);
+    expect(suscritos.has(7)).toBe(false);
+    await atender(entorno(), boton("avisos:hora-no"));
+    expect(deHora.has(7)).toBe(false);
+  });
+
+  it("«pago 80 euros al mes» se compara con la tarifa más barata", async () => {
+    await atender(entorno(), texto("pago 80 € al mes, ¿es mucho?"));
+    expect(ultimo().text).toContain("Pagas unos 80");
+    expect(ultimo().text).toContain("63 €/mes");
+    expect(ultimo().text).toContain("te sobran unos 17");
+  });
+
+  it("enseña la semana", async () => {
+    const e = { ...entorno(), precios: async () => PRECIOS };
+    await atender(e, texto("cómo ha ido la semana"));
+    expect(ultimo().text).toContain("últimos 7 días");
+  });
+
+  it("si le mandan una foto o un PDF, explica dónde leer la factura", async () => {
+    await atender(entorno(), { message: { chat: { id: 7, type: "private" }, document: {} } });
+    expect(ultimo().text).toContain("aquí no abro ficheros");
+    expect(botones().find((b) => b.url)?.url).toContain("/entender-factura-luz/");
   });
 
   it("ignora grupos", async () => {
