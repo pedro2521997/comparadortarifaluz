@@ -60,3 +60,5 @@ Reclama a la compañía nueva y a la anterior: un cambio sin tu consentimiento n
 ## Si no pagas una factura
 
 La compañía no puede cortar la luz de un día para otro: tiene que **requerirte el pago por escrito** y darte un plazo antes de pedir la suspensión a la distribuidora. Si estás pasando dificultades, pregunta por el [bono social](/guias/bono-social/) y por los servicios sociales de tu ayuntamiento: los hogares vulnerables tienen protecciones adicionales frente a los cortes.
+
+Si el problema es una factura que no puedes pagar, lee [qué pasa con la deuda si cambias de compañía](/guias/cambiar-de-compania-con-deuda/).

@@ -18,6 +18,8 @@ faq:
 
 Si tu negocio contrata más de 15 kW, tu factura de luz va por la tarifa de acceso **3.0TD**, bastante más compleja que la de los hogares.
 
+¿Tu negocio tiene 15 kW o menos? Entonces no es la 3.0TD: mira [la luz para un negocio pequeño](/guias/luz-negocio-autonomos/).
+
 ## Seis periodos de energía
 
 La 3.0TD divide el año en **seis periodos (P1 a P6)** según la hora, el día de la semana y la **temporada** (alta, media-alta, media y baja según el mes y la zona: península, Baleares, Canarias, Ceuta y Melilla).

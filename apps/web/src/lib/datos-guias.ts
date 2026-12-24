@@ -2,7 +2,7 @@
 // build con el catálogo y los precios del día: la guía nunca se queda con números viejos y cada tabla lleva su fecha.
 import { precioExcedentes, repartoPorPeriodos, generarLecturas, type TipoPerfil } from "@lst/tarifa";
 import { dias, factorImpuestos, festivos, regulados, catalogoActualizado } from "./datos";
-import { ESCENARIOS, PERIODO_PRECIOS, filaPvpc, filasEscenario, paraHogar, tipoTexto, urlMarca, urlTarifa, type Escenario } from "./catalogo";
+import { ESCENARIOS, PERIODO_PRECIOS, filaPvpc, filasEscenario, paraHogar, paraNegocio, tipoTexto, urlMarca, urlTarifa, type Escenario } from "./catalogo";
 import { eur, eur2, fechaMedia, hoyMadrid, nombreMes, num, pct } from "./formato";
 import historico from "../../../../data/historico-mensual.json";
 import { mediana } from "./informe-calculo";
@@ -28,23 +28,37 @@ const nota = (t: string) => `<br><span class="caption">${t}</span>`;
 const pie = (extra = "") =>
   `<p class="caption">Cálculo propio de ComparadorTarifaLuz del ${fechaMedia(hoy)}, con el catálogo del ${fechaMedia(catalogoActualizado)} y los precios de Red Eléctrica del ${fechaMedia(PERIODO_PRECIOS.desde)} al ${fechaMedia(PERIODO_PRECIOS.hasta)}. Impuestos incluidos y sin promociones.${extra ? ` ${extra}` : ""}</p>`;
 
-// ---------- La luz de una comunidad de vecinos ----------
+// ---------- Comunidades de vecinos y negocios pequeños ----------
 
+const TODO_EL_DIA = { 1: 0.24, 2: 0.24, 3: 0.52 };
 const COMUNIDADES: Escenario[] = [
-  { id: "com-escalera", nombre: "Escalera sin ascensor", anual: 1200, p1: 2.3, p2: 2.3, tipo: "noche" },
-  { id: "com-ascensor", nombre: "Con ascensor y garaje", anual: 5500, p1: 6.9, p2: 6.9, tipo: "noche" },
-  { id: "com-sobra", nombre: "La misma, con potencia de más", anual: 5500, p1: 9.9, p2: 9.9, tipo: "noche" },
+  { id: "com-escalera", nombre: "Escalera sin ascensor", anual: 1200, p1: 2.3, p2: 2.3, reparto: TODO_EL_DIA },
+  { id: "com-ascensor", nombre: "Con ascensor y garaje", anual: 5500, p1: 6.9, p2: 6.9, reparto: TODO_EL_DIA },
+  { id: "com-sobra", nombre: "La misma, con potencia de más", anual: 5500, p1: 9.9, p2: 9.9, reparto: TODO_EL_DIA },
 ];
-const datosComunidad = () => COMUNIDADES.map((e) => ({ e, libre: libres(e)[0], pvpc: filaPvpc(e)! }));
-function comunidadTabla(): string {
-  return (
-    tabla(["Comunidad", "Más barata", "PVPC"], datosComunidad().map(({ e, libre, pvpc }) => [e.nombre + nota(`${num(e.anual)} kWh al año · ${num(e.p1, 2)} kW`), eur(libre.anual), eur(pvpc.anual)])) +
-    pie("Euros al año, con más consumo de noche que de día. Son ejemplos: el consumo de un ascensor cambia mucho según el modelo y los pisos.")
-  );
-}
+const HORARIO_COMERCIAL = { 1: 0.45, 2: 0.35, 3: 0.2 };
+const NEGOCIOS: Escenario[] = [
+  { id: "neg-oficina", nombre: "Despacho u oficina pequeña", anual: 2500, p1: 4.6, p2: 4.6, reparto: HORARIO_COMERCIAL },
+  { id: "neg-tienda", nombre: "Tienda o peluquería", anual: 6000, p1: 8.05, p2: 8.05, reparto: HORARIO_COMERCIAL },
+  { id: "neg-bar", nombre: "Bar pequeño", anual: 18000, p1: 13.8, p2: 13.8, reparto: { 1: 0.36, 2: 0.27, 3: 0.37 } },
+];
+const ofertas = (e: Escenario, comunidad = false) => filasEscenario(e).filter((f) => paraNegocio(f, e, comunidad)).sort((a, b) => a.anual - b.anual);
+const conPvpc = (e: Escenario) => (Math.max(e.p1, e.p2) <= 10 ? eur(filaPvpc(e)!.anual) : "No puede");
+const tablaOfertas = (cab: string, lista: Escenario[], extra: string, comunidad = false) =>
+  tabla([cab, "Más barata", "PVPC", "Oferta mediana"], lista.map((e) => { const l = ofertas(e, comunidad); return [e.nombre + nota(`${num(e.anual)} kWh al año · ${num(e.p1, 2)} kW`), eur(l[0].anual), conPvpc(e), eur(mediana(l.map((f) => f.anual)))]; })) + pie(extra);
+const comunidadTabla = () => tablaOfertas("Comunidad", COMUNIDADES, "Euros al año, con un gasto parecido a todas las horas y sin las ofertas que son solo para viviendas. Son ejemplos: el consumo de un ascensor cambia mucho según el modelo y los pisos.", true);
 function comunidadFrase(): string {
-  const [escalera, ascensor, sobra] = datosComunidad().map((x) => Math.min(x.libre.anual, x.pvpc.anual));
+  const [escalera, ascensor, sobra] = COMUNIDADES.map((e) => Math.min(ofertas(e, true)[0].anual, filaPvpc(e)!.anual));
   return `Una escalera pequeña sin ascensor debería pagar unos ${eur(escalera)} de luz al año, y una con ascensor y garaje, unos ${eur(ascensor)}. Con 10 kW o menos la comunidad puede tener la PVPC. Lo primero es ajustar la potencia: contratar 9,9 kW cuando bastan 6,9 cuesta unos ${eur(sobra - ascensor)} más al año.`;
+}
+const negocioTabla = () => tablaOfertas("Negocio", NEGOCIOS, "Euros al año con IVA, y solo con ofertas que admiten negocios. Son ejemplos de consumo: usa el tuyo.");
+function negocioMejores(): string {
+  const e = NEGOCIOS[1];
+  return tabla(["Tarifa", "Al año", "Al mes"], ofertas(e).slice(0, 5).map((f) => [enlace(f) + nota(mayus(tipoTexto(f.tarifa).replace(/^de /, ""))), eur(f.anual), eur2(f.mensual)])) + pie(`Para ${num(e.anual)} kWh al año y ${num(e.p1, 2)} kW, casi todo en horario comercial.`);
+}
+function negocioFrase(): string {
+  const e = NEGOCIOS[1], l = ofertas(e), p = filaPvpc(e)!, med = mediana(l.map((f) => f.anual));
+  return `Un negocio con 15 kW o menos usa la misma tarifa que una casa, la 2.0TD, y con hasta 10 kW puede tener la PVPC si es una microempresa. Para una tienda de ${num(e.anual)} kWh al año, la oferta más barata que admite negocios cuesta unos ${eur(l[0].anual)} al año; la PVPC, ${eur(p.anual)}; y la oferta mediana, ${eur(med)}, impuestos incluidos.`;
 }
 
 // ---------- La más barata según el consumo ----------
@@ -284,6 +298,9 @@ const frases: Record<string, () => string> = {
   "kw-tabla": kwTabla,
   "comunidad-tabla": comunidadTabla,
   "comunidad-frase": comunidadFrase,
+  "negocio-tabla": negocioTabla,
+  "negocio-mejores": negocioMejores,
+  "negocio-frase": negocioFrase,
   "semana-tabla": semanaTabla,
   "reparto-tabla": repartoTabla,
   "baratas-frase": () => {

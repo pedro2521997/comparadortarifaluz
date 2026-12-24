@@ -14,7 +14,7 @@ fuentes:
   - { nombre: "Real Decreto 88/2026, Reglamento general de suministro eléctrico (BOE)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2026-3212" }
 faq:
   - { p: "¿Cuál es la tarifa de luz de precio fijo más barata sin permanencia?", r: "{{fijas-frase}}" }
-  - { p: "¿Precio fijo significa que pago lo mismo cada mes?", r: "No. Es fijo el precio del kWh, no la factura: si gastas más, pagas más. La que cobra una cuota igual todos los meses es la tarifa plana, que después suele ajustar la diferencia." }
+  - { p: "¿Precio fijo significa que pago lo mismo cada mes?", r: "No. Es fijo el precio del kWh, no la factura: si gastas más, pagas más. La que cobra una cuota igual todos los meses es la tarifa plana, que suele tener un tope de consumo." }
   - { p: "¿Pueden subirme un precio fijo?", r: "Durante el plazo que marca el contrato, no por decisión de la compañía. Al renovar sí puede cambiarlo, avisándote antes. Los impuestos y los costes regulados pueden cambiar en cualquier momento." }
 ---
 

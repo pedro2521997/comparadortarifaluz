@@ -1,7 +1,7 @@
 ---
 titulo: "Comercializadoras de referencia: cuáles son, teléfonos y cómo pedir la PVPC"
 titulo_seo: "Comercializadoras de referencia de luz: lista y teléfonos"
-resumen: "Las ocho comercializadoras de referencia de electricidad en 2026, con su teléfono gratuito y su web. Son las únicas que dan la tarifa regulada PVPC y el bono social."
+resumen: "Las ocho comercializadoras de referencia de 2026, con teléfono gratuito y web. Son las únicas que dan la tarifa regulada PVPC y el bono social."
 respuesta: "Hay ocho comercializadoras de referencia: Energía XXI (Endesa), Curenergía (Iberdrola), Comercializadora Regulada (Naturgy), Régsiti, Baser, COR Energético, Energía Ceuta XXI y Teramelcor (Melilla). Son las únicas que ofrecen la PVPC y el bono social. El precio de la PVPC es el mismo en todas."
 categoria: "Tarifas y compañías"
 revisado: "2026-12-24"

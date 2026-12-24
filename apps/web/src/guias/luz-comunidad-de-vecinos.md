@@ -1,7 +1,7 @@
 ---
 titulo: "Luz de la comunidad de vecinos: qué tarifa contratar y cómo pagar menos"
 titulo_seo: "Luz de la comunidad de vecinos: tarifa y potencia"
-resumen: "Cuánto cuesta la luz de la escalera, el ascensor y el garaje, qué tarifa puede contratar una comunidad de vecinos y cómo rebajar la potencia que sobra, con cuentas hechas."
+resumen: "Cuánto cuesta la luz de la escalera, el ascensor y el garaje, qué tarifa puede contratar una comunidad y cómo quitar la potencia que sobra."
 respuesta: "{{comunidad-frase}}"
 categoria: "Tarifas y compañías"
 revisado: "2026-12-24"

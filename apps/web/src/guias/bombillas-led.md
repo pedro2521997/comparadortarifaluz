@@ -64,3 +64,5 @@ Desde septiembre de 2021 la escala va de la **A a la G**, sin las A+++ de antes.
 - **Revisa las campanas extractoras y los focos empotrados**: muchas casas aún tienen halógenas de 35–50 W en el techo de la cocina.
 
 Para saber cuánto gasta una lámpara concreta con el precio de hoy, usa la calculadora de [bombilla LED](/cuanto-gasta/bombilla-led/) o de [bombilla halógena](/cuanto-gasta/bombilla-halogena/).
+
+En un edificio, el cambio que antes se paga suele ser el de la escalera: [la luz de la comunidad de vecinos](/guias/luz-comunidad-de-vecinos/).

@@ -1,7 +1,7 @@
 ---
 titulo: "Boletín eléctrico (CIE): cuándo pueden pedírtelo, cuánto cuesta y cuándo no hace falta"
 titulo_seo: "Boletín eléctrico: precio y cuándo es obligatorio"
-resumen: "Qué es el boletín o certificado de instalación eléctrica, cuánto cuesta, en qué trámites hace falta y en cuáles la distribuidora ya no puede exigirlo aunque tenga más de 20 años."
+resumen: "Qué es el boletín eléctrico (CIE), cuánto cuesta, en qué trámites hace falta y cuándo la distribuidora ya no puede pedirlo, aunque tenga más de 20 años."
 respuesta: "El boletín eléctrico (CIE) suele costar entre 100 y 150 €, según la CNMC. Hace falta en un alta nueva, al reformar la instalación o si quieres más potencia de la que permite. Para cambiar de titular o de compañía, no: el reglamento de 2026 impide a la distribuidora pedir uno nuevo aunque el contrato tenga más de 20 años."
 categoria: "Contratos y trámites"
 revisado: "2026-12-24"
