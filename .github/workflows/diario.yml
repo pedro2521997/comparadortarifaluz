@@ -9,15 +9,15 @@ on:
     - cron: "45 19 * * *" # 21:45 Madrid en verano, 20:45 en invierno
     - cron: "30 21 * * *" # repaso por si Red Eléctrica publicó tarde
     - cron: "15 12 * * *" # web global: el mercado europeo publica mañana hacia las 13:00 CET
-    # Justo después de medianoche (Madrid) para que «hoy», «ayer» y sus títulos cambien de día.
-    # Son dos horas UTC para cubrir verano (22:05) e invierno (23:05); la otra ejecución no hace daño.
-    - cron: "5 22,23 * * *"
+    # A medianoche no hace falta: el build de la tarde deja preparadas las páginas del día siguiente (/dia-siguiente/)
+    # y los Workers las sirven desde las 0:00. Con TAREAS_TOKEN en el Worker (apps/worker/src/tareas.ts), Cloudflare lanza
+    # los builds a las 13:15 y 20:45 de Madrid y estos horarios quedan de reserva (ver «cuando»).
   workflow_dispatch:
   push:
     branches: [main]
 
 # Necesario para guardar los precios nuevos en el repositorio (git push con el token de la acción).
-# Si coinciden dos ejecuciones (p. ej. las dos de medianoche), la segunda espera a la primera.
+# Si coinciden dos ejecuciones, la segunda espera a la primera.
 concurrency:
   group: build-diario
   cancel-in-progress: false
@@ -26,17 +26,24 @@ permissions:
   contents: write
 
 jobs:
-  # La ejecución «de medianoche» va a dos horas UTC para cubrir verano e invierno. La que cae antes de medianoche
-  # en Madrid (22:05 UTC en invierno) no cambiaría nada: se salta y no gasta minutos de GitHub Actions.
+  # Un horario de GitHub se salta si ya ha ido bien un build lanzado en las últimas 10 horas (por Cloudflare o a mano):
+  # no cambiaría casi nada y gasta minutos de GitHub Actions. Si no se puede comprobar, se construye.
   cuando:
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
     outputs:
       seguir: ${{ steps.hora.outputs.seguir }}
     steps:
       - id: hora
         run: |
-          H=$(TZ=Europe/Madrid date +%H)
-          if [ "${{ github.event.schedule }}" = "5 22,23 * * *" ] && [ "$H" = "23" ]; then echo "seguir=false" >> "$GITHUB_OUTPUT"; else echo "seguir=true" >> "$GITHUB_OUTPUT"; fi
+          n=0
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            n=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/diario.yml/runs" -f event=workflow_dispatch -f status=success -f created=">=$(date -u -d '10 hours ago' +%FT%TZ)" --jq .total_count) || n=0
+          fi
+          [ "$n" -gt 0 ] && echo "seguir=false" >> "$GITHUB_OUTPUT" || echo "seguir=true" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   build:
     needs: cuando
@@ -45,7 +52,7 @@ jobs:
     timeout-minutes: 90
     env:
       # La web global no se reconstruye en el repaso de las 21:30 UTC (solo sirve para la luz de España):
-      # ahorra unos 7 minutos al día. Se actualiza a las 12:15, a las 19:45 y a medianoche.
+      # ahorra unos 10 minutos al día. Se actualiza a las 12:15 y a las 19:45.
       GLOBAL: ${{ github.event.schedule != '30 21 * * *' }}
     steps:
       - uses: actions/checkout@v4

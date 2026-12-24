@@ -131,7 +131,9 @@ El PR es siempre el mismo y lleva el último catálogo. Fusiónalo si los cambio
 
 ## Tareas a su hora (Cloudflare lanza, GitHub ejecuta)
 
-GitHub lanza sus horarios con horas de retraso. El cron del Worker es puntual y da la orden a GitHub según `apps/worker/src/tareas.ts` (hora de Madrid): publicaciones a las 7:30, 12:30, 17:30 y 20:30, con repasos; builds a las 0:15, 13:15 y 20:45; catálogo a las 5:00. Los horarios de GitHub quedan de reserva y nada se publica dos veces.
+GitHub lanza sus horarios con horas de retraso. El cron del Worker es puntual y da la orden a GitHub según `apps/worker/src/tareas.ts` (hora de Madrid): publicaciones a las 7:30, 12:30, 17:30, 20:30 y 21:30; builds a las 13:15 y 20:45; catálogo a las 5:00. Los horarios de GitHub quedan de reserva: nada se publica dos veces y el build de reserva se salta si ya ha habido uno.
+
+**Minutos de GitHub Actions:** con el repositorio público son gratis. Si vuelve a ser privado, el plan gratuito da unos 2.000 al mes y esto gasta unos 1.300, más unos 13 por cada subida de código a `main`. Casi todo es la web global (unos 10 minutos por build); la de la luz tarda poco más de uno.
 
 Sin el secreto `TAREAS_TOKEN`, el Worker no lanza nada. Para activarlo:
 

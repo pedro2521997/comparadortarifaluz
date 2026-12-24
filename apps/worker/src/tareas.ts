@@ -13,21 +13,18 @@ interface Tarea {
   conManana?: boolean;
 }
 
-// Las publicaciones llevan repaso: scripts/redes.mjs apunta lo publicado y nunca lo repite.
+// Lo justo: cada build completo son unos 13 minutos de GitHub Actions (casi todos de la web global). A medianoche no hace
+// falta: el build de la tarde deja preparadas las páginas del día siguiente y los Workers las sirven desde las 0:00.
+// Los horarios de GitHub hacen de repaso; scripts/redes.mjs apunta lo publicado y nunca lo repite.
 const HORARIO: Record<string, Tarea> = {
-  "00:15": { flujo: "diario" }, // «hoy», «ayer» y sus títulos cambian de día
   "05:00": { flujo: "tarifas" }, // catálogo de la CNMC
   "07:30": { flujo: "redes" }, // la luz de hoy
-  "08:30": { flujo: "redes" },
   "12:30": { flujo: "redes" }, // consejo del día y gasolina
-  "13:15": { flujo: "diario" }, // mercado europeo
-  "14:30": { flujo: "redes" },
+  "13:15": { flujo: "diario" }, // mercado europeo, y el catálogo de la mañana
   "17:30": { flujo: "redes" }, // provincia del día e invitaciones
-  "18:30": { flujo: "redes" },
   "20:30": { flujo: "redes", conManana: true }, // la luz de mañana, en cuanto está
   "20:45": { flujo: "diario", conManana: true },
   "21:30": { flujo: "redes", conManana: true },
-  "22:30": { flujo: "redes", conManana: true },
 };
 
 const RELOJ = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
