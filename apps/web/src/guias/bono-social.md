@@ -12,7 +12,7 @@ fuentes:
   - { nombre: "OCU: financiación del bono social 2026", url: "https://www.ocu.org/vivienda-y-energia/gas-luz/noticias/financiacion-bono-social-2026" }
 ---
 
-El bono social es un **descuento en la factura** para hogares vulnerables. Solo se aplica con la **PVPC** contratada con una **comercializadora de referencia**.
+El bono social es un **descuento en la factura** para hogares vulnerables. Solo se aplica con la **PVPC** contratada con una [**comercializadora de referencia**](/guias/comercializadoras-de-referencia/).
 
 ## Cuánto descuenta
 

@@ -28,6 +28,25 @@ const nota = (t: string) => `<br><span class="caption">${t}</span>`;
 const pie = (extra = "") =>
   `<p class="caption">Cálculo propio de ComparadorTarifaLuz del ${fechaMedia(hoy)}, con el catálogo del ${fechaMedia(catalogoActualizado)} y los precios de Red Eléctrica del ${fechaMedia(PERIODO_PRECIOS.desde)} al ${fechaMedia(PERIODO_PRECIOS.hasta)}. Impuestos incluidos y sin promociones.${extra ? ` ${extra}` : ""}</p>`;
 
+// ---------- La luz de una comunidad de vecinos ----------
+
+const COMUNIDADES: Escenario[] = [
+  { id: "com-escalera", nombre: "Escalera sin ascensor", anual: 1200, p1: 2.3, p2: 2.3, tipo: "noche" },
+  { id: "com-ascensor", nombre: "Con ascensor y garaje", anual: 5500, p1: 6.9, p2: 6.9, tipo: "noche" },
+  { id: "com-sobra", nombre: "La misma, con potencia de más", anual: 5500, p1: 9.9, p2: 9.9, tipo: "noche" },
+];
+const datosComunidad = () => COMUNIDADES.map((e) => ({ e, libre: libres(e)[0], pvpc: filaPvpc(e)! }));
+function comunidadTabla(): string {
+  return (
+    tabla(["Comunidad", "Más barata", "PVPC"], datosComunidad().map(({ e, libre, pvpc }) => [e.nombre + nota(`${num(e.anual)} kWh al año · ${num(e.p1, 2)} kW`), eur(libre.anual), eur(pvpc.anual)])) +
+    pie("Euros al año, con más consumo de noche que de día. Son ejemplos: el consumo de un ascensor cambia mucho según el modelo y los pisos.")
+  );
+}
+function comunidadFrase(): string {
+  const [escalera, ascensor, sobra] = datosComunidad().map((x) => Math.min(x.libre.anual, x.pvpc.anual));
+  return `Una escalera pequeña sin ascensor debería pagar unos ${eur(escalera)} de luz al año, y una con ascensor y garaje, unos ${eur(ascensor)}. Con 10 kW o menos la comunidad puede tener la PVPC. Lo primero es ajustar la potencia: contratar 9,9 kW cuando bastan 6,9 cuesta unos ${eur(sobra - ascensor)} más al año.`;
+}
+
 // ---------- La más barata según el consumo ----------
 
 function baratas(): string {
@@ -263,6 +282,8 @@ const frases: Record<string, () => string> = {
   "gasto-mes": gastoMes,
   "fijo-periodos": fijoPeriodos,
   "kw-tabla": kwTabla,
+  "comunidad-tabla": comunidadTabla,
+  "comunidad-frase": comunidadFrase,
   "semana-tabla": semanaTabla,
   "reparto-tabla": repartoTabla,
   "baratas-frase": () => {
