@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-// Carpeta a revisar: la web española por defecto, o la que se pase (p. ej. apps/global/dist).
+// Carpeta a revisar: la web por defecto, o la que se pase.
 const DIST = process.argv[2] ? join(process.cwd(), process.argv[2]) : new URL("../apps/web/dist", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 const entidades = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 const largo = (s) => [...s].length;

@@ -29,13 +29,13 @@ export const CARBURANTES = {
   baratas: "https://powerpricenow.com/es/gasolineras-baratas/",
 };
 
-/** Canales de Telegram (los alimenta scripts/redes.mjs). Con null no se enlazan en ninguna web.
- *  TELEGRAM_URL: el de gasolina de powerpricenow.com; TELEGRAM_LUZ_URL: el de la luz de esta web. */
+/** Canales de Telegram. Con null no se enlazan.
+ *  TELEGRAM_LUZ_URL: el de esta web, que alimenta scripts/redes.mjs; TELEGRAM_URL: el de gasolina de la web hermana
+ *  powerpricenow.com (otro repositorio). */
 export const TELEGRAM_URL: string | null = "https://t.me/powerpricenow";
 export const TELEGRAM_LUZ_URL: string | null = "https://t.me/comparadortarifaluz";
-/** Bots de Telegram (apps/worker/src/bot.ts y apps/worker-global/src/bot.js). Con null, sin botón «Abrir el bot». */
+/** Bot de Telegram (apps/worker/src/bot.ts). Con null, sin botón «Abrir el bot». */
 export const BOT_LUZ_URL: string | null = null;
-export const BOT_GASOLINA_URL: string | null = null;
 
 /**
  * Instalador colaborador de placas (§5). Apagado hasta tener el acuerdo: con `activo: false` no se muestra

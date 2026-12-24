@@ -4,6 +4,8 @@
 
 Web para pagar menos luz con datos reales del usuario y de Red Eléctrica. El plan completo está en [docs/LuzSinTrampa.md](docs/LuzSinTrampa.md) y el sistema de diseño en [docs/DESIGN.md](docs/DESIGN.md).
 
+La web hermana, [powerpricenow.com](https://powerpricenow.com) (luz en Europa y gasolineras), estuvo en este repositorio hasta diciembre de 2026 y ahora tiene el suyo. Las dos se enlazan entre sí, pero no comparten datos ni código. Lo único que hay que mantener igual en los dos repositorios es `scripts/test/hreflang-acordado.json`: las direcciones de hoy y mañana de cada país.
+
 ## Arrancar
 
 ```bash
@@ -106,12 +108,6 @@ Para activarlos:
 3. Crea cuatro bloques de anuncios: *display* adaptable (horizontal), *in-article* (articulo), *display* vertical (lateral) y *multiplex*. Copia el `ca-pub-…` y los `data-ad-slot` en `anuncios.json` y pon `"activo": true`.
 4. Despliega: se generan `ads.txt` con tu `pub-…`, el script de AdSense y la sección de publicidad de las páginas de cookies y privacidad.
 
-## Gasolineras de España: relevo desde casa
-
-Desde diciembre de 2026 el Ministerio (`energia.serviciosmin.gob.es`) solo responde a conexiones desde España: ni GitHub Actions ni Cloudflare llegan. Una tarea programada de Windows en un ordenador en España ejecuta `node scripts/ministerio-casa.mjs` cada 3 horas, de 7 a 23 h. El script descarga la lista y la deja en la rama `ministerio` del repositorio: un único commit que se sustituye cada vez, sin tocar la carpeta de trabajo. `scripts/carburantes.mjs` intenta primero la descarga directa y, si falla, usa la de la rama si es más reciente que la que ya hay.
-
-Si el ordenador está apagado, la web sigue con la última lista y se pone al día en cuanto se enciende: la tarea arranca en cuanto puede. La tarea usa la ruta de Node de `fnm`; si cambias de versión de Node, vuelve a crearla.
-
 ## Catálogo de la CNMC, a diario
 
 `.github/workflows/tarifas.yml` importa cada día las ofertas de la CNMC y las guarda en `main` sin intervención si pasan los controles, los tests y el build. El siguiente build diario las publica.
@@ -131,9 +127,9 @@ El PR es siempre el mismo y lleva el último catálogo. Fusiónalo si los cambio
 
 ## Tareas a su hora (Cloudflare lanza, GitHub ejecuta)
 
-GitHub lanza sus horarios con horas de retraso. El cron del Worker es puntual y da la orden a GitHub según `apps/worker/src/tareas.ts` (hora de Madrid): publicaciones a las 7:30, 12:30, 17:30, 20:30 y 21:30; builds a las 13:15 y 20:45; catálogo a las 5:00. Los horarios de GitHub quedan de reserva: nada se publica dos veces y el build de reserva se salta si ya ha habido uno.
+GitHub lanza sus horarios con horas de retraso. El cron del Worker es puntual y da la orden a GitHub según `apps/worker/src/tareas.ts` (hora de Madrid): publicaciones a las 7:30, 12:30, 20:30 y 21:30; builds a las 13:15 y 20:45; catálogo a las 5:00. Los horarios de GitHub quedan de reserva: nada se publica dos veces y el build de reserva se salta si ya ha habido uno.
 
-**Minutos de GitHub Actions:** con el repositorio público son gratis. Si vuelve a ser privado, el plan gratuito da unos 2.000 al mes y esto gasta unos 1.300, más unos 13 por cada subida de código a `main`. Casi todo es la web global (unos 10 minutos por build); la de la luz tarda poco más de uno.
+**Minutos de GitHub Actions:** con el repositorio público son gratis. Si vuelve a ser privado, el plan gratuito da unos 2.000 al mes, repartidos entre todos los repositorios privados de la cuenta. Sin powerpricenow.com, que era casi todo el gasto, cada build de esta web tarda menos de 2 minutos.
 
 Sin el secreto `TAREAS_TOKEN`, el Worker no lanza nada. Para activarlo:
 
@@ -147,7 +143,7 @@ Si el token caduca, todo vuelve a depender de los horarios de GitHub: apunta la 
 `scripts/redes.mjs` se ejecuta en cada «Build diario» y publica sin intervención, con texto de plantilla y una imagen generada con los datos (sin IA, para que ninguna cifra sea inventada):
 
 - **Luz de mañana** (de 18 a 23 h de Madrid, en cuanto está el PVPC): franja más barata y más cara, media y comparación con hoy. Enlaza a `comparadortarifaluz.es/precio-luz-manana/`.
-- **Gasolina y diésel de hoy** (de 11 a 17 h): medias de España, comparación con hace una semana, y provincias más baratas y más caras (sin Canarias, Ceuta ni Melilla, que tienen otros impuestos). Enlaza a `powerpricenow.com/es/precio-gasolina-hoy/`.
+- **La luz de hoy, el consejo del día y la invitación de los viernes**: solo en el canal de Telegram.
 
 En X los tuits van sin enlace: X los enseña menos y, con la API de pago por uso, un tuit con URL cuesta 0,20 $ frente a 0,015 $ (unos 0,05 $ al día en total con la imagen y su texto alternativo). La web está en el perfil y en la imagen. Cada red se activa al poner sus secretos en GitHub (*Settings → Secrets and variables → Actions*); sin ellos no se publica nada:
 
@@ -155,35 +151,34 @@ En X los tuits van sin enlace: X los enseña menos y, con la API de pago por uso
 |---|---|---|
 | X | `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET` | developer.x.com → proyecto y app con permiso **Read and write** → *Keys and tokens* (API Key and Secret + Access Token and Secret, generados **después** de dar el permiso de escritura) |
 | Bluesky | `BLUESKY_USUARIO`, `BLUESKY_CLAVE` | usuario (`cuenta.bsky.social`) y una **contraseña de aplicación** (*Ajustes → Privacidad y seguridad → Contraseñas de aplicación*), nunca la contraseña real |
-| Telegram | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CANAL` | bot creado con @BotFather, añadido como administrador del canal; el canal como `@nombre` |
+| Telegram | `BOT_LUZ_TOKEN`, `BOT_LUZ_CANAL` | bot creado con @BotFather, añadido como administrador del canal; el canal como `@nombre` |
 
 Lo publicado se apunta por red en `data/redes.json`: no se repite nada y, si una red falla, se reintenta en la siguiente ejecución. Para ver qué saldría sin publicar: `node scripts/redes.mjs --simular` (deja las imágenes en `redes-prueba/`).
 
-No pongas `TELEGRAM_BOT_TOKEN` ni `TELEGRAM_CANAL` en el Worker de la luz (`apps/worker`): su cron publicaría la luz otra vez en el mismo canal.
+No pongas `TELEGRAM_BOT_TOKEN` ni `TELEGRAM_CANAL` en el Worker (`apps/worker`): su cron publicaría la luz otra vez en el canal.
 
-### Canales de Telegram: calendario
+### Canal de Telegram: calendario
 
-`.github/workflows/redes.yml` se lanza varias veces al día y `scripts/redes.mjs` publica lo que toca según la hora de Madrid (lo nuevo está en `scripts/redes-canales.mjs`; solo Telegram, porque en X cada tuit cuesta):
+`.github/workflows/redes.yml` se lanza varias veces al día y `scripts/redes.mjs` publica lo que toca según la hora de Madrid (los textos están en `scripts/redes-canales.mjs`; solo Telegram, porque en X cada tuit cuesta):
 
-| Hora (Madrid) | Canal de la luz (`BOT_LUZ_TOKEN` + `BOT_LUZ_CANAL`) | Canal de powerpricenow (`TELEGRAM_*`) |
-|---|---|---|
-| ~8 h | ☀️ La luz de hoy, con gráfico | — |
-| ~13 h | 💡 Consejo: lunes y jueves tarifas más baratas, martes y viernes cuánto cuesta un aparato hoy, miércoles y sábado una guía, domingo la semana | ⛽ Gasolina y diésel de hoy |
-| ~18 h | 🚗 Viernes: invitación al canal de gasolina | 📍 Provincia del día y sus gasolineras más baratas · 💡 sábado: invitación al canal de la luz |
-| ~21 h | 🌙 La luz de mañana | 🌙 La luz de mañana |
+| Hora (Madrid) | Qué sale |
+|---|---|
+| ~8 h | ☀️ La luz de hoy, con gráfico |
+| ~13 h | 💡 Consejo: lunes y jueves tarifas más baratas, martes y viernes cuánto cuesta un aparato hoy, miércoles y sábado una guía, domingo la semana |
+| ~18 h o con la luz de mañana | 🚗 Viernes: invitación al canal de gasolina de powerpricenow.com |
+| ~21 h | 🌙 La luz de mañana |
 
-Las dos webs promocionan sus canales: tarjeta en las páginas de precio, comparador, aparatos, guías y gasolina, y una página `/telegram/` (y `/es/telegram/`) para enlazar desde fuera. Los enlaces están en `apps/web/src/config.ts` (`TELEGRAM_URL`, `TELEGRAM_LUZ_URL`, `BOT_LUZ_URL`, `BOT_GASOLINA_URL`).
+La web promociona el canal en las páginas de precio, comparador, aparatos y guías, y en `/telegram/`. Los enlaces están en `apps/web/src/config.ts` (`TELEGRAM_LUZ_URL`, `TELEGRAM_URL`, `BOT_LUZ_URL`).
 
 El canal de la luz necesita el bot de la luz como **administrador** del canal y su nombre (`@canal`) en el secreto `BOT_LUZ_CANAL`.
 
-## Bots de Telegram (conversación)
+## Bot de Telegram (conversación)
 
-Dos bots que responden por privado, sin IA (palabras clave y botones), y siempre con botones hacia las webs (con `utm_source=telegram&utm_medium=bot`). Lo pesado se calcula en el build; los Workers solo leen JSON estáticos.
+Responde por privado, sin IA (palabras clave y botones), y siempre con botones hacia la web (con `utm_source=telegram&utm_medium=bot`). Lo pesado se calcula en el build; el Worker solo lee JSON estáticos.
 
 - **Bot de la luz** (`apps/worker/src/bot.ts`, webhook `comparadortarifaluz.es/api/telegram/luz`, secreto `BOT_LUZ_TOKEN`): precio de hoy y mañana con la tabla de 24 horas, «¿ahora es buen momento?», la tarifa más barata según consumo y potencia (clasificaciones precalculadas en `/datos/bot.json`), las tarifas de una compañía, cuánto cuesta usar un aparato ahora y en la mejor hora, guías y **aviso diario** con el precio de mañana (tabla D1 `bot_avisos`, lo manda el cron del Worker).
-- **Bot de gasolineras** (`apps/worker-global/src/bot.js`, webhook `powerpricenow.com/api/telegram/gasolineras`, el mismo bot del canal, `TELEGRAM_BOT_TOKEN`): con la ubicación, las más baratas a menos de 5 km (o 15) con distancia, ficha y «cómo llegar»; también por municipio, provincia o código postal, y el resumen de hoy en España. Datos en `/data/bot-es/` (teselas de medio grado, `apps/global/src/lib/bot-es.ts`).
 
-Puesta en marcha: crea el bot de la luz con @BotFather, pon su token en el secreto `BOT_LUZ_TOKEN` y lanza *Actions → Bots de Telegram → Run workflow*. Ese workflow pone los tokens en los Workers, crea la tabla y registra webhook, comandos y descripción (`scripts/bots-webhook.mjs`). Las publicaciones del canal llevan además un botón a cada bot.
+Puesta en marcha: crea el bot de la luz con @BotFather, pon su token en el secreto `BOT_LUZ_TOKEN` y lanza *Actions → Bot de Telegram → Run workflow*. Ese workflow pone el token en el Worker, crea la tabla y registra webhook, comandos y descripción (`scripts/bots-webhook.mjs`). Las publicaciones del canal llevan además un botón a cada bot.
 
 ## Pendiente (no se puede cerrar sin el propietario)
 

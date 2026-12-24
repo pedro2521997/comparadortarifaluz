@@ -13,16 +13,15 @@ interface Tarea {
   conManana?: boolean;
 }
 
-// Lo justo: cada build completo son unos 13 minutos de GitHub Actions (casi todos de la web global). A medianoche no hace
-// falta: el build de la tarde deja preparadas las páginas del día siguiente y los Workers las sirven desde las 0:00.
+// A medianoche no hace falta build: el de la tarde deja preparadas las páginas del día siguiente y el Worker las sirve desde
+// las 0:00.
 // Los horarios de GitHub hacen de repaso; scripts/redes.mjs apunta lo publicado y nunca lo repite.
 const HORARIO: Record<string, Tarea> = {
   "05:00": { flujo: "tarifas" }, // catálogo de la CNMC
   "07:30": { flujo: "redes" }, // la luz de hoy
-  "12:30": { flujo: "redes" }, // consejo del día y gasolina
-  "13:15": { flujo: "diario" }, // mercado europeo, y el catálogo de la mañana
-  "17:30": { flujo: "redes" }, // provincia del día e invitaciones
-  "20:30": { flujo: "redes", conManana: true }, // la luz de mañana, en cuanto está
+  "12:30": { flujo: "redes" }, // consejo del día
+  "13:15": { flujo: "diario" }, // publica el catálogo de la mañana
+  "20:30": { flujo: "redes", conManana: true }, // la luz de mañana, en cuanto está; los viernes, la invitación al canal de gasolina
   "20:45": { flujo: "diario", conManana: true },
   "21:30": { flujo: "redes", conManana: true },
 };

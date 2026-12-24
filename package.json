@@ -17,13 +17,7 @@
     "tarifas": "node scripts/importar-cnmc.mjs",
     "desplegar": "npm run build && npm run deploy -w @lst/worker",
     "db:init": "npm run db:init -w @lst/worker",
-    "seo": "node scripts/auditar-seo.mjs",
-    "precios:global": "node scripts/precios-global.mjs",
-    "estaciones:global": "node scripts/estaciones-global.mjs",
-    "carburantes": "node scripts/carburantes.mjs",
-    "build:global": "npm run build -w @lst/global",
-    "seo:global": "node scripts/auditar-seo.mjs apps/global/dist",
-    "desplegar:global": "npm run build:global && npm run deploy -w @lst/worker-global"
+    "seo": "node scripts/auditar-seo.mjs"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

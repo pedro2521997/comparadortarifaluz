@@ -19,7 +19,7 @@ describe("tareas a su hora (Worker)", () => {
     const dia = Array.from({ length: 96 }, (_, i) => tareaDe(new Date(Date.parse("2026-12-22T23:00:00Z") + i * 900e3), true)).filter(Boolean);
     expect(dia.filter((x) => x === "tarifas")).toHaveLength(1);
     expect(dia.filter((x) => x === "diario")).toHaveLength(2);
-    expect(dia.filter((x) => x === "redes")).toHaveLength(5);
+    expect(dia.filter((x) => x === "redes")).toHaveLength(4);
   });
   it("reintenta si GitHub falla, pero no si el token no vale", async () => {
     const con = (estados: number[]) => {

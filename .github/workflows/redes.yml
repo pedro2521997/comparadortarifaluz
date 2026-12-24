@@ -1,5 +1,5 @@
-# Publicaciones de los canales a lo largo del día (scripts/redes.mjs decide qué toca según la hora de Madrid).
-# La luz de mañana y la gasolina también salen desde diario.yml; nada se publica dos veces (data/redes.json).
+# Publicaciones del canal a lo largo del día (scripts/redes.mjs decide qué toca según la hora de Madrid).
+# La luz de mañana también sale desde diario.yml; nada se publica dos veces (data/redes.json).
 # GitHub lanza los horarios con retraso (a veces más de media hora): por eso las franjas del script son anchas.
 # A mano: Actions → Publicar en redes → Run workflow → elige qué. Si ya se publicó hoy, no se repite.
 #
@@ -9,16 +9,16 @@ name: Publicar en redes
 
 on:
   schedule:
-    - cron: "30 6 * * *"  # 7:30 Madrid en invierno (8:30 en verano): la luz de hoy (canal de la luz)
-    - cron: "30 11 * * *" # 12:30 (13:30): consejo del día (canal de la luz) y gasolina de hoy si ya está
-    - cron: "0 14 * * *"  # 15:00 (16:00): repaso por si la gasolina o el consejo no salieron
-    - cron: "30 16 * * *" # 17:30 (18:30): provincia del día (canal de powerpricenow)
+    - cron: "30 6 * * *"  # 7:30 Madrid en invierno (8:30 en verano): la luz de hoy
+    - cron: "30 11 * * *" # 12:30 (13:30): consejo del día
+    - cron: "0 14 * * *"  # 15:00 (16:00): repaso por si el consejo no salió
+    - cron: "30 16 * * 5" # viernes, 17:30 (18:30): invitación al canal de gasolina
   workflow_dispatch:
     inputs:
       que:
         description: "Qué publicar"
         type: choice
-        options: [según la hora, carburantes, luz, luz-hoy, consejo, coche, provincia, promo]
+        options: [según la hora, luz, luz-hoy, consejo, promo]
         default: según la hora
 
 concurrency:
@@ -47,12 +47,6 @@ jobs:
           DIA=$(TZ=Europe/Madrid date +%F)
           [ "$(TZ=Europe/Madrid date +%H)" -ge 20 ] && DIA=$(TZ=Europe/Madrid date -d tomorrow +%F)
           test -f "data/precios/$DIA.json" || npm run precios -- 2
-      # Si aún no están los precios de hoy de las gasolineras, se piden aquí sin esperar al build diario.
-      - name: Precios de las gasolineras de hoy
-        continue-on-error: true
-        timeout-minutes: 4
-        run: |
-          test -f "data/carburantes/resumen/$(TZ=Europe/Madrid date +%F).json" || node scripts/carburantes.mjs --solo-es
       # Una ejecución que ha esperado en la cola parte del código de cuando se lanzó: se lee lo ya publicado por la
       # anterior para no repetirlo.
       - run: git fetch -q origin main && git checkout -q FETCH_HEAD -- data/redes.json
@@ -64,8 +58,6 @@ jobs:
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
           BLUESKY_USUARIO: ${{ secrets.BLUESKY_USUARIO }}
           BLUESKY_CLAVE: ${{ secrets.BLUESKY_CLAVE }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CANAL: ${{ secrets.TELEGRAM_CANAL }}
           BOT_LUZ_TOKEN: ${{ secrets.BOT_LUZ_TOKEN }}
           BOT_LUZ_CANAL: ${{ secrets.BOT_LUZ_CANAL }}
       - name: Guardar lo publicado
@@ -73,5 +65,5 @@ jobs:
         run: |
           git config user.name "comparadortarifaluz-bot"
           git config user.email "bot@comparadortarifaluz.es"
-          git add data/redes.json data/carburantes/resumen data/precios data/mercado-ajustes.json
+          git add data/redes.json data/precios data/mercado-ajustes.json
           git diff --cached --quiet || (git commit -m "Redes: publicado ${{ inputs.que || 'según la hora' }}" && git pull --rebase -X theirs --autostash origin main && git push)

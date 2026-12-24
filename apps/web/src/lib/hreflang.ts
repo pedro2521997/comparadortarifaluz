@@ -1,7 +1,7 @@
-// hreflang recíproco con PowerPriceNow (la web hermana, apps/global): sus páginas de precio de hoy y de
+// hreflang recíproco con PowerPriceNow (la web hermana, en otro repositorio): sus páginas de precio de hoy y de
 // mañana de cada país declaran estas páginas como la versión es-ES. Si no se devuelve el enlace, Google
-// ignora el grupo y trata /precio-luz-hoy/ como una página suelta. scripts/test/hreflang.test.ts comprueba
-// que esta lista coincide con la que genera la web global.
+// ignora el grupo y trata /precio-luz-hoy/ como una página suelta. La lista
+// acordada está en scripts/test/hreflang-acordado.json, repetida en los dos repositorios: si cambia, hay que cambiarla en los dos.
 
 const GLOBAL = "https://powerpricenow.com";
 /** [hreflang, ruta de hoy, ruta de mañana] de cada país en PowerPriceNow. */

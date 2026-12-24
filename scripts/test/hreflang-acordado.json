@@ -1,0 +1,110 @@
+{
+ "hoy": [
+  {
+   "lang": "nb-NO",
+   "href": "https://powerpricenow.com/no/"
+  },
+  {
+   "lang": "sv-SE",
+   "href": "https://powerpricenow.com/se/"
+  },
+  {
+   "lang": "da-DK",
+   "href": "https://powerpricenow.com/dk/"
+  },
+  {
+   "lang": "fi-FI",
+   "href": "https://powerpricenow.com/fi/"
+  },
+  {
+   "lang": "de-DE",
+   "href": "https://powerpricenow.com/de/"
+  },
+  {
+   "lang": "de-AT",
+   "href": "https://powerpricenow.com/at/"
+  },
+  {
+   "lang": "pt-PT",
+   "href": "https://powerpricenow.com/pt/"
+  },
+  {
+   "lang": "fr-FR",
+   "href": "https://powerpricenow.com/fr/"
+  },
+  {
+   "lang": "it-IT",
+   "href": "https://powerpricenow.com/it/"
+  },
+  {
+   "lang": "nl-NL",
+   "href": "https://powerpricenow.com/nl/"
+  },
+  {
+   "lang": "nl-BE",
+   "href": "https://powerpricenow.com/be/"
+  },
+  {
+   "lang": "es-ES",
+   "href": "https://comparadortarifaluz.es/precio-luz-hoy/"
+  },
+  {
+   "lang": "x-default",
+   "href": "https://powerpricenow.com/"
+  }
+ ],
+ "manana": [
+  {
+   "lang": "nb-NO",
+   "href": "https://powerpricenow.com/no/i-morgen/"
+  },
+  {
+   "lang": "sv-SE",
+   "href": "https://powerpricenow.com/se/imorgon/"
+  },
+  {
+   "lang": "da-DK",
+   "href": "https://powerpricenow.com/dk/i-morgen/"
+  },
+  {
+   "lang": "fi-FI",
+   "href": "https://powerpricenow.com/fi/huomenna/"
+  },
+  {
+   "lang": "de-DE",
+   "href": "https://powerpricenow.com/de/morgen/"
+  },
+  {
+   "lang": "de-AT",
+   "href": "https://powerpricenow.com/at/morgen/"
+  },
+  {
+   "lang": "pt-PT",
+   "href": "https://powerpricenow.com/pt/amanha/"
+  },
+  {
+   "lang": "fr-FR",
+   "href": "https://powerpricenow.com/fr/demain/"
+  },
+  {
+   "lang": "it-IT",
+   "href": "https://powerpricenow.com/it/domani/"
+  },
+  {
+   "lang": "nl-NL",
+   "href": "https://powerpricenow.com/nl/morgen/"
+  },
+  {
+   "lang": "nl-BE",
+   "href": "https://powerpricenow.com/be/morgen/"
+  },
+  {
+   "lang": "es-ES",
+   "href": "https://comparadortarifaluz.es/precio-luz-manana/"
+  },
+  {
+   "lang": "x-default",
+   "href": "https://powerpricenow.com/"
+  }
+ ]
+}
