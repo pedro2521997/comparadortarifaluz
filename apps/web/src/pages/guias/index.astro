@@ -1,8 +1,9 @@
 ---
+import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import { guias, CATEGORIAS } from "../../lib/guias";
-import { ICONO_CATEGORIA } from "../../lib/iconos";
+import { ICONO_CATEGORIA, ilustracion } from "../../lib/iconos";
 import { SITIO } from "../../config";
 import { sinTildes } from "../../lib/buscar";
 
@@ -36,17 +37,22 @@ const schema = {
       <nav class="cats" aria-label="Temas">
         {grupos.map((g) => <a class="pill" href={`#${id(g.c)}`}>{g.c}</a>)}
       </nav>
+      <Dibujo de="paginas/guias" modo="cabecera-ancha" />
     </div>
   </section>
   <section class="section section--tight">
     <div class="wrap g-grupos">
-      <p id="g-estado" class="muted" role="status" hidden></p>
+      <p id="g-estado" class="muted" hidden></p>
       {
         grupos.map((g, i) => (
           <>
             <div id={id(g.c)} class="g-grupo" data-grupo>
               <h2 class="g-cat"><span aria-hidden="true">{ICONO_CATEGORIA[g.c] ?? "📘"}</span> {g.c}</h2>
-              <ul class="g-lista">
+              {(() => {
+                const il = ilustracion(g.c);
+                return il && <img class="ilus-tema" src={il.src} alt={il.alt} width="960" height="320" loading="lazy" decoding="async" />;
+              })()}
+              <ul role="list" class="g-lista">
                 {g.lista.map((x) => (
                   <li data-buscar={sinTildes(`${x.titulo} ${x.resumen}`)}>
                     <a href={`/guias/${x.slug}/`}>{x.titulo}</a>
@@ -65,6 +71,7 @@ const schema = {
 
 <script>
   import { sinTildes } from "../../lib/buscar";
+  import { anunciar } from "../../scripts/voz";
 
   const q = document.getElementById("g-q") as HTMLInputElement;
   const estado = document.getElementById("g-estado")!;
@@ -80,6 +87,7 @@ const schema = {
     for (const a of document.querySelectorAll<HTMLElement>("[data-anuncio-guias]")) a.hidden = palabras.length > 0;
     estado.hidden = !palabras.length;
     estado.textContent = n ? `${n} ${n === 1 ? "guía encontrada" : "guías encontradas"}` : "Ninguna guía con esas palabras. Prueba con otra, por ejemplo «factura» o «tarifa».";
+    if (palabras.length) anunciar(estado.textContent);
   });
 </script>
 
@@ -105,7 +113,6 @@ const schema = {
     gap: 40px;
   }
   .g-grupo {
-    scroll-margin-top: 80px;
   }
   .g-cat {
     font-size: 26px;

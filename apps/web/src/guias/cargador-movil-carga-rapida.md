@@ -10,7 +10,7 @@ categoria: "Hogar y aparatos"
 herramienta: { href: "/cuanto-gasta/cargador-movil/", texto: "Calcula lo que te cuesta cargar el móvil con el precio de la luz de hoy." }
 fuentes:
   - { nombre: "Reglamento (UE) 2019/1782 de diseño ecológico de fuentes de alimentación externas", url: "https://eur-lex.europa.eu/eli/reg/2019/1782/oj" }
-  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
 faq:
   - { p: "¿La carga rápida gasta más luz?", r: "Casi nada más. La energía que necesita la batería es la misma; la carga rápida solo la mete a más potencia y en menos tiempo. Las pérdidas en forma de calor son algo mayores, pero hablamos de céntimos al año." }
   - { p: "¿Dejar el cargador enchufado gasta luz?", r: "Muy poco. Desde 2020 la normativa europea limita el consumo en vacío de los cargadores a 0,1 W en la mayoría de modelos: menos de 1 kWh al año, unos 15 céntimos." }

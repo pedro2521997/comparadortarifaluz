@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import AyudaHerramienta from "../../components/AyudaHerramienta.astro";
 import { esquemaFaq, esquemaHerramienta, type Pregunta } from "../../lib/faq";
@@ -31,9 +32,10 @@ const schema = [
 >
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/herramientas/">Herramientas</a> / Factura del gas</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/herramientas/">Herramientas</a> / Factura del gas</nav>
       <h1>¿Cuánto pagas de gas y cuánto pagarías con la TUR?</h1>
       <p class="lead">Con los precios de la tarifa regulada del gas (TUR) del trimestre actual. Si no sabes tu consumo, te lo estimamos con lo que usas.</p>
+      <Dibujo de="paginas/herramientas-factura-gas" modo="cabecera-ancha" />
     </div>
   </section>
 
@@ -87,7 +89,7 @@ const schema = [
         </fieldset>
       </form>
 
-      <div class="herr__res" aria-live="polite">
+      <div class="herr__res" role="region" aria-label="Resultado" data-voz=".eyebrow, .answer, .muted">
         <p class="eyebrow">Con la TUR pagarías</p>
         <p class="answer"><strong data-o="tur">—</strong> al año</p>
         <p class="muted" data-o="tramo"></p>
@@ -98,7 +100,7 @@ const schema = [
     </div>
   </section>
 
-  <AyudaHerramienta
+  <AyudaHerramienta dibujo="paginas/herramientas-factura-gas"
     titulo="La TUR del gas, explicada"
     preguntas={preguntas}
     guias={[

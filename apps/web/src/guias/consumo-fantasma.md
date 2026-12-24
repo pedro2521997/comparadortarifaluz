@@ -7,7 +7,7 @@ revisado: "2026-11-26"
 orden: 15
 herramienta: { href: "/cuanto-gasta/", texto: "Pon los vatios en espera de tu aparato (24 horas al día) y te decimos cuánto te cuesta al año." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
   - { nombre: "Reglamento (UE) 2023/826 sobre consumo en modo de espera", url: "https://eur-lex.europa.eu/" }
 ---
 

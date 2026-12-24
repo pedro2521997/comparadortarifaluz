@@ -1,7 +1,8 @@
 ---
+import Dibujo from "../components/Dibujo.astro";
 import Base from "../layouts/Base.astro";
 import Anuncio from "../components/Anuncio.astro";
-import { GRUPOS_HERRAMIENTAS, HERRAMIENTAS } from "../lib/herramientas";
+import { dibujoDe, GRUPOS_HERRAMIENTAS, HERRAMIENTAS } from "../lib/herramientas";
 import { SITIO } from "../config";
 
 const slug = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
@@ -31,6 +32,7 @@ const schema = {
       <nav class="cats" aria-label="Grupos de herramientas">
         {GRUPOS_HERRAMIENTAS.map((g) => <a class="pill" href={`#${slug(g.titulo)}`}>{g.titulo}</a>)}
       </nav>
+      <Dibujo de="paginas/herramientas" modo="cabecera-ancha" />
     </div>
   </section>
   <section class="section section--tight">
@@ -43,10 +45,11 @@ const schema = {
               <div class="grid grid--3">
                 {g.items.map((h) => (
                   <a class="card card--link" href={h.href} data-buscar={`${h.t} ${h.d}`.toLowerCase()}>
+                    <Dibujo de={dibujoDe(h.href)} modo="miniatura" />
                     {h.nueva && <span class="pill pill--barata herr-nueva">Nueva</span>}
                     <h3>{h.t}</h3>
                     <p class="muted small">{h.d}</p>
-                    <span class="arrow">{h.cta} →</span>
+                    <span class="arrow">{h.cta} <span aria-hidden="true">→</span></span>
                   </a>
                 ))}
               </div>
@@ -61,11 +64,13 @@ const schema = {
 </Base>
 
 <script>
+  import { anunciar } from "../scripts/voz";
+
   const q = document.getElementById("herr-q") as HTMLInputElement;
   const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   q.addEventListener("input", () => {
     const palabras = norm(q.value).split(/\s+/).filter(Boolean);
-    let alguna = false;
+    let total = 0;
     for (const g of document.querySelectorAll<HTMLElement>("[data-grupo]")) {
       let visibles = 0;
       for (const c of g.querySelectorAll<HTMLElement>("[data-buscar]")) {
@@ -74,9 +79,10 @@ const schema = {
         if (ok) visibles++;
       }
       g.hidden = visibles === 0;
-      alguna ||= visibles > 0;
+      total += visibles;
     }
-    document.getElementById("herr-nada")!.hidden = alguna;
+    document.getElementById("herr-nada")!.hidden = total > 0;
+    anunciar(total ? `${total} ${total === 1 ? "herramienta" : "herramientas"}` : "Ninguna herramienta con esas palabras");
   });
 </script>
 
@@ -84,7 +90,6 @@ const schema = {
   .herr-g {
     font-size: 28px;
     margin-bottom: 16px;
-    scroll-margin-top: 88px;
   }
   .herr-buscar {
     max-width: 520px;
@@ -100,6 +105,8 @@ const schema = {
     margin-top: 16px;
   }
   .cats .pill {
+    max-width: 100%;
+    white-space: normal;
     text-decoration: none;
     font-size: 12px;
   }

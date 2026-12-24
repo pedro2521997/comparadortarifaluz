@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../components/Dibujo.astro";
 import Base from "../layouts/Base.astro";
 import AyudaHerramienta from "../components/AyudaHerramienta.astro";
 import { esquemaFaq, esquemaHerramienta, type Pregunta } from "../lib/faq";
@@ -31,15 +32,16 @@ const schema = [
 >
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/herramientas/">Herramientas</a> / Periodo ahora</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/herramientas/">Herramientas</a> / Periodo ahora</nav>
       <h1>¿Qué periodo de luz es ahora?</h1>
       <p class="lead">Punta, llano o valle en este momento y cuánto falta para que cambie. El horario de la tarifa 2.0TD, la de casi todos los hogares.</p>
+      <Dibujo de="paginas/periodo-luz-ahora" modo="cabecera-ancha" />
     </div>
   </section>
 
   <section class="section section--tight">
     <div class="wrap" style="max-width:900px">
-      <div id="pa-ahora" class="card card--roomy pa-ahora" aria-live="polite">
+      <div id="pa-ahora" class="card card--roomy pa-ahora">
         <div class="pa-top">
           <span class="eyebrow">Ahora son las <span id="pa-reloj">--:--</span></span>
           <label class="pa-zona">
@@ -59,7 +61,7 @@ const schema = [
 
       <h2 class="pa-h2">Hoy, hora a hora</h2>
       <div id="pa-hoy" class="pa-hoy" role="img" aria-label="Periodo de cada hora de hoy"></div>
-      <div class="pa-eje"><span>0 h</span><span>6</span><span>12</span><span>18</span><span>24 h</span></div>
+      <div class="pa-eje" aria-hidden="true"><span>0 h</span><span>6</span><span>12</span><span>18</span><span>24 h</span></div>
       <p class="leyenda pa-leyenda"><span><i class="pa-m pa-m--punta"></i> Punta</span><span><i class="pa-m pa-m--llano"></i> Llano</span><span><i class="pa-m pa-m--valle"></i> Valle</span></p>
 
       <h2 class="pa-h2">Los próximos 7 días</h2>
@@ -71,7 +73,7 @@ const schema = [
 
   <script type="application/json" id="datos-periodo" set:html={JSON.stringify(datos)} />
 
-  <AyudaHerramienta
+  <AyudaHerramienta dibujo="paginas/periodo-luz-ahora"
     titulo="El horario de la luz, de un vistazo"
     preguntas={preguntas}
     guias={[

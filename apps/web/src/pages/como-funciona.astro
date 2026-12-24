@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../components/Dibujo.astro";
 import Base from "../layouts/Base.astro";
 import Anuncio from "../components/Anuncio.astro";
 import { INSTALADOR } from "../config";
@@ -31,6 +32,7 @@ const periodo = (d: string, h: string | null) => `${fechaCorta(d)} – ${h ? fec
       <span class="eyebrow">Transparencia</span>
       <h1>Cómo funciona y cómo ganamos dinero</h1>
       <p class="lead">Una web que dice «sin trampa» tiene que enseñar sus cuentas. Aquí están las reglas que seguimos y cómo calculamos cada cifra.</p>
+      <Dibujo de="paginas/como-funciona" modo="cabecera" />
     </div>
   </section>
 
@@ -79,7 +81,7 @@ const periodo = (d: string, h: string | null) => `${fechaCorta(d)} – ${h ? fec
         <table>
           <thead><tr><th scope="col">Concepto</th><th scope="col">Cuenta</th><th scope="col" class="r">Importe</th></tr></thead>
           <tbody>
-            {cuentas.map(([c, cuenta, x]) => <tr><td>{c}</td><td class="num">{cuenta}</td><td class="r num cifra">{eur2(x)}</td></tr>)}
+            {cuentas.map(([c, cuenta, x]) => <tr><th scope="row">{c}</th><td class="num">{cuenta}</td><td class="r num cifra">{eur2(x)}</td></tr>)}
             <tr><td><strong>Total</strong></td><td></td><td class="r num cifra"><strong>{eur2(f.total)}</strong></td></tr>
           </tbody>
         </table>
@@ -101,14 +103,14 @@ const periodo = (d: string, h: string | null) => `${fechaCorta(d)} – ${h ? fec
       <h2 id="impuestos">Impuestos y regulados, con su fecha</h2>
       <p>Los impuestos cambian. Por eso guardamos cada valor con su fecha de inicio y fin, y cada día de tu fichero se calcula con el que tocaba.</p>
       <h3>IVA de la electricidad</h3>
-      <table>
-        <thead><tr><th>Periodo</th><th class="r">Tipo</th></tr></thead>
-        <tbody>{filasIva.map((f) => <tr><td>{periodo(f.desde, f.hasta)}</td><td class="r">{f.valor}</td></tr>)}</tbody>
+      <table aria-label="IVA de la luz por periodo">
+        <thead><tr><th scope="col">Periodo</th><th scope="col" class="r">Tipo</th></tr></thead>
+        <tbody>{filasIva.map((f) => <tr><th scope="row">{periodo(f.desde, f.hasta)}</th><td class="r">{f.valor}</td></tr>)}</tbody>
       </table>
       <h3>Financiación del bono social</h3>
-      <table>
-        <thead><tr><th>Periodo</th><th class="r">Importe</th></tr></thead>
-        <tbody>{filasBono.map((f) => <tr><td>{periodo(f.desde, f.hasta)}</td><td class="r">{f.valor}</td></tr>)}</tbody>
+      <table aria-label="Financiación del bono social por periodo">
+        <thead><tr><th scope="col">Periodo</th><th scope="col" class="r">Importe</th></tr></thead>
+        <tbody>{filasBono.map((f) => <tr><th scope="row">{periodo(f.desde, f.hasta)}</th><td class="r">{f.valor}</td></tr>)}</tbody>
       </table>
       <p class="small">Valores del BOE. El último cambio del bono social es de la <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-13759" rel="noopener">Orden TED/634/2026</a>. Si ves un error, <a href="/contacto/">escríbenos</a>.</p>
 

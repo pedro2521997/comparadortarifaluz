@@ -1,0 +1,25 @@
+---
+// Dibujo de una página o de una guía (public/dibujos/, con su texto alternativo en data/dibujos.json).
+import { dibujo } from "../lib/iconos";
+
+interface Props {
+  /** «paginas/tarifas», «guias/bono-social»… */
+  de: string;
+  /** cabecera: junto al título; cabecera-ancha: igual, pero en el móvil no sale para no retrasar la herramienta;
+      movil: solo en el móvil (la pareja de cabecera-ancha, más abajo); miniatura: dentro de una tarjeta. */
+  modo?: "cabecera" | "cabecera-ancha" | "movil" | "bloque" | "miniatura";
+}
+const { de, modo = "bloque" } = Astro.props;
+const d = dibujo(de);
+const clases = {
+  cabecera: "hero-ilus",
+  "cabecera-ancha": "hero-ilus hero-ilus--ancha",
+  movil: "dibujo dibujo--movil",
+  bloque: "dibujo",
+  miniatura: "dibujo dibujo--mini",
+};
+// En una tarjeta el texto del enlace ya lo dice todo: con alt vacío el lector de pantalla no repite el dibujo en cada una.
+const alt = modo === "miniatura" ? "" : d.alt;
+---
+
+<img class={clases[modo]} src={d.src} alt={alt} width="960" height="320" loading={modo === "cabecera" ? undefined : "lazy"} decoding="async" />

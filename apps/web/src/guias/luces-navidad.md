@@ -8,7 +8,7 @@ orden: 53
 categoria: "Hogar y aparatos"
 herramienta: { href: "/cuanto-gasta/", texto: "Calcula lo que gasta cualquier aparato poniendo sus vatios en la calculadora." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía (iluminación)", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía (iluminación)", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
 faq:
   - { p: "¿Puedo dejar las luces de Navidad encendidas toda la noche?", r: "Gastar, gastan poco si son LED, pero por seguridad es mejor apagarlas al acostarte o usar un temporizador. Nunca dejes encendidas guirnaldas antiguas o dañadas." }
   - { p: "¿Las de exterior gastan más?", r: "No tienen por qué; lo que importa son los vatios. Eso sí, deben ser de uso exterior (protección IP44 o más) y con enchufes protegidos de la lluvia." }

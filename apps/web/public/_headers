@@ -13,6 +13,9 @@
 /logos/*
   Cache-Control: public, max-age=604800
 
+/dibujos/*
+  Cache-Control: public, max-age=604800
+
 # La dirección de pruebas *.workers.dev no debe aparecer en Google (el sitio bueno es comparadortarifaluz.es).
 https://:worker.:cuenta.workers.dev/*
   X-Robots-Tag: noindex

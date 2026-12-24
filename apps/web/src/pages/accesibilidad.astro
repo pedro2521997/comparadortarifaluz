@@ -1,0 +1,47 @@
+---
+import Dibujo from "../components/Dibujo.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  titulo="Accesibilidad: cómo usar la web con lector de pantalla"
+  descripcion="Cómo usar ComparadorTarifaLuz con lector de pantalla, con teclado o con letra grande, qué hemos comprobado, qué falta por mejorar y cómo avisarnos de un fallo."
+  migas={[["Accesibilidad"]]}
+>
+  <section class="hero hero--compacto">
+    <div class="wrap wrap--narrow">
+      <span class="eyebrow">Transparencia</span>
+      <h1>Accesibilidad</h1>
+      <p class="lead">Queremos que cualquiera pueda comparar su tarifa de la luz, también las personas ciegas o con baja visión y quienes no usan ratón.</p>
+      <Dibujo de="paginas/como-funciona" modo="cabecera" />
+    </div>
+  </section>
+  <section class="section section--white section--tight">
+    <div class="wrap wrap--narrow prose">
+      <h2>Con lector de pantalla</h2>
+      <ul>
+        <li>El primer enlace de cada página, «Saltar al contenido», te lleva directamente a lo importante.</li>
+        <li>Cada página tiene un solo título principal y apartados con encabezados, para moverte de uno a otro.</li>
+        <li>Al calcular algo, te decimos en voz alta el resultado principal. El resto queda debajo, para leerlo a tu ritmo.</li>
+        <li>Los gráficos de precios se recorren hora a hora con las flechas. En las páginas de precio de la luz tienes además la lista de las 24 horas en texto.</li>
+        <li>Las tablas llevan nombre y encabezados. En el ranking, cada botón «Detalle» dice de qué tarifa es.</li>
+        <li>Los dibujos tienen una descripción corta. En las tarjetas con enlace no la repetimos, porque el texto ya dice adónde llevan.</li>
+        <li>Los enlaces a otras webs avisan de que se abren en una pestaña nueva.</li>
+      </ul>
+      <h2>Con teclado</h2>
+      <p>Todo se puede usar sin ratón: tabulador para avanzar, Mayúsculas y tabulador para retroceder, Intro o Espacio para pulsar y Escape para cerrar el menú. El elemento en el que estás lleva un borde morado.</p>
+      <h2>Con baja visión</h2>
+      <p>Puedes ampliar la letra o la página con tu navegador: el contenido se recoloca para no salirse de la pantalla. El color nunca es la única pista: las horas baratas y caras también se dicen con palabras. Si tienes activada la opción de reducir movimiento, quitamos las animaciones.</p>
+      <h2>Qué hemos comprobado y qué falta</h2>
+      <p>Nos guiamos por las pautas internacionales WCAG 2.2, nivel AA. Revisamos cada tipo de página con una herramienta automática (axe) y comprobamos el recorrido con el teclado. No es una certificación, y todavía no la ha probado una persona ciega con su propio lector de pantalla.</p>
+      <p>Lo que sabemos que puede dar problemas:</p>
+      <ul>
+        <li>Los anuncios son de Google y no controlamos su contenido.</li>
+        <li>Para leer tu factura hace falta un PDF con texto. Si es una foto o un escaneo, tendrás que escribir los datos.</li>
+        <li>Las webs de las compañías a las que enlazamos no dependen de nosotros.</li>
+      </ul>
+      <h2>Avísanos si algo falla</h2>
+      <p>Si algo no se lee bien o no puedes usarlo, <a href="/contacto/">escríbenos</a>. Cuéntanos en qué página estabas y qué lector de pantalla o navegador usas.</p>
+    </div>
+  </section>
+</Base>

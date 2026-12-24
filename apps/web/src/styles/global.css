@@ -9,6 +9,8 @@
 }
 
 html {
+  /* La cabecera es fija: que no tape el apartado al que se salta ni lo que recibe el foco. */
+  scroll-padding-top: 88px;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
@@ -504,7 +506,14 @@ th {
   text-transform: uppercase;
   color: var(--color-slate);
 }
-tr:last-child td {
+/* Con la letra muy ampliada, una palabra larga de un título se parte en vez de salirse. */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+tr:last-child td,
+tbody tr:last-child th {
   border-bottom: 0;
 }
 td.r,
@@ -568,6 +577,14 @@ details[open] > summary::before {
 .hero .lead {
   margin-top: 16px;
 }
+/* El degradado de la cabecera es más oscuro que el fondo: el gris de siempre no llegaba al contraste 4,5:1. */
+.hero .lead,
+.hero .muted,
+.hero .caption,
+.hero .breadcrumbs,
+.hero .breadcrumbs a {
+  color: #3f4a49;
+}
 .hero .btn-row {
   margin-top: 32px;
 }
@@ -594,6 +611,14 @@ details[open] > summary::before {
 }
 .prose li + li {
   margin-top: 0.4em;
+}
+/* Primera columna de las tablas de texto: es encabezado de fila para el lector de pantalla, con aspecto de celda. */
+.prose tbody th[scope="row"] {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  color: inherit;
 }
 .prose table {
   font-size: 15px;
@@ -627,5 +652,24 @@ details[open] > summary::before {
   color: var(--color-slate);
 }
 .breadcrumbs a {
+  display: inline-block;
+  padding: 4px 0;
   color: var(--color-slate);
+}
+
+/* El contenido recibe el foco desde «Saltar al contenido»; no hace falta rodearlo entero. */
+main:focus {
+  outline: none;
+}
+/* Contraste alto de Windows: el color de las barras y las leyendas es información y se conserva. */
+@media (forced-colors: active) {
+  .hrow__bar span,
+  .gb__c,
+  .pa-h,
+  .pa-c,
+  .pa-m,
+  .rk-rep__b span,
+  .rk-rep__n i {
+    forced-color-adjust: none;
+  }
 }

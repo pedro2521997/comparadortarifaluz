@@ -1,7 +1,7 @@
 {
  "_nota": "Medias mensuales en €/kWh, sin impuestos. pvpc: media aritmética de las 24 horas (PVPC 2.0TD, peajes y cargos incluidos). p1/p2/p3: media de las horas de punta, llano y valle. omie: media aritmética del mercado diario. Fuente: Red Eléctrica (REData).",
  "fuente": "https://www.ree.es/es/apidatos",
- "actualizado": "2026-10-21",
+ "actualizado": "2026-12-24",
  "meses": {
   "2021-06": {
    "pvpc": 0.1491,
@@ -452,11 +452,18 @@
    "omie": 0.14325
   },
   "2026-10": {
-   "pvpc": 0.19426,
-   "p1": 0.26286,
-   "p2": 0.18122,
-   "p3": 0.17204,
-   "omie": 0.16027
+   "pvpc": 0.19921,
+   "p1": 0.26364,
+   "p2": 0.18668,
+   "p3": 0.17789,
+   "omie": 0.16662
+  },
+  "2026-11": {
+   "pvpc": 0.21086,
+   "p1": 0.28098,
+   "p2": 0.21219,
+   "p3": 0.1796,
+   "omie": 0.16789
   }
  }
 }

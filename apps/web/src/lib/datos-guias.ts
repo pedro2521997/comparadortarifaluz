@@ -4,6 +4,7 @@ import { precioExcedentes, repartoPorPeriodos, generarLecturas, type TipoPerfil 
 import { dias, factorImpuestos, festivos, regulados, catalogoActualizado } from "./datos";
 import { ESCENARIOS, PERIODO_PRECIOS, filaPvpc, filasEscenario, paraHogar, tipoTexto, urlMarca, urlTarifa, type Escenario } from "./catalogo";
 import { eur, eur2, fechaMedia, hoyMadrid, nombreMes, num, pct } from "./formato";
+import historico from "../../../../data/historico-mensual.json";
 import { mediana } from "./informe-calculo";
 import { marca, nombrePlan, type Fila } from "./ranking";
 
@@ -285,6 +286,34 @@ const frases: Record<string, () => string> = {
     })) + pie(l[0].anual < p.anual ? "" : "Para el hogar medio no hay ninguna oferta libre que gane a la PVPC.");
   },
 };
+
+// ---------- Evolución año a año (data/historico-mensual.json) ----------
+
+type MesHist = Record<"pvpc" | "p1" | "p2" | "p3" | "omie", number | null>;
+const porAnio = new Map<string, MesHist[]>();
+for (const [m, o] of Object.entries(historico.meses as Record<string, MesHist>)) porAnio.set(m.slice(0, 4), [...(porAnio.get(m.slice(0, 4)) ?? []), o]);
+const mediaDe = (a: string, k: keyof MesHist) => {
+  const xs = porAnio.get(a)!.map((o) => o[k]).filter((x): x is number => x !== null);
+  return xs.reduce((s, x) => s + x, 0) / xs.length;
+};
+const [anioAntes, anioUltimo] = [...porAnio.keys()].slice(-2);
+const mesesUltimo = porAnio.get(anioUltimo)!.length;
+/** «2025», o «los once primeros meses de 2026» si el año no ha terminado */
+const anioTexto = (a: string) => (a !== anioUltimo || mesesUltimo === 12 ? a : mesesUltimo === 1 ? `enero de ${a}` : `los ${mesesUltimo} primeros meses de ${a}`);
+Object.assign(frases, {
+  "evolucion-tabla": () => {
+    const anios = [...porAnio.keys()];
+    const rotulo = (a: string) => (a === "2021" ? "2021 (jun–dic)" : a === anioUltimo && mesesUltimo < 12 ? `${a} (${mesesUltimo === 1 ? "enero" : `${mesesUltimo} primeros meses`})` : a);
+    return tabla(["Año", "PVPC media", "Punta", "Llano", "Valle", "Mercado mayorista (OMIE)"], anios.map((a) => [rotulo(a), ...(["pvpc", "p1", "p2", "p3", "omie"] as const).map((k) => num(mediaDe(a, k), 3))]));
+  },
+  "evolucion-reciente": () => [...porAnio.keys()].filter((a) => a > "2024").map((a) => `${num(mediaDe(a, "pvpc"), 3)} en ${anioTexto(a)}`).join(" y "),
+  "evolucion-anio": () => anioUltimo,
+  "evolucion-anio-antes": () => anioAntes,
+  "evolucion-comparacion": () => {
+    const [x, y] = [mediaDe(anioAntes, "pvpc"), mediaDe(anioUltimo, "pvpc")];
+    return `${Math.abs(y / x - 1) < 0.02 ? "Está casi igual" : y > x ? "Sí" : "No, está más barata"}: la PVPC ha tenido una media de ${num(y, 3)} €/kWh en ${anioTexto(anioUltimo)}, frente a ${num(x, 3)} en ${anioAntes} (${y > x ? "+" : "−"}${num(Math.abs(y / x - 1) * 100, 0)} %), sin impuestos.`;
+  },
+} satisfies Record<string, () => string>);
 
 /** Cambia cada {{clave}} por su texto o su tabla. Falla el build si la clave no existe. */
 export const rellenar = (texto: string): string =>

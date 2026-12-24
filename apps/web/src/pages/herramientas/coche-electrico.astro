@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import AyudaHerramienta from "../../components/AyudaHerramienta.astro";
 import { esquemaFaq, esquemaHerramienta, type Pregunta } from "../../lib/faq";
@@ -53,9 +54,10 @@ const schema = [
 >
   <section class="hero hero--compacto">
     <div class="wrap">
-      <p class="breadcrumbs"><a href="/herramientas/">Herramientas</a> / Coche eléctrico</p>
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/herramientas/">Herramientas</a> / Coche eléctrico</nav>
       <h1>¿Cuánto cuesta cargar tu coche eléctrico?</h1>
       <p class="lead">Elige tu coche y cuánto conduces. Te decimos lo que pagas al mes y al año, cuánto ahorras frente a la gasolina y a qué hora te conviene cargar. Si no sabes un dato, deja el que viene puesto.</p>
+      <Dibujo de="paginas/herramientas-coche-electrico" modo="cabecera-ancha" />
     </div>
   </section>
 
@@ -146,7 +148,7 @@ const schema = [
         </fieldset>
       </form>
 
-      <div class="herr__res" aria-live="polite">
+      <div class="herr__res" role="region" aria-label="Resultado" data-voz=".eyebrow, .answer, .muted">
         <p class="eyebrow">Cargar te cuesta</p>
         <p class="answer"><strong data-o="mes">—</strong> al mes</p>
         <div class="herr__filas">
@@ -166,7 +168,7 @@ const schema = [
     </div>
   </section>
 
-  <AyudaHerramienta
+  <AyudaHerramienta dibujo="paginas/herramientas-coche-electrico"
     titulo="Cómo calculamos el coste de cargar"
     preguntas={preguntas}
     guias={[

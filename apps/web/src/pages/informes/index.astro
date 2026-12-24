@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import { informes } from "../../lib/informes";
 import { eur, fechaMedia, num } from "../../lib/formato";
@@ -27,6 +28,7 @@ const schema = {
       <span class="eyebrow">Informes</span>
       <h1>Informes de tarifas de luz, mes a mes</h1>
       <p class="lead">Qué ofertas suben, cuáles bajan y cuántas ganan a la tarifa regulada. Calculado con los precios reales de cada hora y con los datos para descargar.</p>
+      <Dibujo de="paginas/informes" modo="cabecera" />
     </div>
   </section>
   <section class="section section--tight">

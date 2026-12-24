@@ -8,7 +8,7 @@ revisado: "2026-10-21"
 orden: 23
 herramienta: { href: "/analizador-consumo/", texto: "Sube tu fichero y te decimos dónde se te va la luz: horas, días, meses y consumo fantasma." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
 ---
 
 Primero, **mira tu consumo**: el [analizador](/analizador-consumo/) te dice a qué horas gastas, cuánto se va en aparatos en espera y si te sobra potencia. Después, aplica lo que te toque.

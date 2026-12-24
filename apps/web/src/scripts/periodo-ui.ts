@@ -4,6 +4,7 @@
 import { periodoEnergia, sumarDias, diaSemana, type PeriodoEnergia } from "@lst/tarifa";
 import { cargarDia } from "../lib/precios-cliente";
 import { ekwh } from "../lib/formato";
+import { anunciar } from "./voz";
 
 const datos = JSON.parse(document.getElementById("datos-periodo")!.textContent!) as { festivos: string[]; precioHora: Record<string, number> };
 const festivos = new Set(datos.festivos);
@@ -45,6 +46,8 @@ const cuando = (fecha: string, hoy: string) => (fecha === hoy ? "hoy" : fecha ==
 
 let preciosHoy: (number | null)[] | null = null;
 let fechaPrecios = "";
+let dicho = ""; // periodo ya anunciado, para avisar solo cuando cambia
+let pintada = ""; // hora y zona de la tabla: se repinta una vez por hora, no cada medio minuto
 
 function pintar() {
   const zona = ($("pa-zona") as HTMLSelectElement).value;
@@ -69,7 +72,21 @@ function pintar() {
   const precio = preciosHoy && fechaPrecios === fecha ? preciosHoy[hora] : (datos.precioHora[`${fecha}-${hora}`] ?? null);
   $("pa-pvpc").innerHTML = precio != null ? `Si tienes PVPC, ahora la luz cuesta <strong>${ekwh(precio)}</strong> (sin impuestos). <a href="/precio-luz-hoy/">Ver todas las horas</a>` : `<a href="/precio-luz-hoy/">Precio de la luz hoy, hora a hora</a>`;
 
+  const ahora = `${NOMBRE[p]} ${zona}`;
+  if (dicho && dicho !== ahora) anunciar(`Ahora es ${NOMBRE[p]}. ${$("pa-siguiente").textContent}`);
+  dicho = ahora;
+
   // Hoy, hora a hora, y la semana.
+  if (pintada === `${fecha} ${hora} ${zona}`) return;
+  pintada = `${fecha} ${hora} ${zona}`;
+  const tramos: string[] = [];
+  for (let i = 0, desde = 0; i < 24; i++) {
+    const q = periodoEnergia(fecha, i, festivos);
+    if (i < 23 && periodoEnergia(fecha, i + 1, festivos) === q) continue;
+    tramos.push(`de ${desde} a ${i + 1} horas, ${NOMBRE[q]}`);
+    desde = i + 1;
+  }
+  $("pa-hoy").setAttribute("aria-label", `Periodos de hoy: ${tramos.join("; ")}`);
   $("pa-hoy").innerHTML = Array.from({ length: 24 }, (_, i) => {
     const q = periodoEnergia(fecha, i, festivos);
     return `<span class="pa-h pa-h--${NOMBRE[q]}${i === hora ? " pa-h--ahora" : ""}" title="${hh(i)}–${hh(i + 1)}: ${NOMBRE[q]}"><span class="sr-only">${hh(i)} ${NOMBRE[q]}</span></span>`;
@@ -82,7 +99,7 @@ function pintar() {
     }).join("");
     return `<tr><th scope="row">${d === 0 ? "Hoy" : d === 1 ? "Mañana" : DIAS[diaSemana(f)][0].toUpperCase() + DIAS[diaSemana(f)].slice(1)}${festivos.has(f) ? " (festivo)" : ""}</th>${celdas}</tr>`;
   }).join("");
-  $("pa-semana").innerHTML = `<thead><tr><th scope="col"><span class="sr-only">Día</span></th>${Array.from({ length: 24 }, (_, i) => `<th scope="col">${i}</th>`).join("")}</tr></thead><tbody>${filas}</tbody>`;
+  $("pa-semana").innerHTML = `<caption class="sr-only">Periodo de cada hora en los próximos 7 días</caption><thead><tr><th scope="col"><span class="sr-only">Día</span></th>${Array.from({ length: 24 }, (_, i) => `<th scope="col">${i}</th>`).join("")}</tr></thead><tbody>${filas}</tbody>`;
 }
 
 $("pa-zona").addEventListener("change", pintar);

@@ -8,7 +8,7 @@ orden: 49
 categoria: "Ahorrar luz"
 herramienta: { href: "/herramientas/calefaccion/", texto: "Compara lo que te cuesta cada sistema de calefacción en tu casa." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía (calefacción)", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía (calefacción)", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
 faq:
   - { p: "¿A qué temperatura poner la calefacción?", r: "Entre 19 y 21 °C de día y 15–17 °C por la noche. Cada grado de más sube el consumo de calefacción alrededor de un 7 %." }
   - { p: "¿Es mejor dejar la calefacción encendida todo el día?", r: "Con radiadores eléctricos o calderas normales, no: apágala o bájala cuando no estés. Con bomba de calor y casas bien aisladas, mantener una temperatura estable un poco más baja suele funcionar mejor que encender y apagar." }

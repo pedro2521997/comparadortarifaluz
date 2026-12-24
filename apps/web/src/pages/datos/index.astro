@@ -1,6 +1,7 @@
 ---
 // Datos abiertos: solo lo que calculamos nosotros. Los precios por hora son de Red Eléctrica, cuyo aviso legal
 // pide autorización para redistribuirlos: aquí se enlaza a la fuente y no se ofrecen para descargar.
+import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import { informes, esquemaDatos, LICENCIA } from "../../lib/informes";
 import { ESCENARIOS } from "../../lib/catalogo";
@@ -44,6 +45,7 @@ const COLUMNAS: [string, string][] = [
       <h1>Datos abiertos de tarifas de luz</h1>
       <p class="lead">Precio y coste anual de las tarifas de luz en España, con una foto del catálogo por mes desde {primero.mesTexto}. Gratis, sin registro y para usar donde quieras citando la fuente.</p>
       <p class="caption" style="margin-top:12px">Última actualización: <time datetime={ultimo.foto.fecha}>{fechaMedia(ultimo.foto.fecha)}</time> · Licencia <a href={LICENCIA.url} rel="license noopener">{LICENCIA.nombre}</a></p>
+      <Dibujo de="paginas/datos" modo="cabecera" />
     </div>
   </section>
 
@@ -58,14 +60,14 @@ const COLUMNAS: [string, string][] = [
               <tr>
                 <th scope="row">Resumen mensual</th>
                 <td>Una fila por mes: PVPC, oferta mediana, más barata, cuántas ganan a la PVPC, suben y bajan</td>
-                <td class="da-links"><a href="/datos/abiertos/resumen-mensual.csv" download>CSV</a> · <a href="/datos/abiertos/resumen-mensual.json" download>JSON</a></td>
+                <td class="da-links"><a href="/datos/abiertos/resumen-mensual.csv" download>CSV<span class="sr-only"> del resumen mensual</span></a> · <a href="/datos/abiertos/resumen-mensual.json" download>JSON<span class="sr-only"> del resumen mensual</span></a></td>
               </tr>
               {
                 informes.map((i) => (
                   <tr>
                     <th scope="row">Tarifas de {i.mesTexto}</th>
-                    <td>{i.foto.tarifas.length} tarifas a {fechaMedia(i.foto.fecha)}. <a href={i.ruta}>Leer el informe</a></td>
-                    <td class="da-links"><a href={i.csv} download>CSV</a> · <a href={i.json} download>JSON</a></td>
+                    <td>{i.foto.tarifas.length} tarifas a {fechaMedia(i.foto.fecha)}. <a href={i.ruta}>Leer el informe<span class="sr-only"> de {i.mesTexto}</span></a></td>
+                    <td class="da-links"><a href={i.csv} download>CSV<span class="sr-only"> de las tarifas de {i.mesTexto}</span></a> · <a href={i.json} download>JSON<span class="sr-only"> de las tarifas de {i.mesTexto}</span></a></td>
                   </tr>
                 ))
               }

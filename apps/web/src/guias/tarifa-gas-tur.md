@@ -8,7 +8,7 @@ orden: 24
 herramienta: { href: "/herramientas/factura-gas/", texto: "Calcula cuánto pagarías de gas con la TUR y cuánto ahorras frente a tu tarifa." }
 fuentes:
   - { nombre: "Ministerio para la Transición Ecológica: TUR de gas", url: "https://www.miteco.gob.es/" }
-  - { nombre: "CNMC: comercializadoras de referencia", url: "https://www.cnmc.es/ambitos-de-actuacion/energia/comercializadoras-referencia" }
+  - { nombre: "CNMC: comercializadoras de referencia de electricidad", url: "https://sede.cnmc.gob.es/listado/censo/16" }
 ---
 
 La **Tarifa de Último Recurso (TUR)** es la tarifa regulada del gas natural: su precio lo fija el Gobierno cada trimestre y suele estar entre las más baratas del mercado.

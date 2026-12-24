@@ -1,20 +1,24 @@
 ---
 // Debajo de cada herramienta: cómo se usa, preguntas frecuentes y guías. El anuncio va después, nunca dentro del resultado.
+import Dibujo from "./Dibujo.astro";
 import Anuncio from "./Anuncio.astro";
 import type { Pregunta } from "../lib/faq";
 
 interface Props {
   titulo: string;
   preguntas: Pregunta[];
+  /** Dibujo de la herramienta: en el móvil sale aquí y no en la cabecera. */
+  dibujo: string;
   guias?: { href: string; t: string }[];
 }
-const { titulo, preguntas, guias = [] } = Astro.props;
+const { titulo, preguntas, dibujo, guias = [] } = Astro.props;
 ---
 
 <Anuncio tipo="horizontal" seccion />
 <section class="section section--white">
   <div class="wrap ayuda">
     <div class="prose">
+      <Dibujo de={dibujo} modo="movil" />
       <h2>{titulo}</h2>
       <slot />
     </div>
@@ -33,7 +37,7 @@ const { titulo, preguntas, guias = [] } = Astro.props;
           <div class="ayuda__guias">
             <span class="eyebrow">Para saber más</span>
             {guias.map((g) => (
-              <a href={g.href}>{g.t} →</a>
+              <a href={g.href}>{g.t} <span aria-hidden="true">→</span></a>
             ))}
           </div>
         )

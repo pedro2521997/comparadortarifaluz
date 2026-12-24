@@ -2,7 +2,7 @@
 // Los valores son rangos típicos con su fuente; revisar con EPREL en la Fase 3.
 import { writeFileSync } from "node:fs";
 
-const IDAE = { nombre: "IDAE, Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" };
+const IDAE = { nombre: "IDAE, Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" };
 const EPREL = { nombre: "Etiqueta energética europea (EPREL)", url: "https://eprel.ec.europa.eu/" };
 const FAB = { nombre: "Fichas técnicas de fabricantes (rango habitual del mercado)", url: "https://eprel.ec.europa.eu/" };
 

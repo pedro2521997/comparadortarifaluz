@@ -8,7 +8,7 @@ orden: 52
 categoria: "Hogar y aparatos"
 herramienta: { href: "/cuanto-gasta/depuradora-piscina/", texto: "Calcula lo que te cuesta la depuradora y las mejores horas de hoy." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
 faq:
   - { p: "¿Cuántas horas tiene que estar encendida la depuradora?", r: "Una regla práctica es filtrar tantas horas como la mitad de la temperatura del agua: con el agua a 26 °C, unas 13 horas repartidas en el día con bomba pequeña, o menos si la bomba está bien dimensionada para que todo el volumen pase por el filtro 1–2 veces al día." }
   - { p: "¿Es mejor filtrar de día o de noche?", r: "Para el agua, durante las horas de sol y baño (cuando más se consume el cloro). Para la factura, en las horas más baratas: con PVPC y tarifas indexadas suele coincidir con el mediodía." }

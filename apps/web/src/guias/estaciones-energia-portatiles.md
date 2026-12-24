@@ -9,7 +9,7 @@ orden: 66
 categoria: "Hogar y aparatos"
 herramienta: { href: "/cuanto-gasta/", texto: "Mira lo que gasta cada aparato para saber cuánto te durará la batería." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
 faq:
   - { p: "¿Cuánto dura una estación de 1 kWh?", r: "Divide los Wh entre los vatios del aparato y quita un 15 % de pérdidas: un router de 10 W unas 85 horas; una nevera eficiente (unos 50 W de media) unas 17 horas; un portátil de 50 W unas 17 horas." }
   - { p: "¿Sirve para ahorrar luz?", r: "Prácticamente no. Cargarla en horas baratas y usarla en caras ahorra unos céntimos al día y gasta ciclos de la batería: no se amortiza." }

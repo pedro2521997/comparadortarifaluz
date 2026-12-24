@@ -7,7 +7,7 @@ revisado: "2026-11-26"
 orden: 14
 herramienta: { href: "/cuanto-gasta/aire-acondicionado/", texto: "Calcula cuánto te cuesta tu aire acondicionado al mes con el precio de hoy y en qué horas sale más barato." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
   - { nombre: "Etiqueta energética europea (EPREL)", url: "https://eprel.ec.europa.eu/" }
 ---
 

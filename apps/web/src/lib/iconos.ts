@@ -2,6 +2,7 @@
 // de cada tema y grupo de aparatos.
 
 import ilustracionesJson from "../../../../data/ilustraciones.json";
+import dibujosJson from "../../../../data/dibujos.json";
 
 export const ICONO_APARATO: Record<string, string> = {
   "aire-acondicionado": "❄️", "bomba-de-calor": "🌡️", "radiador-de-aceite": "♨️", calefactor: "🔥", "estufa-infrarrojos": "☀️",
@@ -45,4 +46,12 @@ export function ilustracion(tema: string | undefined | null): { src: string; alt
   if (!tema) return null;
   const s = aSlug(tema);
   return ALT[s] ? { src: `/ilustraciones/${s}.svg`, alt: ALT[s] } : null;
+}
+
+/** Dibujo propio de una página o guía («paginas/tarifas», «guias/bono-social»). Falla en el build si no existe. */
+export function dibujo(de: string): { src: string; alt: string } {
+  const [tipo, nombre] = de.split("/");
+  const alt = (dibujosJson as Record<string, Record<string, string>>)[tipo!]?.[nombre!];
+  if (!alt) throw new Error(`Falta el dibujo «${de}» en data/dibujos.json`);
+  return { src: `/dibujos/${de}.svg`, alt };
 }

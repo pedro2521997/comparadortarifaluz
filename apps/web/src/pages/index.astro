@@ -1,8 +1,9 @@
 ---
+import Dibujo from "../components/Dibujo.astro";
 import "../styles/ranking.css";
 import Base from "../layouts/Base.astro";
 import Anuncio from "../components/Anuncio.astro";
-import { GRUPOS_HERRAMIENTAS, HERRAMIENTAS } from "../lib/herramientas";
+import { dibujoDe, GRUPOS_HERRAMIENTAS, HERRAMIENTAS } from "../lib/herramientas";
 import AvisoDiario from "../components/AvisoDiario.astro";
 import { dias, tarifas, regulados, festivos, ajustesMercado, aparatos } from "../lib/datos";
 import { compararTarifas, generarLecturas } from "@lst/tarifa";
@@ -95,7 +96,7 @@ const herramientas = [
               ))
             }
           </div>
-          <p class="panel__pie">Ver las 24 horas con su precio →</p>
+          <p class="panel__pie">Ver las 24 horas con su precio <span aria-hidden="true">→</span></p>
         </div>
       </a>
     </div>
@@ -128,6 +129,7 @@ const herramientas = [
   <section class="section">
     <div class="wrap">
       <div class="center stack" style="--stack:12px;margin-bottom:48px">
+        <Dibujo de="paginas/portada" />
         <span class="eyebrow">Herramientas</span>
         <h2>Respuestas con números, no con medias</h2>
       </div>
@@ -135,10 +137,11 @@ const herramientas = [
         {
           herramientas.map((h, i) => (
             <a class:list={["card card--link card--roomy ini-herr", { "ini-herr--star": i === 0 }]} href={h.href}>
+              <Dibujo de={dibujoDe(h.href)} modo="miniatura" />
               <span class:list={["eyebrow", { "eyebrow--violet": i === 5 }]}>{h.eyebrow}</span>
               <h3 class="ini-herr__t">{h.t}</h3>
               <p class="muted">{h.d}</p>
-              <span class="arrow">{h.cta} →</span>
+              <span class="arrow">{h.cta} <span aria-hidden="true">→</span></span>
             </a>
           ))
         }
@@ -171,7 +174,7 @@ const herramientas = [
         <p class="lead">Si una tarifa nos paga comisión, lo decimos con una etiqueta y no sube ni un puesto. Las que no tienen acuerdo salen igual, con su enlace directo.</p>
         <p><a class="btn btn--ghost" href="/como-funciona/">Cómo funciona y cómo ganamos dinero</a></p>
       </div>
-      <ul class="promesas">
+      <ul role="list" class="promesas">
         <li><strong>Tu fichero no sale de tu ordenador.</strong> El cálculo se hace en tu navegador; no lo subimos a ningún servidor.</li>
         <li><strong>Fuentes y fecha junto a cada dato.</strong> Precios de Red Eléctrica, radiación de la Comisión Europea, impuestos con su fecha de vigencia.</li>
         <li><strong>Estimaciones honestas.</strong> Te damos rangos y te contamos cómo lo calculamos. Si un precio no está comprobado, lo verás marcado.</li>
@@ -197,7 +200,7 @@ const herramientas = [
             <a class="card card--link" href={`/guias/${g.slug}/`}>
               <h3 class="guia__t">{g.titulo}</h3>
               <p class="muted small">{g.resumen}</p>
-              <span class="arrow">Leer →</span>
+              <span class="arrow">Leer <span aria-hidden="true">→</span></span>
             </a>
           ))
         }

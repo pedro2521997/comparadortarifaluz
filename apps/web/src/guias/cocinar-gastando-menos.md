@@ -9,7 +9,7 @@ orden: 46
 categoria: "Hogar y aparatos"
 herramienta: { href: "/cuanto-gasta/freidora-de-aire/", texto: "Compara lo que gasta la freidora de aire, el horno o el microondas con el precio de hoy." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía (cocina)", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía (cocina)", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
 faq:
   - { p: "¿La freidora de aire gasta menos que el horno?", r: "Para la misma comida en poca cantidad, sí: calienta un recipiente pequeño en 15–20 minutos frente a los 40–60 del horno precalentado. Para una bandeja grande, el horno puede salir igual o mejor." }
   - { p: "¿Hace falta precalentar el horno?", r: "Solo para masas y repostería. Para asados, gratinados o recalentar, mete la comida directamente: ahorras 10–15 minutos de horno." }

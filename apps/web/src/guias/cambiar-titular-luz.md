@@ -8,7 +8,7 @@ orden: 56
 categoria: "Contratos y trámites"
 herramienta: { href: "/comparador/", texto: "Antes de cambiar el titular, compara si te sale mejor otra tarifa." }
 fuentes:
-  - { nombre: "CNMC: derechos del consumidor de electricidad", url: "https://www.cnmc.es/ambitos-de-actuacion/energia/consumidores" }
+  - { nombre: "CNMC: guía para los consumidores de electricidad (PDF)", url: "https://www.cnmc.es/file/309528/download" }
 faq:
   - { p: "¿Se corta la luz al cambiar de titular?", r: "No. El cambio de titular es un trámite administrativo: el suministro sigue igual." }
   - { p: "¿Necesito permiso del anterior titular?", r: "Normalmente no: basta con acreditar que vives en la vivienda (contrato de alquiler o escritura). Algunas compañías piden su firma si el contrato no está al corriente de pago." }

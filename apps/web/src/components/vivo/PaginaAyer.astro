@@ -1,4 +1,5 @@
 ---
+import Dibujo from "../Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import MasSobrePrecio from "../../components/MasSobrePrecio.astro";
@@ -38,6 +39,7 @@ const comp = compararDias([[anteayer, rotulo("Anteayer", anteayer)], [ayer, rotu
         <a class="btn btn--ghost" href="/precio-luz-hoy/">Precio de hoy</a>
         <a class="btn btn--ghost" href="/precio-luz/">Archivo de precios</a>
       </div>
+      <Dibujo de="paginas/precio-luz-ayer" modo="cabecera-ancha" />
     </div>
   </section>
   <section class="section section--tight">
@@ -49,5 +51,5 @@ const comp = compararDias([[anteayer, rotulo("Anteayer", anteayer)], [ayer, rotu
   <Anuncio tipo="horizontal" seccion />
   {i && <PlanDia i={i} modo="ayer" />}
   <ComparaDias c={comp} titulo="Ayer frente a anteayer y hoy" fecha={ayer} />
-  <MasSobrePrecio fecha={ayer} vivo />
+  <MasSobrePrecio dibujo="paginas/precio-luz-ayer" fecha={ayer} vivo />
 </Base>

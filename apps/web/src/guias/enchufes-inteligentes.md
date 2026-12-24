@@ -8,7 +8,7 @@ orden: 44
 categoria: "Hogar y aparatos"
 herramienta: { href: "/cuanto-gasta/", texto: "Mira cuánto gasta cada aparato con el precio de la luz de hoy." }
 fuentes:
-  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/publicaciones/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
+  - { nombre: "IDAE: Guía práctica de la energía", url: "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable" }
 faq:
   - { p: "¿Cuánto gasta un enchufe inteligente?", r: "Entre 0,5 y 1 W en espera, es decir, 4–9 kWh al año: 1–2 € al año. Compensa si con él ahorras más de eso." }
   - { p: "¿Puedo enchufar un termo o un radiador a un enchufe inteligente?", r: "Solo si el enchufe aguanta la potencia: busca modelos de 16 A (hasta 3.680 W). Los de 10 A no sirven para termos ni calefactores de 2.000 W." }
