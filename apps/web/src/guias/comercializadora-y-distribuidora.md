@@ -20,7 +20,7 @@ faq:
 
 ## Las dos empresas que aparecen en tu factura
 
-| | Comercializadora | Distribuidora |
+| Concepto | Comercializadora | Distribuidora |
 |---|---|---|
 | Qué hace | Te vende la electricidad y te factura | Lleva la electricidad hasta tu casa y lee tu contador |
 | ¿La eliges? | **Sí**, y puedes cambiarla gratis cuando quieras | **No**: depende de dónde vivas |

@@ -3,7 +3,7 @@ titulo: "Periodos de la luz: punta, llano y valle"
 resumen: "Las horas de cada periodo de la tarifa 2.0TD, por qué los fines de semana son todo valle y cuándo te conviene una tarifa de tres periodos."
 respuesta: "En la tarifa 2.0TD la punta (P1) es de 10 a 14 h y de 18 a 22 h los días laborables, el llano (P2) de 8 a 10, de 14 a 18 y de 22 a 24 h, y el valle (P3) de 0 a 8 h y todo el fin de semana y los festivos nacionales."
 categoria: "Tu factura"
-revisado: "2026-10-21"
+revisado: "2026-12-24"
 orden: 2
 herramienta: { href: "/periodo-luz-ahora/", texto: "Mira qué periodo es ahora mismo y cuánto falta para el valle." }
 fuentes:
@@ -34,7 +34,7 @@ Ceuta y Melilla tienen un horario distinto.
 
 Depende de tu reparto. Como regla rápida:
 
-- Si **más del 40–45 %** de tu consumo cae en **valle** (coche eléctrico, termo programado, lavadora de noche), las tarifas de tres periodos suelen salir mejor.
+- Si **más de la mitad** de tu consumo cae en **valle** (coche eléctrico, termo programado, lavadora de noche), las tarifas de tres periodos pueden salir mejor. Con las ofertas de hoy lo calculamos en [precio único o tres periodos](/guias/precio-unico-o-tres-periodos/).
 - Si consumes mucho en **punta** (comida y cena en casa, sin poder mover nada), un **precio único** suele ser más tranquilo y barato.
 - La **PVPC** también varía por horas, pero cada día distinto: mira el [precio de hoy](/precio-luz-hoy/).
 

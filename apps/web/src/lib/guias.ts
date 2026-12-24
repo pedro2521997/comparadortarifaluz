@@ -3,6 +3,8 @@
 // una herramienta o una decisión al final.
 
 import { enRueda } from "./relacionados";
+import { rellenar } from "./datos-guias";
+import { catalogoActualizado } from "./datos";
 import type { MarkdownInstance } from "astro";
 
 export const CATEGORIAS = [
@@ -39,8 +41,22 @@ export interface Frontmatter {
 
 const ficheros = import.meta.glob<MarkdownInstance<Frontmatter>>("../guias/*.md", { eager: true });
 
+const conCifras = (md: MarkdownInstance<Frontmatter>) => md.rawContent().includes("{{");
+
 export const guias = Object.entries(ficheros)
-  .map(([ruta, md]) => ({ slug: ruta.split("/").pop()!.replace(/\.md$/, ""), ...md.frontmatter, md }))
+  .map(([ruta, md]) => {
+    const f = md.frontmatter;
+    return {
+      slug: ruta.split("/").pop()!.replace(/\.md$/, ""),
+      ...f,
+      // Con cifras propias, la guía cambia cuando cambia el catálogo: esa es su fecha.
+      revisado: conCifras(md) && catalogoActualizado.slice(0, 10) > f.revisado ? catalogoActualizado.slice(0, 10) : f.revisado,
+      // Las cifras del día ({{clave}}) también valen en la respuesta corta y en las preguntas.
+      respuesta: f.respuesta && rellenar(f.respuesta),
+      faq: Array.isArray(f.faq) ? f.faq.map((x) => ({ p: x.p, r: rellenar(x.r) })) : f.faq,
+      md,
+    };
+  })
   .sort((a, b) => a.orden - b.orden);
 
 export type Guia = (typeof guias)[number];

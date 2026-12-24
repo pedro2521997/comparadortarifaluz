@@ -3,7 +3,7 @@ titulo: "PVPC o mercado libre: cuál te conviene"
 resumen: "Diferencias entre la tarifa regulada y las del mercado libre, quién gana con cada una y por qué la respuesta depende de tu consumo."
 respuesta: "La PVPC es la tarifa regulada: precio distinto cada hora, sin permanencia y la única con bono social. El mercado libre ofrece precios fijos o por periodos que decide cada compañía. Ninguna es siempre más barata: depende de tu consumo y del año, y lo mejor es compararlas con tu consumo real."
 categoria: "Tarifas y compañías"
-revisado: "2026-11-26"
+revisado: "2026-12-24"
 orden: 4
 herramienta: { href: "/comparador/", texto: "La única forma de saberlo de verdad: calcula tu último año con la PVPC real hora a hora y con cada tarifa del mercado libre." }
 fuentes:
@@ -40,6 +40,12 @@ La respuesta honesta es: **depende de tu consumo y del año**. Por eso lo mejor 
 
 El precio de cada hora tiene tres partes: la **energía**, los **peajes y cargos** (iguales en todas las tarifas, también en el mercado libre) y otros costes del sistema. Desde 2024 la energía ya no sale solo del mercado diario: una parte se calcula con precios a plazo (mensuales, trimestrales y anuales), que cambian poco. Esa parte ha ido creciendo (un 25 % en 2024, un 40 % en 2025 y un 55 % desde 2026), así que la PVPC sube y baja menos que hace unos años.
 
+## El último año, con números
+
+{{pvpc-libre}}
+
+Contamos solo las ofertas que puede contratar cualquier hogar. Otro año puede dar otro resultado.
+
 ## Errores al comparar
 
 - **Mirar solo el precio del kWh.** La potencia contratada se paga todos los días y puede ser un tercio de la factura.
@@ -49,4 +55,4 @@ El precio de cada hora tiene tres partes: la **energía**, los **peajes y cargos
 
 ## Cambiar de una a otra
 
-Puedes pasar de la PVPC al mercado libre, y al revés, cuando quieras. El cambio es gratis, sin corte de luz y lo tramita la compañía nueva. Solo te pueden cobrar si dejas antes de tiempo una tarifa con permanencia. Lo contamos paso a paso en [cambiar de compañía](/guias/cambiar-de-compania/).
+Puedes pasar de la PVPC al mercado libre, y al revés, cuando quieras. El cambio es gratis, sin corte de luz y lo tramita la compañía nueva. Solo te pueden cobrar si dejas un contrato a precio fijo antes de su primera renovación anual. Lo contamos paso a paso en [cambiar de compañía](/guias/cambiar-de-compania/).

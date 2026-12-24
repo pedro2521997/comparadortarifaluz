@@ -3,7 +3,7 @@ titulo: "Estafas y engaños con la luz: llamadas, comerciales y cómo evitarlos"
 titulo_seo: "Estafas de la luz: llamadas, comerciales y cómo evitarlas"
 resumen: "Las prácticas más comunes para cambiarte de compañía sin que te enteres, qué datos no dar nunca, cómo anular un contrato en 14 días y dónde denunciar."
 respuesta: "Nadie de «la compañía de la luz» ni del Gobierno va a llamarte o visitarte para bajarte la factura sin que lo pidas. No des tu CUPS, una factura ni tu cuenta bancaria a llamadas o comerciales no solicitados. Si firmaste en casa o por teléfono, tienes 14 días naturales para desistir sin coste. Revisa siempre la primera factura de una compañía nueva."
-revisado: "2026-10-25"
+revisado: "2026-12-24"
 publicado: "2026-10-25"
 orden: 60
 categoria: "Contratos y trámites"
@@ -43,7 +43,7 @@ Con eso se puede tramitar un cambio de compañía a tu nombre.
 
 1. **Desiste en 14 días**: los contratos firmados fuera de un establecimiento o a distancia se pueden anular en 14 días naturales sin coste.
 2. **Reclama por escrito** a la compañía que te cambió y pide volver a la anterior en las mismas condiciones.
-3. **Acude a consumo** de tu comunidad autónoma o a la vía de resolución de conflictos si no te responden en un mes. Ver [cortes y reclamaciones](/guias/cortes-y-reclamaciones/).
+3. **Acude a consumo** de tu comunidad autónoma o a la vía de resolución de conflictos si no te responden en 15 días hábiles. Ver [cortes y reclamaciones](/guias/cortes-y-reclamaciones/).
 4. **Denuncia** las llamadas no consentidas y apúntate en la [Lista Robinson](https://www.listarobinson.es/).
 
 ## Cómo protegerte
