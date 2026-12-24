@@ -6,6 +6,8 @@ import { ESCENARIOS, PERIODO_PRECIOS, filaPvpc, filasEscenario, paraHogar, tipoT
 import { eur, eur2, fechaMedia, hoyMadrid, nombreMes, num, pct } from "./formato";
 import historico from "../../../../data/historico-mensual.json";
 import { mediana } from "./informe-calculo";
+import { despuesBono, fraseBono } from "./bono";
+import { cambios2027 } from "./cambios-2027";
 import { marca, nombrePlan, type Fila } from "./ranking";
 
 const hoy = hoyMadrid();
@@ -314,6 +316,8 @@ Object.assign(frases, {
     return `${Math.abs(y / x - 1) < 0.02 ? "Está casi igual" : y > x ? "Sí" : "No, está más barata"}: la PVPC ha tenido una media de ${num(y, 3)} €/kWh en ${anioTexto(anioUltimo)}, frente a ${num(x, 3)} en ${anioAntes} (${y > x ? "+" : "−"}${num(Math.abs(y / x - 1) * 100, 0)} %), sin impuestos.`;
   },
 } satisfies Record<string, () => string>);
+
+Object.assign(frases, { "bono-descuento": fraseBono, "bono-despues": despuesBono, ...cambios2027(tabla) } satisfies Record<string, () => string>);
 
 /** Cambia cada {{clave}} por su texto o su tabla. Falla el build si la clave no existe. */
 export const rellenar = (texto: string): string =>

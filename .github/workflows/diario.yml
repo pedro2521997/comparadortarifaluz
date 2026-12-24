@@ -65,6 +65,10 @@ jobs:
       - name: Histórico mensual
         continue-on-error: true
         run: node scripts/historico.mjs
+      # Peajes, cargos y bono social de 2027: en cuanto salen en el BOE se ponen solos. Sin nada pendiente, no se conecta.
+      - name: Precios regulados (BOE)
+        continue-on-error: true
+        run: node scripts/regulados-boe.mjs
       - run: npm test
       - run: npm run build
       - name: Desplegar en Cloudflare
@@ -103,7 +107,7 @@ jobs:
         run: |
           git config user.name "comparadortarifaluz-bot"
           git config user.email "bot@comparadortarifaluz.es"
-          git add data/precios data/historico-mensual.json data/mercado-ajustes.json data/redes.json
+          git add data/precios data/historico-mensual.json data/mercado-ajustes.json data/redes.json data/regulados.json data/cambios-2027.json
           # Si otra ejecución guardó los mismos ficheros justo antes (dos builds seguidos), gana esta descarga, que
           # es la más reciente (-X theirs en un rebase = los cambios de este commit).
           git diff --cached --quiet || (git commit -m "Precios PVPC $(date +%F)" && git pull --rebase -X theirs --autostash origin main && git push)

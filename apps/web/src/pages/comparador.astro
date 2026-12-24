@@ -7,11 +7,13 @@ import AyudaHerramienta from "../components/AyudaHerramienta.astro";
 import { esquemaFaq } from "../lib/faq";
 import DondeEnFactura from "../components/DondeEnFactura.astro";
 import { tarifas, festivos, dias } from "../lib/datos";
-import { hoyMadrid } from "../lib/formato";
+import { hoyMadrid, num } from "../lib/formato";
+import { descuentosBono } from "../lib/bono";
 import { marca, nombrePlan } from "../lib/ranking";
 import { PERFILES } from "@lst/tarifa";
 
 const hoy = hoyMadrid();
+const descBono = descuentosBono(hoy);
 const ultimoPvpc = [...dias].reverse().find((d) => d.fecha <= hoy)?.fecha ?? hoy;
 const datos = { festivos, hoy, ultimoPvpc }; // el catálogo va aparte (/datos/catalogo.json)
 // Tarifa actual: agrupadas por comercializadora para encontrarla rápido.
@@ -210,8 +212,8 @@ const faqComparador = esquemaFaq(preguntasAyuda);
                   <label for="bono">Bono social (solo con la PVPC)</label>
                   <select id="bono">
                     <option value="">No tengo bono social</option>
-                    <option value="0.425">Vulnerable: 42,5 % de descuento</option>
-                    <option value="0.575">Vulnerable severo: 57,5 % de descuento</option>
+                    <option value={descBono.vulnerable}>Vulnerable: {num(descBono.vulnerable * 100, 1)} % de descuento</option>
+                    <option value={descBono.severo}>Vulnerable severo: {num(descBono.severo * 100, 1)} % de descuento</option>
                   </select>
                 </div>
                 <div class="field">

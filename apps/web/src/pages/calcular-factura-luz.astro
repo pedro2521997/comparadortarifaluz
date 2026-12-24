@@ -4,13 +4,15 @@ import Base from "../layouts/Base.astro";
 import SubirFichero from "../components/SubirFichero.astro";
 import DondeEnFactura from "../components/DondeEnFactura.astro";
 import { tarifas, festivos } from "../lib/datos";
-import { hoyMadrid, sumarDias } from "../lib/formato";
+import { hoyMadrid, num, sumarDias } from "../lib/formato";
+import { descuentosBono } from "../lib/bono";
 import { marca, nombrePlan } from "../lib/ranking";
 import AyudaHerramienta from "../components/AyudaHerramienta.astro";
 import { esquemaFaq, esquemaHerramienta, type Pregunta } from "../lib/faq";
 import { SITIO } from "../config";
 
 const hoy = hoyMadrid();
+const descBono = descuentosBono(hoy);
 const grupos = new Map<string, typeof tarifas>();
 for (const t of tarifas.filter((x) => x.tipo !== "pvpc")) {
   const m = marca(t.comercializadora);
@@ -144,8 +146,8 @@ const schema = [
                   <label for="cf-bono">Bono social (solo con la PVPC)</label>
                   <select id="cf-bono">
                     <option value="">No tengo bono social</option>
-                    <option value="0.425">Vulnerable: 42,5 % de descuento</option>
-                    <option value="0.575">Vulnerable severo: 57,5 % de descuento</option>
+                    <option value={descBono.vulnerable}>Vulnerable: {num(descBono.vulnerable * 100, 1)} % de descuento</option>
+                    <option value={descBono.severo}>Vulnerable severo: {num(descBono.severo * 100, 1)} % de descuento</option>
                   </select>
                 </div>
                 <div class="field">

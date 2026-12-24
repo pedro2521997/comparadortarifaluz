@@ -1,0 +1,21 @@
+{
+  "_nota": "Peajes, cargos y financiación del bono social de 2027 frente a 2026 (2.0TD). Mientras son propuestas solo los usa la guía factura-luz-2027. scripts/regulados-boe.mjs los busca en el BOE: al publicarse, corrige aquí las cifras, pone el identificador del BOE en «aprobado» y añade la entrada de 2027 a data/regulados.json.",
+  "aprobado": { "peajes": null, "cargos": null, "bono": null },
+  "revisado": "2026-12-24",
+  "potencia_eur_kw_anio": {
+    "2026": { "peaje": { "p1": 23.324952, "p2": 0.44377 }, "cargo": { "p1": 4.379461, "p2": 0.281653 } },
+    "2027": { "peaje": { "p1": 23.054645, "p2": 0.431288 }, "cargo": { "p1": 4.132608, "p2": 0.265777 } }
+  },
+  "energia_eur_kwh": {
+    "2026": { "peaje": { "p1": 0.033261, "p2": 0.016409, "p3": 0.000077 }, "cargo": { "p1": 0.064292, "p2": 0.012858, "p3": 0.003215 } },
+    "2027": { "peaje": { "p1": 0.030961, "p2": 0.015197, "p3": 0.000071 }, "cargo": { "p1": 0.060668, "p2": 0.012134, "p3": 0.003033 } }
+  },
+  "bono_social_eur_anio": { "2026": 9.011295, "2027": 4.497131 },
+  "fuentes": {
+    "peajes_2026": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26348",
+    "cargos_2026": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26705",
+    "peajes_2027": "https://www.cnmc.es/consultas-publicas/energia/propuesta-resolucion-peajes-acceso-2027",
+    "cargos_2027": "https://www.miteco.gob.es/es/energia/participacion/2026/detalle-participacion-publica-k-879.html",
+    "bono_2027": "https://www.miteco.gob.es/es/energia/participacion/2026/detalle-participacion-publica-k-880.html"
+  }
+}
