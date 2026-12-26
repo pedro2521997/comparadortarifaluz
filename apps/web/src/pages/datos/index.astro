@@ -3,7 +3,7 @@
 // pide autorización para redistribuirlos: aquí se enlaza a la fuente y no se ofrecen para descargar.
 import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
-import { informes, esquemaDatos, LICENCIA } from "../../lib/informes";
+import { informes, esquemaDatos, filasResumen, LICENCIA } from "../../lib/informes";
 import { ESCENARIOS } from "../../lib/catalogo";
 import { fechaMedia, num } from "../../lib/formato";
 import { SITIO } from "../../config";
@@ -19,7 +19,10 @@ const schema = esquemaDatos({
   csv: "/datos/abiertos/resumen-mensual.csv",
   json: "/datos/abiertos/resumen-mensual.json",
 });
-const COLUMNAS: [string, string][] = [
+const ejemploApi = `curl ${SITIO.url}/datos/abiertos/resumen-mensual.json
+
+${JSON.stringify({ datos: filasResumen().slice(-1) }, null, 2)}`;
+const COLUMNAS:[string, string][] = [
   ["fecha", "Día en que se tomó la foto del catálogo"],
   ["id, comercializadora, tarifa, tipo", "Identificador, compañía, nombre de la oferta y si es de precio único, de tres periodos, indexada o regulada"],
   ["dirigida_a", "Cualquier hogar, solo negocios, con requisitos o plazas limitadas, con placas solares o con coche eléctrico"],
@@ -78,6 +81,32 @@ const COLUMNAS: [string, string][] = [
       </div>
 
       <div>
+        <h2 class="da-h" id="api">Usar los datos como API</h2>
+        <p>Los ficheros JSON se pueden pedir desde cualquier programa o página web con una petición <code>GET</code>. Es gratis, sin clave ni registro, y admite peticiones desde el navegador (CORS). Se actualizan una vez al mes.</p>
+        <div class="table-wrap" style="margin-top:16px" tabindex="0" role="region" aria-label="Direcciones de la API">
+          <table class="da-tabla">
+            <thead><tr><th scope="col">Dirección</th><th scope="col">Qué devuelve</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>GET {SITIO.url}/datos/abiertos/resumen-mensual.json</code></th>
+                <td>El resumen de todos los meses</td>
+              </tr>
+              {
+                informes.map((i) => (
+                  <tr>
+                    <th scope="row"><code>GET {SITIO.url}{i.json}</code></th>
+                    <td>Todas las tarifas de {i.mesTexto}, con sus precios y su coste anual</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:16px">Cada respuesta trae <code>fuente</code>, <code>licencia</code>, <code>supuestos</code> y la lista <code>datos</code>. Ejemplo con el último mes del resumen:</p>
+        <pre class="da-codigo" tabindex="0" aria-label="Ejemplo de petición y respuesta"><code>{ejemploApi}</code></pre>
+      </div>
+
+      <div>
         <h2 class="da-h">Qué significa cada columna</h2>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de los ficheros de tarifas">
           <table class="da-tabla">
@@ -128,6 +157,15 @@ const COLUMNAS: [string, string][] = [
   .da-tabla code {
     font-size: 13px;
     overflow-wrap: anywhere;
+  }
+  .da-codigo {
+    margin-top: 12px;
+    padding: 16px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-buttons);
   }
   .da-cita {
     overflow-wrap: anywhere;
