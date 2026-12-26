@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
     ...dias.filter((d) => diaIndexable(d.fecha, hoy) && d.fecha < hoy).map((d): [string, string] => [`/precio-luz/${d.fecha}/`, d.fecha]),
     ...aparatos.map((a): [string, string] => [`/cuanto-gasta/${a.slug}/`, ultimoDia]),
     ...guias.map((g): [string, string] => [`/guias/${g.slug}/`, g.revisado]),
-    ["/informes/", informes[0].foto.fecha], ["/datos/", informes[0].foto.fecha],
+    ["/informes/", informes[0].foto.fecha], ["/datos/", informes[0].foto.fecha], ["/datos/api/", informes[0].foto.fecha],
     ...informes.map((i): [string, string] => [i.ruta, i.foto.fecha]),
     ...marcas().map((m): [string, string] => [urlMarca(m.marca), catalogo]),
     ...tarifas.filter((t) => t.tipo !== "pvpc").map((t): [string, string] => [urlTarifa(t), t.fecha_comprobacion ?? catalogo]),

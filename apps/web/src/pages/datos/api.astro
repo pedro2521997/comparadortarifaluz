@@ -1,0 +1,219 @@
+---
+// Documentación en inglés de los JSON de datos abiertos, para programadores y directorios de API. No es la traducción
+// de /datos/ (por eso no lleva hreflang) y va sin la cabecera ni el pie de la web, que están en español.
+import "../../styles/global.css";
+import "../../styles/componentes.css";
+import fuente from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
+import Logo from "../../components/Logo.astro";
+import { filasDescarga, filasResumen, informes, LICENCIA } from "../../lib/informes";
+import { ESCENARIOS } from "../../lib/catalogo";
+import { SITIO } from "../../config";
+
+const titulo = "Spain Electricity Tariffs API: free JSON, no key";
+const descripcion = "Free JSON API with electricity tariffs for homes in Spain: unit prices, estimated yearly cost and monthly market summary. No API key, CORS enabled.";
+const canonical = `${SITIO.url}/datos/api/`;
+const BASE = `${SITIO.url}/datos/abiertos`;
+const LICENCIA_EN = "https://creativecommons.org/licenses/by/4.0/";
+const mesEn = (mes: string) => new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${mes}-01T00:00:00Z`));
+
+const ultimo = informes[0];
+/** Petición y respuesta con un solo elemento, con la misma forma que `respuestaDatos`. */
+const ejemplo = (ruta: string, pagina: string, fila: object) =>
+  `GET ${SITIO.url}${ruta}\n\n${JSON.stringify({ fuente: `${SITIO.nombre} (${SITIO.url}${pagina})`, licencia: LICENCIA.url, supuestos: `${SITIO.url}/datos/`, datos: [fila] }, null, 2)}`;
+const ejemploResumen = ejemplo("/datos/abiertos/resumen-mensual.json", "/datos/", filasResumen().at(-1)!);
+const ejemploTarifas = ejemplo(ultimo.json, ultimo.ruta, filasDescarga(ultimo)[0]);
+const ejemploJs = `const res = await fetch("${BASE}/resumen-mensual.json");
+const { datos } = await res.json();
+const latest = datos.at(-1);
+console.log(latest.mes, latest.pvpc_eur_anio, latest.mediana_ofertas_eur_anio);`;
+
+const RESUMEN: [string, string, string][] = [
+  ["mes", "string", "Month, YYYY-MM"],
+  ["fecha_foto", "string", "Day the tariffs were collected, YYYY-MM-DD"],
+  ["ofertas_para_cualquier_hogar", "number", "Offers any home can sign up for"],
+  ["pvpc_eur_anio", "number", "Yearly cost with the regulated tariff (PVPC), in euros"],
+  ["mediana_ofertas_eur_anio", "number", "Yearly cost of the median offer, in euros"],
+  ["mas_barata_eur_anio", "number", "Yearly cost of the cheapest offer, in euros"],
+  ["mas_barata", "string", "Company and name of the cheapest offer"],
+  ["ofertas_mas_baratas_que_pvpc", "number", "Offers cheaper than the regulated tariff"],
+  ["ofertas_comparadas_con_el_informe_anterior", "number | null", "Fixed-price offers also present the month before. Null in the first month"],
+  ["ofertas_que_suben, ofertas_que_bajan", "number | null", "How many of those went up and down"],
+  ["cambio_mediano_pct", "number | null", "Median price change of those offers, in %"],
+];
+const TARIFAS: [string, string, string][] = [
+  ["fecha", "string", "Day the tariffs were collected, YYYY-MM-DD"],
+  ["id", "string", "Tariff identifier"],
+  ["comercializadora, tarifa", "string", "Company and tariff name"],
+  ["tipo", "string", "precio único (single rate), tres periodos (time of use), indexada (market-indexed) or regulada (PVPC)"],
+  ["dirigida_a", "string", "Who can sign up, in Spanish. «Cualquier hogar» means any home"],
+  ["potencia_p1_eur_kw_dia, potencia_p2_eur_kw_dia", "number | null", "Capacity price at peak and off-peak, €/kW per day, before taxes"],
+  ["energia_punta_eur_kwh, energia_llano_eur_kwh, energia_valle_eur_kwh", "number | null", "Energy price at peak, mid and off-peak hours, €/kWh, before taxes. Null if it changes every hour"],
+  ["servicio_obligatorio_eur_mes", "number", "Mandatory add-on service, € per month, before VAT"],
+  ["permanencia", "string", "sí if there is a lock-in period, no otherwise"],
+  ["coste_anual_1500_kwh_eur, coste_anual_3000_kwh_eur, coste_anual_5000_kwh_eur", "number", "Estimated yearly cost for each sample home, taxes included"],
+  ["entra_en_el_informe", "string", "sí if it counts in the monthly summary, no otherwise"],
+  ["fuente, comprobada", "string", "Where the price is published and when it was checked"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" as="font" type="font/woff2" href={fuente} crossorigin />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <meta name="theme-color" content="#104336" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={SITIO.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/logo.png", SITIO.url).href} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav__in">
+        <a href="/" class="nav__logo" hreflang="es"><Logo /></a>
+        <a href="/datos/" hreflang="es" lang="es">Español</a>
+      </div>
+    </header>
+
+    <main id="content" tabindex="-1">
+      <section class="section section--tight">
+        <div class="wrap stack" style="--stack:40px">
+          <div>
+            <h1 class="ap-h1">Spain Electricity Tariffs API</h1>
+            <p class="lead">Prices and estimated yearly cost of home electricity tariffs in Spain, as JSON. Free to use, no API key, no sign-up.</p>
+          </div>
+
+          <div>
+            <h2 class="ap-h">Quick facts</h2>
+            <ul>
+              <li><strong>Base URL:</strong> <code>{BASE}</code></li>
+              <li><strong>Method:</strong> <code>GET</code>, no parameters</li>
+              <li><strong>Authentication:</strong> none</li>
+              <li><strong>Format:</strong> JSON, with field names in Spanish</li>
+              <li><strong>CORS:</strong> enabled for every origin</li>
+              <li><strong>Price:</strong> free, also for commercial use</li>
+              <li><strong>Updates:</strong> once a month, so please cache the responses</li>
+              <li><strong>License:</strong> <a href={LICENCIA_EN} rel="license noopener">{LICENCIA.nombre}</a>. Credit {SITIO.nombre} with a link to the source page</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="ap-h">Endpoints</h2>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Endpoints">
+              <table class="ap-tabla">
+                <thead><tr><th scope="col">Endpoint</th><th scope="col">Returns</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>GET <a href={`${BASE}/resumen-mensual.json`}>{BASE}/resumen-mensual.json</a></code></th>
+                    <td>Market summary, one item per month</td>
+                  </tr>
+                  {
+                    informes.map((i) => (
+                      <tr>
+                        <th scope="row"><code>GET <a href={`${SITIO.url}${i.json}`}>{SITIO.url}{i.json}</a></code></th>
+                        <td>All {i.foto.tarifas.length} tariffs collected in {mesEn(i.mes)}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+            <p class="ap-p">Every response is an object with <code>fuente</code> (source), <code>licencia</code> (license), <code>supuestos</code> (method) and <code>datos</code> (the list of items). A month without data returns 404.</p>
+          </div>
+
+          <div>
+            <h2 class="ap-h">Example in JavaScript</h2>
+            <pre class="ap-codigo" tabindex="0" aria-label="JavaScript example"><code>{ejemploJs}</code></pre>
+          </div>
+
+          <div>
+            <h2 class="ap-h">Monthly summary</h2>
+            <p>Costs are for a home that uses {ESCENARIOS[1].anual} kWh a year with {ESCENARIOS[1].p1} kW of contracted capacity. This example shows only the latest month.</p>
+            <pre class="ap-codigo" tabindex="0" aria-label="Monthly summary response"><code>{ejemploResumen}</code></pre>
+            <div class="table-wrap ap-p" tabindex="0" role="region" aria-label="Monthly summary fields">
+              <table class="ap-tabla">
+                <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+                <tbody>{RESUMEN.map(([a, b, c]) => <tr><th scope="row"><code>{a}</code></th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="ap-h">Tariffs of a month</h2>
+            <p>One item per tariff. The three sample homes are {ESCENARIOS.map((e) => `${e.anual} kWh a year with ${e.p1} kW`).join(", ")}. This example shows only one tariff.</p>
+            <pre class="ap-codigo" tabindex="0" aria-label="Tariffs response"><code>{ejemploTarifas}</code></pre>
+            <div class="table-wrap ap-p" tabindex="0" role="region" aria-label="Tariff fields">
+              <table class="ap-tabla">
+                <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+                <tbody>{TARIFAS.map(([a, b, c]) => <tr><th scope="row"><code>{a}</code></th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="ap-h">About the data</h2>
+            <p>Offers come from the <a href="https://comparador.cnmc.gob.es/" rel="noopener">comparison tool of the Spanish regulator (CNMC)</a> and from company websites. The CNMC does not take part in these calculations or endorse them, and the list does not cover the whole market. Yearly costs are our own estimates, calculated hour by hour over the last 365 days, with taxes and without promotions. They are not quotes.</p>
+            <p class="ap-p">Hourly PVPC prices are not part of this API. Get them from <a href="https://www.ree.es/es/apidatos" rel="noopener">Red Eléctrica</a>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="section section--tight section--white">
+      <div class="wrap caption">
+        {SITIO.nombre} · In Spanish: <a href="/datos/" hreflang="es">open data</a> · <a href="/contacto/" hreflang="es">contact</a> · <a href="/aviso-legal/" hreflang="es">legal notice</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .ap-h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+  .ap-h {
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+  .ap-p {
+    margin-top: 16px;
+  }
+  .ap-tabla tbody th {
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-bark);
+  }
+  .ap-tabla td {
+    min-width: 120px;
+  }
+  code {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .ap-codigo {
+    margin-top: 12px;
+    padding: 16px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-buttons);
+  }
+  .ap-codigo code {
+    overflow-wrap: normal;
+  }
+</style>
