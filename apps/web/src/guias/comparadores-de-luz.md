@@ -1,8 +1,8 @@
 ---
 titulo: "Comparadores de tarifas de luz: cuáles hay, cómo ganan dinero y cuál usar"
 titulo_seo: "Comparadores de tarifas de luz: cuál es independiente"
-resumen: "El comparador de la CNMC, el de la OCU, los comerciales y el nuestro: quién los paga, qué ofertas enseñan y cómo saber si el orden es limpio."
-respuesta: "El comparador oficial es el de la CNMC: público, gratis y sin anuncios. La OCU tiene otro, propio de una organización de consumidores. Muchos de los demás son empresas que cobran de las compañías cuando contratas. ComparadorTarifaLuz es una web privada que se financia con publicidad: usa los datos de la CNMC, los calcula hora a hora con tu consumo y ordena solo por precio."
+resumen: "El comparador de la CNMC, el de la OCU, los comerciales y el nuestro: quién los paga y si el orden es limpio."
+respuesta: "El comparador oficial es el de la CNMC: público, gratis y sin anuncios. La OCU tiene otro, propio de una organización de consumidores. Muchos de los demás son empresas que cobran de las compañías cuando contratas. ComparadorTarifaLuz es una web privada y gratuita, ahora mismo sin anuncios: usa los datos de la CNMC, los calcula hora a hora con tu consumo y ordena solo por precio."
 categoria: "Tarifas y compañías"
 revisado: "2026-12-24"
 publicado: "2026-12-24"
@@ -29,7 +29,7 @@ faq:
 | **OCU** | Organización de consumidores | Lo presenta como una herramienta independiente |
 | **Rankia** | Empresa privada | Puede cobrar de las compañías cuando contratas o pulsas en sus enlaces |
 | **papernest** | Empresa privada | Cobra de las compañías con las que trabaja |
-| **ComparadorTarifaLuz** | Web privada (la nuestra) | Publicidad. Si un enlace diera comisión, llevaría una etiqueta |
+| **ComparadorTarifaLuz** | Web privada (la nuestra) | Ahora mismo no tiene anuncios ni enlaces con comisión. Si los hubiera, llevarían una etiqueta |
 
 Lo que decimos de cada uno sale de su propia web, consultada el 24 de diciembre de 2026. Hay más comparadores: si el que usas no está, busca en su web el apartado «cómo ganamos dinero».
 

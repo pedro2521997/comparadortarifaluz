@@ -1,11 +1,11 @@
 ---
 import Legal from "../layouts/Legal.astro";
-import { codigoAdsense } from "../lib/anuncios-html.mjs";
+import { anunciosActivos, codigoAdsense } from "../lib/anuncios-html.mjs";
 import { SITIO } from "../config";
 const publicidad = codigoAdsense();
 ---
 
-<Legal titulo="Política de cookies" revisado="09/11/2026" descripcion="Qué cookies y qué almacenamiento del navegador usa el sitio, para qué, cuánto duran y cómo borrarlos.">
+<Legal titulo="Política de cookies" revisado="27/12/2026" descripcion="Qué cookies y qué almacenamiento del navegador usa el sitio, para qué, cuánto duran y cómo borrarlos.">
   <h2>Qué son</h2>
   <p>
     Las cookies son pequeños archivos que una web guarda en tu navegador. El almacenamiento local y el de sesión son mecanismos parecidos. Según el artículo 22.2 de la LSSI, las que son estrictamente necesarias para darte el servicio que pides no necesitan consentimiento; las demás (análisis con identificadores, publicidad), sí.
@@ -21,6 +21,8 @@ const publicidad = codigoAdsense();
         <tr><td><code>lst-fichero-sesion</code></td><td>Almacenamiento de sesión (técnico)</td><td>Guarda el fichero de consumos que has subido, con el CUPS tapado, para usarlo en otras herramientas sin volver a subirlo.</td><td>Hasta que cierras la pestaña</td></tr>
         <tr><td><code>lst-perfil-consumo</code></td><td>Almacenamiento local (técnico)</td><td>Resumen de tu consumo por mes y hora, sin CUPS, para la calculadora solar. Solo se guarda si cargas tu fichero.</td><td>Hasta que lo borras desde la calculadora o borras los datos del sitio</td></tr>
         <tr><td><code>lst-mi-precio</code></td><td>Almacenamiento local (técnico)</td><td>Recuerda el precio de tu tarifa que escribiste para compararlo con el precio de hoy.</td><td>Hasta que lo cambias o borras los datos del sitio</td></tr>
+        <tr><td><code>lst-plan-aparatos</code></td><td>Almacenamiento local (técnico)</td><td>Recuerda qué aparatos marcaste en el planificador de mañana.</td><td>Hasta que lo cambias o borras los datos del sitio</td></tr>
+        <tr><td><code>lst-pronostico</code></td><td>Almacenamiento local (técnico)</td><td>Guarda tu pronóstico de si la luz sube o baja y tus aciertos. Solo si participas.</td><td>Hasta que borras los datos del sitio</td></tr>
       </tbody>
     </table>
   </div>
@@ -54,7 +56,9 @@ const publicidad = codigoAdsense();
       <>
         <h2>Cookies de publicidad (Google AdSense)</h2>
         <p>
-          Mostramos anuncios de Google AdSense para financiar la web y mantenerla gratis. Google y sus socios pueden usar cookies e identificadores para mostrar anuncios, limitar cuántas veces ves cada uno, medir su rendimiento, prevenir el fraude y, si lo aceptas, personalizarlos según tus intereses.
+          {anunciosActivos()
+            ? "Mostramos anuncios de Google AdSense para financiar la web y mantenerla gratis."
+            : "Ahora mismo no mostramos anuncios. Hemos solicitado Google AdSense para financiar la web y, mientras Google la revisa, las páginas cargan su código."} Google y sus socios pueden usar cookies e identificadores para mostrar anuncios, limitar cuántas veces ves cada uno, medir su rendimiento, prevenir el fraude y, si lo aceptas, personalizarlos según tus intereses.
         </p>
         <p>
           <strong>Antes de instalarlas te pedimos el consentimiento</strong> con el gestor de consentimiento certificado de Google, compatible con el marco TCF de IAB Europe. Rechazar es tan fácil como aceptar y puedes elegir por finalidades. Si rechazas, puedes ver anuncios no personalizados o limitados.

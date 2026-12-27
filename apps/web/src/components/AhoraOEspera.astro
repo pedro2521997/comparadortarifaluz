@@ -1,0 +1,158 @@
+---
+// Solo en «hoy»: eliges un aparato y dice si compensa ponerlo ahora o esperar, con la cuenta atrás. El HTML ya trae la
+// mejor hora de cada aparato en texto; el navegador añade lo que depende de la hora que es.
+import { factorImpuestos, preciosDe } from "../lib/datos";
+import { eur2, franja } from "../lib/formato";
+import { mejorInicio, tiraHoras } from "../lib/planificador";
+import { USOS } from "../lib/usos";
+
+interface Props {
+  fecha: string;
+}
+const { fecha } = Astro.props;
+const precios = preciosDe(fecha)?.precios ?? null;
+const factor = factorImpuestos(fecha);
+const agenda = precios
+  ? USOS.map((u) => ({ u, m: mejorInicio(precios, u, factor)!, p: mejorInicio(precios, u, factor, 0, true)! })).sort((a, b) => a.m.inicio - b.m.inicio)
+  : [];
+const primero = agenda.find((x) => x.u.id === USOS[0].id);
+---
+
+{
+  precios && primero && (
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="card card--roomy ae" data-ae={JSON.stringify({ fecha, precios, factor, usos: USOS })}>
+          <h2 class="ae__h">¿Lo pongo ahora o espero?</h2>
+          <fieldset class="calc__modo">
+            <legend class="label">Elige qué vas a usar</legend>
+            <div class="seg">
+              {USOS.map((u, n) => (
+                <label><input type="radio" name="ae" value={u.id} checked={n === 0} /> {u.nombre}</label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="ae__res" data-voz=".ae__ver,.ae__det">
+            <p class="ae__ver" data-ae-ver>Mejor momento de hoy: {franja(primero.m.inicio, primero.u.horas)}</p>
+            <p class="ae__det" data-ae-det>{primero.u.nombre}: {eur2(primero.m.coste)} por uso, frente a {eur2(primero.p.coste)} en la peor franja.</p>
+          </div>
+          <div class="tira" aria-hidden="true" data-ae-tira set:html={tiraHoras(precios, { inicio: primero.m.inicio, horas: primero.u.horas })} />
+          <div class="tira__eje" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>
+          <p class="ae__pie"><span data-ae-reloj></span> <button type="button" class="btn btn--ghost btn--small" data-ae-compartir>Compartir</button></p>
+          <details class="ae__todos" open>
+            <summary>La agenda de hoy, aparato por aparato</summary>
+            <ol data-ae-agenda>
+              {agenda.map(({ u, m, p }) => (
+                <li><strong>{u.nombre}</strong>, {franja(m.inicio, u.horas)}: {eur2(m.coste)}{p.coste - m.coste >= 0.01 && <> <span class="muted">· {eur2(p.coste - m.coste)} menos que en la peor hora</span></>}</li>
+              ))}
+            </ol>
+          </details>
+          <p class="caption">Un uso típico con la tarifa PVPC, impuestos incluidos. Si pagas un precio fijo, la hora da igual.</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import { cargarDia } from "../lib/precios-cliente";
+  import { ekwh, eur2, franja, horaMadrid, hoyMadrid, sumarDias } from "../lib/formato";
+  import { cuando, decidir, duracion, mejorInicio, tiraHoras, type Uso } from "../lib/planificador";
+
+  const caja = document.querySelector<HTMLElement>("[data-ae]");
+  if (caja) {
+    const d = JSON.parse(caja.dataset.ae!) as { fecha: string; precios: (number | null)[]; factor: number; usos: Uso[] };
+    const el = (s: string) => caja.querySelector<HTMLElement>(s)!;
+    let hoy = d.precios, manana: (number | null)[] = [], alDia = d.fecha === hoyMadrid(), pedido = false;
+
+    const pintar = () => {
+      // Con la página de otro día se queda lo que trae el HTML, que ya dice de qué fecha es.
+      if (!alDia) return;
+      const u = d.usos.find((x) => x.id === caja.querySelector<HTMLInputElement>("input:checked")!.value)!;
+      const h = horaMadrid(), min = new Date().getMinutes();
+      const r = decidir([...hoy, ...manana], u, d.factor, h);
+      if (!r) {
+        el("[data-ae-ver]").textContent = "Hoy ya no da tiempo a terminar";
+        el("[data-ae-det]").textContent = "El precio de mañana sale hacia las 20:15: vuelve a mirar entonces.";
+      } else if (r.esperar) {
+        el("[data-ae-ver]").textContent = `Espera y ahorra ${eur2(r.ahorro)}: mejor ${cuando(r.mejor.inicio)}`;
+        el("[data-ae-det]").textContent = `Faltan ${duracion((r.mejor.inicio - h) * 60 - min)}. ${u.nombre} ahora: ${eur2(r.ya)}; ${franja(r.mejor.inicio, u.horas)}: ${eur2(r.mejor.coste)}.`;
+      } else {
+        el("[data-ae-ver]").textContent = "Ahora es buen momento";
+        el("[data-ae-det]").textContent = `${u.nombre} ahora: ${eur2(r.ya)}. Esperar ${r.ahorro >= 0.005 ? `solo te ahorraría ${eur2(r.ahorro)}` : "no lo abarata"}.`;
+      }
+      // Si lo mejor es mañana, la tira enseña las horas de mañana.
+      const otro = r?.esperar && r.mejor.inicio >= 24;
+      const inicio = !r ? undefined : otro ? r.mejor.inicio - 24 : r.esperar ? r.mejor.inicio : h;
+      el("[data-ae-tira]").innerHTML = otro ? tiraHoras(manana, { inicio, horas: u.horas }) : tiraHoras(hoy, { inicio, horas: u.horas, ahora: h });
+      const p = hoy[h], q = h < 23 ? hoy[h + 1] : manana[0];
+      el("[data-ae-reloj]").textContent = p == null ? "" : `Ahora, ${ekwh(p)}${q == null ? "" : `. En ${60 - min} min ${Math.abs(q - p) < 0.0005 ? "sigue igual" : `${q > p ? "sube" : "baja"} a ${ekwh(q)}`}`}.`;
+      if (h >= 20 && !pedido) {
+        pedido = true;
+        void cargarDia(sumarDias(hoyMadrid(), 1)).then((x) => x && ((manana = x), pintar()));
+      }
+    };
+    caja.addEventListener("change", pintar);
+    document.addEventListener("precios-dia", (e) => {
+      const x = (e as CustomEvent).detail;
+      if (x.modo !== "hoy" || !x.precios) return;
+      hoy = x.precios;
+      alDia = true;
+      if (x.fecha !== d.fecha)
+        el("[data-ae-agenda]").innerHTML = d.usos
+          .flatMap((u) => { const m = mejorInicio(hoy, u, d.factor); return m ? [{ u, m }] : []; })
+          .sort((a, b) => a.m.inicio - b.m.inicio)
+          .map(({ u, m }) => `<li><strong>${u.nombre}</strong>, ${franja(m.inicio, u.horas)}: ${eur2(m.coste)}</li>`)
+          .join("");
+      pintar();
+    });
+    el("[data-ae-compartir]").addEventListener("click", async () => {
+      const texto = `${el("[data-ae-ver]").textContent}. ${el("[data-ae-det]").textContent}`;
+      const url = "https://comparadortarifaluz.es/precio-luz-hoy/";
+      if (navigator.share) await navigator.share({ title: "Precio de la luz hoy", text: texto, url }).catch(() => {});
+      else window.open(`https://wa.me/?text=${encodeURIComponent(`${texto} ${url}`)}`, "_blank", "noopener");
+    });
+    pintar();
+    setInterval(() => document.hidden || pintar(), 60_000);
+  }
+</script>
+
+<style>
+  .ae {
+    display: grid;
+    gap: 16px;
+  }
+  .ae__h {
+    font-size: 28px;
+  }
+  .ae__ver {
+    font-size: 24px;
+    line-height: 1.25;
+    font-weight: 500;
+    color: var(--color-canopy);
+  }
+  .ae__det {
+    margin-top: 6px;
+    /* El texto cambia de largo al elegir aparato: sin esto, lo de abajo saltaría. */
+    min-height: 3em;
+  }
+  .ae__pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    min-height: 40px;
+  }
+  .ae__todos ol {
+    margin-top: 12px;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+  }
+  .ae__todos summary {
+    cursor: pointer;
+    color: var(--color-bark);
+    font-weight: 500;
+  }
+</style>

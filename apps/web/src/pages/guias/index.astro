@@ -2,6 +2,7 @@
 import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
+import { anunciosActivos } from "../../lib/anuncios-html.mjs";
 import { guias, CATEGORIAS } from "../../lib/guias";
 import { ICONO_CATEGORIA, ilustracion } from "../../lib/iconos";
 import { SITIO } from "../../config";
@@ -21,7 +22,7 @@ const schema = {
 
 <Base
   titulo="Guías de la luz: factura, tarifas, placas solares y ahorro"
-  descripcion={`${guias.length} guías claras y con datos sobre la factura de la luz, las tarifas, cómo descargar tu consumo, las placas solares, el coche eléctrico y cómo ahorrar.`}
+  descripcion={`${guias.length} guías claras y con datos sobre la factura de la luz, las tarifas, las placas solares, el coche eléctrico y cómo ahorrar.`}
   schema={schema}
   migas={[["Guías"]]}
 >
@@ -61,7 +62,7 @@ const schema = {
                 ))}
               </ul>
             </div>
-            {i % 3 === 2 && i < grupos.length - 1 && <div data-anuncio-guias><Anuncio tipo="horizontal" /></div>}
+            {i % 3 === 2 && i < grupos.length - 1 && (anunciosActivos() || import.meta.env.DEV) && <div data-anuncio-guias><Anuncio tipo="horizontal" /></div>}
           </>
         ))
       }

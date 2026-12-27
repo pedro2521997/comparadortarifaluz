@@ -1,6 +1,6 @@
 ---
 titulo: "¿Cuánto gastan las luces de Navidad? LED, horas y trucos"
-resumen: "Lo que cuesta encender las luces del árbol y del balcón en las fiestas, LED frente a incandescentes, y cómo decorar sin sustos en la factura."
+resumen: "Lo que cuesta encender las luces del árbol y del balcón, LED frente a incandescentes, y cómo decorar sin sustos."
 respuesta: "Una guirnalda LED de 100–200 luces gasta 3–10 W: encendida 6 horas al día durante un mes cuesta entre 10 y 30 céntimos. Las antiguas de bombillas incandescentes gastan 10 veces más. Un balcón entero bien decorado con LED rara vez pasa de 2–5 € en todas las fiestas."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

@@ -1,6 +1,6 @@
 ---
 titulo: "Bombillas LED: cuánto ahorran y cómo elegir la buena"
-resumen: "Cuánto ahorras cambiando halógenas por LED, cómo leer lúmenes, temperatura de color y la etiqueta, y qué bombilla poner en cada sitio de la casa."
+resumen: "Cuánto ahorras cambiando halógenas por LED, cómo leer los lúmenes y la etiqueta, y qué bombilla poner en cada sitio."
 respuesta: "Una LED gasta un 80–90 % menos que una incandescente o halógena que dé la misma luz: una de 9 W alumbra como una antigua de 60 W. Cambiar las 5–10 bombillas que más usas ahorra entre 20 y 60 € al año y se paga en meses. Elige por lúmenes, no por vatios."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

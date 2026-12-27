@@ -1,7 +1,7 @@
 ---
 titulo: "Evolución del precio de la luz en España: de 2021 a 2026, año a año"
 titulo_seo: "Evolución del precio de la luz en España, de 2021 a 2026"
-resumen: "El precio de la luz desde la tarifa 2.0TD: la crisis de 2022, la bajada de 2023–2024 y la situación de 2026, con datos de Red Eléctrica."
+resumen: "El precio de la luz desde 2021: la crisis de 2022, la bajada posterior y cómo está en 2026, con datos de Red Eléctrica."
 respuesta: "La PVPC (tarifa regulada) costó de media 0,287 €/kWh en 2022, el año de la crisis del gas, bajó a 0,147 en 2023 y a 0,128 en 2024, el más barato, y ha subido algo después: {{evolucion-reciente}} (sin impuestos, con peajes y cargos). El mes más caro fue agosto de 2022 y el más barato, abril de 2024."
 revisado: "2026-12-24"
 publicado: "2026-10-22"

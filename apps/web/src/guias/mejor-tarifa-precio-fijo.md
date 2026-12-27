@@ -1,6 +1,6 @@
 ---
 titulo: "Mejor tarifa de luz de precio fijo 24 horas en {{fecha-mes}}"
-resumen: "Las diez tarifas de precio fijo más baratas para un hogar medio, con el €/kWh, el total al año, la permanencia y cuándo revisan el precio."
+resumen: "Las diez tarifas de precio fijo más baratas para un hogar medio, con el €/kWh, el total al año y la permanencia."
 respuesta: "{{fijas-frase}}"
 categoria: "Tarifas y compañías"
 revisado: "2026-12-24"

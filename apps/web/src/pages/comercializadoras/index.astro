@@ -2,6 +2,7 @@
 import Dibujo from "../../components/Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
+import { anunciosActivos } from "../../lib/anuncios-html.mjs";
 import Tarjeta from "../../components/Tarjeta.astro";
 import { ESCENARIOS, mejorDe, marcas, urlMarca, tipoTexto } from "../../lib/catalogo";
 import { logoGrande, nombrePlan } from "../../lib/ranking";
@@ -74,7 +75,7 @@ const schema = {
                     </Fragment>
                   </Tarjeta>
                 </li>
-                {i === 9 && <li class="cm-anuncio"><Anuncio tipo="horizontal" /></li>}
+                {i === 9 && (anunciosActivos() || import.meta.env.DEV) && <li class="cm-anuncio"><Anuncio tipo="horizontal" /></li>}
               </>
             );
           })

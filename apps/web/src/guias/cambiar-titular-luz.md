@@ -1,6 +1,6 @@
 ---
 titulo: "Cambiar el titular del contrato de luz: cómo y qué cuesta"
-resumen: "Cómo poner la luz a tu nombre cuando compras o alquilas un piso: documentos, coste, cuánto tarda y cómo aprovechar para cambiar a una tarifa más barata."
+resumen: "Pon la luz a tu nombre al comprar o alquilar: documentos, coste, plazos y cómo aprovechar para pagar menos."
 respuesta: "El cambio de titular se pide a la comercializadora con el DNI del nuevo titular, el CUPS o una factura, la cuenta bancaria y, a veces, el contrato de alquiler o la escritura. Si no cambias la potencia ni la tarifa, normalmente es gratis y no hay corte. Puedes aprovechar para contratar directamente con otra compañía más barata."
 revisado: "2026-12-24"
 publicado: "2026-10-25"

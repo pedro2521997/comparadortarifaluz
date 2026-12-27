@@ -1,7 +1,7 @@
 ---
 titulo: "¿Qué día de la semana es más barata la luz?"
 titulo_seo: "¿Qué día de la semana es más barata la luz? Con datos"
-resumen: "El precio medio de la luz de lunes a domingo en el último año con la tarifa regulada, y cuánto ahorras si pasas la lavadora al fin de semana."
+resumen: "El precio medio de la luz de lunes a domingo en el último año y cuánto ahorras si pasas la lavadora al fin de semana."
 respuesta: "{{semana-frase}}"
 categoria: "Precio y mercado"
 revisado: "2026-12-24"

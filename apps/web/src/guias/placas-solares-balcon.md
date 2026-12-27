@@ -1,6 +1,6 @@
 ---
 titulo: "Placas solares de balcón (enchufables): cuánto ahorran"
-resumen: "Qué son los kits solares que se enchufan en el balcón, cuánto producen y ahorran de verdad, qué hay que saber de la normativa en España y para quién compensan."
+resumen: "Kits solares que se enchufan en el balcón: cuánto producen y ahorran de verdad, qué dice la norma y a quién compensan."
 respuesta: "Un kit solar de balcón de 400–800 W produce, en España y bien orientado, unos 400–1.000 kWh al año, pero solo ahorras lo que consumes en el momento en que produce. En la práctica suelen ahorrar 50–150 € al año y cuestan 300–800 €. Compensan si hay consumo de día y el balcón da al sur. La instalación debe comunicarse y cumplir la normativa de autoconsumo."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

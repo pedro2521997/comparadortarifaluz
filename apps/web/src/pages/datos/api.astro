@@ -10,7 +10,7 @@ import { ESCENARIOS } from "../../lib/catalogo";
 import { SITIO } from "../../config";
 
 const titulo = "Spain Electricity Tariffs API: free JSON, no key";
-const descripcion = "Free JSON API with electricity tariffs for homes in Spain: unit prices, estimated yearly cost and monthly market summary. No API key, CORS enabled.";
+const descripcion = "Free JSON API with home electricity tariffs in Spain: unit prices, yearly cost and monthly summary. No API key, CORS enabled.";
 const canonical = `${SITIO.url}/datos/api/`;
 const BASE = `${SITIO.url}/datos/abiertos`;
 const LICENCIA_EN = "https://creativecommons.org/licenses/by/4.0/";
@@ -65,6 +65,8 @@ const TARIFAS: [string, string, string][] = [
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={canonical} />
+    <meta name="robots" content="max-image-preview:large" />
     <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
     <meta name="theme-color" content="#104336" />
@@ -74,7 +76,7 @@ const TARIFAS: [string, string, string][] = [
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL("/logo.png", SITIO.url).href} />
+    <meta property="og:image" content={new URL("/compartir/paginas/datos.png", SITIO.url).href} />
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>

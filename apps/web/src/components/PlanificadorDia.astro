@@ -1,0 +1,214 @@
+---
+// Solo en «mañana»: se mueve cada aparato por las horas del día y se ve lo que costaría el plan entero. Funciona con la
+// previsión y, cuando sale el precio oficial, se recalcula con él. El HTML ya trae el mejor plan en texto.
+import { factorImpuestos } from "../lib/datos";
+import { eur2, fechaLarga, franja } from "../lib/formato";
+import { mejorInicio, tiraHoras } from "../lib/planificador";
+import { USOS } from "../lib/usos";
+
+interface Props {
+  fecha: string;
+  precios: (number | null)[];
+  oficial: boolean;
+}
+const { fecha, precios, oficial } = Astro.props;
+const factor = factorImpuestos(fecha);
+const PUESTOS = new Set(["lavadora", "lavavajillas", "termo-electrico"]);
+const filas = USOS.map((u) => ({ u, puesto: PUESTOS.has(u.id), m: mejorInicio(precios, u, factor)!, p: mejorInicio(precios, u, factor, 0, true)! }));
+const suma = (k: "m" | "p") => filas.filter((f) => f.puesto).reduce((a, f) => a + f[k].coste, 0);
+---
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="card card--roomy pl" data-pl={JSON.stringify({ fecha, precios, factor, usos: USOS, oficial })}>
+      <h2 class="pl__h">Planifica el {fechaLarga(fecha).replace(/ de \d{4}$/, "")}</h2>
+      <p>
+        Marca lo que vas a usar y mueve cada aparato por el día para ver cuánto cambia el gasto. De entrada, cada uno está en su hora más barata.
+        <span data-pl-aviso>{!oficial && " Los costes salen de la previsión y se ajustan cuando se publica el precio oficial."}</span>
+      </p>
+      <ul class="pl__filas" role="list">
+        {filas.map(({ u, puesto, m }) => (
+          <li data-pl-fila={u.id}>
+            <label class="pl__n"><input type="checkbox" checked={puesto} /> {u.nombre}</label>
+            <span class="pl__c" data-pl-coste>{franja(m.inicio, u.horas)} · {eur2(m.coste)}</span>
+            <div class="pl__t">
+              <div class="tira" aria-hidden="true" set:html={tiraHoras(precios, { inicio: m.inicio, horas: u.horas })} />
+              <input type="range" min="0" max={24 - u.horas} step="1" value={m.inicio} aria-label={`Hora de inicio: ${u.nombre}`} aria-valuetext={franja(m.inicio, u.horas)} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="pl__total" data-voz="[data-pl-total]">
+        <p data-pl-total>Tu plan cuesta <strong>{eur2(suma("m"))}</strong></p>
+        <p class="muted" data-pl-compara>Es el mejor posible. En las peores horas serían {eur2(suma("p"))}.</p>
+      </div>
+      <p class="btn-row">
+        <button type="button" class="btn btn--mint" data-pl-mejor>Usar las horas más baratas</button>
+        <button type="button" class="btn btn--ghost" data-pl-ics>Guardar en mi calendario</button>
+        <button type="button" class="btn btn--ghost" data-pl-compartir>Compartir el plan</button>
+      </p>
+      <p class="caption">Un uso típico de cada aparato con la tarifa PVPC, impuestos incluidos. Tu selección se guarda solo en este navegador.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { eur2, franja } from "../lib/formato";
+  import { calendario, costeDesde, mejorInicio, tiraHoras, type Uso } from "../lib/planificador";
+
+  const caja = document.querySelector<HTMLElement>("[data-pl]");
+  if (caja) {
+    const CLAVE = "lst-plan-aparatos";
+    const d = JSON.parse(caja.dataset.pl!) as { fecha: string; precios: (number | null)[]; factor: number; usos: Uso[]; oficial: boolean };
+    const el = (s: string) => caja.querySelector<HTMLElement>(s)!;
+    const filas = d.usos.map((u) => {
+      const li = el(`[data-pl-fila="${u.id}"]`);
+      return { u, li, activo: li.querySelector<HTMLInputElement>("[type=checkbox]")!, hora: li.querySelector<HTMLInputElement>("[type=range]")!, tira: li.querySelector<HTMLElement>(".tira")!, coste: li.querySelector<HTMLElement>("[data-pl-coste]")! };
+    });
+    let movido = false;
+    const elegidas = () => filas.filter((f) => f.activo.checked);
+
+    const pintar = () => {
+      let total = 0, mejor = 0, peor = 0;
+      for (const f of filas) {
+        const h = +f.hora.value, c = costeDesde(d.precios, h, f.u, d.factor);
+        f.li.classList.toggle("pl__fuera", !f.activo.checked);
+        f.hora.disabled = !f.activo.checked;
+        f.hora.setAttribute("aria-valuetext", franja(h, f.u.horas));
+        f.tira.innerHTML = tiraHoras(d.precios, { inicio: h, horas: f.u.horas });
+        f.coste.textContent = `${franja(h, f.u.horas)} · ${c === null ? "—" : eur2(c)}`;
+        if (!f.activo.checked || c === null) continue;
+        total += c;
+        mejor += mejorInicio(d.precios, f.u, d.factor)!.coste;
+        peor += mejorInicio(d.precios, f.u, d.factor, 0, true)!.coste;
+      }
+      const n = elegidas().length;
+      el("[data-pl-total]").innerHTML = n ? `Tu plan cuesta <strong>${eur2(total)}</strong>` : "Marca algún aparato para ver el coste";
+      el("[data-pl-compara]").textContent = !n ? "" : total - mejor < 0.005 ? `Es el mejor posible. En las peores horas serían ${eur2(peor)}.` : `Podrías ahorrar ${eur2(total - mejor)} moviéndolo a las horas más baratas.`;
+    };
+    const alMejor = () => {
+      for (const f of filas) f.hora.value = String(mejorInicio(d.precios, f.u, d.factor)?.inicio ?? 0);
+      movido = false;
+      pintar();
+    };
+
+    try {
+      const g = JSON.parse(localStorage.getItem(CLAVE) ?? "null") as string[] | null;
+      if (g) for (const f of filas) f.activo.checked = g.includes(f.u.id);
+    } catch {
+      /* sin almacenamiento */
+    }
+    caja.addEventListener("input", (e) => {
+      if ((e.target as HTMLInputElement).type === "range") movido = true;
+      else
+        try {
+          localStorage.setItem(CLAVE, JSON.stringify(elegidas().map((f) => f.u.id)));
+        } catch {
+          /* sin almacenamiento */
+        }
+      pintar();
+    });
+    // Tocar una hora de la tira la elige, además de la barra deslizante.
+    caja.addEventListener("click", (e) => {
+      const i = (e.target as HTMLElement).closest<HTMLElement>(".tira__h");
+      const f = i && filas.find((x) => x.tira.contains(i));
+      if (!f || !f.activo.checked) return;
+      f.hora.value = String(Math.min(+i.dataset.h!, 24 - f.u.horas));
+      movido = true;
+      pintar();
+    });
+    el("[data-pl-mejor]").addEventListener("click", alMejor);
+    el("[data-pl-ics]").addEventListener("click", () => {
+      const eventos = elegidas().map((f) => ({ inicio: +f.hora.value, horas: f.u.horas, titulo: `Luz barata: ${f.u.nombre.toLowerCase()}`, detalle: `${f.coste.textContent}. comparadortarifaluz.es/precio-luz-manana/` }));
+      if (!eventos.length) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([calendario(d.fecha, eventos)], { type: "text/calendar;charset=utf-8" }));
+      a.download = `plan-luz-${d.fecha}.ics`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    el("[data-pl-compartir]").addEventListener("click", async () => {
+      const texto = `Mi plan de luz para mañana: ${elegidas().map((f) => `${f.u.nombre.toLowerCase()} ${franja(+f.hora.value, f.u.horas)}`).join(", ")}.`;
+      const url = "https://comparadortarifaluz.es/precio-luz-manana/";
+      if (navigator.share) await navigator.share({ title: "Mi plan de luz", text: texto, url }).catch(() => {});
+      else window.open(`https://wa.me/?text=${encodeURIComponent(`${texto} ${url}`)}`, "_blank", "noopener");
+    });
+    // Precio oficial: se recalcula y, si no se ha tocado ninguna hora, cada aparato pasa a su nueva mejor hora.
+    document.addEventListener("precios-dia", (e) => {
+      const x = (e as CustomEvent).detail;
+      if (x.modo !== "manana" || !x.precios || x.fecha !== d.fecha) return;
+      d.precios = x.precios;
+      el("[data-pl-aviso]").textContent = " Con el precio oficial.";
+      if (movido) pintar();
+      else alMejor();
+    });
+    pintar();
+  }
+</script>
+
+<style>
+  .pl {
+    display: grid;
+    gap: 16px;
+  }
+  .pl__h {
+    font-size: 28px;
+  }
+  .pl__filas {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .pl__filas li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    align-items: center;
+  }
+  .pl__n {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 32px;
+    white-space: nowrap;
+    color: var(--color-bark);
+    font-weight: 500;
+  }
+  .pl__n input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-canopy);
+  }
+  .pl__c {
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .pl__t {
+    grid-column: 1 / -1;
+  }
+  .pl__t :global(.tira__h) {
+    cursor: pointer;
+  }
+  .pl__t input {
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    accent-color: var(--color-canopy);
+  }
+  .pl__fuera .pl__t {
+    display: none;
+  }
+  .pl__fuera .pl__c {
+    color: var(--color-slate);
+  }
+  .pl__total {
+    border-top: 1px solid var(--color-pale-sage);
+    padding-top: 16px;
+  }
+  .pl__total p:first-child {
+    font-size: 24px;
+    color: var(--color-bark);
+  }
+</style>

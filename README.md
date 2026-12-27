@@ -95,6 +95,10 @@ No pasan por el Worker para no gastar peticiones; son reglas gratuitas de Cloudf
 - **Correo:** *Email → Email Routing* para `hola@comparadortarifaluz.es` → tu correo, y cámbialo en `SITIO.correo` (`apps/web/src/config.ts`).
 - **AdSense:** solicítalo con la web publicada (ver «Publicidad»).
 
+## Textos propios
+
+Cada tarifa, compañía y aparato tiene un texto escrito a mano en `data/textos/*.txt` (el formato está en `apps/web/src/lib/leer-textos.ts`). Las cifras van como variables y se calculan en cada build. Si una oferta cambia de condiciones, o su precio más de un 15 %, su texto se retira solo y la ficha pasa a `noindex` hasta que se revise. Para ver cuáles faltan: `npx vitest run scripts/test/textos-propios.test.ts`. Tras revisarlos, se guarda la huella nueva con `HUELLAS=1` delante de esa orden.
+
 ## Publicidad (Google AdSense)
 
 Los anuncios están **apagados** (`apps/web/src/anuncios.json` → `"activo": false`): en producción no sale nada, ni script ni huecos. Para ver dónde irán: `npm run dev` (huecos rayados de muestra) o `PREVIEW_ANUNCIOS=1 npx astro build`.

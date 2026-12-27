@@ -1,11 +1,11 @@
 ---
-import { codigoAdsense } from "../lib/anuncios-html.mjs";
+import { anunciosActivos, codigoAdsense } from "../lib/anuncios-html.mjs";
 import Legal from "../layouts/Legal.astro";
 import { SITIO, INSTALADOR } from "../config";
 const publicidad = codigoAdsense();
 ---
 
-<Legal titulo="Política de privacidad" revisado="09/11/2026" descripcion="Qué datos tratamos (casi ninguno), para qué, con qué base legal, a quién se comunican, cuánto tiempo se guardan y cómo ejercer tus derechos.">
+<Legal titulo="Política de privacidad" revisado="27/12/2026" descripcion="Qué datos tratamos (casi ninguno), para qué, cuánto tiempo se guardan y cómo ejercer tus derechos.">
   <h2>En resumen</h2>
   <ul>
     <li>Puedes usar todas las herramientas <strong>sin dar ningún dato personal</strong> y sin registrarte.</li>
@@ -87,7 +87,7 @@ const publicidad = codigoAdsense();
       <>
         <h3>Publicidad</h3>
         <p>
-          La web se financia con anuncios de Google AdSense. Google Ireland Limited, como responsable independiente, puede tratar datos de tu navegación (cookies, identificadores del dispositivo y tu dirección IP) para mostrar y medir anuncios, prevenir el fraude y, solo si das tu consentimiento en el gestor de consentimiento del sitio, personalizarlos. Puedes dar, rechazar o retirar el consentimiento en cualquier momento desde el enlace «Preferencias de privacidad» del pie de página. Más información en la <a href="https://policies.google.com/privacy?hl=es" rel="noopener">política de privacidad de Google</a> y en la <a href="/cookies/">política de cookies</a>.
+          {anunciosActivos() ? "La web se financia con anuncios de Google AdSense." : "Todavía no hay anuncios en la web, pero carga el código de Google AdSense porque está en revisión para poder mostrarlos."} Google Ireland Limited, como responsable independiente, puede tratar datos de tu navegación (cookies, identificadores del dispositivo y tu dirección IP) para mostrar y medir anuncios, prevenir el fraude y, solo si das tu consentimiento en el gestor de consentimiento del sitio, personalizarlos. Puedes dar, rechazar o retirar el consentimiento en cualquier momento desde el enlace «Preferencias de privacidad» del pie de página. Más información en la <a href="https://policies.google.com/privacy?hl=es" rel="noopener">política de privacidad de Google</a> y en la <a href="/cookies/">política de cookies</a>.
         </p>
         <p>Los anuncios nunca reciben tu fichero de consumos ni los resultados de las calculadoras.</p>
       </>

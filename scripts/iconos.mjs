@@ -1,6 +1,6 @@
 // Símbolo de la web y todos sus iconos, a partir de un único dibujo: «C» sobre verde y punto menta (la luz encendida).
 // Escribe en apps/web/public/: favicon.svg, favicon.ico (32 y 48), apple-touch-icon.png (180), icono-192.png,
-// icono-512.png (a sangre, para iOS y Android) y logo.png (512, para Google y redes sociales).
+// icono-512.png (a sangre, para iOS y Android) y logo.png (512, para Google).
 // El componente del logotipo (apps/web/src/components/Logo.astro) lleva el mismo dibujo: si cambia aquí, hay que cambiarlo allí.
 //
 // Uso: node scripts/iconos.mjs

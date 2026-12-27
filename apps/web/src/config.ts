@@ -14,8 +14,10 @@ export const SITIO = {
   nif: "71359449V",
   /** Domicilio completo (art. 10 LSSI), el mismo que en elpisobarato.es. */
   domicilio: "C/ Cirugeda, 67, 13240 La Solana (Ciudad Real)",
-  /** ID de medición de Google Analytics 4 (no es secreto: va en el HTML). Vacío = sin Analytics. */
-  analytics: "G-EWDP7TDPQ9",
+  /** ID de medición de Google Analytics 4 (no es secreto: va en el HTML). Vacío = sin Analytics.
+   *  Apagado el 27/12/2026 para aligerar la web: las visitas las cuenta Cloudflare Web Analytics, sin cookies.
+   *  Era G-EWDP7TDPQ9. Necesita el aviso de consentimiento, que viene con el «codigo» de anuncios.json. */
+  analytics: "",
 };
 
 /**

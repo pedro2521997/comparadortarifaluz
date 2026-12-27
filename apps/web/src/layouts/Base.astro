@@ -9,7 +9,8 @@ import { mejorFranja, resumen } from "../lib/grafico";
 import { ekwh, fechaCorta, franja, hoyMadrid } from "../lib/formato";
 import Anuncio from "../components/Anuncio.astro";
 import { GRUPOS_HERRAMIENTAS, HERRAMIENTAS } from "../lib/herramientas";
-import { codigoAdsense, clienteAdsense, cuentaAdsense } from "../lib/anuncios-html.mjs";
+import { ALTO, ANCHO, imagenCompartir } from "../lib/compartir-imagen";
+import { anunciosActivos, codigoAdsense, clienteAdsense, cuentaAdsense } from "../lib/anuncios-html.mjs";
 
 interface Props {
   titulo: string;
@@ -29,10 +30,12 @@ interface Props {
   ruta?: string;
   /** Artículo (guías, informes): fechas para las redes y los buscadores. */
   articulo?: { publicado: string; revisado: string };
+  /** Día del que habla la página: al compartirla sale el gráfico de sus precios. */
+  dia?: string;
   /** «Hoy» de la página, si no es el día del build (versiones del día siguiente). */
   hoy?: string;
 }
-const { titulo, descripcion = SITIO.descripcion, schema, noindex = false, canonica, anuncioFinal = true, migas, alternativas = [], articulo, ruta: rutaPublica, hoy = hoyMadrid() } = Astro.props;
+const { titulo, descripcion = SITIO.descripcion, schema, noindex = false, canonica, anuncioFinal = true, migas, alternativas = [], articulo, ruta: rutaPublica, dia, hoy = hoyMadrid() } = Astro.props;
 const adsense = codigoAdsense();
 // Datos estructurados comunes: la web y, si hay, las migas de pan (ayudan a Google y a los buscadores con IA).
 const esquemas = [
@@ -60,9 +63,12 @@ const esquemas = [
     : []),
 ];
 const canonical = new URL(canonica ?? rutaPublica ?? Astro.url.pathname, SITIO.url).href;
+// Sin versiones de otros países, la página se declara a sí misma como la de España y la de por defecto.
+const versiones = alternativas.length || noindex ? alternativas : ["es-ES", "x-default"].map((lang) => ({ lang, href: canonical }));
 // Los títulos largos ya dicen lo que importa: la marca solo se añade si cabe (unos 60 caracteres en Google).
 const tituloCompleto = titulo.includes(SITIO.nombre) || titulo.length > 42 ? titulo : `${titulo} | ${SITIO.nombre}`;
 const ruta = rutaPublica ?? Astro.url.pathname;
+const imagen = imagenCompartir(ruta, dia);
 
 // Barra de aviso: el último día publicado, siempre con su fecha para no presentar un dato viejo como nuevo.
 const ultimo = dias[dias.length - 1];
@@ -86,7 +92,8 @@ const aviso = ultimo && barata
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {
       /* Google Analytics con modo de consentimiento: todo denegado hasta que el visitante acepte en el aviso
-         de privacidad de Google (AdSense), que actualiza el consentimiento. Va lo primero, antes que AdSense. */
+         de privacidad de Google (AdSense), que actualiza el consentimiento. Va lo primero, antes que AdSense.
+         Apagado con `analytics` vacío en config.ts. */
       import.meta.env.PROD && SITIO.analytics && (
         <>
           <script
@@ -105,8 +112,8 @@ const aviso = ultimo && barata
     <meta name="description" content={descripcion} />
     {/* Las páginas noindex (la 404) no llevan canónica: apuntaría a una URL que no existe. */}
     {!noindex && <link rel="canonical" href={canonical} />}
-    {noindex && <meta name="robots" content="noindex" />}
-    {alternativas.map((x) => <link rel="alternate" hreflang={x.lang} href={x.href} />)}
+    <meta name="robots" content={noindex ? "noindex" : "max-image-preview:large"} />
+    {versiones.map((x) => <link rel="alternate" hreflang={x.lang} href={x.href} />)}
     <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -120,16 +127,28 @@ const aviso = ultimo && barata
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL("/logo.png", SITIO.url).href} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL(imagen.src, SITIO.url).href} />
+    <meta property="og:image:width" content={String(ANCHO)} />
+    <meta property="og:image:height" content={String(ALTO)} />
+    <meta property="og:image:alt" content={imagen.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     {esquemas.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(esquemas.length === 1 ? esquemas[0] : esquemas)} />}
     {/* Verificación de AdSense: la etiqueta meta y, con «codigo» o anuncios activos, el script en el <head>. */}
     {cuentaAdsense() && <meta name="google-adsense-account" content={cuentaAdsense()} />}
     {
-      adsense && (
-        <>
-          <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clienteAdsense()}`} crossorigin="anonymous" />
-        </>
+      adsense && anunciosActivos() && (
+        <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clienteAdsense()}`} crossorigin="anonymous" />
+      )
+    }
+    {
+      /* En revisión, sin anuncios que enseñar: el código de Google espera a que alguien use la página (o 6 segundos). */
+      adsense && !anunciosActivos() && (
+        <script
+          is:inline
+          set:html={`(function(){var h=0,e=["pointerdown","keydown","scroll","touchstart"];function c(){if(h)return;h=1;e.forEach(function(x){removeEventListener(x,c)});` +
+            `var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clienteAdsense()}";document.head.appendChild(s)}` +
+            `e.forEach(function(x){addEventListener(x,c,{passive:true})});addEventListener("load",function(){setTimeout(c,6000)})})()`}
+        />
       )
     }
   </head>
@@ -285,7 +304,7 @@ const aviso = ultimo && barata
     }
 
     {
-      adsense && (
+      anunciosActivos() && (
         <script is:inline>
           (function () {
             function activar() {

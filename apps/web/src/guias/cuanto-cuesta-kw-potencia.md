@@ -1,7 +1,7 @@
 ---
 titulo: "¿Cuánto cuesta cada kW de potencia contratada al año?"
 titulo_seo: "¿Cuánto cuesta un kW de potencia al año? Tabla por tarifa"
-resumen: "El precio de tener contratado 1 kW de luz durante un año, con impuestos: en la PVPC, en la oferta mediana y en la más cara. Cuánto ahorras al bajar."
+resumen: "El precio de tener contratado 1 kW de luz un año, con impuestos: en la PVPC, en la oferta mediana y en la más cara."
 respuesta: "{{kw-frase}}"
 categoria: "Tu factura"
 revisado: "2026-12-24"

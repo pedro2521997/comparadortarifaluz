@@ -1,6 +1,6 @@
 ---
 titulo: "Frigorífico y congelador: cuánto gastan y cuándo cambiarlos"
-resumen: "Lo que gasta una nevera según su edad y su etiqueta, la temperatura correcta, trucos para que gaste menos y cuándo compensa cambiarla por una nueva."
+resumen: "Lo que gasta una nevera según su edad y su etiqueta, la temperatura correcta y cuándo compensa cambiarla."
 respuesta: "Una nevera combi moderna gasta 150–250 kWh al año (25–50 €). Una de hace 15–20 años puede gastar el doble o el triple. Ponla a 4–5 °C y el congelador a −18 °C, deja espacio detrás para que respire y revisa las gomas. Si gasta más de 400 kWh al año, cambiarla se paga en pocos años."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

@@ -1,7 +1,7 @@
 ---
 titulo: "Tarifa plana de luz: cómo funciona, qué letra pequeña tiene y cuándo compensa"
 titulo_seo: "Tarifa plana de luz: cómo funciona y si compensa"
-resumen: "Qué es de verdad una tarifa plana de luz, en qué se diferencia de una cuota fija, qué pasa si gastas más y cómo saber si la cuota es cara."
+resumen: "Qué es de verdad una tarifa plana de luz, qué pasa si gastas más y cómo saber si la cuota es cara."
 respuesta: "Una tarifa plana de luz es una cuota mensual igual durante 12 meses, calculada con lo que gastaste el año anterior. No es consumo ilimitado: suele haber un tope, y si lo pasas te recalculan la cuota o te cambian de tarifa. Para saber si compensa, multiplica la cuota por 12 y compárala con lo que pagarías al año con la tarifa más barata."
 categoria: "Tarifas y compañías"
 revisado: "2026-12-24"

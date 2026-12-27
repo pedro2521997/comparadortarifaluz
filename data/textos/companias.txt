@@ -1,0 +1,269 @@
+@agri-energia
+p Agrienergia es una eléctrica de Banyoles (Girona) que no solo vende luz: también la produce en centrales hidráulicas propias. Ese origen explica su mensaje de energía de proximidad y renovable, y que su web esté pensada en catalán y para clientes de la zona, aunque sus tarifas figuran como válidas para cualquiera.
+p Su oferta para hogares es corta y con compromiso de un año, algo que hoy pocas compañías piden. Quien la elige lo hace por cercanía y no por precio: la referencia más barata del mercado queda lejos. Si te interesa tener a quién llamar en la comarca, es un argumento; si buscas pagar lo mínimo, no.
+q ¿Agrienergia es distribuidora o comercializadora?
+r El grupo tiene las dos actividades. La comercializadora te factura y la elige cada uno; la distribuidora mantiene los cables y viene dada por la zona en que vives.
+q ¿Qué más vende?
+r Autoconsumo solar, puntos de recarga para coches y servicios de eficiencia energética.
+f Agrienergia: sobre nosotros|https://agrienergia.com/sobre-nosaltres/
+
+@axeo-energia
+p Axeo es una comercializadora pequeña con domicilio en Mataró (Barcelona). Ofrece a los hogares dos productos con nombres muy gráficos, Calma y Ritmo, que en realidad son lo de siempre: precio único o precio según la hora.
+p Lo que las distingue de la competencia es el peso de la potencia, alto en las dos y sin rebaja por la noche. Por eso encajan mal con quien vive solo o pasa mucho tiempo fuera. A su favor, permite contratar en persona, por teléfono o por internet y está adherida al arbitraje de consumo, una vía gratuita para resolver reclamaciones.
+q ¿Qué es el arbitraje de consumo y por qué importa?
+r Es un sistema gratuito para resolver conflictos sin ir a juicio. Si la compañía está adherida, no puede negarse a participar, y la decisión es obligatoria.
+q ¿Cómo distingo Axeo de Axpo?
+r Son empresas sin relación. Axpo es un grupo suizo que en España trabaja con empresas; Axeo vende a hogares y negocios desde Mataró.
+f Axeo Energía: aviso legal|https://axeoenergia.es/aviso-legal
+
+@birou-gas
+p Detrás de este nombre está LoGOs Energía, la marca con la que Birou Gas S.L. vende luz y gas desde Santander. Si has recibido una oferta de LoGOs, estás en la página correcta.
+p Sus tarifas de luz siguen siempre el mismo guion: precio de salida muy alto y un descuento del 25 % durante el primer año. Con la rebaja parecen normales; sin ella, están entre las últimas del ranking. Es un caso claro en el que conviene mirar el precio que tendrás dentro de trece meses y no el del anuncio.
+q ¿Por qué aparece tan abajo en vuestra lista?
+r Porque ordenamos todas las tarifas por su precio sin promociones. Es la única forma de que quien rebaja el primer año no adelante a quien cobra poco siempre.
+q ¿Qué hago si ya soy cliente y se acaba el descuento?
+r Pide por escrito el precio que te aplicarán y compáralo ese mismo día. Una vez pasada la permanencia puedes cambiarte sin coste.
+f Pacto Mundial de la ONU: ficha de Birou Gas (LoGOs Energía)|https://unglobalcompact.org/what-is-gc/participants/145546-BIROU-GAS-S-L-LoGOs-Energ-a-
+
+@catgas-energia
+p Catgas nació en 1979 como empresa familiar dedicada a canalizar gas natural, y cuenta que en 1998 fue la primera en conseguir licencia para comercializarlo en el mercado libre. La luz llegó mucho después, en 2015, con la marca Catllum.
+p Esa historia se nota en la oferta: el gas es su terreno y la electricidad, un complemento con una sola tarifa para hogares. Es sencilla, sin permanencia y sin servicios forzosos. La compañía presume de cobrar lo mismo a los clientes antiguos que a los nuevos, una práctica poco común y que vale la pena comprobar cuando llegue la renovación.
+q ¿Interesa contratar luz y gas juntos con Catgas?
+r Por comodidad, puede ser. Por precio, compara cada suministro por separado: rara vez la misma empresa es la mejor en los dos.
+q ¿Tienen la tarifa regulada de gas (TUR)?
+r No. La TUR solo la ofrecen las comercializadoras de último recurso. Catgas vende en el mercado libre.
+f Catgas: quiénes somos|https://catgas.cat/qui-som
+
+@chc-energia
+p CHC Energía se creó en 2009 de la mano de dos socios: la antigua HC Energía, del grupo EDP, y CIDE, la asociación que agrupa a cientos de pequeñas distribuidoras eléctricas. De ahí su nombre legal, CIDE HCEnergía. Desde 2023, Repsol tiene el 50,01 % y la controla junto con CIDE.
+p Es una marca fuerte en pueblos y comarcas donde la luz la reparte una distribuidora local, y suele atender en oficinas y por teléfono más que por internet. Su catálogo es de los más variados: hay tarifas para todos los públicos, para quien tiene placas y para quien tiene coche eléctrico. La distancia entre la mejor y la peor es grande, así que fíjate bien en el nombre.
+q ¿Mi compañía de luz del pueblo es CHC?
+r Puede ser. Muchas distribuidoras locales trabajan con CHC como comercializadora. El nombre de quien te vende la luz está en la cabecera de la factura.
+q ¿Es lo mismo contratar con CHC que con Repsol?
+r No. Comparten accionista, pero son compañías distintas, con tarifas, contratos y atención propios.
+f CNMC: compra de CHC por Repsol (C/1391/23)|https://www.cnmc.es/sites/default/files/4831122_0.pdf
+
+@eleia-energia
+p Eleia forma parte del Grupo Cobra, un gigante de las infraestructuras y los servicios industriales con más de ochenta años de actividad. No es la típica empresa emergente del sector: detrás tiene músculo, aunque como marca de luz para hogares todavía sea poco conocida.
+p En este catálogo aparece con una única tarifa doméstica, que combina un descuento fuerte el primer año con permanencia y con una posible subida cada enero según el IPC. Nosotros la medimos sin el descuento. Si te la ofrecen, pregunta el precio del segundo año antes que el del primero.
+q ¿Qué relación tiene con ACS?
+r Cobra perteneció a ACS, que la vendió a la francesa Vinci a finales de 2021. Por eso algunas páginas antiguas siguen situando a Eleia en ACS.
+q ¿Solo vende luz?
+r También gas y soluciones de energía solar, tanto a particulares como a empresas.
+f Eleia Energía: quiénes somos|https://eleiaenergia.com/sobre-nosotros/
+
+@elek
+p Elekluz es valenciana y se ha especializado en un cliente muy concreto: los administradores de fincas. Gestiona la luz de portales, ascensores y garajes, y ofrece a las comunidades servicios como la detección de fraude eléctrico.
+p Las dos tarifas para particulares que publica son correctas y poco más. Tienen permanencia y una horquilla de consumo que deja fuera tanto a las casas que apenas gastan como a las que gastan mucho. Donde de verdad tiene sentido pedirle presupuesto es para la comunidad de vecinos, y ahí las condiciones se negocian aparte.
+q ¿Puedo proponerla en la junta de mi comunidad?
+r Sí. Lleva al menos tres ofertas por escrito, con el mismo consumo y la misma potencia, para que la comparación sea justa.
+q ¿El administrador puede cobrar comisión por elegirla?
+r Es una pregunta legítima. Pídele que informe a la junta de cualquier acuerdo que tenga con la comercializadora que propone.
+f Elekluz: aviso legal|https://elekluz.com/aviso-legal/
+
+@endesa
+p Endesa, filial del grupo italiano Enel, es una de las dos grandes eléctricas del país por número de clientes. Precisamente por eso es fácil confundirse: en su grupo conviven la compañía de mercado libre, Endesa Energía, y Energía XXI, que gestiona la tarifa regulada. Son contratos distintos y solo el segundo admite bono social.
+p En nuestro catálogo entra con una tarifa de tres precios que está entre las buenas del mercado. Las que ofrece por teléfono o en sus oficinas pueden ser otras y con servicios añadidos, así que pide siempre el nombre exacto. En noviembre de 2025 la CNMC le autorizó además a quedarse con Lucera.
+q ¿Cómo sé si estoy en Endesa o en Energía XXI?
+r Mira el nombre de la empresa que emite la factura. Si pone Energía XXI, estás en la regulada; si pone Endesa Energía, en el mercado libre.
+q ¿Por qué solo analizáis una tarifa suya?
+r Porque es la que hoy cumple los requisitos para compararse con las demás en el catálogo oficial. Si publican otras, se incorporan en la actualización diaria.
+f CNMC: compra de Energía Colectiva (Lucera) por Endesa|https://cnmc.es/prensa/concentraciones-noviembre-20251209
+
+@energia-el-corte-ingles
+p La marca de grandes almacenes vende luz y gas a través de Telecor, la empresa del grupo especializada en energía. Lleva años prestando servicios energéticos a empresas y más recientemente abrió la puerta a los hogares.
+p Su catálogo se entiende como un juego de dos por dos: precio único o por horas, y premio en tarjeta regalo o en descuento directo. El precio de la luz no cambia al elegir una promoción u otra. Todas son renovables y sin permanencia. El punto flaco es la potencia, cara, que perjudica a los hogares con poco consumo.
+q ¿Puedo pagar la luz con la tarjeta de El Corte Inglés?
+r Consúltalo al contratar. Lo que sí está publicado es que la promoción de bienvenida consiste en una tarjeta regalo o en un descuento en las primeras facturas.
+q ¿Me atienden en los centros comerciales?
+r Las tarifas que analizamos figuran como contratables por internet. Si quieres hacerlo en persona, pregunta antes si tu centro ofrece el servicio.
+f Energía El Corte Inglés: quiénes somos|https://www.energiaelcorteingles.es/sobre-nosotros/
+
+@energia-nufri
+p Pocas eléctricas pueden decir que empezaron vendiendo peras. Nufri nació en 1973 en Mollerussa (Lleida) como agrupación de fruticultores del Pla d'Urgell y décadas después entró en la generación de energía. Hoy declara 70.000 kW solares propios, además de biomasa y biogás.
+p Para casas tiene una idea interesante: orientar la tarifa según la relación entre lo que gastas y la potencia que tienes. Si gastas mucho por cada kilovatio, unas; si gastas poco, las Universal. Todas son renovables, sin permanencia ni penalización, y admiten contratar por cualquier canal.
+q ¿Cómo sé cuál de las cuatro me toca?
+r Divide tu consumo anual entre los kW contratados. Alrededor de 800 o más, la «Con horarios». Muy por debajo, una Universal. Con placas que vierten mucho, la Solar.
+q ¿La luz que me llega es de sus plantas?
+r Físicamente llega la mezcla de toda la red. Lo que hace la compañía es respaldar tu consumo con origen renovable certificado.
+f Energía Nufri: quiénes somos|https://www.energianufri.com/es/quienes-somos
+
+@energya-vm
+p Enérgya-VM lleva operando desde 2002, cuando era la filial española de la británica Centrica. Después pasó al Grupo Villar Mir, de donde vienen las dos letras del nombre. Firmó, según explica, el primer contrato de compra de energía a largo plazo con una planta fotovoltaica en España.
+p En su catálogo para hogares se repite un patrón que conviene conocer: la misma tarifa, al mismo precio, sin permanencia si la contratas en la web y con un año de permanencia si lo haces por teléfono. Los precios son buenos, así que la recomendación es sencilla: por internet.
+q ¿Han tenido problemas con la contratación?
+r En 2022 la CNMC la multó con 150.000 € por contratos telefónicos de 2020 formalizados sin un consentimiento real. La empresa lo atribuyó a un canal externo con el que ya había roto y anunció que recurriría. Si te llaman, no confirmes nada sin leer antes las condiciones.
+q ¿Qué límite tienen sus tarifas domésticas?
+r Están dirigidas a clientes nuevos con menos de 5.000 kWh de consumo al año.
+f CNMC: sanción a Enérgya-VM (2/9/2022)|https://cnmc.es/prensa/sancionador-energyaVM-20220902
+
+@estabanell
+p La historia de Estabanell empieza en una fábrica textil. En 1910 levantó una central hidráulica en el río Ter para mover los telares, y con la electricidad que sobraba empezó a iluminar los pueblos de alrededor. Más de un siglo después sigue en Granollers, y desde 2015 también vende fibra óptica.
+p Su grupo distribuye la luz en una treintena de municipios de Barcelona y Girona, y ese es su público natural. Como comercializadora ofrece dos tarifas renovables y sin permanencia, con atención presencial. Si comparas solo el precio de la luz, hay opciones más económicas; si sumas fibra, móvil y trato cercano, la decisión ya es personal.
+q ¿Tengo que contratar con Estabanell si es mi distribuidora?
+r No. La distribuidora no se elige, pero la comercializadora sí. Puedes contratar con cualquiera sin perder calidad de suministro.
+q ¿A quién llamo si se va la luz?
+r A la distribuidora de tu zona, que figura en la factura, aunque tu contrato sea con otra compañía.
+f Estabanell: quiénes somos|https://estabanell.com/qui-som/
+
+@fenie-energia
+p Feníe Energía es la compañía de los instaladores electricistas. Se fundó en 2010 dentro de su federación nacional, FENIE, y sus accionistas son más de dos mil empresas instaladoras. Quien te la ofrece suele ser el mismo profesional que te arregló el cuadro de luz.
+p Ese modelo tiene una ventaja, el asesor conoce tu casa, y una consecuencia: no compite tanto por precio como por servicio. Sus tarifas van por parejas, unas con la potencia a coste y la energía cara y otras al revés. Lee bien los requisitos, porque alguna exige que casi un tercio del consumo sea en horas de valle.
+q ¿El instalador cobra por hacerme cliente?
+r Los agentes trabajan con la compañía y es normal que reciban una retribución. No es malo, pero compara la propuesta con otras antes de aceptar.
+q ¿Puedo tener el bono social con Feníe?
+r No. Solo vende en el mercado libre, y el bono social exige tener la tarifa regulada con una comercializadora de referencia.
+f Feníe Energía: historia|https://fenieenergia.es/en/about-fenie/history
+
+@gana-energia
+p Gana Energía empezó en Valencia en 2015 como empresa emergente, pasó por la lanzadera de Juan Roig y acabó en manos de Repsol, que hoy es su accionista mayoritario. Conserva marca, atención y tarifas propias.
+p Se dio a conocer con una propuesta fácil de explicar: la luz a precio de coste y una cuota diaria como único beneficio. Es la que analizamos aquí. Funciona bien cuando el mercado está tranquilo y transmite los sustos cuando no lo está, exactamente igual que la tarifa regulada. En el momento de contratar suelen ofrecer un servicio de asistencia que se cobra aparte.
+q ¿Qué diferencia hay entre Gana y la PVPC?
+r Las dos siguen el mercado. La PVPC no tiene cuota mensual y permite el bono social; Gana cobra unos 6 € al mes y a cambio ofrece su aplicación y descuentos en carburante.
+q ¿La compra por Repsol cambió los contratos?
+r Un cambio de accionista no modifica tu contrato por sí mismo. Cualquier variación de condiciones te la tienen que comunicar con antelación.
+f Valencia Plaza: Repsol compra Gana Energía|https://valenciaplaza.com/repsol-compra-gana-energia-empresa-en-la-que-juan-roig-entro-como-inversor
+
+@iberdrola
+p Con Iberdrola el nombre de la tarifa lo es todo. En el mismo catálogo conviven una de las ofertas más baratas de España, el Plan Online 3 Precios, y otras que cuestan varios cientos de euros más al año por la misma luz. La diferencia no está en la calidad del suministro, sino en el canal, el plazo y la promoción.
+p Los planes «Estable», «Súper Tranquilidad» y similares venden precio fijo durante cinco o diez años y lo cobran por adelantado. Los digitales duran doce meses y salen mucho mejor. Si ya eres cliente, busca en la factura cuál tienes: es una de las compañías donde más se puede ahorrar sin cambiar de empresa.
+q ¿Curenergía es Iberdrola?
+r Sí, es la comercializadora de referencia del grupo y la que gestiona la tarifa regulada y el bono social. No la confundas con los planes de esta página.
+q ¿Y niba?
+r Es la marca digital de Iberdrola, lanzada en 2025, con tarifas propias que analizamos aparte.
+f Iberdrola: lanzamiento de niba|https://www.iberdrola.com/sala-comunicacion/noticias/detalle/iberdrola-lanza-niba-primera-neoenergetica-del-mercado-espanol
+
+@imagina-energia
+p Imagina es la marca con la que el grupo surcoreano Hanwha Energy, muy metido en la energía solar, vende luz y gas en España. Dice atender a más de 50.000 hogares y funciona por completo en línea, con un asesor asignado a cada cliente.
+p Las dos tarifas del catálogo están bien colocadas para consumos medios y comparten límites: clientes nuevos y menos de 4.000 kWh al año. Se parecen tanto que casi todo el mundo elige por comodidad. Hay un matiz que pocos leen: una admite subidas con el IPC y la otra no.
+q ¿Es cierto que toda su electricidad es solar?
+r La compañía comercializa electricidad 100 % renovable con origen certificado. En tu enchufe, como siempre, la mezcla es la de toda la red.
+q ¿Ofrecen precio estable a tres años?
+r Lo anuncian en su web para varias tarifas. Las que analizamos son las publicadas en el comparador de la CNMC, con precio a un año, así que pregunta cuál te están ofreciendo.
+f Imagina Energía: quiénes somos|https://imaginaenergia.com/conocenos/
+
+@iner-castilla-la-mancha
+p Iner es una compañía de Albacete, de las pocas comercializadoras nacidas en Castilla-La Mancha, con un catálogo de cuatro tarifas: una de precio único, una por horas, otra para coche eléctrico y otra para placas solares. Ninguna lleva cuota mensual, servicios obligatorios ni permanencia.
+p Tanta claridad tiene mérito, pero el precio no acompaña: para un hogar corriente queda por detrás de muchas compañías nacionales. Donde resulta más interesante es en autoconsumo, porque también instala placas y paga mejor los excedentes a quien las pone con ella. Si las tuyas ya estaban, las condiciones son bastante peores.
+q ¿Es una buena opción para apoyar a una empresa de la región?
+r Es un motivo tan válido como otro. Mira en la tabla cuánto te costaría al año esa elección y decide sabiendo la cifra.
+q ¿Da servicio en las islas?
+r Opera en la Península. Si vives en Baleares o Canarias, consúltalo antes.
+f Iner Energía: web oficial|https://inerenergia.es/
+
+@lucera
+p Lucera se hizo un nombre con una idea sencilla: no ganar nada por cada kWh y cobrar solo una cuota mensual. Durante años fue la alternativa independiente; después entró en el grupo MasOrange, y en noviembre de 2025 la CNMC autorizó su venta a Endesa.
+p De momento mantiene marca y tarifas. Analizamos la que la hizo conocida, la de precio de coste, muy parecida en funcionamiento a la PVPC pero con cuota. Tiene sentido si valoras la aplicación y la atención, o si no puedes acceder a la regulada por tener más de 10 kW contratados.
+q ¿Qué cambia para mí que la haya comprado Endesa?
+r Hoy, en principio, nada: tu contrato sigue con las mismas condiciones. Si quisieran cambiarlas, deben avisarte y podrías irte sin penalización.
+q ¿Lucera tiene también precio fijo?
+r Su web habla de dos tarifas, y una de ellas es de precio fijo. En nuestro catálogo está por ahora la de precio de coste.
+f CNMC: autorización de la compra de Lucera|https://cnmc.es/prensa/concentraciones-noviembre-20251209
+
+@met-energia
+p MET Energía España es la rama local del grupo MET, con sede en Suiza y dedicado al comercio de gas y electricidad en Europa. Se constituyó en 2016 y su clientela han sido sobre todo industrias y empresas.
+p Eso se refleja en su papel aquí: una sola tarifa para consumidores pequeños, de precio fijo y con permanencia, en la zona cara del ranking. No parece que el hogar sea su prioridad. Es una compañía a tener en cuenta para una pyme con consumo de gas, no para un piso.
+q ¿Es una empresa solvente?
+r Pertenece a un grupo europeo con actividad en numerosos países. Para tu contrato importan más el precio y las condiciones que el tamaño de la matriz.
+q ¿Cómo comparo su oferta para mi empresa?
+r Las tarifas para negocios con más de 15 kW se negocian. Pide precio por periodo, plazo y penalización a tres compañías el mismo día, porque cambian a diario.
+f MET Energía España: sobre la compañía|https://es.met.com/en/met-spain
+
+@naturgy
+p Naturgy, que hasta 2018 se llamaba Gas Natural Fenosa, es la tercera gran compañía del país y la que más peso tiene en el gas. En luz ha simplificado mucho su oferta doméstica: Por Uso, con un precio, y Noche, con tres. Las dos son competitivas y sin permanencia.
+p El resto del catálogo que mostramos es para comercios y negocios, con precios bastante peores y compromiso de un año. Si eres autónomo, asegúrate de que no te estén ofreciendo una de esas para tu casa. Y si tienes gas con ellos, no hace falta que la luz vaya detrás.
+q ¿Cuál es la comercializadora regulada de Naturgy?
+r Se llama Comercializadora Regulada, Gas & Power. Es la que lleva la PVPC de la luz, la TUR del gas y los bonos sociales.
+q ¿Tener luz y gas juntos da algún descuento?
+r A veces ofrecen promociones por los dos. Suma el total anual de ambos contratos y compáralo con la mejor oferta de cada uno por separado.
+f Naturgy: tarifas de luz|https://www.naturgy.es/
+
+@niba
+p niba es el experimento digital de Iberdrola. Nació en junio de 2025 sin oficinas, sin papel y sin permanencia, para competir con las compañías jóvenes en su propio terreno. En su primer año ya ganó la compra colectiva de luz organizada por la OCU.
+p Solo tiene tarifas renovables con nombres cortos: Zen, a precio único, y Tres, por horas, además de una indexada que no recogemos aquí. Los precios son redondos y fáciles de recordar. Curiosamente, la mejor tarifa digital de su propia matriz suele salir más barata, así que compáralas entre sí.
+q ¿Qué relación tiene con mi contrato de Iberdrola?
+r Ninguna. Aunque el dueño sea el mismo, pasar de una a otra es un cambio de compañía con todas las de la ley.
+q ¿El precio de la compra colectiva de la OCU es el mismo?
+r No tiene por qué. Las compras colectivas negocian condiciones propias para quienes se apuntan dentro de plazo.
+f Iberdrola España: qué es niba|https://www.iberdrolaespana.com/about-us/business-lines/energy-solutions-customers-spain/niba
+
+@nobe-energia
+p Nobe tiene la sede en Valladolid y combina dos oficios: vender electricidad e instalar placas solares y cargadores de coche. Es una empresa pequeña al lado de las que la rodean en el ranking, y sin embargo su única tarifa doméstica se cuela entre las primeras.
+p Lo consigue sin fuegos artificiales, con un precio fijo moderado desde el primer día y sin descuentos que caduquen. La condición es quedarse un año. Con una compañía poco conocida es razonable leer el contrato con calma, sobre todo el apartado de indemnización por irse antes y el de revisión de precios.
+q ¿Es arriesgado contratar con una compañía pequeña?
+r El suministro no corre peligro: si una comercializadora cierra, pasas a una de referencia sin que te corten la luz. Lo que cambia es el precio.
+q ¿Puedo pedirles también las placas?
+r Sí, se dedican a ello. Pide el presupuesto por separado y no condiciones una decisión a la otra.
+f Nobe: aviso legal|https://nobe.es/aviso-legal/
+
+@numinarion
+p Numinarion es una comercializadora joven de Marbella, inscrita en la CNMC con el código R2-1159, que hace algo raro en el sector: publica cuánto margen se queda en cada kWh. La idea es buena. El problema es que publicarlo no lo hace pequeño, y varias de sus tarifas están entre las más caras del catálogo.
+p Hay una excepción llamativa. Dos ofertas con cupo, de 100 y de 25 contratos, tienen precios excelentes, pero no podemos saber si quedan plazas y por eso no compiten en nuestro ranking. Con esta compañía conviene mirar el nombre completo, porque «Honesta», «Honesta Premium» y «Honesta Premium Plus» no se parecen en nada.
+q ¿Cuál de sus tarifas para el hogar es la mejor?
+r Si te confirman plaza, la Premium Plus. Si no, la Honesta normal, y solo en casas con bastante consumo.
+q ¿Publicar el margen la hace más barata?
+r No. Es información útil para entender el recibo, pero lo que cuenta para tu bolsillo es el total anual.
+f Numinarion: aviso legal|https://numinarion.com/aviso-legal
+
+@octopus-energy
+p Octopus llegó desde el Reino Unido en 2021 comprando Umeme, una pequeña eléctrica verde de Valencia, donde mantiene su sede. Al año siguiente estrenó marca en España y desde entonces ha crecido deprisa, en buena parte por la fama de su atención al cliente.
+p Sus tarifas de precio fijo son sencillas y renovables, pero cobran cara la potencia, y eso las deja en mitad de la tabla. La indexada, Flexi, sale mejor si aceptas vaivenes. Hay también opciones para coche eléctrico y placas solares que solo convienen a quien encaja de lleno en ese perfil.
+q ¿La buena atención justifica pagar más?
+r Es una decisión tuya. La tabla te dice cuántos euros al año cuesta frente a la más barata, para que pongas precio a esa tranquilidad.
+q ¿Cuál es la diferencia entre Relax y Relax Dúo?
+r Dúo es más barata y mantiene el precio dos años, con doce meses de permanencia. Relax no tiene ninguna.
+f Octopus Energy: entrada en España|https://octopus.energy/press/nobody-expects-the-spanish-acquisition/
+
+@papernest-energia
+p papernest es un servicio de origen francés que ayuda a comparar y contratar luz, gas o internet, y que en España también vende electricidad con su propia marca. Es decir, puede recomendarte compañías y ser una de ellas.
+p Como comercializadora, los números no la acompañan: su tarifa está entre las más caras para cualquier tamaño de vivienda, con un término de potencia muy alto. Si has llegado a ella a través de una llamada o un formulario de comparación, tómate un momento y calcula lo mismo aquí o en el comparador de la CNMC.
+q ¿Por qué hay teléfonos de papernest en páginas que hablan de otras compañías?
+r Porque se dedica a captar contratos y publica guías sobre muchas empresas. Fíjate bien en a quién llamas: no es la atención al cliente de esa compañía.
+q ¿Vosotros hacéis lo mismo?
+r No. No tramitamos contratos ni vendemos luz. Enlazamos a la web de cada compañía y ordenamos solo por precio.
+f papernest: prensa y presentación|https://www.papernest.es/prensa/?page=2
+
+@plenitude
+p Plenitude es la marca de luz y gas del grupo italiano Eni. Entró en España en 2021 comprando Aldro Energía, una comercializadora de Torrelavega (Cantabria), y más tarde sumó los clientes de Wekiwi. Si tenías contrato con alguna de las dos, hoy eres cliente suyo.
+p Su catálogo tiene una estrella y dos secundarias que se llaman casi igual. La Fácil Plus de 36 meses para consumos de hasta 5.000 kWh es excelente; la de un año y la de consumos altos, no tanto. La palabra que hay que buscar en el contrato es «36 meses», junto con el límite de consumo.
+q ¿Tenéis algún acuerdo con Plenitude?
+r No. Está donde está por precio, calculado con los mismos datos que las demás. Si algún día un enlace nos diera comisión, lo verías indicado.
+q ¿Plenitude tiene tarifa regulada?
+r No. Vende solo en el mercado libre, así que no puede aplicar el bono social.
+f Eni: compra de Aldro Energía|https://corporate.eniplenitude.com/en/media/press-release/25-01-2021-Eni-gas-e-luce-enters-Iberian-energy-market
+
+@quantum-lux
+p En el registro figura como Quantum Lux 6.4 y en su web como Quantium. Es una comercializadora pequeña y reciente, con domicilio registral en Valencia, que además de luz ofrece instalaciones fotovoltaicas y gestión a medida para empresas.
+p Para casas tiene un solo producto, el Plan Constante: precio plano y potencia contenida. Se queda en el primer tercio de la tabla, que no está mal para un nombre desconocido. El peaje es un año de permanencia, cuando hay ofertas parecidas que no lo piden.
+q ¿Dónde puedo comprobar que está autorizada?
+r En el listado de comercializadoras de la CNMC, que es público. Todas las tarifas que tomamos del comparador oficial son de empresas que aparecen allí.
+q ¿Hay oficinas?
+r En la ficha declaran atención presencial, además de teléfono e internet. Llama antes para confirmar dirección y horario.
+f Quantium: web oficial|https://quantiumlux.com/
+
+@repsol
+p Repsol entró en la luz en 2018 comprando el negocio de Viesgo y desde entonces no ha parado: tiene la mayoría de Gana Energía y la mitad más un poco de CHC. Su catálogo es el más largo de esta web, con varias tarifas básicas que casi siempre se duplican al añadir un servicio de mantenimiento.
+p Para no perderse basta con una regla. Primero elige cómo quieres pagar: diez horas a mitad de precio, precio plano, tres periodos o potencia barata. Después decide si quieres asistente, que cuesta unos 50 € al año antes de impuestos y casi nunca se compensa con la rebaja. Ninguna tiene permanencia, así que equivocarse sale gratis.
+q ¿Cuál suele salir mejor?
+r La de 10 horas con descuento para quien vive la casa por la tarde y la noche. La Ahorro Potencia para quien apenas gasta.
+q ¿Los descuentos en carburante son reales?
+r Existen, pero dependen de cuánto repostes y de las condiciones de cada momento. No los incluimos porque no abaratan la luz a todo el mundo.
+f CNMC: control conjunto de CHC Energía por Repsol|https://www.cnmc.es/sites/default/files/4831122_0.pdf
+
+@totalenergies
+p Si eras cliente doméstico de EDP, un día tu factura empezó a llegar con el logotipo de TotalEnergies. En 2020 la petrolera francesa compró a EDP su cartera de hogares en España, unos dos millones y medio de contratos, y con ella heredó también una comercializadora regulada, Baser.
+p Hoy ofrece tres caminos bajo la familia «A Tu Aire» y «Ahora»: precio plano, tres precios o seguir al mercado. Los tres dan resultados parecidos para un hogar normal, en la mitad alta de la tabla. La compañía es menos generosa en información que otras: ni detalla la fórmula de la indexada ni etiqueta bien los precios por horas.
+q ¿Baser y TotalEnergies son lo mismo?
+r Son empresas del mismo grupo. Baser gestiona la tarifa regulada y el bono social; TotalEnergies, los contratos de mercado libre.
+q ¿Merece la pena el servicio Facilita?
+r Solo si querías un mantenimiento. El descuento del 2 % en el consumo que lleva asociado son pocos euros al año.
+f CNMC: resolución sobre TotalEnergies Clientes|https://www.cnmc.es/sites/default/files/5071374.pdf
+
+@visalia
+p Visalia es el resultado de juntar muchas marcas. El grupo reunió bajo un mismo nombre a Doméstica, Watium, Syder o GasHogar, y ahora vende luz, gas, fibra y móvil. Muchos clientes llegaron sin moverse, porque su antigua compañía cambió de nombre.
+p En luz es una de las sorpresas del catálogo: sus tres tarifas están entre las diez más baratas para un piso pequeño. No es casualidad, porque cobran la potencia a precio de peaje o poco más. Son renovables, sin penalización por irse y con atención en oficina, aunque limitadas a viviendas de hasta 10 kW.
+q ¿Cuál de las tres elijo?
+r Con muy poco consumo, la de 3 Precios o el Plan Ahorro. Si gastas lo normal y no quieres pensar en horarios, la Fijo 24 h.
+q Era cliente de Syder o de Doméstica, ¿tengo estas tarifas?
+r No necesariamente. Los contratos antiguos mantienen sus condiciones. Compara tu factura actual y, si pagas más, pide el cambio.
+f Forbes: Visalia unifica sus marcas|https://forbes.es/?p=381097

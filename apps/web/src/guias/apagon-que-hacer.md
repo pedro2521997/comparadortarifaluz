@@ -1,6 +1,6 @@
 ---
 titulo: "Qué hacer en un apagón: antes, durante y después"
-resumen: "Cómo prepararte para un corte de luz, qué hacer mientras dura (nevera, congelador, ascensores, móviles), a quién llamar y cómo reclamar si se te estropea algo."
+resumen: "Cómo prepararte para un corte de luz, qué hacer con la nevera y el móvil mientras dura, a quién llamar y cómo reclamar los daños."
 respuesta: "Durante un apagón: mantén cerradas la nevera (aguanta unas 4 horas) y el congelador (24–48 horas si está lleno), desenchufa los aparatos sensibles, usa linternas y no velas, y guarda batería del móvil. Infórmate por radio a pilas. Si es solo tu casa, revisa el cuadro; si es la calle, avisa a tu distribuidora. Si te estropea aparatos o es muy largo, puedes reclamar."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

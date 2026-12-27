@@ -1,0 +1,250 @@
+@agri-energia-tarifa-10-eficient
+p Agri-Energía cobra aquí tres precios según la hora, con una punta que cuesta {veces} veces lo que el valle. No es mucha diferencia: para que llevar la lavadora a la madrugada se note de verdad hace falta un salto mayor. Con el reparto de horas de un hogar corriente acaba costando {vs:agri-energia-tarifa-10-tranquilidad} que su hermana de precio único, así que solo tiene sentido si ya concentras mucho gasto de noche o en fin de semana.
+p Lo que más pesa en contra es el compromiso: durante el primer año no puedes cambiar la potencia ni irte sin pagar. La penalización es el 5 % de la energía que te quede por consumir, un importe pequeño si te vas en el último trimestre y mayor si te arrepientes el segundo mes.
+q ¿Puedo bajar la potencia contratada durante el primer año?
+r No. Las condiciones dicen que los contratos de hasta 15 kW no se pueden modificar en los doce primeros meses. Ajusta la potencia antes de firmar.
+q ¿Es luz renovable?
+r La letra pequeña de la oferta afirma que la energía es 100 % renovable, aunque el comparador de la CNMC no la marca como tal. Si te importa, pide el dato por escrito.
+
+@agri-energia-tarifa-10-tranquilidad
+p Un solo precio de la energía a todas horas y una potencia de valle muy por debajo de la de punta: así está hecha la opción cómoda de Agri-Energía. Para un hogar medio sale {vs:agri-energia-tarifa-10-eficient} que la Tarifa 10 Eficient, y te ahorra mirar el reloj.
+p El precio del kWh ({kwh} €) es alto para una tarifa de precio fijo. Se nota más cuanto más gastas: en un piso pequeño queda en {peq} al año, pero en una casa grande sube a {gra}. Frente a la tarifa regulada, {cruce:pvpc}.
+q ¿Qué pasa si me cambio de compañía antes del año?
+r Agri-Energía puede cobrarte el 5 % del precio de la energía pendiente hasta cumplir los doce meses. Con un consumo de 250 kWh al mes, son entre dos y tres euros por cada mes que falte.
+q ¿Solo se contrata en Cataluña?
+r La oferta figura como válida para cualquier consumidor y se contrata por internet. La compañía es de Banyoles (Girona) y su web y su atención están pensadas sobre todo para clientes catalanes.
+
+@axeo-energia-calma
+p El nombre describe bien la idea: precio plano las 24 horas y nada que programar. El coste está en la potencia, que Axeo cobra igual de día que de noche y a un precio alto: sumando punta y valle son {potencia} al año por cada kW contratado. Eso castiga a quien gasta poco, porque paga lo mismo aunque la casa esté vacía.
+p De hecho, antes de encender nada ya se van {fijo} al año con 4,6 kW. Si te gusta la compañía, su tarifa de tres precios sale {vs:axeo-energia-ritmo:al-reves} con un uso normal de la casa.
+q ¿Hay penalización por irse antes de tiempo?
+r Solo durante los doce primeros meses, y no es automática: Axeo tiene que acreditar una pérdida económica real, con un tope del 5 % de la energía estimada que falte.
+q ¿Quién no puede contratarla?
+r Está limitada a uso doméstico y a hogares que no pasen de 5.000 kWh al año. Con calefacción eléctrica o coche enchufable es fácil superar esa cifra.
+
+@axeo-energia-ritmo
+p Es la versión de Axeo para quien puede elegir cuándo gasta. La punta cuesta {veces} veces lo que el valle, un escalón moderado que ya hace que valga la pena dejar el lavavajillas para después de medianoche. Con el consumo típico de un hogar resulta {vs:axeo-energia-calma} que la tarifa Calma, sin cambiar ninguna costumbre.
+p El punto débil es compartido por las dos: la potencia se paga al mismo precio en punta y en valle, y es cara. Si tienes más kilovatios contratados de los que usas, aquí te cuestan más que en la mayoría de las ofertas. Revísalo antes de firmar.
+q ¿Cuánto consumo admite?
+r Hasta 8.000 kWh al año, bastante más que los 5.000 de la tarifa Calma. Por eso encaja mejor en casas con termo eléctrico o bomba de calor.
+q ¿Se puede contratar en persona?
+r Sí. Además de internet y teléfono, Axeo declara que atiende en oficina, algo poco habitual entre las comercializadoras pequeñas.
+
+@birou-gas-delta-fijo-hogar-unico
+p Sobre el papel es una de las tarifas con la energía más cara del catálogo: {kwh} € por kWh. La letra pequeña lo suaviza con un 25 % de descuento, pero solo el primer año. Nosotros la ordenamos por el precio sin rebaja, que es el que pagarás cuando termine la promoción.
+p La potencia sí es barata, sobre todo la del valle. Eso solo ayuda en viviendas que casi no gastan, como una segunda residencia; en cuanto hay consumo diario, el precio del kWh se come la ventaja. Comparada con la regulada, {cruce:pvpc}.
+q ¿Cuánto dura el descuento del 25 %?
+r Doce meses desde que se activa el suministro. Un mes antes de que acaben, Birou Gas tiene que comunicarte las condiciones nuevas: es el momento de comparar otra vez.
+q ¿Birou Gas y LoGOs Energía son lo mismo?
+r Sí. LoGOs Energía es el nombre comercial con el que opera Birou Gas S.L., y es el que verás en su página web.
+
+@birou-gas-delta-hogar
+p Tres precios de energía, los tres altos. Incluso en las horas de valle el kWh cuesta más que en muchas tarifas planas durante todo el día, así que desplazar consumo a la noche reduce el golpe, pero no convierte esta oferta en barata. Un hogar medio pagaría {anual} al año.
+p Birou aplica un 25 % de descuento en la energía los doce primeros meses. Con él la cuenta mejora bastante, aunque deja una pregunta para el segundo año: si no renegocias, vuelves al precio completo. Su hermana de precio único cuesta {vs:birou-gas-delta-fijo-hogar-unico:al-reves}, de modo que tampoco hay premio por complicarse.
+q ¿Compensa por la rebaja del primer año?
+r Solo si vas a cambiarte otra vez cuando termine, y la tarifa tiene permanencia de un año. Haz la cuenta con el precio rebajado y compárala con una tarifa sin promociones: muchas ya parten de un precio menor.
+q ¿A quién podría irle bien?
+r A quien tiene mucha potencia contratada y muy poco consumo, porque el término fijo es de los bajos del mercado.
+
+@catgas-energia-2-0tdl
+p Bajo este nombre tan técnico está la tarifa de luz de Catllum, la marca eléctrica de Catgas. Es simple: un precio para todo el día, potencia de valle barata y ningún servicio añadido obligatorio. Además, la financiación del bono social ya va dentro, un concepto que la mayoría cobra en una línea aparte.
+p El kWh a {kwh} € es lo que la aleja de los primeros puestos: un hogar medio pagaría {pvpc}. A cambio no te ata, puedes marcharte cuando quieras. Es una opción razonable para quien valora tratar con una empresa familiar catalana y no busca el último euro.
+q ¿El precio puede cambiar durante el contrato?
+r Catgas se compromete a mantenerlo durante la vigencia, salvo cambios en impuestos, peajes u otros costes regulados, que traslada a la factura.
+q ¿Tiene límite de consumo?
+r Sí, 10.000 kWh al año, y es solo para uso doméstico con potencia de hasta 15 kW.
+
+@chc-energia-bateria-virtual
+p Esta oferta no es para cualquiera: exige tener placas solares con vertido a la red. Su gracia es guardar en euros la energía que te sobra y descontarla de otras facturas, en vez de perder lo que no cabe en el mes.
+p Para que compense hay que verter bastante. CHC paga los excedentes a 0,06 € por kWh y cobra por la batería 2,99 € al mes, así que los primeros 50 kWh que viertes cada mes se van solo en pagar el servicio. A partir de ahí empieza el ahorro. El total de esta ficha no descuenta excedentes ni suma ese servicio, por eso aparece al final de nuestra lista.
+q ¿Qué es una batería virtual?
+r No es un aparato, sino un saldo en euros. Cuando tus excedentes valen más que la energía que has comprado ese mes, lo que sobra se guarda y se descuenta de facturas siguientes.
+q ¿Sirve si comparto placas con mis vecinos?
+r Sí. La oferta admite tanto autoconsumo individual como colectivo, siempre que haya excedentes.
+
+@chc-energia-plan-ahorro-solar
+p Pensada para casas con placas propias, cobra la energía de la red a un precio alto ({kwh} € por kWh) y sin distinguir horas. Quien la contrata debería comprar poca luz de noche: si tu instalación cubre buena parte del día pero gastas mucho por la tarde y la noche, ese precio pesa.
+p Hay otra opción de la misma casa, la Batería Virtual, con el kWh bastante más bajo a cambio de una cuota mensual. Antes de elegir, mira cuántos kWh compras y cuántos viertes en un año: con esas dos cifras la decisión suele ser clara.
+q ¿Cuánto paga CHC por los excedentes en este plan?
+r En los datos que consultamos no aparece con claridad. Pide el precio por escrito antes de firmar, porque en una tarifa solar es tan importante como el de la energía que compras.
+q ¿Puedo contratarla con autoconsumo compartido?
+r No. Las condiciones hablan de instalaciones individuales con excedentes. Para las colectivas, CHC ofrece la Batería Virtual.
+
+@chc-energia-plan-estrella-duo
+c puesto <= 20
+p Es la mejor carta de CHC Energía para un hogar normal, con {anual} al año. Combina un kWh barato las 24 horas con un término de potencia contenido, y además regala 10 € al mes durante los cinco primeros meses, que nosotros no contamos en el total.
+p Dos detalles antes de lanzarse. Solo la pueden contratar clientes nuevos, y solo por teléfono: pide que te envíen las condiciones antes de decir que sí y guarda el documento. Respecto al Plan Ilumina de la misma compañía, {cruce:chc-energia-plan-ilumina-duo-promo}.
+q ¿Hay que contratar también el gas?
+r El nombre «Dúo» puede confundir, pero la oferta de electricidad publicada no está condicionada a contratar otros servicios.
+q ¿Qué ocurre al cumplir el año?
+r El contrato se prorroga y CHC puede revisar el precio, avisándote antes. Como no hay permanencia, puedes irte si la nueva cifra no te convence.
+
+@chc-energia-plan-ilumina-duo-promo
+p Al revés que el Plan Estrella, aquí lo barato es la potencia y lo caro el kWh. Eso cambia por completo a quién le conviene: es buena en viviendas con pocos aparatos o que pasan días vacías, y pierde fuerza a medida que sube el consumo. Un piso pequeño pagaría {peq} al año; una casa grande, {gra}.
+p A diferencia de otras ofertas de la casa, no está reservada a clientes nuevos, así que sirve también para quien ya está en CHC y quiere dejar una tarifa antigua sin cambiar de compañía.
+q ¿Cuándo es mejor el Plan Estrella Dúo?
+r Compara tu consumo anual con el punto en que se cruzan: esta tarifa {cruce:chc-energia-plan-estrella-duo}. Tu consumo del último año viene en la factura.
+q ¿Tiene permanencia?
+r No. El contrato dura doce meses y se renueva solo, pero puedes darte de baja en cualquier momento sin coste.
+
+@chc-energia-plan-vehiculo-electrico
+p Toda la tarifa gira alrededor de la madrugada. El valle cuesta poco y cualquier otra hora, {veces} veces esa cantidad, tanto en punta como en llano. Cargar el coche entre las 0 y las 8 es barato; cocinar a mediodía, no.
+p Por eso la cifra para un hogar sin coche es mala y no debería asustarte: no está hecha para ese uso. La cuenta empieza a salir cuando la recarga supone una parte importante de lo que gastas en casa. Si haces pocos kilómetros al año, compárala antes con una tarifa normal de tres periodos.
+q ¿Qué horas tienen el precio barato?
+r Las del periodo valle: de 0:00 a 8:00 los días laborables y las 24 horas los sábados, domingos y festivos nacionales.
+q ¿Tengo que demostrar que tengo coche eléctrico?
+r La oferta figura como válida para cualquier consumidor. Aun así, confírmalo con CHC antes de contratar.
+
+@eleia-energia-balance-of-energy-3
+p El precio que verás anunciado no es el que usamos aquí. Eleia aplica un 30 % de descuento sobre la energía durante el primer año, y nosotros la comparamos por su precio completo, porque es el que queda después. Con la rebaja estaría entre las baratas; sin ella, baja a la mitad de la tabla.
+p Hay otro punto que conviene leer dos veces: el precio puede actualizarse cada enero con el IPC, y el contrato tiene un año de permanencia. La mejor forma de usarla es apuntarse la fecha en que acaba el descuento y volver a comparar ese mes.
+q ¿Penaliza a los consumidores vulnerables?
+r No. Las condiciones los excluyen de la penalización por irse antes. Eso sí, el bono social solo se aplica en la tarifa regulada, no en esta.
+q ¿De quién es Eleia?
+r Según la propia compañía, pertenece al Grupo Cobra, dedicado a infraestructuras, energía y servicios industriales.
+
+@elek-2-0td-on-line-precio-unico
+p Elekluz se dedica sobre todo a comunidades de propietarios y administradores de fincas, y se nota: esta tarifa para particulares cumple, pero no compite por precio. Un hogar medio pagaría {anual}, es decir, {pvpc}.
+p La energía cuesta {kwh} € a cualquier hora y la potencia de valle es barata, un reparto que favorece a quien gasta poco. Pero ojo, porque la oferta pide un consumo mínimo de 1.000 kWh al año y no admite más de 5.000. Una segunda vivienda podría quedarse fuera por abajo.
+q ¿Se contrata por internet, como dice su nombre?
+r El nombre dice «On Line», pero en la ficha de la CNMC el único canal declarado es la oficina. Llama antes para saber cómo se firma.
+q ¿Puede contratarla un pequeño negocio?
+r Sí, admite consumidores domésticos y pequeños negocios con hasta 15 kW de potencia.
+
+@elek-2-0td-on-line-trihorario
+p Tres precios y una regla sencilla: la punta cuesta {veces} veces el valle. Con las costumbres de un hogar corriente la separan solo {ahorro:elek-2-0td-on-line-precio-unico} al año de la versión de precio único de Elek, así que la elección depende de ti: si puedes llevar algo más de consumo a la noche, gana esta.
+p El compromiso es de un año y salirse cuesta el 5 % de la energía que falte por suministrar. Para una tarifa que no está entre las baratas, es pedir mucha fidelidad.
+q ¿Con cuánto tiempo hay que avisar para no renovar?
+r Al menos quince días antes de que venza el año. Si no dices nada, el contrato se prorroga por otro.
+q ¿Cuál es la diferencia real con la de precio único?
+r Solo el reparto del precio por horas; la potencia es idéntica. Además, esta sí figura como contratable por internet.
+
+@endesa-conecta-3-periodos
+c puesto <= 16
+p Es la propuesta más competitiva de Endesa para hogares: {anual} al año para uno medio, {pvpc}. Su fuerte es una potencia barata, que cuesta lo mismo en punta que en valle, y un valle que baja bastante: la punta cuesta {veces} veces lo mismo.
+p Endesa añade un 10 % de descuento en la energía durante el primer año que no está en nuestro cálculo, de modo que los doce primeros meses salen algo mejor. A cambio, solo se contrata por internet y solo pueden hacerlo clientes nuevos.
+q ¿Es lo mismo que la tarifa regulada de Endesa?
+r No. Esta es de mercado libre. La regulada (PVPC) la gestiona Energía XXI, otra empresa del grupo, y es la única con la que puedes tener bono social.
+q ¿Quién aprovecha más esta tarifa?
+r Quien concentra gasto fuera de las franjas de 10 a 14 h y de 18 a 22 h de los laborables, que son las más caras con mucha diferencia.
+
+@energia-el-corte-ingles-beneficiate
+p La más interesante de El Corte Inglés si gastas de noche o en fin de semana. El valle es de los bajos del catálogo y la punta cuesta {veces} veces esa cantidad, una diferencia que sí premia cambiar hábitos. Para compensarlo, la potencia es cara, sobre todo la de punta.
+p Quien la contrata recibe una tarjeta regalo de 20 € para gastar en sus tiendas, no un descuento en la factura. Si prefieres dinero en vez de compras, existe la versión «Benefíciate +», con los mismos precios y otra promoción.
+q ¿Qué potencia admite?
+r Hasta 10 kW, suficiente para casi cualquier vivienda. Por encima tendrías que buscar otra tarifa.
+q ¿Me conviene más la tarifa Despreocúpate?
+r Con un reparto de consumo normal, esta cuesta {vs:energia-el-corte-ingles-despreocupate}. La diferencia es corta: basta con pasar algo más de gasto a la noche o al fin de semana para que ganen los tres precios.
+
+@energia-el-corte-ingles-beneficiate-mas
+p El «+» no cambia ni un céntimo del precio de la luz: es la tarifa Benefíciate con otra promoción. En lugar de la tarjeta regalo, descuenta 60 € repartidos en seis facturas de 10 €. Para la mayoría es mejor trato, porque es dinero que no tienes que gastar en sus tiendas.
+p Un aviso: la descripción que figura en el comparador de la CNMC habla de «un único precio», pero los precios publicados son tres, distintos según la hora. Mandan los precios. Mira tu reparto de consumo antes de firmar, porque en horas punta el kWh cuesta casi el doble que de madrugada.
+q ¿El descuento se aplica entero si me voy antes?
+r Se reparte en las seis primeras facturas, así que solo recibes las que hayas llegado a tener. No hay permanencia ni penalización por irte.
+q ¿La luz es renovable?
+r Sí, la oferta está marcada como 100 % renovable en el comparador oficial.
+
+@energia-el-corte-ingles-despreocupate
+p Un precio por kWh de los más contenidos entre las tarifas planas, a cambio de una potencia cara tanto de día como de noche. Traducido: es mejor cuanto más gastas. En un piso pequeño ocupa posiciones discretas y en una casa grande sube muchos puestos, hasta quedarse en {gra} al año.
+p El precio se mantiene doce meses y no hay permanencia. La promoción de bienvenida es una tarjeta de 20 € para los centros comerciales de El Corte Inglés y sus supermercados: un detalle si ya compras allí, irrelevante si no.
+q ¿Quién presta el servicio?
+r Telecor, la empresa del Grupo El Corte Inglés especializada en energía. Los cortes y averías los atiende, como siempre, tu distribuidora.
+q ¿Merece la pena si vivo solo?
+r Difícilmente. La parte fija de esta tarifa ronda los {fijo} al año con 4,6 kW antes de encender nada. Con poco consumo encajan mejor las que cobran la potencia a coste.
+
+@energia-el-corte-ingles-despreocupate-mas
+p Mismos precios que Despreocúpate y otra forma de premiarte: aquí El Corte Inglés resta 10 € en cada una de las seis primeras facturas, 60 € en total. Nuestro ranking no cuenta promociones, y por eso las dos aparecen juntas.
+p Es fácil de entender y de abandonar: precio plano, sin horarios, sin permanencia y sin servicios añadidos. Tiene sentido como tarifa de paso durante un año. Cuando acaben los descuentos, compara de nuevo; entonces habrá perdido su principal atractivo.
+q ¿Cuál elijo, la normal o la «+»?
+r Si no compras a menudo en El Corte Inglés, esta. Descuenta 60 € de la factura frente a los 20 € en tarjeta regalo de la otra, con el mismo precio de la luz.
+q ¿Puedo contratarla con más de 10 kW?
+r No. Está limitada a uso doméstico y a potencias de hasta 10 kW.
+
+@energia-nufri-energia-nufri-con-horarios
+p Nufri recomienda esta tarifa a viviendas que gastan mucho para la potencia que tienen: su propia web habla de unos 800 kWh al año por cada kW contratado. Con 4,6 kW serían unos 3.700 kWh. Si no llegas, mira antes sus tarifas «Universal», que tienen la potencia mucho más barata.
+p El valle es barato y la punta multiplica su precio por {veces}, de las diferencias más grandes entre las tarifas para hogares sin coche. Favorece a quien pone el termo, la lavadora y el lavavajillas de madrugada. En la renovación, el precio sube o baja con el IPC.
+q ¿Qué diferencia hay con la Universal Con Horarios?
+r En la Universal la potencia cuesta mucho menos, pero cada kWh cuesta más. Esta {cruce:energia-nufri-energia-nufri-universal-con-horarios}.
+q ¿Compensa excedentes de placas solares?
+r Sí, a un precio fijo de 0,04 € por kWh. Nufri tiene otra tarifa específica para autoconsumo que los paga mejor.
+
+@energia-nufri-energia-nufri-solar
+p Es la tarifa de Nufri para casas con placas. Paga los excedentes a 0,06 € por kWh, un 50 % más que el resto de sus ofertas, y lo equilibra con una energía de red más cara. Así que la pregunta es cuánto viertes frente a lo que compras.
+p Una cuenta rápida: respecto a su tarifa Con Horarios, cada kWh vertido te da dos céntimos más, pero cada kWh que compras cuesta alrededor de cinco más. Aunque la potencia es más barata, necesitas verter mucho y comprar poco para que salga a cuenta. En instalaciones bien ajustadas al consumo no es lo habitual.
+q ¿Hasta qué consumo se puede contratar?
+r Hasta 8.000 kWh al año y 15 kW de potencia.
+q ¿Cuándo se revisa el precio?
+r Cada 1 de enero, según la variación del IPC, y no en el aniversario de tu contrato. Si la contratas en otoño, el primer cambio puede llegar muy pronto.
+
+@energia-nufri-energia-nufri-universal-con-horarios
+p Lo llamativo aquí es la potencia: la del valle es casi testimonial y la de punta está cerca del mínimo regulado. A cambio, los tres precios de la energía son altos. Es una tarifa para casas que se usan a ratos, no para familias que cocinan, lavan y se calientan con luz.
+p Los números lo dejan claro: ocupa un buen puesto con 1.500 kWh al año ({peq}) y cae mucho con 5.000 ({gra}). Comparada con la tarifa regulada, {cruce:pvpc}.
+q ¿Qué es mejor, con horarios o sin ellos?
+r Para un hogar normal, esta sale {vs:energia-nufri-energia-nufri-universal-sin-horarios} que la Universal Sin Horarios. Es una diferencia tan pequeña que manda la comodidad.
+q ¿Pueden contratarla los clientes actuales?
+r Sí. Según la CNMC es válida para cualquier consumidor, mientras que su versión sin horarios solo admite clientes nuevos.
+
+@energia-nufri-energia-nufri-universal-sin-horarios
+p Una sola cifra para la energía y una potencia de valle casi gratis. Nufri la ofrece como tarifa para todos, pero en realidad encaja con quien pagaría mucho por estar conectado y poco por consumir: casas de pueblo, pisos que se vacían en verano, personas que viven solas.
+p Un hogar medio pagaría {anual}, {pvpc}. A medida que sube el consumo va perdiendo puestos, porque el kWh a {kwh} € pesa cada vez más. Frente a la tarifa «Con horarios» de la misma compañía, {cruce:energia-nufri-energia-nufri-con-horarios}.
+q ¿Hay permanencia o penalización?
+r Ninguna de las dos. En las condiciones, Nufri contesta con un escueto «no existen».
+q ¿Quién está detrás de Energía Nufri?
+r Un grupo agroindustrial de Mollerussa (Lleida) nacido en 1973 como agrupación de fruticultores y que hoy también genera electricidad solar y con biomasa.
+
+@energya-vm-formula-fija-3-periodos
+p De las tarifas que Enérgya-VM vende por internet, esta es la de tres precios. El escalón entre punta y valle es suave ({veces} veces), así que no castiga demasiado las horas caras, pero tampoco premia mucho las baratas.
+p Con un reparto normal, un hogar pagaría {vs:energya-vm-formula-fija-unica-24horas} que con la Fórmula Fija Única. Para darle la vuelta tendrías que llevar al valle bastante más de la mitad de tu consumo. Un buen detalle: el coste de financiar el bono social ya va incluido y no lo verás como línea aparte.
+q ¿Qué límite de consumo tiene?
+r Menos de 5.000 kWh al año, y solo para clientes nuevos con hasta 15 kW.
+q ¿Es la misma que «Telefónico Flexible 3 Periodos»?
+r Los precios son iguales. Cambia el canal y, sobre todo, el compromiso: la que se contrata por teléfono tiene un año de permanencia y esta no tiene ninguno.
+
+@energya-vm-formula-fija-unica-24horas
+c puesto <= 20
+p Una de las mejores tarifas planas del catálogo para hogares de consumo medio: {anual} al año, sin permanencia y con el bono social ya incluido en el precio. No hay que contratar nada más ni estar pendiente de la hora.
+p La potencia se paga igual en punta y en valle, a un precio intermedio, y el kWh está en la zona baja de las ofertas de precio único. Ese equilibrio hace que aguante bien tanto con poco consumo como con bastante, siempre por debajo de los 5.000 kWh al año que marca como tope.
+q ¿Por qué hay una versión con «Asistencia» más barata?
+r Porque baja el kWh un 15 % a cambio de contratar un servicio de reparaciones que se paga aparte. Lo explicamos en su ficha.
+q ¿Hay que contratarla por internet?
+r Sí. Existe otra con los mismos precios para contratar por teléfono, pero lleva un año de permanencia. Hazlo por la web.
+
+@energya-vm-formula-fija-unica-24horas-asistencia
+p El precio de la energía es muy bueno, pero tiene condición: solo se mantiene mientras pagues «On Luz Hogar», un servicio con reparaciones urgentes, arreglo de electrodomésticos y protección de pagos. En los datos de la oferta no aparece cuánto cuesta, y por eso la dejamos al final de la lista.
+p Puedes calcular tú el límite. Frente a la misma tarifa sin asistencia, un hogar medio se ahorra {ahorro:energya-vm-formula-fija-unica-24horas} al año. Si el servicio cuesta más que esa cantidad y no lo ibas a contratar de todos modos, no compensa.
+q ¿Qué pasa si cancelo el servicio On Luz?
+r Pierdes el 15 % de descuento, porque está ligado a tener el servicio contratado, y pasas a pagar el precio sin rebaja.
+q ¿Qué tengo que preguntar antes de firmar?
+r Tres cosas: el precio mensual del servicio con impuestos, si tiene su propia permanencia y qué reparaciones quedan excluidas.
+
+@energya-vm-telefonico-flexible-3-periodos
+p Hay una tarifa idéntica en precio y mejor en condiciones: la Fórmula Fija 3 Periodos, que la misma Enérgya-VM vende en su web. La única novedad de esta es que se contrata por teléfono y te compromete durante un año.
+p Si te llaman para ofrecértela, ya sabes qué responder. Si has llamado tú porque prefieres hablar con alguien, pregunta si pueden aplicarte las condiciones de la web. Los tres precios van de los {punta} € en punta a los {valle} € en valle.
+q ¿Cuánto cuesta irse antes del año?
+r Como máximo, el 5 % del precio de la energía que falte por suministrar, el límite que marca el Reglamento general de suministro.
+q ¿Puedo arrepentirme de un contrato telefónico?
+r Sí. En los contratos a distancia tienes al menos 14 días naturales para desistir sin dar explicaciones ni pagar penalización.
+
+@energya-vm-telefonico-precio-unico
+p Mismo precio que la Fórmula Fija Única y peores condiciones. Es la tarifa plana de Enérgya-VM para contratar por teléfono, con doce meses de permanencia que su gemela de la web no tiene.
+p La cifra es buena: {anual} al año para un hogar medio. Pero pudiendo conseguirla sin ataduras por internet, solo la vemos para quien no se maneja con la web y tiene claro que se va a quedar un año.
+q ¿Es legal que el mismo precio tenga permanencia según el canal?
+r Sí, siempre que te lo digan antes de contratar. Son dos ofertas distintas, cada una con sus condiciones.
+q ¿Cómo compruebo lo que me han vendido por teléfono?
+r Pide el contrato en papel o por correo electrónico y busca dos datos: el nombre exacto de la tarifa y el apartado de permanencia. Hasta que no lo leas, no confirmes.
+
+@estabanell-tarifa-con-discriminacion-horaria
+p Estabanell es una compañía histórica de Granollers, y su tarifa por horas no compite en la liga de las más baratas. La energía es cara en los tres tramos: incluso el valle, a {valle} € por kWh, supera lo que cobran muchas tarifas planas a cualquier hora.
+p Tiene a favor una potencia de valle barata y que no hay permanencia. Con un consumo pequeño se defiende; con uno normal son {pvpc}. Y mover consumo de hora apenas la mejora respecto a su versión de 24 horas, de la que la separan solo unos euros.
+q ¿La energía es renovable?
+r Sí, figura como 100 % renovable en el comparador de la CNMC.
+q ¿Puedo ir a una oficina?
+r Sí. Además de internet y teléfono, Estabanell mantiene atención presencial, un punto a favor si vives en su zona de Barcelona o Girona.
+
+@estabanell-tarifa-de-luz-24-horas
+p Un precio único de {kwh} € por kWh, de los altos entre las tarifas de este tipo, y una potencia más barata que la media. Un hogar corriente pagaría {anual} al año. No destaca por precio: lo que ofrece es una compañía cercana, luz renovable y la posibilidad de juntar fibra y móvil en el mismo proveedor.
+p Si ya eres cliente suyo por la fibra, compara el paquete entero y no solo la luz. Si buscas únicamente electricidad, hay tarifas planas y sin permanencia bastante más económicas.
+q ¿Cuánto dura el precio?
+r Se mantiene durante la vigencia del contrato, y Estabanell avisa con 30 días de antelación antes de que termine.
+q ¿Para quién es esta oferta?
+r Solo para clientes nuevos, con potencia de hasta 15 kW y un consumo máximo de 15.000 kWh al año.

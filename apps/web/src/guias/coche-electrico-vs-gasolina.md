@@ -1,6 +1,6 @@
 ---
 titulo: "Coche eléctrico frente a gasolina: cuánto cuesta cada 100 km"
-resumen: "Lo que cuesta recorrer 100 km con un coche eléctrico cargando en casa o en la calle, frente a uno de gasolina, diésel o híbrido, con los precios de hoy."
+resumen: "Lo que cuestan 100 km en un coche eléctrico, en casa o en la calle, frente a gasolina, diésel e híbrido, con precios de hoy."
 respuesta: "Cargando en casa por la noche, un coche eléctrico gasta unos 2–3 € cada 100 km; uno de gasolina, unos 10–12 €; un diésel, unos 9–11 €. En cargadores rápidos públicos el eléctrico puede salir a 8–12 € cada 100 km, casi como la gasolina. La clave es poder cargar en casa con una tarifa con horas baratas."
 revisado: "2026-11-26"
 publicado: "2026-10-27"

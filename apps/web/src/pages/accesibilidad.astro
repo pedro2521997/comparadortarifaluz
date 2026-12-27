@@ -1,11 +1,12 @@
 ---
 import Dibujo from "../components/Dibujo.astro";
+import { anunciosActivos } from "../lib/anuncios-html.mjs";
 import Base from "../layouts/Base.astro";
 ---
 
 <Base
   titulo="Accesibilidad: cómo usar la web con lector de pantalla"
-  descripcion="Cómo usar ComparadorTarifaLuz con lector de pantalla, con teclado o con letra grande, qué hemos comprobado, qué falta por mejorar y cómo avisarnos de un fallo."
+  descripcion="Usa ComparadorTarifaLuz con lector de pantalla, teclado o letra grande: qué hemos comprobado, qué falta y cómo avisarnos."
   migas={[["Accesibilidad"]]}
 >
   <section class="hero hero--compacto">
@@ -36,7 +37,7 @@ import Base from "../layouts/Base.astro";
       <p>Nos guiamos por las pautas internacionales WCAG 2.2, nivel AA. Revisamos cada tipo de página con una herramienta automática (axe) y comprobamos el recorrido con el teclado. No es una certificación, y todavía no la ha probado una persona ciega con su propio lector de pantalla.</p>
       <p>Lo que sabemos que puede dar problemas:</p>
       <ul>
-        <li>Los anuncios son de Google y no controlamos su contenido.</li>
+        {anunciosActivos() && <li>Los anuncios son de Google y no controlamos su contenido.</li>}
         <li>Para leer tu factura hace falta un PDF con texto. Si es una foto o un escaneo, tendrás que escribir los datos.</li>
         <li>Las webs de las compañías a las que enlazamos no dependen de nosotros.</li>
       </ul>

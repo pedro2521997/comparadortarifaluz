@@ -1,6 +1,6 @@
 ---
 titulo: "¿Cuántas placas solares necesito? Cálculo fácil con tu consumo"
-resumen: "La regla rápida para saber cuántos kWp y cuántas placas necesitas a partir de tu consumo anual, con ejemplos y los errores que te hacen comprar de más."
+resumen: "La regla rápida para saber cuántos kWp y cuántas placas necesitas según tu consumo, con ejemplos y errores típicos."
 respuesta: "Divide tu consumo anual (kWh) entre la producción de 1 kWp en tu zona (unos 1.400–1.600 kWh) y multiplica por 0,7–0,9: esa es la potencia que conviene. Por ejemplo, con 3.500 kWh al año en Madrid salen unos 1,6–2,1 kWp, es decir, 4–5 placas de 450 W."
 revisado: "2026-10-22"
 publicado: "2026-10-22"

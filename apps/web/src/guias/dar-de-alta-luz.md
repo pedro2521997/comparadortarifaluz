@@ -1,6 +1,6 @@
 ---
 titulo: "Dar de alta la luz en una vivienda: pasos, papeles y coste"
-resumen: "Cómo dar de alta la luz en un piso nuevo o que estaba sin suministro: diferencia entre alta nueva y reenganche, el boletín eléctrico, qué cuesta y cuánto tarda."
+resumen: "Alta de luz en un piso nuevo o sin suministro: alta nueva o reenganche, boletín eléctrico, qué cuesta y cuánto tarda."
 respuesta: "Para dar de alta la luz eliges una comercializadora y le das tu DNI, la dirección, el CUPS si lo tienes y una cuenta bancaria. Si el suministro estaba dado de baja hace poco, basta con un reenganche (unos días). Si es una instalación nueva o muy antigua, hace falta el certificado de instalación eléctrica (boletín) y pagar los derechos de conexión."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

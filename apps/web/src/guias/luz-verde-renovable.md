@@ -1,6 +1,6 @@
 ---
 titulo: "Luz 100 % renovable: qué significa y si cuesta más"
-resumen: "Qué garantizan las tarifas de luz verde, cómo funcionan las garantías de origen, cómo comprobar el mix de tu compañía y si contratar renovable sale más caro."
+resumen: "Qué garantiza una tarifa de luz verde, cómo comprobar el origen de tu energía y si contratar renovable sale más caro."
 respuesta: "Una tarifa 100 % renovable significa que la comercializadora compra garantías de origen por la misma energía que te vende: certifican que esa cantidad se produjo con renovables, aunque físicamente recibas la misma electricidad que tus vecinos. No tiene por qué ser más cara. Puedes comprobar el mix real de cada compañía en la CNMC."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

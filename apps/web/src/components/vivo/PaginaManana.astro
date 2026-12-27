@@ -3,15 +3,15 @@ import Dibujo from "../Dibujo.astro";
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import PrecioDia from "../../components/PrecioDia.astro";
-import AvisoDiario from "../../components/AvisoDiario.astro";
 import CanalTelegram from "../../components/CanalTelegram.astro";
-import ExtrasDia from "../../components/ExtrasDia.astro";
+import PlanificadorDia from "../../components/PlanificadorDia.astro";
+import PronosticoDia from "../../components/PronosticoDia.astro";
 import ComparaDias from "../../components/ComparaDias.astro";
 import PlanDia from "../../components/PlanDia.astro";
 import MasSobrePrecio from "../../components/MasSobrePrecio.astro";
 import { fechaLarga, fechaMedia, sumarDias, fechaCorta, ekwh, hh } from "../../lib/formato";
 import { infoDia, tituloDia, descripcionDia } from "../../lib/dia";
-import { dias, festivos } from "../../lib/datos";
+import { dias, festivos, preciosDe } from "../../lib/datos";
 import { previsionDe } from "../../lib/prevision";
 import { resumen } from "../../lib/grafico";
 import { entradillaVivo, preguntasVivo, compararDias, rotulo } from "../../lib/dia-vivo";
@@ -41,18 +41,19 @@ const PREGUNTAS = [
   { p: "¿Le afecta el precio de mañana a mi factura?", r: "Solo si tienes la tarifa regulada PVPC o una tarifa indexada al mercado. Con un precio fijo pagas lo mismo a cualquier hora, aunque el precio de mañana suba o baje." },
   { p: "¿Es el mismo precio de mañana para Endesa, Iberdrola, Naturgy o Repsol?", r: "Si tienes la tarifa regulada, sí: el PVPC de mañana es igual en todas las comercializadoras de referencia (Energía XXI, Curenergía, Comercializadora Regulada, Régsiti o Baser). Si tu contrato es del mercado libre con precio fijo, pagas el de tu contrato." },
 ];
+const plan = i ? preciosDe(manana)!.precios : (prev?.precios ?? null);
 const titulo = i ? tituloDia(i, "mañana") : tituloDia({ fechaM: fechaMedia(manana) }, "mañana");
 const descripcion = i
   ? descripcionDia(i, "mañana")
   : rPrev
-    ? `Previsión del precio de la luz mañana, ${fechaMedia(manana)}: lo más barato, hacia las ${hh(rPrev.min.h)}. Precio oficial por horas desde las 20:15.`
-    : `Precio de la luz de mañana, ${fechaMedia(manana)}, hora a hora en cuanto lo publica Red Eléctrica (hacia las 20:15), con las mejores horas para la lavadora.`;
+    ? `Previsión del precio de la luz mañana, ${fechaMedia(manana)}: lo más barato, hacia las ${hh(rPrev.min.h)}. Oficial desde las 20:15.`
+    : `Precio de la luz de mañana, ${fechaMedia(manana)}, hora a hora, en cuanto lo publica Red Eléctrica (hacia las 20:15).`;
 // Sin el Dataset del día (lo lleva la página fija de la fecha): solo las preguntas propias de «mañana».
 const schema = [esquemaFaq(i ? [...preguntasVivo(i, "mañana"), ...PREGUNTAS] : PREGUNTAS)];
 const comp = i ? compararDias([[hoy, rotulo("Hoy", hoy)], [manana, rotulo("Mañana", manana)]], hoy, manana, "Mañana,") : null;
 ---
 
-<Base ruta="/precio-luz-manana/" hoy={hoy} titulo={titulo} descripcion={descripcion} schema={schema} alternativas={alternativas("manana")} migas={[["Precio de la luz", "/precio-luz/"], ["Mañana"]]}>
+<Base ruta="/precio-luz-manana/" dia={manana} hoy={hoy} titulo={titulo} descripcion={descripcion} schema={schema} alternativas={alternativas("manana")} migas={[["Precio de la luz", "/precio-luz/"], ["Mañana"]]}>
   <section class="hero hero--compacto">
     <div class="wrap">
       <span class="eyebrow">Precio de la luz mañana</span>
@@ -77,13 +78,14 @@ const comp = i ? compararDias([[hoy, rotulo("Hoy", hoy)], [manana, rotulo("Maña
     <div class="wrap">
       <PrecioDia fecha={manana} modo="manana" prevision={prev} />
       {i && <p class="caption" data-dia-fijo={manana} style="margin-top:12px">Por qué la luz costará esto y cómo queda en el mes: <a href={`/precio-luz/${manana}/`}>análisis del {fechaCorta(manana)}</a>.</p>}
-      <div style="margin-top:24px"><CanalTelegram tema="luz" /></div>
     </div>
   </section>
+  {plan && <PlanificadorDia fecha={manana} precios={plan} oficial={Boolean(i)} />}
+  <PronosticoDia fecha={manana} oficial={Boolean(i)} />
+  <div class="wrap" style="margin-top:32px"><CanalTelegram tema="luz" /></div>
   <Anuncio tipo="horizontal" seccion />
   {comp && <ComparaDias c={comp} titulo="¿Sube o baja mañana? Comparado con hoy" fecha={manana} />}
   {i && <PlanDia i={i} modo="mañana" />}
-  <ExtrasDia modo="manana" />
   <Anuncio tipo="horizontal" seccion />
   {
     iHoy && (
@@ -111,8 +113,7 @@ const comp = i ? compararDias([[hoy, rotulo("Hoy", hoy)], [manana, rotulo("Maña
       }
     </div>
   </section>
-  <MasSobrePrecio dibujo="paginas/precio-luz-manana" fecha={manana} vivo />
-  <AvisoDiario />
+  <MasSobrePrecio dibujo="paginas/precio-luz-manana" fecha={manana} vivo solo="lecturas" />
 </Base>
 
 <script>

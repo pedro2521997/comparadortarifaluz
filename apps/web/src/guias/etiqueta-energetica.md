@@ -1,6 +1,6 @@
 ---
 titulo: "Etiqueta energética: cómo leerla y qué significa cada letra"
-resumen: "La etiqueta energética explicada: la escala de la A a la G, qué cambió en 2021, el código QR y cómo calcular lo que te costará un aparato."
+resumen: "La etiqueta energética explicada: la escala de la A a la G, el código QR y cómo calcular lo que te costará un aparato."
 respuesta: "La etiqueta energética clasifica los aparatos de la A (más eficiente) a la G. Desde 2021 la escala es más exigente: lo que antes era A+++ ahora suele ser C o D. Lo más útil es el número de consumo (kWh al año o por 100 ciclos): multiplícalo por el precio de tu luz para saber lo que te costará."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

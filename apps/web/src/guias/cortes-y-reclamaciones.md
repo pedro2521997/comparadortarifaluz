@@ -1,6 +1,6 @@
 ---
 titulo: "Cortes de luz y reclamaciones: a quién acudir"
-resumen: "Si se va la luz, te facturan mal o te cambian de compañía sin permiso: con quién hablar primero, plazos y dónde reclamar si no te hacen caso."
+resumen: "Si se va la luz, te facturan mal o te cambian de compañía sin permiso: con quién hablar, plazos y dónde reclamar."
 respuesta: "Por cortes o averías llama a tu distribuidora (teléfono en la factura). Por la factura, a tu comercializadora, por escrito: tiene 15 días hábiles para responder. Si no te hacen caso, acude a la oficina de consumo o al arbitraje de consumo."
 categoria: "Tu factura"
 revisado: "2026-12-24"
