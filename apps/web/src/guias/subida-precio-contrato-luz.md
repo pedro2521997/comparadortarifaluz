@@ -1,7 +1,7 @@
 ---
 titulo: "Me suben el precio de la luz: cuándo es legal y qué puedes hacer"
 titulo_seo: "Me suben el precio de la luz: qué dice la ley y qué hacer"
-resumen: "Cuándo puede subirte el precio tu compañía de luz, con cuánto aviso, qué tiene que decirte la carta y cómo irte sin pagar. Con la norma de 2026."
+resumen: "Cuándo puede subirte el precio tu compañía de luz, con cuánto aviso y cómo irte sin pagar. Con la norma de 2026."
 respuesta: "Con un contrato a precio fijo, la compañía no puede cambiarte el precio mientras dura, salvo la parte regulada (peajes y cargos). Si revisa el precio, por ejemplo al renovar, tiene que avisarte con al menos un mes de antelación y con una tabla comparativa (Real Decreto 88/2026). Tras la primera renovación anual puedes irte sin penalización."
 categoria: "Contratos y trámites"
 revisado: "2026-12-24"

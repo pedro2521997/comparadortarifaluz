@@ -18,8 +18,8 @@ const clases = {
   bloque: "dibujo",
   miniatura: "dibujo dibujo--mini",
 };
-// En una tarjeta el texto del enlace ya lo dice todo: con alt vacío el lector de pantalla no repite el dibujo en cada una.
-const alt = modo === "miniatura" ? "" : d.alt;
+// En una tarjeta el texto del enlace ya lo dice todo: con aria-hidden el lector de pantalla no repite el dibujo en cada una.
+const oculto = modo === "miniatura" ? "true" : undefined;
 ---
 
-<img class={clases[modo]} src={d.src} alt={alt} width="960" height="320" loading={modo === "cabecera" ? undefined : "lazy"} decoding="async" />
+<img class={clases[modo]} src={d.src} alt={d.alt} aria-hidden={oculto} width="960" height="320" loading={modo === "cabecera" ? undefined : "lazy"} decoding="async" />

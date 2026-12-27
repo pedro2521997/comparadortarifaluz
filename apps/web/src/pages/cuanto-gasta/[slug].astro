@@ -1,15 +1,17 @@
 ---
-import CanalTelegram from "../../components/CanalTelegram.astro";
 import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import CalculadoraAparato from "../../components/CalculadoraAparato.astro";
 import { aparatos, articulo, dias, factorImpuestos, guiaAparato, kwhMesAparato, kwhUsoAparato, type Aparato } from "../../lib/datos";
 import { graficoBarras, mejorFranja, resumen, textoFranjas } from "../../lib/grafico";
 import { eur2, kwh, num, hoyMadrid, fechaCorta } from "../../lib/formato";
-import { AMAZON_TAG } from "../../config";
 import { ilustracion } from "../../lib/iconos";
 import { primeroQueQuepa } from "../../lib/textos-dia";
 import { enRueda } from "../../lib/relacionados";
+import { leer } from "../../lib/leer-textos";
+import ejemplosTxt from "../../../../../data/textos/aparatos.txt?raw";
+
+const EJEMPLOS = leer(ejemplosTxt);
 
 export function getStaticPaths() {
   return aparatos.map((aparato) => ({ params: { slug: aparato.slug }, props: { aparato } }));
@@ -35,6 +37,10 @@ const tituloAparato = primeroQueQuepa(
 );
 const relacionados = enRueda(aparatos.filter((a) => a.grupo === aparato.grupo), (a) => a.slug === aparato.slug, 4);
 const guia = guiaAparato(aparato);
+// Un caso real contado con números; {e:2.8} es lo que cuestan 2,8 kWh con el precio de este día.
+const ejemplo = EJEMPLOS.get(aparato.slug);
+if (!ejemplo) throw new Error(`Falta el ejemplo de ${aparato.slug} en data/textos/aparatos.txt`);
+const conPrecio = (x: string) => x.replace(/\{e:([\d.]+)\}/g, (_, k) => eur2(+k * r.media * factor));
 const ilus = ilustracion(aparato.grupo);
 const tituloTruco = aparato.truco.split(":")[0].split(".")[0];
 
@@ -87,7 +93,7 @@ const faq = {
 
 <Base
   titulo={tituloAparato}
-  descripcion={primeroQueQuepa([`${aparato.nombre}: unos ${unidadCorta} y ${eur2(costeMes)} al mes con el precio de la luz de hoy. Calcula tu caso y mira las horas más baratas.`, `${aparato.nombre}: unos ${eur2(costeMes)} al mes con el precio de la luz de hoy. Calcula tu caso y mira las horas más baratas.`], 160)}
+  descripcion={primeroQueQuepa([`${aparato.nombre}: unos ${unidadCorta} y ${eur2(costeMes)} al mes con la luz de hoy. Calcula tu caso y mira las horas más baratas.`, `${aparato.nombre}: unos ${eur2(costeMes)} al mes con la luz de hoy. Calcula tu caso y mira las horas más baratas.`, `${aparato.nombre}: unos ${eur2(costeMes)} al mes con la luz de hoy. Calcula tu caso.`], 135)}
   schema={faq}
 >
   <section class="hero hero--compacto">
@@ -145,9 +151,16 @@ const faq = {
           </table>
         </div>
         <p class="caption">
-          Mismo uso en los tres casos y PVPC del {fechaCorta(dia.fecha)} con impuestos. Entre el modelo más eficiente y el que más gasta hay {eur2(diferencia)} al mes{diferencia * 12 >= 10 ? <>, unos {eur2(diferencia * 12)} al año si lo usas todos los meses</> : null}.
+          Con el mismo uso, hay {eur2(diferencia)} al mes entre el primero y el último{diferencia * 12 >= 10 ? <> ({eur2(diferencia * 12)} al año)</> : null}.
         </p>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap stack" style="--stack:16px;max-width:900px">
+      <h2 style="font-size:32px">{ejemplo.titulo}</h2>
+      {ejemplo.parrafos.map((p) => <p>{conPrecio(p)}</p>)}
     </div>
   </section>
 
@@ -159,9 +172,8 @@ const faq = {
         <p class="lead">{aparato.truco}</p>
         <ul class="ap-lista">
           {guia.trucos.map((t) => <li>{t}</li>)}
-          <li>Para saber lo que gasta el tuyo, un enchufe medidor de consumo (10–20 €) te da los kWh reales en unos días.</li>
         </ul>
-        {AMAZON_TAG === null && <p class="caption">Si algún día incluimos enlaces de afiliado, lo indicaremos.</p>}
+        <p class="small"><a href="/guias/enchufes-inteligentes/">Cómo medir lo que gasta el tuyo</a></p>
       </div>
       <div class="stack" style="--stack:12px">
         <span class="eyebrow">Preguntas frecuentes</span>
@@ -183,8 +195,7 @@ const faq = {
       <h2 style="margin:12px 0 12px">Cuánto cuesta usar {articulo(aparato)} {nombreMin} según la hora</h2>
       <p id="aparato-franjas" style="margin-bottom:16px">{textoHoras}</p>
       <div id="aparato-grafico" data-opciones={JSON.stringify(opcionesGrafico)} data-continuo={aparato.tipo === "continuo" ? "1" : undefined} set:html={grafico} />
-      <p class="caption">PVPC del <span id="aparato-fecha">{fechaCorta(dia.fecha)}</span> sin impuestos; el coste de cada uso sí los incluye. <a href="/precio-luz-manana/">Precio de mañana</a> · <a href="/precio-luz-hoy/">Ver el precio de la luz de hoy</a></p>
-      <div style="margin-top:24px"><CanalTelegram tema="luz" /></div>
+      <p class="caption">PVPC del <span id="aparato-fecha">{fechaCorta(dia.fecha)}</span> sin impuestos; el coste de cada uso sí los incluye. <a href="/precio-luz-hoy/">Precio de hoy</a> · <a href="/precio-luz-manana/">Mañana</a> · <a href="/telegram/">En Telegram</a></p>
     </div>
   </section>
 

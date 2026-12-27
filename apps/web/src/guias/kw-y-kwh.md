@@ -1,6 +1,6 @@
 ---
 titulo: "kW y kWh: la diferencia explicada con ejemplos"
-resumen: "Qué es un kilovatio (kW) y qué es un kilovatio hora (kWh), por qué la factura cobra los dos y cómo calcular lo que gasta cualquier aparato en dos pasos."
+resumen: "Qué es un kW y qué es un kWh, por qué la factura cobra los dos y cómo calcular lo que gasta cualquier aparato."
 respuesta: "El kW mide la potencia: cuánta electricidad usa un aparato en un momento (como la velocidad de un coche). El kWh mide la energía: cuánta electricidad gastas en total en un tiempo (como los kilómetros recorridos). Un aparato de 1 kW encendido 1 hora gasta 1 kWh. En la factura pagas los kW contratados por día y los kWh consumidos."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

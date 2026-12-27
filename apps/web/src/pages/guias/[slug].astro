@@ -9,6 +9,7 @@ import { fechaMedia } from "../../lib/formato";
 import { ORGANIZACION, SITIO } from "../../config";
 import { rellenar } from "../../lib/datos-guias";
 import { dibujo } from "../../lib/iconos";
+import { imagenCompartir } from "../../lib/compartir-imagen";
 
 export function getStaticPaths() {
   return guias.map((g) => ({ params: { slug: g.slug }, props: { g } }));
@@ -40,6 +41,7 @@ const articulo = {
   dateModified: g.revisado,
   inLanguage: "es-ES",
   mainEntityOfPage: url,
+  image: new URL(imagenCompartir(`/guias/${g.slug}/`).src, SITIO.url).href,
   author: ORGANIZACION,
   publisher: ORGANIZACION,
   citation: g.fuentes.map((f) => f.url),

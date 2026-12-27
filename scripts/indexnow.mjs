@@ -16,7 +16,7 @@ const guias = readdirSync(GUIAS)
   })
   .map((f) => `/guias/${f.replace(/\.md$/, "")}/`);
 
-const rutas = ["/", "/precio-luz-hoy/", "/precio-luz-manana/", "/precio-luz-ayer/", "/precio-luz/", ...[-1, 0, 1].map((n) => `/precio-luz/${dia(n)}/`), "/tarifas/", "/comercializadoras/", ...(guias.length ? ["/guias/"] : []), ...guias];
+const rutas = ["/", "/precio-luz-hoy/", "/precio-luz-manana/", "/precio-luz-ayer/", "/precio-luz/", "/tarifas/", "/comercializadoras/", ...(guias.length ? ["/guias/"] : []), ...guias];
 const urlList = rutas.map((r) => SITIO + r);
 
 if (process.argv.includes("--ver")) console.log(urlList.join("\n"));

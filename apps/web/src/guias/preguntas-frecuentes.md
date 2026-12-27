@@ -24,7 +24,7 @@ Porque hace más de 45 días que no comprobamos su precio, o todavía no lo hemo
 
 ### ¿Cómo ganáis dinero?
 
-Con publicidad, siempre marcada como tal y nunca dentro de los resultados, y con enlaces con comisión, siempre etiquetados y sin cambiar el orden del comparador. Lo contamos en [cómo funciona](/como-funciona/#dinero).
+Ahora mismo la web no lleva anuncios. Puede financiarse con publicidad, siempre marcada como tal y nunca dentro de los resultados, y con enlaces con comisión, siempre etiquetados y sin cambiar el orden del comparador. Lo contamos en [cómo funciona](/como-funciona/#dinero).
 
 ### ¿Cuándo se publica el precio de mañana?
 

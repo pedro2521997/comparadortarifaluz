@@ -1,7 +1,7 @@
 ---
 titulo: "¿Tarifa de precio único o de tres periodos? Cuál sale mejor, con números"
 titulo_seo: "¿Precio único o tres periodos? Cuál sale más barata"
-resumen: "Comparamos la mejor tarifa de precio único con la mejor de tres periodos para cuatro formas de gastar luz. Desde cuánto consumo en valle compensa."
+resumen: "La mejor tarifa de precio único frente a la mejor de tres periodos, para cuatro formas de gastar luz."
 respuesta: "{{fijo-periodos-frase}}"
 categoria: "Tarifas y compañías"
 revisado: "2026-12-24"

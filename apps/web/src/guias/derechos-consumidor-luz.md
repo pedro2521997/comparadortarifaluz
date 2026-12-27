@@ -1,7 +1,7 @@
 ---
 titulo: "Tus derechos con la luz en 2026: el nuevo reglamento eléctrico, explicado"
 titulo_seo: "Nuevo reglamento eléctrico 2026: tus derechos, explicados"
-resumen: "Qué cambia para los hogares con el Real Decreto 88/2026: penalizaciones, avisos de subida, llamadas comerciales, plazos para cambiar y reclamar."
+resumen: "Qué cambia en casa con el Real Decreto 88/2026: penalizaciones, avisos de subida, llamadas, plazos y reclamaciones."
 respuesta: "El Real Decreto 88/2026 da más derechos a los hogares: aviso de un mes antes de subir el precio, cambio de compañía en diez días hábiles como máximo, respuesta a las reclamaciones en quince días hábiles y prohibición de las llamadas comerciales no pedidas. La penalización por irte solo cabe con precio fijo y antes de la primera renovación anual, con un tope del 5 %."
 categoria: "Contratos y trámites"
 revisado: "2026-12-24"

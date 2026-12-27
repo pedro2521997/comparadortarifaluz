@@ -1,0 +1,526 @@
+@fenie-energia-fijo-3-periodos-2-0td
+p Feníe traslada la potencia prácticamente a coste y gana en la energía, que es cara: la punta cuesta {punta} € y ni siquiera el valle baja de lo que cobran otras por el día entero. Es el perfil contrario al de la gama «Energético» de la misma casa.
+p Funciona en viviendas con pocos kilovatios hora y bastante potencia contratada, y pierde fuerza al subir el consumo. Frente al Fijo Energético de tres precios de Feníe, {cruce:fenie-energia-fijo-energetico-3p-2-0td}.
+q ¿Me puede servir para una casa de vacaciones?
+r Solo si gastas más de 1.000 kWh al año, que es el mínimo que pide la oferta. Muchas segundas viviendas no llegan.
+q ¿Hay que recibir la factura por correo electrónico?
+r Sí. Los precios están condicionados a contratar en digital y a aceptar la factura electrónica.
+
+@fenie-energia-fijo-energetico-1p-2-0td
+p Antes de fijarte en el precio, lee la condición: la letra pequeña exige que más del 30 % de tu consumo caiga en horas de valle. La mayoría de los hogares lo cumple sin proponérselo, porque el valle incluye los fines de semana enteros, pero un despacho o una casa vacía de noche quizá no.
+p El kWh a {kwh} € es competitivo entre las tarifas planas. Lo que frena el resultado es la potencia, cara y sin rebaja nocturna. Por eso mejora con el consumo: pasa de {peq} al año en un piso pequeño, un puesto flojo, a {gra} en una casa grande, donde gana posiciones.
+q ¿Cómo sé si cumplo el 30 % en valle?
+r Mira en tu factura el consumo por periodos, divide el de valle entre el total y listo. También puedes subir tu fichero de consumos a nuestro analizador.
+q ¿Qué ocurre si no llego?
+r La oferta publicada no detalla la consecuencia. Pregúntalo por escrito antes de contratar.
+
+@fenie-energia-fijo-energetico-3p-2-0td
+p La comercializadora de los instaladores electricistas propone aquí lo contrario que en su otra tarifa por horas: potencia cara y energía contenida, con un valle de {valle} € por kWh. Está hecha para quien consume bastante y puede hacerlo fuera de la punta.
+p Con hábitos normales queda pegada a la versión de un solo precio, así que no te cambies solo por el atractivo de la madrugada barata. Donde sí marca distancia es con un termo programado o cargando un coche dos o tres noches por semana.
+q ¿Quién me atiende si contrato con Feníe?
+r Trabaja con agentes energéticos, muchos de ellos empresas instaladoras asociadas. Esta oferta concreta, en cambio, solo figura como contratable por internet.
+q ¿Hasta qué consumo llega?
+r Hasta 10.000 kWh al año, con un máximo de 15 kW de potencia.
+
+@fenie-energia-fijo-uniprecio-2-0td
+p Un kWh caro ({kwh} €) y una potencia casi al precio de los peajes. Con esa receta, Feníe consigue una factura baja para quien apenas usa la luz y bastante normal para el resto: un hogar medio se iría a {anual} al año.
+p Arrastra además dos requisitos que la hacen menos sencilla de lo que promete su nombre: hay que gastar al menos 1.000 kWh al año y que más del 30 % sea en valle. Si no los cumples, no es para ti aunque el precio te guste.
+q ¿Es mejor que la tarifa regulada?
+r Con 4,6 kW, {cruce:pvpc}. La regulada, además, es la única que da acceso al bono social.
+q ¿Hay permanencia?
+r No, ni penalización por marcharte. Los precios duran un año y te avisan con 30 días de los nuevos.
+
+@gana-energia-precio-de-mercado
+p Gana Energía publica cuánto gana contigo: 0,20 € al día, unos 6 € al mes, y el resto lo repercute a precio de coste. Es una forma honesta de vender una tarifa indexada, porque puedes comprobarlo. Con los precios del último año, un hogar medio habría pagado {anual}.
+p La cara B es que nadie te garantiza el próximo recibo. Si sube el mercado mayorista, sube tu factura, igual que pasaría con la tarifa regulada. Y como la cuota es fija, pesa más en casas de poco consumo. Comparada con la de Lucera, que funciona igual, sale {vs:lucera-tarifa-a-precio-de-coste}.
+q ¿Qué es la asistencia que me ofrecen al contratar?
+r Un servicio aparte que cuesta 0,137465 € al día, más de 4 € al mes. No es obligatorio y no lo hemos sumado.
+q ¿De quién es Gana Energía?
+r Nació en Valencia en 2015 como empresa independiente y hoy su accionista mayoritario es Repsol.
+
+@iberdrola-2-0td-plan-online-3-precios-0-10kw
+c puesto <= 6
+p Es la mejor oferta de Iberdrola con diferencia y una de las primeras de todo el catálogo: {anual} al año para un hogar medio, {pvpc}. Junta lo que pocas juntan, una potencia barata y un valle por debajo de la media, sin permanencia ni servicios añadidos.
+p Que sea buena no significa que valga para todos. Hay que contratarla por internet, está limitada a 10 kW y el precio dura doce meses. Pon una alarma para el mes once: las renovaciones de las tarifas de captación no siempre mantienen el nivel.
+q ¿Por qué sale mucho mejor que el resto de planes de Iberdrola?
+r Sobre todo por la potencia. En el Plan Estable y sus parientes, cada kW cuesta casi el doble que aquí, y la energía también es más cara.
+q ¿Puedo pasarme a ella si ya soy de Iberdrola?
+r En las condiciones publicadas no aparece la limitación a clientes nuevos que ponen otras compañías. Pídela por su nombre exacto, porque hay varias con «Online».
+
+@iberdrola-plan-online
+p La versión de precio único del catálogo digital de Iberdrola. Es más sencilla que la de tres precios y bastante más cara: con un consumo normal pagas {vs:iberdrola-2-0td-plan-online-3-precios-0-10kw} al año que con el Plan Online 3 Precios, sin obtener nada a cambio salvo no pensar en las horas.
+p Si vienes por comodidad, haz primero esta cuenta: aunque no cambies ninguna costumbre, la de tres precios sigue ganando para un hogar típico. La potencia es tan distinta entre una y otra que ni gastando mucho en las horas caras se le da la vuelta con claridad.
+q ¿El precio puede subir durante el año?
+r Iberdrola lo anuncia como estable durante doce meses. Los impuestos y los costes regulados sí pueden variar.
+q ¿Se puede gestionar por teléfono?
+r Está planteada para contratarse y gestionarse en línea. Si prefieres que te atiendan por teléfono o en una oficina, busca otro plan.
+
+@iberdrola-plan-estable
+p Cinco años con el mismo precio de la energía. Esa es la promesa, y también lo que se paga: el kWh cuesta {kwh} €, bastante por encima de las mejores tarifas a un año. Un hogar medio abonaría {anual}, {pvpc}.
+p El primer año hay un 15 % de descuento en la energía que no contamos. Después quedan cuatro al precio completo. Solo saldría bien si la luz se encareciera mucho y durante mucho tiempo. Como no tiene permanencia, sirve de refugio, pero caro.
+q ¿Es un seguro contra las subidas?
+r En parte. Fija el precio de la energía, no los peajes, los cargos ni los impuestos, que pueden cambiar todos los años.
+q ¿Pierdo algo si me voy antes de los cinco años?
+r No hay penalización. La estabilidad obliga a la compañía, no a ti.
+
+@iberdrola-plan-mas-ahorro
+p Un descuento que crece cada año para que no te vayas: empieza en el 10 %, sube al 15 % el segundo y puede llegar al 30 %. Suena bien, pero el precio de partida es tan alto que ni con la rebaja máxima se acerca a las tarifas baratas del momento.
+p Echa la cuenta: con el 30 % de descuento, el kWh bajaría a unos 15 céntimos, algo que otras ofrecen desde el primer día y sin pedirte años de fidelidad. Para un hogar medio son {anual} al año sin contar la promoción.
+q ¿Cómo aparece en vuestro ranking?
+r Por su precio sin descuento, igual que las demás. El primer año pagarías algo menos.
+q ¿Merece la pena si ya llevo varios años?
+r Tal vez algo más, porque habrás acumulado parte de la rebaja. Aun así, compárala con el Plan Online 3 Precios de la propia Iberdrola antes de decidir quedarte.
+
+@iberdrola-plan-super-tranquilidad
+p Diez años de precio estable, el plazo más largo que hemos visto en el catálogo. La tranquilidad se cobra: es de las más caras de Iberdrola, con el kWh a {kwh} € y {anual} al año para un hogar corriente.
+p Es difícil defenderla con números. En una década habrá caídas de precio, ofertas nuevas y cambios en tu casa, y mientras tanto estarías pagando {vs:iberdrola-2-0td-plan-online-3-precios-0-10kw} al año que en su tarifa digital. Tiene un 15 % de descuento el primer año, que no cambia el fondo.
+q ¿Para quién podría tener sentido?
+r Para quien prefiere no volver a mirar una factura en su vida y asume el sobrecoste. Es una decisión de comodidad, no de ahorro.
+q ¿El 5 % adicional por contratar un servicio interesa?
+r Solo si ya querías ese servicio. En una casa normal, un 5 % de la energía son unos 40 € al año, y un mantenimiento suele costar más.
+
+@iberdrola-plan-estable-mi-iberdrola
+p Es el Plan Estable con otro envoltorio: cinco años de precio fijo, pero cambia el descuento inicial por 100 € de saldo en el programa Mi Iberdrola. Ese saldo no es una rebaja directa de la tarifa, y por eso no lo restamos.
+p Sin él, la cifra es de las más altas de la compañía: {anual} al año. Comparada con el Plan Estable normal sale {vs:iberdrola-plan-estable}, así que el saldo tendría que compensar esa diferencia cada año, y solo se entrega una vez.
+q ¿En qué se gasta el saldo de Mi Iberdrola?
+r Depende de las condiciones del programa en cada momento. Léelas antes de contar con ese dinero como si fuera un descuento.
+q ¿Cuál elijo de los dos planes estables?
+r El normal suele salir mejor: rebaja un 15 % la energía durante el primer año, y en una casa de consumo medio eso supera los 100 € con impuestos.
+
+@iberdrola-plan-ahorro-inteligente
+p Dos precios en lugar de tres: el valle por un lado y el resto del día por otro, exactamente el doble de caro. Todo depende de cuánto consigas mover a la madrugada y al fin de semana, porque fuera de ahí el kWh es de los más altos de Iberdrola.
+p Un hogar que no cambie sus hábitos acaba en {anual} al año, peor que con cualquiera de sus tarifas digitales. La promoción es más larga de lo normal, un 15 % durante 24 meses, pero ni así alcanza a las mejores.
+q ¿Compensa si gasto casi todo en valle?
+r Tampoco. El Plan Online 3 Precios de la misma Iberdrola tiene el valle más barato que este, incluso contando el descuento, y también la potencia.
+q ¿Los sábados cuentan como valle?
+r Sí. El precio bajo se aplica de 0 a 8 h los laborables y durante todo el día en sábados, domingos y festivos nacionales.
+
+@iberdrola-plan-recarga-inteligente
+p El precio del kWh que ves aquí es solo la mitad de la historia. Iberdrola cobra {kwh} € a todas horas y luego devuelve en forma de saldo parte de lo que gastas recargando el coche en las horas programadas, hasta un 60 %.
+p Eso la hace muy difícil de comparar. Si el coche supone la mayor parte del consumo de tu casa, puede salir bien; si solo cargas de vez en cuando, pagarás cara la luz del resto de la vivienda. Nuestro cálculo no incluye ese saldo.
+q ¿Qué tengo que comprobar antes?
+r Qué cargador exige, cómo se programa la recarga, cuándo se abona el saldo y si caduca. De esas respuestas depende el ahorro real.
+q ¿Hay alternativas más fáciles de entender?
+r Sí: cualquier tarifa de tres periodos con el valle barato. Sabes el precio de antemano y no dependes de un saldo.
+
+@imagina-energia-plan-base-noche-y-findes
+p El nombre lo explica todo: luz más barata de noche y los fines de semana. El valle queda en {valle} € por kWh y la punta multiplica esa cifra por {veces}. Imagina la reserva a clientes nuevos que gasten menos de 4.000 kWh al año, así que está pensada para pisos y familias pequeñas.
+p Con un consumo normal resulta {vs:imagina-energia-plan-base-sin-horas} que su Plan Base Sin Horas. Por tanto, elígela solo si tienes claro que vas a usar esas horas, por ejemplo con teletrabajo reducido o con electrodomésticos programables.
+q ¿El precio puede moverse con el IPC?
+r En esta sí: la letra pequeña admite actualizaciones con el IPC. En el Plan Sin Horas dice lo contrario, que no varía. Es un detalle fácil de pasar por alto.
+q ¿Quién es Imagina Energía?
+r La comercializadora española del grupo surcoreano Hanwha Energy. Funciona de forma digital y vende electricidad renovable certificada.
+
+@imagina-energia-plan-base-sin-horas
+p Buen equilibrio entre potencia y energía, un único precio y sin permanencia. Para quien consume lo normal está en la parte alta de la tabla, con {anual} al año, {pvpc}. Además, su precio no se revisa con el IPC durante el contrato, a diferencia del plan de noche y fines de semana de la misma compañía.
+p El límite es el consumo: 4.000 kWh al año. Una casa con calefacción eléctrica lo supera sin esfuerzo, y por eso no aparece en nuestro escenario de vivienda grande.
+q ¿Qué pasa si un año gasto más de 4.000 kWh?
+r La oferta está hecha para consumos inferiores. Pregunta a Imagina si te cambiaría de tarifa o de precio, porque el resumen de condiciones no lo aclara.
+q ¿Cómo se contrata?
+r Solo por internet y solo si no eres ya cliente. La factura se gestiona también en línea.
+
+@iner-castilla-la-mancha-coche-electrico
+p Punta y llano cuestan lo mismo y son caros; el valle, menos de la mitad. Esta estructura de Iner deja claro para quién es: alguien que enchufa el coche al llegar a casa y programa la carga a partir de medianoche.
+p Aunque el valle es bajo dentro de su catálogo, no lo es tanto en el mercado. Hay tarifas de uso general con un precio nocturno parecido o inferior y horas centrales mucho más baratas. Antes de firmar, compara cuánto gastas en total y no solo en el coche.
+q ¿Es obligatorio tener un punto de recarga?
+r Las condiciones publicadas no lo piden: es válida para consumidores domésticos y pequeños negocios.
+q ¿Lleva cuota mensual?
+r No. Iner indica expresamente que su cuota es de 0 € al mes, sin servicios obligatorios ni permanencia.
+
+@iner-castilla-la-mancha-la-clasica
+p La tarifa por horas de toda la vida, versión de una compañía de Albacete. Sin descuentos, sin cuotas y sin letra pequeña enrevesada: tres precios, una potencia igual de día que de noche y libertad para irse.
+p Esa claridad se agradece, pero no la hace barata. Un hogar medio pagaría {anual} al año, {pvpc}, y ni con hábitos nocturnos se acercaría a las primeras. Frente a su tarifa Tranquilidad, de precio único, sale {vs:iner-castilla-la-mancha-tranquilidad}.
+q ¿Iner opera en toda España?
+r Se fundó en Albacete y vende en la Península. Si vives en Baleares, Canarias, Ceuta o Melilla, pregunta antes.
+q ¿Cuándo pueden cambiarme el precio?
+r En la renovación anual. Dentro de los doce meses solo deberían variar los costes regulados y los impuestos.
+
+@iner-castilla-la-mancha-solar
+p Lo que decide esta tarifa es quién te instaló las placas. Si las puso Iner, te paga los excedentes a 0,08 € por kWh, un precio bueno. Si ya las tenías, solo 0,03 €, de los más bajos que hemos visto. Es la misma tarifa con dos resultados muy distintos.
+p La energía que compras de la red sale algo más barata que en La Clásica, su tarifa por horas normal. Para quien ya tiene instalación propia, esa rebaja puede no compensar lo poco que paga por lo que vierte.
+q ¿Compensa instalar las placas con ellos para cobrar 0,08 €?
+r No decidas por eso. El precio de los excedentes puede cambiar en cada renovación, y la instalación dura 25 años. Compara primero el presupuesto de las placas.
+q ¿Cuánto supone la diferencia de precio?
+r Con 2.000 kWh vertidos al año, pasar de 0,03 a 0,08 € son 100 € de diferencia antes de impuestos.
+
+@iner-castilla-la-mancha-tranquilidad
+p Precio único, sin permanencia y sin cuota: es la más fácil de las cuatro tarifas de Iner. También es la que mejor resultado da a un hogar corriente sin placas ni coche, con {anual} al año, aunque en el conjunto del mercado se queda en la segunda mitad.
+p Lo que lastra el resultado es que ni el kWh ({kwh} €) ni la potencia son baratos; no hay una parte que compense a la otra. Puede convencer a quien quiere una compañía regional con la que hablar claro, más que a quien ordena por precio.
+q ¿Ofrece algún descuento de bienvenida?
+r No. Su propia ficha dice que no tiene descuentos adicionales. A cambio, el precio del primer año no esconde una subida en el segundo por promociones que caducan.
+q ¿La puede contratar un bar o una tienda?
+r Sí, si es un pequeño negocio con hasta 15 kW. Con más potencia haría falta una tarifa 3.0TD.
+
+@lucera-tarifa-a-precio-de-coste
+p Lucera no gana nada en el kWh: te cobra la energía a lo que cuesta cada hora en el mercado y añade 4,90 € al mes por el servicio. Tampoco encarece la potencia, que va al precio de los peajes. Por eso es de las indexadas más fáciles de verificar.
+p Funciona como la tarifa regulada, pero con cuota: con los precios del último año, un hogar medio habría pagado {pvpc}. La diferencia es sobre todo esa cuota, así que la pregunta es qué te aporta frente a la PVPC. La respuesta suele ser la aplicación, la atención o que la luz es renovable.
+q ¿Por qué el mes siguiente aparece un ajuste en la factura?
+r Lucera factura con una estimación y la corrige después con el coste definitivo que publica el sistema eléctrico. Puede salir a favor o en contra, normalmente por poco.
+q ¿Sigue siendo una empresa independiente?
+r Ya no. Pertenecía a MasOrange y se vendió a Endesa; la CNMC autorizó la compra en noviembre de 2025.
+
+@met-energia-precio-fijo-24-h-electricidad
+p MET es un grupo suizo que en España se ha dedicado sobre todo a vender gas y luz a empresas. Su única oferta para casas en este catálogo es un precio fijo que no entra a competir: {anual} al año para un hogar medio, {pvpc}.
+p Ni la potencia ni la energía son baratas, y exige un año de permanencia con una penalización del 5 % de lo que falte por consumir. El único guiño es que los costes del bono social y del fondo de eficiencia van ya dentro del precio.
+q ¿Qué consumo mínimo pide?
+r 500 kWh al año, una cifra que alcanza casi cualquier vivienda habitada.
+q ¿Hay motivos para elegirla?
+r Por precio, no. Podría tenerlos quien ya trabaja con MET en su empresa y quiere un solo proveedor.
+
+@naturgy-noche-luz
+p Naturgy concentra la rebaja donde dice su nombre: el valle cuesta {valle} € por kWh, de los más bajos entre las compañías grandes, y la punta casi el doble. A cambio, la potencia de día es cara.
+p Un hogar que no cambie nada pagaría {vs:naturgy-por-uso-luz} al año que con la tarifa Por Uso. Es decir, el empate está muy cerca, y basta con mover la lavadora y el lavavajillas a la noche para que gane esta. No tiene permanencia y se puede contratar por cualquier vía, incluida la oficina.
+q ¿Paga los excedentes de las placas?
+r Sí, a 0,06 € por kWh, un precio correcto para una tarifa que no es específicamente solar.
+q ¿Hay un tope de consumo?
+r Sí, algo menos de 10.000 kWh al año, y solo la pueden contratar clientes nuevos.
+
+@naturgy-plan-fijo-luz-2-0td-trihoraria
+p No es para casas. Naturgy la dirige a comercios y negocios con hasta 15 kW, y sus precios lo reflejan: la energía cuesta bastante más que en las tarifas domésticas de la misma compañía y además compromete durante un año.
+p Un local que abre en horario comercial gasta sobre todo en punta y llano, justo donde esta tarifa es más cara. Solo encajaría en actividades nocturnas o de fin de semana, como un obrador. Para el resto, la versión de 24 horas sale {vs:naturgy-plan-fijo-luz-24h:al-reves} con un consumo de tipo doméstico, y la distancia crece con el horario de tienda.
+q ¿Un autónomo que trabaja en casa necesita esta tarifa?
+r No. Si el contrato de luz es de tu vivienda, puedes tener una tarifa doméstica aunque trabajes allí.
+q ¿Qué pasa si cierro el negocio antes del año?
+r El contrato tiene penalización por irse antes de tiempo. Pregunta qué documentación piden en caso de cese de actividad.
+
+@naturgy-plan-fijo-luz-24h
+p Precio plano para tiendas, bares pequeños y oficinas de hasta 15 kW. Es la opción lógica dentro de Naturgy para quien trabaja en horario comercial, porque no penaliza las horas de punta, que es cuando un negocio tiene las luces y las máquinas encendidas.
+p Aun así, el kWh a {kwh} € es alto y hay un año de permanencia. Varias compañías permiten que un pequeño negocio contrate la misma tarifa que un hogar, más barata y sin ataduras. Vale la pena mirarlo antes de aceptar una oferta «para empresas».
+q ¿Puedo deducir el IVA?
+r Si la luz está ligada a tu actividad económica y la factura va a nombre del negocio, en general sí. Consúltalo con tu asesoría.
+q ¿Con cuánto tiempo hay que avisar para no renovar?
+r Quince días antes de que venza el año. Si no, el contrato se prorroga por otro.
+
+@naturgy-por-uso-luz
+p La más recomendable de Naturgy para la mayoría: un precio de {kwh} € por kWh a cualquier hora, sin permanencia y sin servicios colgados. Un hogar medio pagaría {anual} al año, {pvpc}.
+p La potencia de punta es cara, así que conviene llegar con los kilovatios bien ajustados: cada kW que te sobre cuesta {potencia} al año antes de impuestos. Si nunca te ha saltado el limitador, seguramente puedes bajar un escalón y ahorrar más que cambiando de compañía.
+q ¿Es la tarifa regulada de Naturgy?
+r No. La regulada la ofrece otra empresa del grupo, Comercializadora Regulada. Si tienes bono social, no te cambies a esta: lo perderías.
+q ¿Puede subir antes del año?
+r El precio se mantiene doce meses, salvo que cambien los peajes u otros costes regulados. En ese caso lo trasladan, hacia arriba o hacia abajo.
+
+@niba-niba-tres
+p Un valle de {valle} € por kWh, de los más bajos entre las tarifas de tres precios pensadas para cualquier hogar. niba, la marca digital de Iberdrola, la plantea con números redondos y una potencia igual de día y de noche. Quien programe el termo y los electrodomésticos le sacará partido enseguida.
+p Con un consumo sin planificar cuesta {vs:niba-niba-zen} que la Zen, prácticamente lo mismo. Por eso la elección es sencilla: si vas a hacer algo por gastar de noche o en fin de semana, Tres; si no, Zen. Hay un código de bienvenida de 50 € que no incluimos en el total.
+q ¿Por qué no la contrato directamente con Iberdrola?
+r Son ofertas distintas. La de tres precios de Iberdrola tiene la potencia mucho más barata y suele ganar. La de niba solo se le acerca con consumos altos y casi todos en valle.
+q ¿niba tiene oficinas?
+r No. Es una marca digital: todo se hace por internet o por teléfono.
+
+@niba-niba-zen
+p Pensada para no pensar: el mismo precio las 24 horas, sin permanencia y con luz renovable. El kWh a {kwh} € está en la zona buena de las tarifas planas, y la potencia, en la media. Un hogar corriente pagaría {anual}.
+p Como toda oferta de captación, viene con 50 € de descuento si pones un código al contratar, y solo es para clientes nuevos. No lo sumamos al cálculo, pero el primer año cuenta. La revisión llega a los doce meses.
+q ¿Es fiable una marca tan nueva?
+r Se lanzó en junio de 2025, pero detrás está Iberdrola. La distribución y las averías dependen, como en cualquier compañía, de la distribuidora de tu zona.
+q ¿Qué hago si olvido el código de descuento?
+r Escríbeles antes de que se active el contrato. Según la oferta, hay que añadirlo en el momento de la contratación.
+
+@nobe-energia-tarifa-tipo-2-0-td
+c puesto <= 14
+p Una comercializadora de Valladolid poco conocida que se cuela entre las más baratas para un hogar medio, con {anual} al año. Lo consigue con un kWh moderado y una potencia de valle barata, sin promociones que caduquen.
+p La pega es el compromiso de un año: si te marchas antes, tienes que indemnizar a la compañía. Como el precio es bueno desde el principio, es un riesgo asumible para quien no tenga prevista una mudanza. Frente a la regulada, {cruce:pvpc}.
+q ¿Qué más hace Nobe?
+r Instala placas solares y puntos de recarga para coches, además de vender luz a hogares y empresas.
+q ¿Se puede llamar por teléfono?
+r Tienen teléfono gratuito, aunque la contratación de esta tarifa figura solo por internet.
+
+@numinarion-tarifa-honesta
+p Lo «honesto» es que la compañía desglosa lo que se queda: 3 céntimos por kWh de gestión, a la vista en la oferta. Lo que no se ve tan rápido es que la potencia cuesta casi el triple que en las tarifas más baratas, y ahí se va la ventaja de un kWh que parece estupendo.
+p El resultado depende del tamaño de la casa. Con poco consumo es de las peores opciones; con 5.000 kWh al año remonta bastantes puestos, aunque sin llegar a la parte alta. Antes de encender nada, un hogar con 4,6 kW ya paga {fijo} al año.
+q ¿Cuánto tendría que gastar para que compense?
+r Comparada con la tarifa regulada, {cruce:pvpc}. Y si reduces la potencia contratada, mejora mucho.
+q ¿La permanencia se renueva cada año?
+r No. Solo existe durante los doce primeros meses; en las prórrogas puedes irte avisando con 15 días.
+
+@numinarion-tarifa-honesta-empresas-2-0td
+p Los precios son muy buenos para un negocio pequeño, y tiene truco: solo hay cupo para 25 contratos y se accede con solicitud previa. Más que una tarifa abierta es una oferta de lanzamiento de una comercializadora joven de Marbella.
+p Si consigues plaza, el kWh a {kwh} € con el bono social incluido es difícil de igualar entre las tarifas de empresa. Como no podemos saber si quedan huecos, la dejamos fuera del ranking para hogares y no la usamos como referencia.
+q ¿Cómo sé si quedan plazas?
+r Solo te lo puede decir Numinarion. Pide que te lo confirmen por escrito antes de avisar a tu compañía actual.
+q ¿Qué potencia puede tener mi local?
+r Hasta 15 kW, el límite de la tarifa de acceso 2.0TD.
+
+@numinarion-tarifa-honesta-empresas-premium
+p Es la tarifa para empresas de Numinarion sin cupo de plazas, y ahí está la clave: el precio no se parece al de su hermana limitada. La energía cuesta {kwh} € por kWh, muchísimo más, con la misma potencia.
+p El «Premium» incluye atención prioritaria y una revisión anual de la tarifa y de la potencia contratada. Esa revisión puede hacértela gratis casi cualquier comparador en diez minutos, así que valora si pagarías {vs:numinarion-tarifa-honesta-empresas-2-0td} al año por ella.
+q ¿Qué parte es ganancia de la compañía?
+r Declara 1,5 céntimos de gestión por kWh. El resto corresponde a la energía, los peajes y los cargos, según su propio desglose.
+q ¿Tiene alternativa entre las tarifas domésticas?
+r Muchas ofertas para hogares admiten pequeños negocios y salen bastante mejor. Fíjate en el apartado «Para quién» de cada ficha.
+
+@numinarion-tarifa-honesta-premium
+p Cuesta {vs:numinarion-tarifa-honesta} al año que la Tarifa Honesta normal, y la diferencia paga una atención prioritaria y una revisión anual de tu contrato. Son servicios útiles, pero no a ese precio: la propia oferta reconoce 5 céntimos de gestión en cada kWh.
+p Con {anual} para un hogar medio, está entre las más caras del catálogo. La potencia es altísima y tampoco baja de noche lo suficiente para compensar. No encontramos un perfil de consumo para el que sea la mejor elección.
+q ¿Qué significa «gestión» en esta tarifa?
+r Es el margen de la compañía por kWh, separado del coste de la energía. Que lo publique es positivo; que sea tan alto, no.
+q ¿Cómo salgo si ya la tengo?
+r Pasados los doce primeros meses, avisando con 15 días. Antes, la penalización máxima es el 5 % de la energía pendiente.
+
+@numinarion-tarifa-honesta-premium-plus
+p Sería la más barata de todo nuestro catálogo, con {anual} al año para un hogar medio, si pudiera contratarla cualquiera. No es el caso: está limitada a 100 contratos y hay que solicitar plaza. Por eso no le damos puesto en el ranking.
+p Aquí tanto la potencia como el kWh son bajos y el margen declarado es de poco más de un céntimo. Merece la pena preguntar, siempre que no canceles nada hasta tener la confirmación. Si te dicen que no quedan, no aceptes como sustituta la Premium normal, que cuesta mucho más.
+q ¿Es real un precio tan bajo?
+r Está publicado en el comparador oficial de la CNMC. Lo que no aparece allí es cuántas de las 100 plazas siguen libres.
+q ¿Mantienen el precio al renovar?
+r El precio se fija por periodos de doce meses. Para el siguiente te comunicarán el nuevo, y ya sin permanencia.
+
+@numinarion-tarifa-tranquilidad
+p Su reclamo es una factura plana opcional, la misma cantidad todos los meses, para quien prefiere cuotas iguales. El problema está debajo: el kWh cuesta {kwh} €, de los precios más altos que hemos registrado. Una cuota cómoda sobre una tarifa cara sigue siendo una factura cara.
+p Un hogar medio acabaría pagando {anual} al año, {pvpc}. Si lo que buscas son recibos iguales, varias compañías ofrecen cuota fija sobre tarifas mucho más baratas, y tu banco también puede ayudarte a repartir el gasto.
+q ¿Qué pasa si gasto más de lo previsto en la cuota?
+r Las facturas planas se regularizan: al final pagas lo que has consumido. Pregunta cuándo hacen el ajuste para que no te pille por sorpresa.
+q ¿Tiene permanencia?
+r No si pagas por consumo real. Solo aparece si activas la factura plana, y desaparece en la primera prórroga.
+
+@numinarion-tarifa-tranquilidad-empresas-24h-2-0td
+p El nombre dice «24h», pero los precios cambian según la hora. La explicación es que Numinarion cobra un importe propio igual todo el día y le suma los peajes de cada periodo, así que la factura final sí distingue punta, llano y valle.
+p Para un comercio es cara en cualquiera de las tres franjas, y sobre todo en las de apertura. Su ventaja es la libertad: sin permanencia si pagas por consumo real, algo poco común en las ofertas para negocios.
+q ¿Por qué separa el precio propio de los peajes?
+r Para que veas qué parte se queda la compañía y cuál va a la red. Es transparente, aunque obliga a hacer una suma para saber lo que pagas.
+q ¿Cuándo elegiría esta y no la Honesta para empresas?
+r Si no quieres atarte un año. Si te quedas seguro, la Honesta Empresas Premium cuesta {vs:numinarion-tarifa-honesta-empresas-premium:al-reves} con un consumo de 3.000 kWh.
+
+@octopus-energy-octopus-3
+p Se llama 3, pero casi podría llamarse 1: entre la hora más cara y la más barata hay poco más de un céntimo. Mover la lavadora a las dos de la mañana no te ahorra prácticamente nada. Con hábitos normales cuesta igual que Octopus Relax, la de precio único.
+p Eso la hace tranquila, no barata. La potencia es de las altas del mercado y ahí se pierde lo que gana con un kWh razonable. Un piso pequeño pagaría {peq} al año, un puesto discreto; en una casa grande mejora bastante.
+q Entonces, ¿para qué sirve?
+r Para muy pocos casos: quien gasta casi todo de noche rasca unos euros. Para los demás es indiferente elegir esta o Relax.
+q ¿Cómo sube el precio al renovar?
+r Las condiciones permiten aplicar el IPC del año anterior. No hay permanencia, así que puedes irte si no te gusta.
+
+@octopus-energy-octopus-go-vehiculo-electrico
+p Con {punta} € por kWh durante el día, es una de las tarifas más caras para vivir con normalidad y no pretende lo contrario. Solo se entiende con un coche enchufado cada noche: el valle cuesta {valle} € y el resto del día, {veces} veces esa cantidad.
+p Haz la prueba con tus datos. Si el coche consume 2.500 kWh al año en valle y la casa otros 2.500 repartidos, lo que ahorras en la recarga se te va en la cocina, la tele y la ducha. Solo le saldría a cuenta a quien recargue mucho y apenas use luz de día. En Octopus tienes otras tarifas que también valen para un coche.
+q ¿Puedo poner la lavadora barata también?
+r Sí, el precio de valle vale para toda la casa, no solo para el cargador. Son las madrugadas laborables y los fines de semana completos.
+q ¿Hay que instalar un cargador concreto?
+r En la oferta publicada no figura ese requisito. Está limitada a consumidores domésticos con hasta 15 kW.
+
+@octopus-energy-octopus-relax
+p La tarifa plana de siempre en Octopus: {kwh} € por kWh a cualquier hora, renovable y sin permanencia. Se queda en la zona media, con {anual} para un hogar corriente, porque la potencia es cara y no entiende de escalones.
+p Dentro de la propia compañía hay otra parecida y mejor de precio, Relax Dúo, que cuesta {vs:octopus-energy-octopus-relax-duo:al-reves} al año. La diferencia es que esa obliga a quedarse doce meses. Elige según valores más el dinero o la libertad.
+q ¿Es la mejor de Octopus?
+r Si aceptas que el precio cambie con el mercado, Octopus Flexi habría salido más barata el último año. Si no, Relax Dúo.
+q ¿De dónde viene la compañía?
+r Es la filial española de la británica Octopus Energy, que entró en 2021 comprando Umeme, una empresa emergente de Valencia.
+
+@octopus-energy-octopus-relax-duo
+p Dos años con el mismo precio, y además un precio bueno: {kwh} € por kWh. Es la oferta de Octopus más interesante para quien consume bastante y no quiere sobresaltos, porque lo barato es la energía y lo caro, la potencia.
+p La contrapartida es una permanencia de doce meses, rara en esta compañía, y un tope de 6.000 kWh al año. En un piso con poco consumo se diluye la ventaja: quedaría en {peq}. Comparada con la tarifa regulada, {cruce:pvpc}.
+q ¿La permanencia dura los dos años?
+r No, solo los doce primeros meses. El segundo año mantienes el precio y puedes marcharte sin penalización.
+q ¿Hay que contratar luz y gas?
+r La oferta de luz indica que no exige servicios adicionales, a pesar del «Dúo» del nombre.
+
+@octopus-energy-octopus-solar
+p Octopus pide más por la energía de la red a quien tiene placas, sobre todo en punta, dando por hecho que la mayor parte de lo que gasta a mediodía sale del tejado. Si tu instalación cubre bien el día, notarás poco ese precio; si consumes mucho al anochecer, lo notarás todos los meses.
+p Lo que falta en la oferta pública es la otra mitad de la ecuación: cuánto paga por los excedentes. Sin ese dato no se puede decir si es buena. Pídelo y mételo, junto con tu consumo, en nuestra calculadora de compensación.
+q ¿Puedo tener placas y otra tarifa de Octopus?
+r Sí. Tener autoconsumo no te obliga a contratar una tarifa solar. Pregunta cómo compensan los excedentes en cada una.
+q ¿Cuánto dura el precio?
+r Doce meses desde que empieza el contrato, y después puede actualizarse con el IPC. No hay permanencia.
+
+@octopus-energy-octopus-flexi
+c puesto <= 14
+p La mejor de Octopus con los precios del último año: {anual} para un hogar medio. Sigue al mercado, tiene la potencia prácticamente a coste y cobra unos 12 céntimos al día por la gestión, menos que otras indexadas.
+p El dato tiene una pega que preferimos contar. Octopus no publica en su web la fórmula completa y hemos usado la que recoge un comparador, así que tómalo como una aproximación. Y, como en toda indexada, un invierno caro lo pagas tú. Frente a la regulada habría salido {vs:pvpc}.
+q ¿Qué pasa cuando el precio del mercado es cero?
+r La energía baja mucho, pero no es gratis: siguen los peajes, los cargos, las pérdidas de la red y los impuestos.
+q ¿Es mejor que la de Lucera o la de Gana?
+r Con nuestro cálculo sale más barata que ambas, por una cuota menor. Al ser la fórmula aproximada, no des por segura una diferencia pequeña.
+
+@papernest-energia-tarifa-24h
+p papernest es conocida por comparar y tramitar contratos de otras compañías; aquí vende la suya. No sale bien parada: {anual} al año para un hogar medio, {pvpc}. La potencia, tanto de día como de noche, está entre las más caras que hay.
+p Hemos visto además una discrepancia. La letra pequeña de la oferta cita un precio de la energía más alto que el que resulta del cálculo oficial de la CNMC, que es el que usamos. Si te interesa, pide que te confirmen el precio por escrito.
+q ¿Un comparador puede ser también comercializadora?
+r Sí, es legal. Pero ten en cuenta ese doble papel cuando te recomiende una tarifa, sobre todo si es la suya.
+q ¿Tiene algo a favor?
+r Que no hay permanencia ni penalización y que el precio no cambia durante doce meses.
+
+@plenitude-tarifa-facil-plus-36-meses-desde-5-000-kwh-ano
+p Plenitude tiene dos versiones de la misma tarifa y esta es la de los hogares que más gastan, a partir de 5.000 kWh al año. Lo curioso es que la energía cuesta bastante más que en la otra: quien consume mucho paga más por cada kWh.
+p Con todo, tres años de precio estable y sin penalización tienen valor para una casa con aerotermia o coche eléctrico. Pero si estás cerca del límite, vigílalo, porque quedarte por debajo de los 5.000 te abre la puerta a la versión barata. Una casa grande pagaría {gra} al año.
+q ¿Puedo elegir entre las dos versiones?
+r No libremente. Depende de tu consumo anual. Si tu gasto ha bajado, dilo antes de contratar y aporta tus últimas facturas.
+q ¿Qué precio se mantiene los tres años?
+r El de la energía. Los impuestos y los costes regulados pueden variar por ley.
+
+@plenitude-tarifa-facil-plus-36-meses-hasta-5-000-kwh-ano
+c puesto === 1 && anual < pvpc
+p La número uno de nuestro ranking para un hogar medio, y de las poquísimas que hoy ganan a la regulada: {anual} al año, {pvpc}. El mérito está en el kWh, a {kwh} €, muy por debajo de cualquier otra de precio fijo, y en que lo mantiene durante 36 meses.
+p No es la mejor para todo el mundo. La potencia es cara, y con poco consumo eso pesa: en un piso pequeño la adelantan la PVPC y varias más. Y hay un techo de 5.000 kWh al año. Si te acercas, pregunta qué precio te aplicarían al superarlo.
+q ¿Me ata tres años?
+r No. El contrato dura tres años, pero en hogares con tarifa 2.0TD Plenitude no aplica penalización si te vas antes.
+q ¿A partir de qué consumo gana a la PVPC?
+r Con 4,6 kW y los precios del último año, {cruce:pvpc}. Si tienes derecho al bono social, la regulada con el descuento suele salir mejor.
+
+@plenitude-tarifa-facil-plus-luz
+p La hermana corta de la familia: precio fijo durante un año en lugar de tres. Y no hay color, porque pagarías {vs:plenitude-tarifa-facil-plus-36-meses-hasta-5-000-kwh-ano} al año que con la versión de 36 meses y sin ganar libertad, ya que ninguna de las dos penaliza la salida.
+p Tampoco gana en las casas que gastan más de 5.000 kWh al año, porque esas tienen su propia versión de 36 meses, también más barata por kWh. Y pone un techo muy bajo de potencia: 5 kW como máximo. Al contratar, pide la de 36 meses por su nombre completo.
+q ¿Por qué iban a ofrecerme esta y no la barata?
+r Las compañías mantienen varias tarifas a la vez y no siempre te proponen la mejor. Lleva apuntado el nombre exacto de la que quieres.
+q ¿Quién es Plenitude?
+r La comercializadora del grupo italiano Eni. En España nació de la compra de Aldro Energía, una empresa de Torrelavega, en 2021.
+
+@quantum-lux-hogar-plan-constante-2-0td
+p Una tarifa plana de una comercializadora pequeña que cuida la potencia más que la mayoría: {potencia} al año por kW, sumando día y noche. Eso la mantiene en un puesto digno en los tres tamaños de vivienda que calculamos, sin destacar en ninguno.
+p Un hogar medio pagaría {anual}. Pesa en contra la permanencia de un año, con el 5 % de penalización sobre la energía pendiente, porque hay varias parecidas o más baratas que no atan. Su techo está en 10 kW y 9.900 kWh al año.
+q ¿Se llama Quantum o Quantium?
+r En el comparador de la CNMC figura como Quantum Lux 6.4, y su web usa la marca Quantium. Es la misma empresa.
+q ¿El precio incluye los costes regulados?
+r Sí, salvo la financiación del bono social, que se suma aparte, y los impuestos y el alquiler del contador.
+
+@repsol-tarifa-10-horas-con-descuento
+c puesto <= 20
+p Aquí el horario lo pones tú. Eliges diez horas al día en las que el kWh cuesta la mitad, y puedes cambiarlas hasta seis veces al año desde el área de cliente. De entrada vienen de 7 a 10 de la mañana y de 5 de la tarde a medianoche, justo cuando casi todas las demás tarifas son más caras.
+p Para una familia que cena, cocina y pone la tele en casa es una idea muy buena. Nuestro cálculo es aproximado, porque depende de cómo encajen esas horas con tu vida, pero sale {anual} al año, la mejor de Repsol. Cuanto más gastes, más se nota.
+q ¿Cómo elijo bien las diez horas?
+r Descarga tu consumo por horas y busca las diez en que más gastas. Suelen ser las de la tarde y la noche, y no hace falta que sean seguidas.
+q ¿Qué pasa con las otras catorce?
+r Que pagas el doble. Si trabajas en casa o tienes gasto repartido todo el día, quizá te convenga una de precio único.
+
+@repsol-tarifa-10-horas-con-descuento-con-mantenimiento-luz
+p Mismos precios y mismas diez horas a mitad de precio que la tarifa sin mantenimiento, más «Tu Asistente 24 horas» por 4,12 € al mes antes de impuestos. En total, {vs:repsol-tarifa-10-horas-con-descuento} al año.
+p El servicio cubre urgencias eléctricas a cualquier hora, con tres horas de mano de obra y hasta 50 € en materiales. Pregúntate cuántas veces has llamado a un electricista de urgencia en los últimos cinco años. Si la respuesta es ninguna, quédate con la versión simple. Los dos primeros meses del servicio son gratis.
+q ¿El seguro de hogar no cubre ya estas averías?
+r Muchas pólizas incluyen asistencia eléctrica urgente. Mira la tuya antes de pagar dos veces por lo mismo.
+q ¿Baja algo la luz por contratar el mantenimiento?
+r En esta tarifa, no. Los precios de la energía y la potencia son idénticos a los de la opción sin servicio.
+
+@repsol-tarifa-ahorro-potencia
+p Está hecha para quien paga mucho por tener la luz y poco por usarla. La potencia de valle cuesta menos de un euro por kW al año y la de punta roza el mínimo regulado, así que la parte fija de la factura se queda en los huesos. El kWh, en cambio, sube a {kwh} €.
+p El resultado es de manual: buen puesto en un piso pequeño ({peq} al año) y malo en una casa con mucho gasto ({gra}). Frente a la Tarifa Sin Horarios de la misma compañía, {cruce:repsol-tarifa-sin-horarios}.
+q ¿Sirve para una segunda residencia?
+r Es uno de sus mejores usos. No pide consumo mínimo ni tiene permanencia, y los meses sin ir pagarás muy poco.
+q ¿Y si mejor bajo la potencia contratada?
+r Haz las dos cosas. Ajustar los kilovatios ahorra con cualquier tarifa, aunque en esta el ahorro será menor porque ya son baratos.
+
+@repsol-tarifa-ahorro-potencia-con-mantenimiento-luz
+p Un caso curioso: al añadir el mantenimiento, Repsol baja un céntimo el precio del kWh. Eso recupera parte de lo que cuesta el servicio, y en viviendas de mucho consumo llega a compensarlo. Con 3.000 kWh al año todavía sale {vs:repsol-tarifa-ahorro-potencia} que la versión sin él.
+p Pero hay una contradicción de fondo. Esta familia de tarifas interesa a quien gasta poco, y la rebaja por kWh solo se aprovecha gastando mucho. Quien consume de verdad encontrará mejores opciones fuera de «Ahorro Potencia».
+q ¿Qué incluye el mantenimiento?
+r Atención de urgencias eléctricas las 24 horas, con las tres primeras horas de mano de obra gratis y hasta 50 € en materiales por intervención, según la oferta.
+q ¿Puedo quitar el servicio y seguir con el precio rebajado?
+r El precio va ligado a esta oferta. Sin mantenimiento, lo lógico es que te pasen a la tarifa normal; confírmalo antes de darlo de baja.
+
+@repsol-tarifa-ahorro-renovable
+p Medio céntimo más por kWh que la Tarifa Sin Horarios a cambio de luz con garantía de origen renovable: esa es toda la diferencia. En una casa de consumo medio son {vs:repsol-tarifa-sin-horarios} al año, una forma barata de elegir de dónde viene tu electricidad.
+p Por precio está en la zona media. Hay otras compañías con energía 100 % renovable y una factura menor, así que el sello por sí solo no es motivo para quedarse en Repsol. Un hogar medio pagaría {anual}.
+q ¿Llega electricidad distinta a mi casa?
+r No. Por el cable llega la misma mezcla que a tu vecino. La garantía de origen certifica que se ha producido tanta electricidad renovable como la que tú consumes.
+q ¿Hay que cambiar el contador o la instalación?
+r No. Es solo un cambio de contrato, sin obras ni cortes.
+
+@repsol-tarifa-ahorro-renovable-con-mantenimiento-luz
+p Energía renovable y asistencia eléctrica en un mismo recibo. Son {anual} al año para un hogar medio, es decir, {vs:repsol-tarifa-ahorro-renovable} que la misma tarifa sin mantenimiento, porque aquí el servicio no trae ninguna rebaja en la luz.
+p Es de los paquetes más caros de Repsol para un uso normal y cuesta recomendarlo. Si quieres apoyar las renovables, contrata la versión sin servicio y usa la diferencia para cambiar las bombillas que te queden: ahorrarás más.
+q ¿El mantenimiento cubre electrodomésticos?
+r El básico, según la oferta, atiende la instalación eléctrica. La reparación de electrodomésticos aparece en la modalidad Plus, que va con la Tarifa Tranquilísima.
+q ¿Puedo contratar primero sin servicio y añadirlo luego?
+r Lo habitual es que se pueda. Al revés, quitarlo, es donde conviene preguntar por las condiciones.
+
+@repsol-tarifa-discriminacion-horaria
+p La tarifa clásica de tres periodos en versión Repsol: punta, llano y valle separados por tres céntimos cada uno. La diferencia es corta, así que perdona a quien cocina a las nueve de la noche, pero no ilusiona a quien lo programa todo de madrugada.
+p Cuesta prácticamente lo mismo que la Tarifa Sin Horarios con un consumo típico. Desempata tu rutina. Un punto poco habitual a su favor es que admite comunidades de propietarios, que gastan mucho de noche en luces de escalera y garaje.
+q ¿La potencia es distinta de día y de noche?
+r Sí, la de valle cuesta alrededor de la mitad. Si tu consumo fuerte es nocturno, puedes contratar menos kilovatios en punta.
+q ¿Es mejor que la de 10 horas con descuento?
+r Para la mayoría, no: aquella sale más barata porque el horario lo eliges tú y no el BOE.
+
+@repsol-tarifa-discriminacion-horaria-con-mantenimiento-luz
+p Tres precios según la hora y el asistente de Repsol incluido. El recargo es de {vs:repsol-tarifa-discriminacion-horaria} al año respecto a la misma tarifa sin servicio, y ni el valle ni la punta bajan un céntimo por contratarlo.
+p Tiene más sentido en una comunidad de vecinos que en un piso: un fallo en la luz del portal o en el motor del garaje no puede esperar, y contar con asistencia a cualquier hora ahorra discusiones. Aun así, pide presupuesto a un instalador de confianza antes de firmar.
+q ¿Cubre las zonas comunes de un edificio?
+r La tarifa admite comunidades, pero comprueba en las condiciones del asistente qué instalaciones atiende. Es la pregunta que hay que hacer por escrito.
+q ¿Cuándo empieza a cobrarse el servicio?
+r A partir del tercer mes. Los dos primeros son gratuitos desde que se activa el contrato.
+
+@repsol-tarifa-sin-horarios
+p La opción por defecto de Repsol: un precio, una potencia y ninguna condición rara. Con {kwh} € por kWh no asusta ni entusiasma, y así queda en la tabla, por la mitad, con {anual} al año para un hogar medio.
+p Es una buena referencia para medir a las demás de la casa. La de 10 horas con descuento sale {vs:repsol-tarifa-10-horas-con-descuento:al-reves}; la Renovable, algo más cara; y las que llevan mantenimiento solo ganan en consumos altos. Si ya tienes esta y eres de los que cenan en casa, prueba a simular la de 10 horas.
+q ¿Los descuentos en gasolina cuentan?
+r No están en el cálculo. Si repostas a menudo en Repsol, réstalos tú, pero solo los que dependan de tener contratada la luz.
+q ¿Quién lleva la tarifa regulada en Repsol?
+r Régsiti, otra empresa del grupo. Con ella se contrata la PVPC y, si te corresponde, el bono social.
+
+@repsol-tarifa-sin-horarios-con-mantenimiento-luz
+p De las tarifas de Repsol con asistente, es la única que casi se paga sola: la energía baja un céntimo y medio respecto a la versión simple. Con 3.000 kWh al año sale {vs:repsol-tarifa-sin-horarios} que ella, servicio incluido, y con más consumo la ventaja crece.
+p En un piso pequeño ocurre lo contrario, porque los 4,12 € al mes pesan más que la rebaja. Un detalle técnico: la letra pequeña habla de un precio único, pero en el comparador de la CNMC el valle figura algo más bajo, y por eso la clasificamos con tres precios.
+q ¿Desde qué consumo compensa frente a la normal?
+r Con 4,6 kW, {cruce:repsol-tarifa-sin-horarios}. Ten en cuenta que los dos primeros meses de servicio son gratis y no los contamos.
+q ¿Y si no quiero el asistente?
+r Entonces no accedes a este precio. Es un paquete, y la compañía cuenta con que muchos clientes no usarán nunca el servicio.
+
+@repsol-tarifa-sin-horarios-pyme
+p Es la Tarifa Sin Horarios doméstica con otro nombre: mismos precios de energía y de potencia, pero reservada a contratos que no son de una vivienda. Eso ya es una buena noticia, porque muchas compañías cobran más a los negocios pequeños por lo mismo.
+p Para una tienda o una oficina con horario comercial, un precio plano de {kwh} € evita pagar la punta, que coincide con las horas de apertura. No hay permanencia, algo que se agradece cuando no sabes si el local seguirá abierto el año que viene.
+q ¿Sirve para un bar?
+r Solo si tienes contratados 15 kW o menos. Muchos bares y restaurantes necesitan más y van con la tarifa de acceso 3.0TD.
+q ¿Qué necesito para contratarla?
+r El CIF o NIF de la actividad, el CUPS del local y una cuenta bancaria. Lleva a mano la última factura.
+
+@repsol-tarifa-sin-horarios-pyme-con-mantenimiento-luz
+p El asistente para pymes cuesta 8,26 € al mes, el doble que el doméstico, y promete acudir en menos de tres horas laborables con dos horas de mano de obra incluidas. A cambio, el kWh baja un céntimo y medio respecto a la tarifa para negocios sin servicio.
+p La cuenta es directa: hacen falta más de 6.000 kWh al año para que la rebaja pague el mantenimiento. Un despacho no llega; una tienda con cámaras o aire acondicionado, probablemente sí. Y si una avería te obliga a cerrar, la rapidez vale más que esos euros.
+q ¿Hay preaviso para darse de baja?
+r Sí, quince días. La versión sin mantenimiento no menciona ese plazo.
+q ¿Qué entienden por urgencia?
+r Está definido en las condiciones del asistente. Asegúrate de que incluye los cuadros y equipos de tu actividad y no solo la instalación básica.
+
+@repsol-tarifa-tranquilisima-con-mantenimiento-luz
+p Cinco años sin cambios en la parte del precio que depende de Repsol, más un asistente ampliado que también repara electrodomésticos. Todo eso cuesta {anual} al año a un hogar medio, {vs:repsol-tarifa-sin-horarios} que su tarifa básica.
+p Tiene cierta lógica para personas mayores o para quien alquila un piso y no quiere ocuparse de nada. Para los demás son dos seguros en uno, contra las subidas y contra las averías, y los dos se pagan aunque no se usen. No tiene permanencia, así que el compromiso es solo de la compañía.
+q ¿De verdad no sube en cinco años?
+r No sube la parte propia de Repsol. Los peajes, los cargos y los impuestos sí pueden cambiar, y la propia oferta lo advierte.
+q ¿Cuánto cuesta el Asistente Plus?
+r 5,78 € al mes antes de impuestos, ya incluidos en nuestro total. Está limitada a potencias de hasta 10 kW.
+
+@totalenergies-a-tu-aire-siempre-luz
+p Precio fijo, todas las horas iguales y sin más complicación: así es la tarifa básica de TotalEnergies. Está en la mitad alta de la tabla para un hogar medio, con {anual} al año, gracias a que ni la potencia ni la energía se disparan.
+p El precio publicado vale para consumos de menos de 4.000 kWh al año. Si gastas más, no des por hecho que te lo aplicarán. Ofrecen también un 2 % de descuento por contratar el servicio Facilita, que casi nunca compensa por sí solo: en una casa normal son alrededor de 12 € al año.
+q ¿TotalEnergies es la antigua EDP?
+r Sí, para los clientes domésticos. En 2020 compró a EDP su cartera de hogares en España.
+q ¿Dónde pido la tarifa regulada o el bono social?
+r En Baser, la comercializadora de referencia del mismo grupo. TotalEnergies solo vende tarifas de mercado libre.
+
+@totalenergies-a-tu-aire-programa-tu-ahorro-luz
+p «Programar el ahorro» quiere decir que hay tres precios y que te toca a ti aprovecharlos. La punta cuesta {veces} veces el valle. Sin hacer nada, un hogar pagaría {vs:totalenergies-a-tu-aire-siempre-luz} que con la versión de precio único, o sea, casi lo mismo.
+p A diferencia de aquella, no vemos publicado un límite de 4.000 kWh, así que es la alternativa natural de TotalEnergies para casas con bastante consumo y electrodomésticos programables. Una vivienda grande quedaría en {gra} al año.
+q ¿Los precios por periodo son oficiales?
+r Son los que publica la web, pero sin indicar a qué hora corresponde cada uno. Los hemos asignado de más caro a más barato, que es lo lógico; compruébalo en el contrato.
+q ¿Qué programo primero?
+r El termo, si es eléctrico, porque es lo que más gasta. Después, el lavavajillas y la lavadora.
+
+@totalenergies-plan-ahora-luz
+p La indexada de TotalEnergies: el precio de cada hora en el mercado mayorista más 5 € al mes. Sobre el papel es parecida a las de Lucera o Gana, y los números lo confirman: {anual} al año para un hogar medio con los precios recientes.
+p La diferencia está en la transparencia. La web no publica la fórmula completa, así que hemos calculado el coste con los componentes habituales y el resultado es aproximado. Con una indexada, que puedas comprobar la factura es media garantía. Pide la fórmula antes de contratar.
+q ¿Para quién es una tarifa así?
+r Para quien acepta que un mes suba y otro baje, y puede llevar consumo a las horas de sol, que suelen ser las más baratas en primavera y verano.
+q ¿Qué ventaja tiene frente a la PVPC?
+r Por precio, ninguna clara: habría costado {vs:pvpc}. La regulada, además, te deja acceder al bono social.
+
+@visalia-fijo-24-h
+c puesto <= 10 && puestoPeq <= 10 && puestoGra <= 10
+p Entre las diez primeras para los tres tamaños de vivienda que calculamos, algo que muy pocas consiguen. La razón es que no hace trampas con el reparto: la potencia es barata y el kWh también. Un hogar medio pagaría {anual}.
+p Se queda a un paso de la regulada ({pvpc}) sin la incertidumbre de los precios por hora, y la compañía no penaliza si te vas. Está limitada a 10 kW y a 10.000 kWh al año, márgenes de sobra para una casa. Es una de nuestras referencias cuando alguien pide una tarifa plana y sencilla.
+q ¿Por qué Visalia tiene dos tarifas de precio único?
+r El Plan Ahorro 3 Meses abarata la potencia y encarece un poco la energía. Esta {cruce:visalia-visalia-luz-fijo-plan-ahorro-3-meses}.
+q ¿Visalia es una compañía conocida?
+r Es un grupo con sede en la provincia de Barcelona y origen en varias marcas que ha ido unificando, como Doméstica, Syder o GasHogar.
+
+@visalia-visalia-3-precios
+c puestoPeq <= 3
+p La campeona entre los pisos pequeños: con 1.500 kWh al año se queda en {peq}, a muy poca distancia de la PVPC. La receta es cobrar la potencia exactamente a lo que cuestan los peajes, sobre todo la de valle, que sale casi gratis.
+p El peaje, nunca mejor dicho, está en la hora punta: {punta} € por kWh. Si cocinas y cenas en casa todos los laborables, lo notarás; si trabajas fuera hasta tarde y lavas el fin de semana, estás ante una de las mejores opciones que hay sin contrato indexado.
+q ¿Puedo aprovechar la potencia de valle tan barata?
+r Sí. Puedes contratar más kilovatios de noche que de día para cargar un coche o usar acumuladores, y casi no lo notarás en la factura.
+q ¿Hay penalización por irse?
+r No. La oferta indica que no la aplicará aunque dejes el contrato antes de tiempo.
+
+@visalia-visalia-luz-fijo-plan-ahorro-3-meses
+p No te dejes llevar por el nombre: los tres meses se refieren a un descuento de 6 € mensuales al principio, 18 € en total. Lo bueno de verdad es otra cosa, una potencia de las más bajas entre las tarifas planas, {potencia} al año por kW sumando punta y valle.
+p Gracias a eso funciona muy bien en viviendas que gastan poco: {peq} al año en un piso pequeño. Con consumos altos se la come el precio del kWh. Frente a la otra tarifa plana de Visalia, {cruce:visalia-fijo-24-h}.
+q ¿Qué ocurre después de los tres meses?
+r Desaparecen los 6 € de descuento y el precio de la luz sigue igual hasta cumplir el año.
+q ¿Cómo se renueva?
+r De forma automática cada doce meses. Visalia te comunica los precios nuevos con 30 días de antelación.

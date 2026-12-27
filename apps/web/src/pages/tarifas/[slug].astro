@@ -10,6 +10,7 @@ import { ESCENARIOS, filaDe, filasEscenario, paraHogar, puestoTexto, referencia,
 import { logoHtml, marca, nombrePlan, detalleHtml } from "../../lib/ranking";
 import { eur, eur2, num, fechaCorta } from "../../lib/formato";
 import { primeroQueQuepa } from "../../lib/textos-dia";
+import { textoTarifa } from "../../lib/textos-propios";
 import { SITIO } from "../../config";
 import type { Tarifa } from "@lst/tarifa";
 
@@ -41,12 +42,27 @@ const precioTexto =
       : e
         ? `${num(e.p1, 4)} €/kWh en punta, ${num(e.p2, 4)} en llano y ${num(e.p3, 4)} en valle`
         : "";
+const precioCorto = t.tipo === "indexada" ? "energía a precio de mercado" : e && t.tipo === "fijo" ? `${num(e.p1, 3)} €/kWh todo el día` : e ? `de ${num(e.p3, 3)} a ${num(e.p1, 3)} €/kWh según la hora` : "";
 const valoracion =
   Math.abs(difRef) < 15 ? "Es de las más baratas del mercado" : difRef < 60 ? "Está cerca de las más baratas" : difRef < 150 ? "Está en la zona media del mercado" : "Es de las más caras del mercado";
 
+const guiasTipo = {
+  fijo: { href: "/guias/mejor-tarifa-precio-fijo/", t: "Mejor tarifa de precio fijo" },
+  periodos: { href: "/guias/precio-unico-o-tres-periodos/", t: "¿Precio único o tres periodos?" },
+  indexada: { href: "/guias/tarifas-indexadas/", t: "Cómo funcionan las tarifas indexadas" },
+};
+const guiasTarifa = [
+  { href: "/guias/tarifa-luz-mas-barata/", t: "¿Cuál es la tarifa de luz más barata?" },
+  { href: "/guias/precio-kwh-luz/", t: "¿Cuánto cuesta el kWh de luz?" },
+  ...(t.tipo === "pvpc" ? [] : [guiasTipo[t.tipo]]),
+];
+
 // «la tarifa Fácil Plus», nunca «la tarifa Tarifa Fácil Plus».
 const laTarifa = /^tarifa\b/i.test(plan) ? `la ${plan}` : `la tarifa ${plan}`;
-const preguntas: Pregunta[] = [
+// Texto escrito para esta tarifa. Sin él (oferta nueva o que ha cambiado) salen las preguntas de plantilla y la ficha no va
+// a Google: las fichas sin texto propio se parecían tanto que las leía y no las indexaba.
+const propio = textoTarifa(t);
+const preguntas: Pregunta[] = propio ? propio.preguntas : [
   { p: `¿Cuánto cuesta ${laTarifa} de ${m}?`, r: `Para un hogar medio (${num(medio.anual)} kWh al año y ${num(medio.p1, 1)} kW), unos ${eur(f.anual)} al año, ${eur2(f.mensual)} al mes de media, impuestos incluidos. Precio de la energía: ${precioTexto}.${pot ? ` Potencia: ${num(pot.p1, 6)} €/kW·día en punta y ${num(pot.p2, 6)} en valle.` : ""}` },
   { p: `¿Es buena ${laTarifa}?`, r: `${valoracion}: ${puesto} para un hogar medio${difRef >= 1 ? `, ${eur(difRef)} al año más que la más barata` : ""}${difPvpc !== null ? ` y ${eur(Math.abs(difPvpc))} al año ${difPvpc > 0 ? "más cara" : "más barata"} que la PVPC` : ""}. Con tu consumo real puede cambiar: compruébalo en el comparador.` },
   { p: `¿${plan} tiene permanencia?`, r: t.permanencia_meses ? `Sí. ${t.info?.penalizacion ? t.info.penalizacion.split("\n")[0].slice(0, 220) : "Si te vas antes, pueden cobrarte una penalización."}` : "No, según las condiciones publicadas no tiene permanencia." },
@@ -71,8 +87,9 @@ const titulo = primeroQueQuepa([`${nombreCompleto}: precio del kWh y opinión`, 
 ---
 
 <Base
+  noindex={!propio}
   titulo={titulo}
-  descripcion={`${/^tarifa/i.test(nombreCompleto) ? "" : "Tarifa "}${nombreCompleto}: ${precioTexto.slice(0, 70)}. Unos ${eur(f.anual)} al año para un hogar medio, ${puesto}.`.slice(0, 158)}
+  descripcion={primeroQueQuepa([`${nombreCompleto}: ${precioCorto}. Unos ${eur(f.anual)} al año en un hogar medio. A quién le conviene y a quién no.`, `${nombreCompleto}: ${precioCorto}. Unos ${eur(f.anual)} al año en un hogar medio.`, `${nombreCompleto}: unos ${eur(f.anual)} al año en un hogar medio.`], 135)}
   schema={schema}
   migas={[["Comercializadoras", "/comercializadoras/"], [m, urlMarca(m)], [plan]]}
 >
@@ -93,8 +110,8 @@ const titulo = primeroQueQuepa([`${nombreCompleto}: precio del kWh y opinión`, 
   <section class="section section--tight">
     <div class="wrap stack" style="--stack:32px">
       <div class="card tf-resp">
-        <span class="eyebrow">En pocas palabras</span>
-        <p>{valoracion}{difRef >= 1 ? `: ${eur(difRef)} al año más que la más barata` : ""}{difPvpc !== null ? ` y ${eur(Math.abs(difPvpc))} al año ${difPvpc > 0 ? "más cara" : "más barata"} que la PVPC` : ""}. Energía: {precioTexto}. {t.permanencia_meses ? "Tiene permanencia." : "Sin permanencia."}</p>
+        <span class="eyebrow">{propio ? "Nuestra opinión" : "En pocas palabras"}</span>
+        {propio ? propio.parrafos.map((p, n) => <p style={n ? "margin-top:12px" : undefined}>{p}</p>) : <p>{valoracion}{difRef >= 1 ? `: ${eur(difRef)} al año más que la más barata` : ""}{difPvpc !== null ? ` y ${eur(Math.abs(difPvpc))} al año ${difPvpc > 0 ? "más cara" : "más barata"} que la PVPC` : ""}. Energía: {precioTexto}. {t.permanencia_meses ? "Tiene permanencia." : "Sin permanencia."}</p>}
       </div>
 
       <div>
@@ -113,7 +130,7 @@ const titulo = primeroQueQuepa([`${nombreCompleto}: precio del kWh y opinión`, 
             })
           }
         </div>
-        <p class="caption" style="margin-top:8px">Con el precio de cada hora de los últimos 12 meses, impuestos incluidos y sin promociones del primer año.</p>
+        <p class="caption" style="margin-top:8px">Impuestos incluidos y sin promociones. <a href="/como-funciona/">Cómo lo calculamos</a></p>
       </div>
 
       <div>
@@ -140,7 +157,7 @@ const titulo = primeroQueQuepa([`${nombreCompleto}: precio del kWh y opinión`, 
       }
 
       <section aria-labelledby="faq-tf">
-        <h2 id="faq-tf" class="tf-h">Preguntas frecuentes</h2>
+        <h2 id="faq-tf" class="tf-h">Dudas sobre {laTarifa}</h2>
         {
           preguntas.map((p) => (
             <details class="faq">
@@ -168,10 +185,10 @@ const titulo = primeroQueQuepa([`${nombreCompleto}: precio del kWh y opinión`, 
 
       <div class="card tf-cta">
         <strong>¿Te conviene con tu consumo real?</strong>
-        <p class="muted small">Sube tu fichero de consumos o escribe los datos de tu factura y la comparamos con todas las demás.</p>
         <p class="btn-row"><a class="btn btn--mint" href="/comparador/">Comparar con mi consumo</a><a class="btn btn--ghost" href="/entender-factura-luz/">Subir mi factura</a></p>
       </div>
-      <p class="caption">Fuente: {t.origen === "cnmc" ? "comparador oficial de la CNMC" : "web de la comercializadora"}{t.fecha_comprobacion ? `, comprobado el ${fechaCorta(t.fecha_comprobacion)}` : ""}. {SITIO.nombre} no vende electricidad: los precios definitivos son los del contrato.</p>
+      <p class="small">Antes de decidir: {guiasTarifa.map((g, n) => <>{n > 0 && " · "}<a href={g.href}>{g.t}</a></>)}</p>
+      <p class="caption">Fuente: {t.origen === "cnmc" ? "comparador oficial de la CNMC" : "web de la comercializadora"}{t.fecha_comprobacion ? `, comprobado el ${fechaCorta(t.fecha_comprobacion)}` : ""}. Mandan los precios del contrato.</p>
     </div>
   </section>
 </Base>

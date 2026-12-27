@@ -23,7 +23,7 @@ const comp = compararDias([[anteayer, rotulo("Anteayer", anteayer)], [ayer, rotu
 ---
 
 <Base
-  ruta="/precio-luz-ayer/"
+  ruta="/precio-luz-ayer/" dia={ayer}
   hoy={hoy}
   titulo={i ? tituloDia(i, "ayer") : "Precio de la luz ayer por horas (PVPC)"}
   descripcion={i ? descripcionDia(i, "ayer") : "Precio de la luz de ayer hora a hora, con datos de Red Eléctrica, para comprobar tu factura o comparar con hoy."}

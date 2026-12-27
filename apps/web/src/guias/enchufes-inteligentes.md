@@ -1,6 +1,6 @@
 ---
 titulo: "Enchufes inteligentes y medidores de consumo: cuándo ahorran"
-resumen: "Para qué sirven los enchufes inteligentes y los medidores de consumo, cuánto gastan ellos mismos y qué aparatos merece la pena programar para ahorrar."
+resumen: "Para qué sirven los enchufes inteligentes y los medidores, cuánto gastan ellos y qué aparatos merece la pena programar."
 respuesta: "Un enchufe inteligente ahorra si lo usas para programar aparatos que gastan mucho (termo, calefactor, toallero) en las horas baratas o para apagar del todo los que se quedan en espera. Él mismo gasta 0,5–1 W. Un medidor de consumo de 10–20 € es la mejor forma de saber qué gasta de verdad cada aparato."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

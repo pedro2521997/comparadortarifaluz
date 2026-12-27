@@ -92,7 +92,7 @@ export function logoHtml(t: Tarifa): string {
   if (t.tipo === "pvpc") return `<span class="rk-logo rk-logo--pvpc" aria-hidden="true">${RAYO}</span>`;
   const src = LOGOS[dominio(t.url_contratar || t.url_fuente || "")];
   return src
-    ? `<span class="rk-logo rk-logo--img" aria-hidden="true"><img src="${src}" alt="" width="40" height="40" loading="lazy" decoding="async" /></span>`
+    ? `<span class="rk-logo rk-logo--img" aria-hidden="true"><img src="${src}" alt="Logo de ${esc(marca(t.comercializadora))}" width="40" height="40" loading="lazy" decoding="async" /></span>`
     : `<span class="rk-logo" aria-hidden="true">${esc(iniciales(marca(t.comercializadora)))}</span>`;
 }
 

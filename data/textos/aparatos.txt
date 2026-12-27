@@ -1,0 +1,249 @@
+@aire-acondicionado
+t Una noche de julio, con números
+p Dormitorio de 14 m², persianas bajadas desde mediodía y el split a 26 °C. La primera media hora trabaja fuerte, cerca de los 900 W; después el inverter se queda en 250 o 300 W hasta el amanecer. En ocho horas son unos 2,8 kWh, es decir, {e:2.8}. La misma noche a 21 °C, con la ventana entreabierta, puede pasar de 7 kWh y costar {e:7}.
+p La lección es que casi nunca paga más quien enciende el aire, sino quien le pide imposibles. Si tu habitación sigue caliente a la una de la madrugada, el problema está en el sol que entró por la tarde. Un toldo o una lámina en el cristal rebaja la factura más que cambiar de aparato.
+
+@bomba-de-calor
+t El cálculo que casi nadie hace: con frío de verdad
+p Los folletos hablan de un rendimiento de 4, pero ese dato es para 7 °C en la calle. En una mañana de enero a −2 °C, en Teruel o Ávila, lo normal es moverse entre 2 y 2,5, y además el equipo se para cada cierto tiempo para quitarse el hielo. Aun así entrega más del doble de calor del que consume.
+p Un salón que necesita 8 kWh de calor en una tarde gasta 2 kWh en un día suave ({e:2}) y unos 3,5 en uno helado ({e:3.5}). Con un radiador serían los 8 completos. Si vives en zona fría, busca el SCOP para clima frío en la etiqueta y no te guíes por el del clima medio, que es el que se anuncia.
+
+@radiador-de-aceite
+t Por qué engaña el tamaño
+p Mucha gente compra el modelo de once elementos creyendo que gasta menos por ser más grande. No es así. Un radiador de 2.500 W y otro de 1.500 W gastan lo mismo para mantener una habitación a 20 °C, porque lo que manda es el calor que se escapa por paredes y ventanas. El grande solo llega antes.
+p Lo que sí cambia la cuenta es dónde lo pones. Bajo una ventana mal cerrada pierde parte del calor sin haber calentado a nadie. Pegado a la pared interior, con la puerta cerrada, una tarde de cuatro horas en un cuarto de 12 m² suele quedarse en 3 o 4 kWh, entre {e:3} y {e:4}. Si lo enciendes todos los días de noviembre a marzo, ya hablamos del precio de una bomba de calor pequeña cada pocos inviernos.
+
+@calefactor
+t Diez minutos sí, dos horas no
+p Pongamos el uso más sensato, templar el baño antes de la ducha. Diez minutos a 2.000 W son 0,33 kWh, unos {e:0.33}. Aunque lo hagas a diario durante el invierno, apenas lo verás en la factura. Ningún otro aparato calienta tan rápido por tan poco dinero de compra.
+p El problema llega cuando se queda debajo de la mesa mientras teletrabajas. Seis horas al día con la posición baja son otros 6 kWh, {e:6} diarios, más de lo que gastan todos los demás aparatos de muchas casas. Ahí compensa una manta eléctrica o una alfombrilla térmica, que calientan los pies con cien vatios. Y nunca lo dejes en una regleta con más cosas conectadas: es una causa clásica de enchufes quemados.
+
+@estufa-infrarrojos
+t Dónde acierta: la terraza, el taller, el puesto de trabajo
+p En un garaje a 8 °C no tiene sentido calentar el aire, que se va en cuanto abres el portón. Una barra de 1.200 W a metro y medio de tu espalda se nota en segundos y cuesta {e:1.2} por hora. Es la misma sensación que ponerse al sol un día de invierno: en cuanto te apartas, desaparece.
+p Por eso no sirve comparar sus vatios con los de un radiador para calentar el salón. Quien se sienta delante estará bien y quien está en el sofá del fondo tendrá frío. Fíjate en el tipo de lámpara: las de onda media dan un calor más suave y las de onda corta, muy rojas, aguantan mejor el viento de una terraza.
+
+@termo-electrico
+t Lo que gasta sin que abras el grifo
+p Un termo de 80 litros de hace diez años pierde entre 1,2 y 1,8 kWh al día solo por estar caliente. En un mes son unos 45 kWh, {e:45}, aunque nadie se haya duchado. Los modelos con buen aislamiento lo dejan en la mitad. Este dato viene en la etiqueta como «pérdidas estáticas» y casi nadie lo mira.
+p Cada ducha de cinco minutos añade alrededor de 1,5 kWh. En una casa de dos personas, por tanto, la pérdida puede pesar tanto como el agua que usáis. De ahí que un temporizador que lo encienda de madrugada, con el agua a 55 o 60 °C, funcione tan bien: concentra el gasto en las horas baratas y el depósito llega caliente a la mañana.
+
+@lavadora
+t De 90 a 20 grados: la misma ropa, cinco facturas
+p Con 7 kilos de carga, un lavado a 60 °C ronda 1,1 kWh; a 40 °C, 0,7; a 30 °C, 0,45; en frío, menos de 0,2. En euros de hoy va de {e:1.1} a {e:0.2}. Haciendo cuatro lavados por semana, bajar de 60 a 30 °C ahorra unos 135 kWh al año, {e:135}.
+p Los detergentes actuales funcionan a baja temperatura, así que la excepción son las toallas, las sábanas de alguien enfermo y los trapos de cocina. Haz un lavado a 60 °C una vez al mes con la lavadora vacía: evita olores y cal, y alarga la vida de la máquina. Ese lavado sí está bien gastado.
+
+@secadora
+t Cuándo se paga sola la de bomba de calor
+p Una secadora de condensación gasta sobre 4 kWh por carga y una de bomba de calor, 1,8. Con tres coladas por semana, la diferencia supera los 340 kWh al año: {e:340} al precio de hoy. Como la segunda suele costar entre 150 y 250 € más, en una familia que la usa todo el año el sobreprecio se recupera en pocos años.
+p Si solo la enciendes en los meses de lluvia, la cuenta ya no sale tan clara. Existe además una solución intermedia que se olvida: secar media hora para quitar arrugas y colgar lo que queda. Se lleva la mayor parte de la humedad con la mitad del gasto y la ropa sale igual de suave.
+
+@lavavajillas
+t A mano o a máquina: la prueba del grifo
+p Lavar los platos de cuatro personas con el grifo abierto se lleva con facilidad 40 litros de agua caliente. Calentarlos en un termo eléctrico son cerca de 1,5 kWh, {e:1.5}. El mismo servicio en un lavavajillas lleno en modo eco usa 10 litros y unos 0,8 kWh, {e:0.8}. La máquina gana incluso sin contar tu tiempo.
+p Solo pierde en dos situaciones: si la pones a medias o si aclaras cada plato bajo el grifo antes de meterlo. Basta con retirar los restos con una servilleta. Si tu agua caliente viene de gas o de placas solares térmicas, puedes conectar la toma del lavavajillas al agua caliente, siempre que el fabricante lo permita, y rebajar todavía más el consumo.
+
+@horno
+t Una pizza cuesta más que un asado
+p Parece absurdo, pero por ración es así. Para una pizza congelada el horno sube a 220 °C y trabaja veinticinco minutos: 0,9 kWh, {e:0.9}, casi todo para calentar el propio mueble. Un pollo con patatas para cinco son hora y cuarto y 1,6 kWh, {e:1.6}. Repartido, bastante menos por persona.
+p La conclusión es encenderlo con un plan. Mientras se hace la cena, mete unas verduras para mañana o un bizcocho en la bandeja de arriba. Y no te fíes del grill para «dorar un momento»: es la función que más vatios pide. Un horno con pirólisis consume entre 3 y 5 kWh en cada limpieza, así que resérvala para cuando haga falta de verdad.
+
+@placa-induccion
+t Lo que cuesta un cocido, una tortilla y un café
+p Un cocido de dos horas y media en olla normal, bajando el fuego al hervir, gasta alrededor de 1 kWh: {e:1}. En olla a presión se queda en 0,45. Una tortilla de patatas ronda 0,5 kWh, {e:0.5}, y calentar la cafetera italiana, menos de 0,1. Cocinar con inducción es barato; lo que encarece el mes es usarla para mantener comida caliente.
+p El otro coste, menos visible, es la potencia. Con tres zonas al máximo puede pedir más de 5.000 W, y es una de las causas habituales de que salte el limitador. Casi todos los modelos dejan fijar un tope de potencia en los ajustes. Limitarla a 3.500 W apenas se nota al cocinar y evita contratar un kilovatio de más.
+
+@vitroceramica
+t El calor que se queda en el cristal
+p Apagas la placa y la luz roja sigue encendida diez minutos. Ese calor ya lo has pagado. Si cortas la corriente cinco minutos antes de terminar un arroz o una pasta, el plato sale igual y te ahorras 0,1 kWh cada vez. No parece mucho, pero en 300 comidas al año son 30 kWh, {e:30}.
+p Cambiar a inducción solo por la factura rara vez compensa: gasta entre un 20 y un 25 % menos, que en un uso normal son unos 130 kWh anuales. Sí tiene lógica si se te rompe la que tienes o te preocupa la seguridad con niños. Entretanto, una olla a presión y una tapa consiguen más ahorro que una placa nueva.
+
+@microondas
+t Gana con una taza y pierde con un litro
+p Calentar un vaso de leche son 90 segundos y 0,03 kWh, menos de un céntimo. Nada en la cocina lo mejora. Para un litro de agua, en cambio, tarda diez minutos y se deja 0,18 kWh, mientras que un hervidor lo resuelve con 0,11. El magnetrón solo convierte en microondas algo más de la mitad de la electricidad que toma.
+p También hay una curiosidad: el reloj y el teclado gastan entre 2 y 4 W a todas horas. En un año pueden sumar 25 kWh, {e:25}, tanto como la comida que calienta alguien que vive solo. Descongela en la nevera desde la noche anterior: no cuesta nada y, de paso, le regala frío al frigorífico.
+
+@freidora-de-aire
+t ¿Freidora u horno? Depende de cuántos seáis
+p Dos raciones de patatas: 18 minutos de freidora y 0,3 kWh, {e:0.3}. En el horno, contando el precalentamiento, 1,1 kWh. Ahí gana con claridad. Para seis personas la historia cambia: harán falta tres tandas, casi una hora de aparato, y el horno lo hace todo de una vez con un gasto parecido y sin comer por turnos.
+p También acierta recalentando pizza o pan de ayer, algo que en el horno no merece la pena. Desconfía de quien promete amortizarla con la luz. Usándola quince días al mes en lugar del horno ahorrarás unos 10 kWh mensuales, {e:10}. Es una compra que se justifica por comodidad, y el ahorro viene de propina.
+
+@nevera
+t ¿Cuántos años tiene la tuya?
+p Una nevera combi de 2008 en uso puede rondar los 450 kWh al año; una nueva de clase C baja de 180. Son 270 kWh menos, {e:270} cada año. Si la vieja sigue enfriando bien, tardarás bastantes años en recuperar lo que cuesta la nueva. Si ya hace ruido, escarcha o tiene la goma suelta, no lo pienses.
+p Haz esta prueba: cierra la puerta sobre un papel y tira de él. Si sale sin resistencia, la junta no cierra y el compresor trabaja de más. Cambiarla cuesta unos 40 €. Deja también cinco centímetros libres por detrás, porque un frigorífico encajado sin ventilación puede gastar un 10 % más sin que nadie sepa por qué.
+
+@congelador
+t El arcón del garaje, ese gran olvidado
+p En muchas casas hay un arcón con tres bolsas de guisantes y un pan de hace meses. Gasta lo mismo que lleno: unos 220 kWh al año, {e:220}. Antes de buscar trucos, responde a la pregunta incómoda: ¿lo necesitas todo el año? Vaciarlo y apagarlo de febrero a junio, si solo lo usas para la matanza o la huerta, es el mejor ahorro posible.
+p Si se queda, ponlo en el sitio más fresco que tengas. En un trastero a 35 °C en verano puede consumir una cuarta parte más. Tampoco lo lleves al extremo contrario: por debajo de 5 °C algunos modelos no arrancan bien. La etiqueta indica la clase climática para la que está preparado.
+
+@televisor
+t El partido del domingo y el resto de la semana
+p Dos horas de fútbol en una tele de 55 pulgadas son 0,2 kWh, unos {e:0.2}. No es ahí donde se va el dinero. Se va en la televisión que acompaña de fondo: seis horas diarias suman más de 200 kWh al año, {e:200}, casi lo que una nevera eficiente.
+p Cambia el modo de imagen «vivo» o «tienda», que viene activado de fábrica en algunos modelos, por «cine» o «estándar». Verás mejor los colores y bajarás el consumo hasta un tercio. Si usas la tele para escuchar música, busca la opción de apagar la pantalla. Y al comprar, compara los kWh por cada 1.000 horas de la etiqueta: entre dos modelos del mismo tamaño puede haber el doble.
+
+@consola
+t Jugar, ver una serie o no hacer nada
+p Una partida en PlayStation 5 o Xbox Series X ronda los 200 W. Ver una serie en la misma consola se queda en 60 u 80 W, pero la aplicación de la propia tele lo haría sin gasto añadido. Es un cambio gratuito para quien usa la consola como reproductor cada noche.
+p El reposo es la parte traicionera. Con encendido instantáneo, algunas se quedan en 10 o 12 W todo el día, unos 95 kWh al año, {e:95}: tanto como jugar diez horas a la semana. En el modo de ahorro bajan a menos de 1 W. Tardará medio minuto más en arrancar y las actualizaciones se descargarán cuando la enciendas.
+
+@ordenador
+t El teletrabajo, hora a hora
+p Una torre de oficina con un monitor consume unos 90 W en reposo de escritorio y 150 W con varias aplicaciones abiertas. En una jornada de ocho horas, alrededor de 1,1 kWh: {e:1.1}. Al cabo de 220 días laborables, {e:242}. Si tu empresa compensa los gastos de trabajar en casa, ya tienes el dato para pedirlo.
+p La hora de la comida es el desperdicio más fácil de evitar. Configura la suspensión a los diez minutos y el equipo baja a 2 o 3 W sin cerrar nada. Olvida el salvapantallas, que no ahorra: mantiene encendida la pantalla y a veces hace trabajar a la gráfica más que el propio escritorio.
+
+@router
+t Diez vatios que no descansan nunca
+p Son 88 kWh al año, {e:88}. Apagarlo ocho horas cada noche ahorraría un tercio, alrededor de {e:29}. Es poco, y a cambio pierdes las llamadas por wifi, la alarma conectada, las copias nocturnas del móvil y las actualizaciones que la operadora manda de madrugada. Para la mayoría no compensa.
+p Donde sí hay algo que rascar es en lo que cuelga de él. Un descodificador de televisión antiguo puede gastar más que el router, incluso apagado con el mando, y cada repetidor añade entre 4 y 8 W. Coloca el router en el centro de la casa y en alto: quizá te sobre alguno de los amplificadores que compraste.
+
+@deshumidificador
+t Una casa de la costa en noviembre
+p Cuarto de 15 m², ropa tendida dentro y 80 % de humedad. Un equipo de 250 W necesita unas ocho horas para bajar al 60 %: 2 kWh y dos litros de agua en el depósito, por {e:2}. Al segundo día ya trabaja la mitad. El error común es fijar el objetivo en 40 %, porque entonces no para nunca y además reseca la garganta.
+p Tiene un efecto que se suele pasar por alto: el aire seco se calienta con menos energía y se nota más confortable, así que en invierno permite bajar un grado la calefacción. Con menos de 15 °C en la estancia, por ejemplo en un sótano, los de compresor rinden mal y convienen los desecantes, aunque consuman algo más.
+
+@cargador-coche-electrico
+t De Madrid a Valencia, desde tu garaje
+p Son 355 km. Un utilitario eléctrico gasta unos 17 kWh cada 100 km en carretera, más un 10 % que se pierde al cargar: 66 kWh en total. Al precio medio de hoy saldría por {e:66}. En un cargador rápido de autopista, a 0,50 € o más por kWh, pasaría de 33 €. La diferencia entre cargar en casa o en ruta es mayor que la de elegir un coche u otro.
+p Para el día a día no hace falta un cargador potente. Con 3,7 kW, una noche de ocho horas recupera más de 150 km, y casi nadie hace tantos a diario. Contratar 7,4 kW obliga a pagar más término fijo todos los meses para una prisa que se tiene pocas veces al año.
+
+@patinete-electrico
+t Un mes yendo al trabajo
+p Trayecto de 5 km, ida y vuelta, veintidós días al mes: 220 km. Un patinete normal gasta en torno a 1,5 kWh cada 100 km con las pérdidas del cargador, así que el mes entero sale por {e:3.3}. Un abono de transporte cuesta varias veces más, y el coche ni se compara.
+p El gasto de verdad está en la batería. Aguanta entre 300 y 500 ciclos completos y cambiarla cuesta de 150 a 300 €. Repartido, son varios céntimos por kilómetro, mucho más que la luz. Para alargarla, evita dejarla al 0 % o cargada al máximo durante semanas, y no la enchufes recién llegado si está caliente. Cárgalo siempre a la vista y con su cargador original.
+
+@plancha
+t Una tarde de camisas
+p Cinco camisas y dos pantalones son unos cuarenta minutos. La resistencia no está siempre encendida, solo alrededor de la mitad del tiempo, de modo que gasta unos 0,6 kWh, {e:0.6}. Planchar una sola prenda cada mañana, en cambio, obliga a calentar la suela a diario: el mismo trabajo acaba costando el doble al final de la semana.
+p Ordena la ropa por temperatura. Empieza por lo sintético mientras se calienta, sigue con la lana y deja el algodón y el lino para el final. Apaga con las dos últimas piezas pendientes y aprovecha el calor que queda. Y sacude la ropa al tenderla: lo que sale liso de la cuerda no gasta plancha.
+
+@aire-acondicionado-portatil
+t El agujero de la ventana, explicado
+p Un portátil de un solo tubo expulsa cada hora entre 300 y 400 m³ de aire de la habitación. Ese aire tiene que volver a entrar por algún sitio, y lo hace por debajo de la puerta y por la rendija de la ventana, a 35 °C. Es como achicar agua de una barca con un agujero.
+p Por eso, para enfriar lo mismo que un split que consume 600 W, el portátil necesita 1.100 y hace bastante más ruido. En una tarde de seis horas la diferencia son unos 3 kWh, {e:3}. Una lona con cremallera para el hueco, de unos 20 €, mejora mucho el resultado. Es buena solución para un alquiler o para quince días al año; para todo el verano, pide permiso y pon uno fijo.
+
+@hervidor
+t El té de las cinco, medido
+p Una taza son 250 ml. Llevarla de 15 a 95 °C exige 0,023 kWh y el hervidor gasta 0,028: apenas pierde nada. Son décimas de céntimo. La costumbre de llenarlo «por si acaso» multiplica por cinco el gasto y la espera. Mira las marcas del visor y echa solo el agua que vayas a usar.
+p Su mejor truco no es el té, sino la pasta. Hierve el agua en el hervidor y échala en la olla ya caliente: te ahorras diez minutos de fuego, alrededor de 0,2 kWh en una vitrocerámica. Si vives en una zona de agua dura, un chorro de vinagre una vez al mes retira la cal, que actúa como un abrigo sobre la resistencia.
+
+@ventilador
+t Cuarenta y cinco vatios contra una ola de calor
+p Toda la noche encendido, ocho horas, son 0,36 kWh: {e:0.36}. Un verano entero, de junio a septiembre, ronda los 45 kWh. No hay forma más barata de dormir mejor. Eso sí, por encima de 35 °C en la habitación deja de ayudar, porque te echa encima aire más caliente que tu piel.
+p Se puede usar con cabeza. De noche, colócalo de espaldas a la ventana para meter aire fresco, o mirando hacia fuera para expulsar el caliente. Junto a un aire acondicionado permite subir el termostato dos grados con la misma sensación, y ese ahorro es muchas veces mayor que lo que consume. Apágalo al salir: enfría a las personas, no los cuartos.
+
+@cargador-movil
+t El mito del cargador enchufado
+p Un cargador moderno sin teléfono gasta menos de 0,1 W. Dejar cinco puestos todo el año suma unos 4 kWh, {e:4}. Desenchufarlos no está mal, pero no es la explicación de una factura alta. Si alguien te lo ha señalado como culpable, mira antes el termo, la nevera o la calefacción.
+p Cargar el móvil a diario cuesta {e:8} al cabo del año. La carga inalámbrica casi duplica esa cifra, porque una parte se pierde en calor, aunque siguen siendo cantidades ridículas. Lo que importa es otra cosa: el calor envejece la batería, así que retira la funda gruesa y no lo pongas a cargar bajo la almohada, también por seguridad.
+
+@portatil
+t Una torre, un portátil y la misma tarea
+p Hacer una hoja de cálculo pide 150 W a un sobremesa con monitor y menos de 30 a un portátil. En un año de trabajo a jornada completa son unos 200 kWh de diferencia, {e:200}. Si tu empresa te deja elegir equipo y trabajas en casa, ese es un argumento más.
+p No hace falta vaciar la batería para «cuidarla». Las de ahora prefieren quedarse entre el 20 y el 80 %, y muchos fabricantes incluyen una opción para limitar la carga cuando el equipo está siempre enchufado. Actívala. Una mochila no es un cargador: si lo guardas sin suspender del todo, seguirá trabajando y llegarás con la batería caliente y a cero.
+
+@ordenador-gaming
+t Fotogramas que no ves y pagas
+p Tu monitor es de 60 Hz y el juego marca 180 fotogramas por segundo. Dos de cada tres no llegan a la pantalla, pero la gráfica los ha calculado. Activar la sincronización vertical o poner un límite de fotogramas puede bajar el consumo de 400 a 250 W sin perder nada. En tres horas diarias son 0,45 kWh, {e:0.45} cada tarde.
+p Otra posibilidad es reducir un poco el voltaje de la gráfica: con diez minutos de ajuste, muchas gastan un 20 % menos y pierden apenas un 3 % de rendimiento. En verano el beneficio es doble, porque todo lo que consume el equipo acaba convertido en calor, y luego hay que sacarlo de la habitación con el aire acondicionado.
+
+@monitor
+t Dos pantallas para trabajar: ¿cuánto añade la segunda?
+p Un segundo monitor de 24 pulgadas a brillo medio consume unos 20 W. En ocho horas son 0,16 kWh y en un año laboral, 35 kWh: {e:35}. Si te evita imprimir o cambiar de ventana cien veces al día, está bien pagado. Un ultrapanorámico de 34 pulgadas gasta lo mismo que dos normales, más o menos.
+p El brillo de fábrica está pensado para una tienda iluminada. En casa, bájalo hasta que una hoja en blanco se parezca a un papel puesto al lado. Tus ojos lo agradecerán y el consumo caerá cerca de un 30 %. El modo oscuro solo ahorra en pantallas OLED; en las LCD, la luz de fondo sigue encendida igual.
+
+@bombilla-led
+t Toda la casa con la potencia de una bombilla antigua
+p Diez LED de 9 W encendidos a la vez suman 90 W, menos que una sola bombilla de las de antes. Si cada uno luce cinco horas diarias, el año entero cuesta {e:164}, y eso contando que nadie apague nada. La iluminación ha pasado de ser un gasto importante a ser casi anecdótico.
+p Al comprar no mires los vatios, mira los lúmenes: 800 equivalen a los 60 W de siempre. Para el salón, luz cálida de 2.700 K; para la encimera, 4.000 K. Si una LED parpadea o muere pronto, suele ser culpa de un regulador antiguo que no es compatible o de una lámpara cerrada que la recalienta. Guarda el tique, porque tienen tres años de garantía.
+
+@bombilla-halogena
+t El plafón de seis focos del pasillo
+p Seis halógenas GU10 de 50 W son 300 W para iluminar un sitio de paso. Con cuatro horas al día, 438 kWh al año, {e:438}: más que muchas neveras. Seis LED de 5 W dan la misma luz por la décima parte. Los focos cuestan unos 15 € y la compra se paga en pocas semanas.
+p Antes de cambiarlas, comprueba el casquillo. Las GU10 se sustituyen sin más. Las MR16, con dos patillas finas, llevan un transformador que a veces no reconoce los LED por gastar tan poco, y entonces parpadean. Se arregla con un transformador para LED. Hazlo con la luz cortada y las bombillas frías, que alcanzan más de 200 °C.
+
+@cafetera
+t El café cuesta dos céntimos; la cápsula, cuarenta
+p La electricidad de un espresso son 0,02 o 0,03 kWh, así que la luz es lo de menos. Donde se escapa es en la espera: una superautomática que se queda caliente toda la mañana en la oficina puede gastar 0,3 kWh en mantener el agua a punto, diez veces lo que piden sus cafés.
+p Baja el apagado automático a cinco minutos; muchas vienen de fábrica en media hora. Si haces varios seguidos, mejor, porque el primero carga con el calentamiento. En el desayuno de una familia, una cafetera italiana en inducción iguala a la de cápsulas en consumo y te ahorra todo lo demás. El cambio de cápsulas a café molido se nota en el bolsillo mucho más que cualquier tarifa.
+
+@tostadora
+t Dos rebanadas, tres minutos
+p Una tostadora de 900 W dora dos rebanadas con 0,045 kWh, medio céntimo largo. Hacerlo en el horno costaría quince veces más y en una sartén, el doble. Para el pan de cada mañana no tiene rival y poco se puede rascar. Desayunar tostadas todo el año son unos 11 kWh, {e:11}.
+p Hay un gesto que sí ayuda: poner las dos ranuras a la vez, porque muchas encienden ambas resistencias aunque metas una sola pieza. Vacía la bandeja de migas cada semana. No es por el consumo, sino porque es donde empiezan los pequeños incendios de cocina. Y para el pan congelado usa su botón en vez de tostarlo dos veces.
+
+@secador-pelo
+t Cinco minutos, una melena y 1.800 vatios
+p Secar una melena media son cinco minutos a plena potencia: 0,15 kWh, {e:0.15}. Con el pelo largo y rizado se llega a quince. Lo que más acorta el proceso no es un secador más potente, sino una toalla de microfibra o una camiseta de algodón durante diez minutos antes de empezar.
+p Vigila la potencia si el baño comparte circuito con el termo o la lavadora. Es el típico aparato que hace saltar el limitador por la mañana, cuando todo coincide. Los modelos de gama alta secan más rápido por caudal de aire, no por calor; gastan algo menos, pero la diferencia de precio jamás se recupera con la luz. Se compran por cuidar el pelo.
+
+@plancha-pelo
+t Más miedo que gasto
+p Mucha gente la imagina devorando luz porque quema, y en realidad pide menos que una bombilla antigua. Una sesión de veinte minutos son 0,015 kWh: con lo que cuesta un kWh podrías usarla sesenta veces. No busques aquí el ahorro.
+p Busca la seguridad. Es el aparato que más llamadas de «¿la he apagado?» provoca, y con razón, porque las placas pasan de 200 °C. Elige una con apagado automático y apóyala siempre en una alfombrilla resistente al calor. Si viajas fuera de Europa, comprueba que admite 110 voltios. Con 180 °C basta para casi cualquier cabello: subir a 230 solo lo estropea más deprisa.
+
+@aspiradora
+t Más vatios no es más limpio
+p Desde 2017, la Unión Europea no permite vender aspiradoras de más de 900 W, y las actuales limpian igual o mejor que aquellas de 2.200. Si conservas una antigua, cada media hora se lleva 1,1 kWh frente a los 0,4 de una nueva. Limpiando dos veces por semana son unos 70 kWh al año de diferencia, {e:70}.
+p La potencia de aspiración se pierde por el camino: una bolsa llena a dos tercios, un filtro que nunca se lavó o un tubo con un calcetín dentro. Cuando notes que «ya no tira», revisa eso antes de comprar otra. En alfombras, dos pasadas lentas recogen más que seis rápidas, y con menos minutos de motor.
+
+@robot-aspirador
+t Lo que gasta de verdad está en la base
+p Cada limpieza de un piso de 80 m² consume 0,04 kWh, medio céntimo. Aunque salga a diario, no llega a 15 kWh al año. Pero la base se queda enchufada todo el día con 2 o 3 W, y eso añade otros 20. El reposo le cuesta más que barrer. En total, un año ronda {e:35}.
+p Las estaciones que lavan y secan las mopas con aire caliente son otra liga: el secado puede tardar tres horas y pedir 60 W o más. Si lo usas a diario, desactiva el secado largo y deja la mopa al aire. El robot no sustituye del todo a la aspiradora, aunque sí consigue que la saques una vez por semana en lugar de tres.
+
+@campana-extractora
+t Saca humo y también calefacción
+p A velocidad alta expulsa 600 m³ de aire por hora, varias veces el volumen de la cocina. En enero ese aire está caliente y lo has pagado; el que entra a sustituirlo viene de la calle. El motor gasta {e:0.15} por hora de uso, pero lo que se pierde en calefacción puede ser bastante más.
+p Enciéndela dos o tres minutos antes de empezar a freír, en velocidad media, y apágala poco después de terminar. Con esa corriente ya formada no hace falta el turbo. Lava los filtros metálicos en el lavavajillas una vez al mes: llenos de grasa, obligan a subir una marcha. Las de recirculación no tiran calor, aunque necesitan cambiar el carbón activo cada pocos meses.
+
+@depuradora-piscina
+t Una temporada completa, de mayo a septiembre
+p Bomba de 750 W y seis horas diarias durante cinco meses: 675 kWh, {e:675} con el precio de hoy. Es, con diferencia, lo que más encarece tener piscina en casa. La buena noticia es que da igual a qué hora filtre, así que ningún otro consumo se mueve tan bien a las horas baratas.
+p En primavera y verano el precio suele hundirse al mediodía por la producción solar, y el sol coincide con el momento en que el agua más necesita moverse. Si tienes tarifa por periodos, reparte entre la madrugada y el fin de semana. Una bomba de velocidad variable filtra más horas a menos vueltas y puede gastar la mitad; suele recuperarse en tres o cuatro temporadas.
+
+@manta-electrica
+t Calentar a la persona, no la casa
+p Dos horas de manta en el sofá son 0,12 kWh, {e:0.12}. Mantener el salón a 21 °C ese mismo rato con un radiador eléctrico cuesta unas veinte veces más. Para quien vive solo o ve la tele de noche, bajar el termostato a 18 °C y usar la manta es de los ahorros más grandes y menos incómodos que existen.
+p Para dormir, enciéndela un cuarto de hora antes de acostarte y apágala al meterte: la cama retiene el calor. No la dobles ni la pilles bajo el colchón mientras funciona, porque el cable interior se rompe por ahí. Si tiene más de diez años o manchas oscuras, cámbiala. No la uses con bebés ni con personas que no puedan notar el exceso de calor.
+
+@toallero-electrico
+t La diferencia entre dos horas y veinticuatro
+p Encendido solo alrededor de la ducha, 400 W durante dos horas son 0,8 kWh, {e:0.8} al día. Enchufado de octubre a abril sin temporizador puede acercarse a 1.500 kWh, {e:1500}: tanto como toda la luz que gasta en un año una persona que vive sola. Es el mismo aparato y la misma toalla.
+p Un programador de enchufe de 10 € resuelve el problema si el tuyo no lo lleva incorporado. Ponlo a las seis y media de la mañana y que se apague a las ocho. Y no lo cubras entero: con tres toallas encima, el calor no sale al baño, el termostato se confunde y las prendas de abajo tardan el triple en secarse.
+
+@purificador-aire
+t La luz cuesta menos que el filtro
+p Diez horas al día en velocidad media son 0,3 kWh, {e:0.3}. A lo largo del año, unos 110 kWh. El recambio del filtro HEPA, entre 30 y 70 €, pesa más en el presupuesto. Pregunta su precio antes de comprar el aparato: algunos se venden baratos porque el negocio está en los recambios.
+p Elige el tamaño por el caudal, el dato llamado CADR, y no por los metros que promete la caja. Uno algo grande a velocidad baja limpia igual que uno pequeño al máximo, con menos ruido y menos vatios. Cierra la ventana mientras funciona. Si lo que tienes es humo de cocina o humedad, abrir diez minutos sale gratis y funciona mejor.
+
+@robot-cocina
+t Una semana de menús
+p Un sofrito y una crema de verduras: 0,35 kWh. Una masa de pan: 0,03. Un arroz de veinte minutos: 0,3. Al vapor, la receta más glotona, cerca de 0,6. Cocinando cinco días, la semana sale por unos {e:1.6}. En la práctica gasta parecido a una placa de inducción, sin el riesgo de que se te queme la cebolla.
+p Se aprovecha mejor en vertical: arroz abajo y pescado o verdura en el recipiente superior usan el mismo vapor. La función de mantener caliente parece inocente, pero pide unos cientos de vatios a ratos; pasa la comida a un recipiente térmico. Para triturar o picar no necesitas nada tan grande, y una batidora de mano lo hace con la mitad.
+
+@olla-lenta
+t Ocho horas encendida por menos que una de horno
+p Una carrillada desde las ocho de la mañana hasta la hora de volver a casa: 200 W al principio y bastante menos cuando coge temperatura, en torno a 1,2 kWh. Son {e:1.2}. El mismo guiso en el horno, tres horas a 160 °C, supera los 2,5. En olla a presión se hace en cuarenta minutos con 0,5, pero hay que estar pendiente.
+p Funciona porque la olla de cerámica guarda el calor y la tapa casi no deja escapar vapor. Cada vez que la levantas para mirar pierdes veinte minutos de cocción. Empieza con ingredientes a temperatura de nevera, nunca congelados, para que no pasen horas templados. Y si tienes tarifa por horas, déjala trabajando de madrugada.
+
+@altavoz-inteligente
+t Tres altavoces, un año
+p Uno en el salón, otro en la cocina y otro en el dormitorio: entre 2 y 3 W cada uno esperando a que hables, 65 kWh al año en total, {e:65}. Cuando ponen música suben a 6 u 8 W, así que escuchar apenas cambia la cuenta. Es puro consumo de estar disponible.
+p A su favor, pueden ahorrar más de lo que gastan. Una rutina que apague las luces y la regleta de la tele a medianoche compensa de sobra sus vatios. Si alguno lleva meses sin que nadie le hable, desenchúfalo: ganarás privacidad además de luz. Los de pantalla gastan el triple con el brillo alto; ponlos en automático o en modo reloj por la noche.
+
+@bicicleta-electrica
+t Mil kilómetros por el precio de un café
+p Con asistencia media, una bici eléctrica gasta alrededor de 0,8 kWh cada 100 km. Mil kilómetros son 8 kWh, {e:8}. Un coche de gasolina necesitaría sesenta litros. Si la usas para ir al trabajo tres días por semana, a final de año la luz habrá costado menos que una sola visita al taller.
+p Como en los patinetes, lo caro es la batería: entre 400 y 700 €, con una vida de 500 a 1.000 cargas completas. Eso son muchos miles de kilómetros, sobre todo si la guardas en casa en invierno y no la dejas meses vacía. Pedalear en modo económico no solo ahorra electricidad: reduce los ciclos y retrasa el día en que tengas que cambiarla.
+
+@acuario
+t Cien litros a veinticinco grados
+p En una habitación a 20 °C, el calentador tiene que cubrir cinco grados las 24 horas. Un acuario de 100 litros se deja ahí unos 0,7 kWh diarios en invierno; el filtro añade 0,1 y la luz LED, 0,15. En agosto el calentador casi no salta. Por eso la factura cambia tanto de una estación a otra: de {e:29} en un mes frío a menos de la mitad en verano.
+p Una tapa de cristal evita que el agua se evapore y con ella el calor, y es la mejora más eficaz. Forra la parte trasera y los laterales con una plancha de poliestireno si no se ven. Alejarlo de una pared exterior también ayuda. Lo que no debes hacer es apagar el calentador por la noche: los peces llevan muy mal los cambios.
+
+@frigorifico-americano
+t Seiscientos litros para dos personas
+p Un americano gasta unos 420 kWh al año, {e:420}, frente a los 180 o 250 de un combi. En una familia de cinco que compra una vez por semana, esos litros se usan. En una pareja, media nevera enfría aire. Es la primera decisión, y se toma antes de mirar la etiqueta energética.
+p Ojo con la etiqueta, porque compara cada aparato con los de su tamaño: uno grande de clase D puede gastar más que un combi de clase F. Mira siempre los kWh anuales. Si no usas el fabricador de hielo, apágalo en el menú; suele ahorrar entre 50 y 80 kWh. Y comprueba el desagüe y la rejilla inferior una vez al año, que acumulan pelusa y encarecen el frío.

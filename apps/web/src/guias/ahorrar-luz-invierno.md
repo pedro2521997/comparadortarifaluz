@@ -1,6 +1,6 @@
 ---
 titulo: "Ahorrar luz en invierno: calefacción, agua caliente y trucos"
-resumen: "Por qué la factura sube en invierno y qué hacer: calefacción eficiente, temperatura de la casa, termo, ventanas y los trucos que más ahorran en los meses fríos."
+resumen: "Por qué sube la factura en invierno y qué hacer: calefacción, termo, ventanas y los trucos que más ahorran en los meses fríos."
 respuesta: "En invierno la factura sube por la calefacción eléctrica, el agua caliente y más horas de luz. Lo que más ahorra: calentar con bomba de calor en vez de radiadores, mantener la casa a 19–21 °C, programar el termo en horas baratas, cerrar persianas al anochecer y calentar solo las habitaciones que usas."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

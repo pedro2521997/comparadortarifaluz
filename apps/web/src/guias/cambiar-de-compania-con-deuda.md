@@ -1,7 +1,7 @@
 ---
 titulo: "¿Puedo cambiar de compañía de luz si tengo deudas?"
 titulo_seo: "Cambiar de compañía de luz con deudas: qué pasa"
-resumen: "Qué pasa si cambias de comercializadora con facturas sin pagar, quién puede rechazarte, cuánto tardan en cortar la luz y qué ayudas hay antes de llegar a eso."
+resumen: "Cambiar de comercializadora con facturas sin pagar: quién puede rechazarte, cuándo cortan la luz y qué ayudas hay antes."
 respuesta: "Puedes pedir el cambio, pero la deuda no desaparece: la compañía anterior la puede seguir reclamando. La nueva puede ver que hay un corte en marcha por impago, y las comercializadoras de referencia (las de la PVPC) pueden negarse en ese caso o si ya te rescindieron un contrato por no pagar. Lo más práctico es pactar un pago a plazos antes de cambiar."
 categoria: "Contratos y trámites"
 revisado: "2026-12-24"

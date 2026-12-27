@@ -1,0 +1,127 @@
+---
+// Solo en «mañana»: ¿sube o baja la luz? Se puede dar un pronóstico antes de que salga el precio oficial y ver si se
+// acertó. Los votos y el marcador se quedan en el navegador. En texto, lo que ha pasado en días como ese.
+import { fechaMedia, num } from "../lib/formato";
+import { tendencia } from "../lib/usos";
+
+interface Props {
+  /** Día del pronóstico. */
+  fecha: string;
+  oficial: boolean;
+}
+const { fecha, oficial } = Astro.props;
+const t = tendencia(fecha);
+const parte = t ? Math.round((t.suben / t.veces) * 100) : 0;
+---
+
+{
+  t && (
+    <section class="section section--white section--tight">
+      <div class="wrap" style="max-width:780px" data-pr={fecha} data-oficial={oficial ? "" : undefined}>
+        <h2 class="pr-h">¿Sube o baja la luz el {t.dia}?</h2>
+        <p>
+          {parte >= 65 ? "Lo normal es que suba" : parte <= 35 ? "Lo normal es que baje" : "Está reñido"}: en el último año, el {t.dia} salió más caro que el día anterior {t.suben} de {t.veces} veces ({parte} %).
+          {["sábado", "domingo"].includes(t.dia) ? " Ayuda que los fines de semana todas las horas tienen el peaje más bajo." : t.dia === "lunes" ? " Influye que el lunes vuelven los peajes de punta, que no existen en fin de semana." : ""}
+        </p>
+        <p style="margin-top:10px">
+          En los últimos {t.mesDias} días ha subido {t.mesSuben} y ha bajado {t.mesDias - t.mesSuben}. El mayor cambio fue el {fechaMedia(t.mayor.fecha)}: {t.mayor.pct > 0 ? "subió" : "bajó"} un {num(Math.abs(t.mayor.pct) * 100)} %.
+        </p>
+        <div class="pr" data-pr-voto hidden>
+          <p><strong>¿Y tú qué dices?</strong> El precio oficial sale hacia las 20:15.</p>
+          <p class="btn-row">
+            <button type="button" class="btn btn--ghost" data-voto="sube" aria-pressed="false"><span aria-hidden="true">▲</span> Sube</button>
+            <button type="button" class="btn btn--ghost" data-voto="baja" aria-pressed="false"><span aria-hidden="true">▼</span> Baja</button>
+          </p>
+        </div>
+        <p class="pr__estado" role="status" data-pr-estado></p>
+        <p class="caption" data-pr-marcador></p>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import { cargarDia } from "../lib/precios-cliente";
+  import { fechaCorta, hoyMadrid, sumarDias } from "../lib/formato";
+  import { cambio, MARCADOR_VACIO, mediaDia, resolver, type Marcador, type Voto } from "../lib/planificador";
+
+  const caja = document.querySelector<HTMLElement>("[data-pr]");
+  if (caja) {
+    const CLAVE = "lst-pronostico";
+    const fecha = caja.dataset.pr!;
+    const el = (s: string) => caja.querySelector<HTMLElement>(s)!;
+    const votoCaja = el("[data-pr-voto]"), estado = el("[data-pr-estado]"), tanteo = el("[data-pr-marcador]");
+    let m: Marcador = MARCADOR_VACIO;
+    try {
+      m = { ...MARCADOR_VACIO, ...JSON.parse(localStorage.getItem(CLAVE) ?? "{}") };
+    } catch {
+      /* sin almacenamiento o dato dañado: se empieza de cero */
+    }
+    const guardar = () => {
+      try {
+        localStorage.setItem(CLAVE, JSON.stringify(m));
+      } catch {
+        /* sin almacenamiento */
+      }
+    };
+    const pintar = () => {
+      const v = m.pendientes[fecha];
+      for (const b of caja.querySelectorAll<HTMLButtonElement>("[data-voto]")) {
+        b.setAttribute("aria-pressed", String(b.dataset.voto === v));
+        b.classList.toggle("btn--ghost", b.dataset.voto !== v);
+      }
+      if (v && !votoCaja.hidden) estado.textContent = `Apuntado: dices que ${v}. Vuelve a partir de las 20:15 para ver si aciertas.`;
+      tanteo.textContent = m.total ? `Tu marcador: ${m.aciertos} de ${m.total} ${m.total === 1 ? "acierto" : "aciertos"}${m.racha > 1 ? ` · racha de ${m.racha}` : ""}. Se guarda solo en este navegador.` : "";
+    };
+    caja.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-voto]");
+      if (!b) return;
+      m = { ...m, pendientes: { ...m.pendientes, [fecha]: b.dataset.voto as Voto } };
+      guardar();
+      pintar();
+    });
+
+    const comprobar = async (f: string, precios?: (number | null)[]) => {
+      const [antes, despues] = await Promise.all([cargarDia(sumarDias(f, -1)), precios ?? cargarDia(f)]);
+      if (!antes || !despues) return;
+      const real = cambio(mediaDia(antes), mediaDia(despues)), voto = m.pendientes[f];
+      if (!voto) return;
+      m = resolver(m, f, real);
+      guardar();
+      estado.textContent = `${voto === real ? "¡Acertaste!" : "Esta vez no."} Dijiste que el ${fechaCorta(f).slice(0, 5)} la luz ${voto === "sube" ? "subiría" : "bajaría"}, y ${voto === real ? "así es" : "es al revés"}.`;
+      pintar();
+    };
+    // Los votos de otros días, ya con precio.
+    for (const f of Object.keys(m.pendientes)) {
+      if (f <= hoyMadrid()) void comprobar(f);
+    }
+    if (caja.dataset.oficial === undefined && fecha > hoyMadrid()) votoCaja.hidden = false;
+    document.addEventListener("precios-dia", (e) => {
+      const x = (e as CustomEvent).detail;
+      if (x.modo !== "manana" || !x.precios || x.fecha !== fecha) return;
+      votoCaja.hidden = true;
+      void comprobar(fecha, x.precios);
+    });
+    pintar();
+  }
+</script>
+
+<style>
+  .pr-h {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .pr {
+    margin-top: 20px;
+    display: grid;
+    gap: 12px;
+  }
+  .pr__estado:not(:empty) {
+    margin-top: 14px;
+    font-weight: 500;
+    color: var(--color-canopy);
+  }
+  .pr + .pr__estado + .caption:not(:empty) {
+    margin-top: 8px;
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 titulo: "¿A dónde va cada euro de la factura de la luz? Energía, peajes e impuestos"
 titulo_seo: "¿Qué parte de la factura de la luz son impuestos y peajes?"
-resumen: "De cada 100 € de luz, cuánto pagan la energía, los peajes y cargos, la potencia y los impuestos. Con la tarifa regulada y datos del último año."
+resumen: "De cada 100 € de luz, cuánto se llevan la energía, los peajes y cargos, la potencia y los impuestos."
 respuesta: "{{reparto-frase}}"
 categoria: "Tu factura"
 revisado: "2026-12-24"

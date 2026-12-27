@@ -1,6 +1,6 @@
 ---
 titulo: "Tarifa de luz para una segunda vivienda o casa de vacaciones"
-resumen: "En una casa que se usa poco lo que más pesa es la potencia. Cómo elegir tarifa, cuánta potencia contratar, si dar de baja la luz y cómo evitar sustos al volver."
+resumen: "En una casa que se usa poco pesa más la potencia. Cómo elegir tarifa, cuánta contratar y si dar de baja la luz."
 respuesta: "En una segunda vivienda casi toda la factura es la potencia contratada, que pagas todos los días aunque no estés. Baja la potencia al mínimo razonable (2,3–3,45 kW si no hay aparatos grandes), elige una tarifa con la potencia barata y sin cuotas fijas, y deja encendida solo la nevera si la necesitas. Dar de baja el suministro suele salir caro al volver a darlo de alta."
 revisado: "2026-10-22"
 publicado: "2026-10-22"

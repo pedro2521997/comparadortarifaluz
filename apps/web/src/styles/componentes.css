@@ -893,6 +893,40 @@
 .seg input {
   accent-color: var(--color-canopy);
 }
+/* Tira de 24 horas de color (lib/planificador.ts): la franja elegida sobresale y las horas pasadas se apagan. */
+.tira {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 2px;
+  height: 36px;
+  align-items: center;
+}
+.tira__h {
+  height: 22px;
+  border-radius: 3px;
+  background: var(--color-sage-mist);
+}
+.tira__h--barata {
+  background: #0aa65a;
+}
+.tira__h--cara {
+  background: var(--color-orb-violet);
+}
+.tira__h--sel {
+  height: 36px;
+  outline: 2px solid var(--color-bark);
+  outline-offset: 0;
+}
+.tira__h--pasada {
+  opacity: 0.3;
+}
+.tira__eje {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -8px;
+  font-size: 13px;
+  color: var(--color-slate);
+}
 .barra-comp {
   display: grid;
   gap: 8px;

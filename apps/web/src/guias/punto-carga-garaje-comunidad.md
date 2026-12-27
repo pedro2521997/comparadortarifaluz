@@ -1,6 +1,6 @@
 ---
 titulo: "Punto de recarga en el garaje comunitario: pasos y coste"
-resumen: "Cómo poner un cargador de coche eléctrico en tu plaza de un garaje comunitario: qué dice la ley, opciones de conexión, coste y qué tarifa te conviene."
+resumen: "Pon un cargador de coche eléctrico en tu garaje comunitario: qué dice la ley, conexión, coste y tarifa."
 respuesta: "Para poner un punto de recarga en tu plaza de un garaje comunitario basta con comunicarlo por escrito a la comunidad: no necesitas su permiso, y el coste es tuyo. Lo más habitual es tirar una línea desde tu contador hasta la plaza. Una instalación completa con cargador de 7,4 kW suele costar entre 900 y 2.000 € según la distancia."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

@@ -1,7 +1,7 @@
 ---
 titulo: "Luz para un negocio pequeño o un autónomo: qué tarifa elegir y qué puedes desgravar"
 titulo_seo: "Tarifa de luz para negocios y autónomos: cuál elegir"
-resumen: "Qué tarifa de luz conviene a un local, una oficina o un bar, cuánto debería pagar, si puede tener la PVPC y qué puede desgravar un autónomo."
+resumen: "Qué tarifa de luz conviene a un local, una oficina o un bar, cuánto debería pagar y qué desgrava un autónomo."
 respuesta: "{{negocio-frase}}"
 categoria: "Tarifas y compañías"
 revisado: "2026-12-24"

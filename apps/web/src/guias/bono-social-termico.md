@@ -1,6 +1,6 @@
 ---
 titulo: "Bono social térmico: qué es, quién lo cobra y cuánto"
-resumen: "La ayuda anual para calefacción y agua caliente que cobran sin pedirla quienes tienen el bono social eléctrico: requisitos, importe y pago."
+resumen: "La ayuda anual para calefacción que llega sola a quien tiene el bono social eléctrico: requisitos, importe y pago."
 respuesta: "El bono social térmico es una ayuda en dinero, una vez al año, para gastos de calefacción, agua caliente o cocina. Lo reciben automáticamente quienes tenían el bono social eléctrico a 31 de diciembre del año anterior: no hay que pedirlo. El importe depende de la zona climática y de si eres vulnerable o vulnerable severo, y lo pagan las comunidades autónomas."
 revisado: "2026-10-25"
 publicado: "2026-10-25"

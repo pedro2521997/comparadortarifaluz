@@ -20,9 +20,13 @@ export function tituloDia(i: Pick<Dia, "fechaM">, pagina: "hoy" | "mañana" | "a
   return pagina === "archivo" ? `Precio de la luz ${i.fechaM} por horas (PVPC)` : `Precio de la luz ${pagina} por horas, ${i.fechaM}`;
 }
 
-/** Meta descripción (≤ 160 caracteres). */
+/** Meta descripción (≤ 135 caracteres, lo que cabe en el móvil), con el dato por delante. */
 export function descripcionDia(i: Dia, pagina: "hoy" | "mañana" | "ayer" | "archivo"): string {
-  const cuando = pagina === "archivo" ? `del ${i.fechaM}` : `${pagina}, ${i.fechaM},`;
-  const base = `Precio de la luz ${cuando} por horas: media ${ekwh(i.r.media)}, lo más barato ${franja(i.r.min.h, 1)} (${ekwh(i.r.min.p)}) y lo más caro a las ${hh(i.r.max.h)}.`;
-  return primeroQueQuepa([`${base} Mejores horas para la lavadora.`, base, base.replace(" por horas", "")], 160);
+  const cuando = pagina === "archivo" ? `del ${i.fechaM}` : `${pagina}, ${i.fechaM}`;
+  const inicio = `Precio de la luz ${cuando}: media ${ekwh(i.r.media)}.`;
+  return primeroQueQuepa([
+    `${inicio} Más barata, ${franja(i.r.min.h, 1)} (${ekwh(i.r.min.p)}); más cara, a las ${hh(i.r.max.h)}.`,
+    `${inicio} Más barata, a las ${hh(i.r.min.h)} (${ekwh(i.r.min.p)}); más cara, a las ${hh(i.r.max.h)}.`,
+    `${inicio} Más barata, a las ${hh(i.r.min.h)}; más cara, a las ${hh(i.r.max.h)}.`,
+  ], 135);
 }

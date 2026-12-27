@@ -95,7 +95,7 @@ export function preguntasDe(g: Guia): { q: string; a: string }[] {
 }
 
 /** Guías relacionadas: misma categoría primero y luego por orden. */
-export function relacionadas(g: Guia, n = 3): Guia[] {
+export function relacionadas(g: Guia, n = 6): Guia[] {
   const actual = (x: Guia) => x.slug === g.slug;
   const mismas = enRueda(guias.filter((x) => x.categoria === g.categoria), actual, n);
   const resto = enRueda(guias.filter((x) => actual(x) || x.categoria !== g.categoria), actual, n);

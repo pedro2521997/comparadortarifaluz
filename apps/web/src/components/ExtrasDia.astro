@@ -1,13 +1,9 @@
 ---
-// Extras del precio de un día: comparar con tu tarifa, calendario, compartir y (hoy) de dónde viene la luz.
+// Extras del precio de hoy: comparar con tu tarifa y de dónde viene la luz.
 // Se rellenan en el navegador cuando PrecioDia emite el evento "precios-dia".
-interface Props {
-  modo: "hoy" | "manana" | "ayer";
-}
-const { modo } = Astro.props;
 ---
 
-<section class="section section--white section--tight extras-dia" data-extras={modo}>
+<section class="section section--white section--tight extras-dia" data-extras>
   <div class="wrap grid grid--2" style="gap:24px">
     <div class="card stack" style="--stack:12px">
       <span class="eyebrow">Compara con tu tarifa</span>
@@ -19,33 +15,19 @@ const { modo } = Astro.props;
       </div>
       <p data-ed-comp aria-live="polite" class="muted">Escribe tu precio y marcaremos en la tabla las horas en que la PVPC es más barata.</p>
     </div>
-    <div class="card stack" style="--stack:12px">
-      <span class="eyebrow">Llévatelo</span>
-      <h2 class="ed-h">Las mejores horas, en tu calendario o tu móvil</h2>
-      <p class="muted">Un aviso en tu calendario para la lavadora o la carga del coche en las horas más baratas, o envíaselo a quien pone las lavadoras en casa.</p>
-      <p class="btn-row">
-        <button type="button" class="btn btn--small" data-ed-ics disabled>Añadir a mi calendario</button>
-        <button type="button" class="btn btn--ghost btn--small" data-ed-compartir disabled>Compartir</button>
-      </p>
-      <p class="caption" data-ed-estado aria-live="polite"></p>
+    <div class="card stack ed-mix" style="--stack:12px" data-ed-mix hidden>
+      <span class="eyebrow eyebrow--violet">De dónde viene la luz hoy</span>
+      <h2 class="ed-h" data-ed-mix-t>Generación de hoy</h2>
+      <div class="ed-barra" data-ed-mix-barra role="img"></div>
+      <ul class="ed-lista small" data-ed-mix-lista></ul>
+      <p class="caption">Fuente: Red Eléctrica (REData), generación peninsular del día hasta ahora. Cuanto más sol y viento, más barata suele salir la luz.</p>
     </div>
-    {
-      modo === "hoy" && (
-        <div class="card stack ed-mix" style="--stack:12px" data-ed-mix hidden>
-          <span class="eyebrow eyebrow--violet">De dónde viene la luz hoy</span>
-          <h2 class="ed-h" data-ed-mix-t>Generación de hoy</h2>
-          <div class="ed-barra" data-ed-mix-barra role="img"></div>
-          <ul class="ed-lista small" data-ed-mix-lista></ul>
-          <p class="caption">Fuente: Red Eléctrica (REData), generación peninsular del día hasta ahora. Cuanto más sol y viento, más barata suele salir la luz.</p>
-        </div>
-      )
-    }
   </div>
 </section>
 
 <script>
-  import { mejorFranja, resumen } from "../lib/grafico";
-  import { ekwh, franja, fechaLarga, num, hoyMadrid } from "../lib/formato";
+  import { resumen } from "../lib/grafico";
+  import { ekwh, num, hoyMadrid } from "../lib/formato";
 
   const raiz = document.querySelector<HTMLElement>("[data-extras]");
   const CLAVE = "lst-mi-precio";
@@ -75,27 +57,6 @@ const { modo } = Astro.props;
       : `Hoy ninguna hora de la PVPC baja de tu precio de ${ekwh(mio)}. Bien elegido.`;
   }
 
-  function ics(fecha: string, precios: (number | null)[]): string {
-    const f = fecha.replace(/-/g, "");
-    const ev = (ini: number, horas: number, titulo: string, desc: string) => [
-      "BEGIN:VEVENT",
-      `UID:${f}-${ini}-${horas}@comparadortarifaluz.es`,
-      `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
-      `DTSTART;TZID=Europe/Madrid:${f}T${String(ini).padStart(2, "0")}0000`,
-      `DTEND;TZID=Europe/Madrid:${f}T${String(Math.min(ini + horas, 24) % 24 === 0 && ini + horas >= 24 ? 23 : ini + horas).padStart(2, "0")}${ini + horas >= 24 ? "5900" : "0000"}`,
-      `SUMMARY:${titulo}`,
-      `DESCRIPTION:${desc}`,
-      "BEGIN:VALARM", "TRIGGER:-PT10M", "ACTION:DISPLAY", `DESCRIPTION:${titulo}`, "END:VALARM",
-      "END:VEVENT",
-    ];
-    const b2 = mejorFranja(precios, 2), b3 = mejorFranja(precios, 3);
-    const lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ComparadorTarifaLuz//Horas baratas//ES", "CALSCALE:GREGORIAN"];
-    if (b2) lineas.push(...ev(b2.inicio, 2, "💡 Luz barata: lavadora o lavavajillas", `Media ${ekwh(b2.media)} (PVPC sin impuestos). comparadortarifaluz.es/precio-luz-hoy/`));
-    if (b3 && (!b2 || b3.inicio !== b2.inicio)) lineas.push(...ev(b3.inicio, 3, "🔌 Luz barata: carga del coche o termo", `Media ${ekwh(b3.media)} (PVPC sin impuestos).`));
-    lineas.push("END:VCALENDAR");
-    return lineas.join("\r\n");
-  }
-
   if (raiz) {
     const input = raiz.querySelector<HTMLInputElement>("#ed-precio")!;
     try {
@@ -113,52 +74,11 @@ const { modo } = Astro.props;
       marcarHoras();
     });
 
-    const estado = raiz.querySelector<HTMLElement>("[data-ed-estado]")!;
-    const bIcs = raiz.querySelector<HTMLButtonElement>("[data-ed-ics]")!;
-    const bComp = raiz.querySelector<HTMLButtonElement>("[data-ed-compartir]")!;
-
     document.addEventListener("precios-dia", (e) => {
       const d = (e as CustomEvent).detail as { fecha: string; precios: (number | null)[] | null };
       if (!d.precios) return;
       actual = { fecha: d.fecha, precios: d.precios };
-      bIcs.disabled = false;
-      bComp.disabled = false;
       marcarHoras();
-    });
-
-    bIcs.addEventListener("click", () => {
-      if (!actual) return;
-      const blob = new Blob([ics(actual.fecha, actual.precios)], { type: "text/calendar;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `horas-baratas-luz-${actual.fecha}.ics`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      estado.textContent = "Descargado: ábrelo para añadir los avisos a tu calendario.";
-    });
-
-    bComp.addEventListener("click", async () => {
-      if (!actual) return;
-      const r = resumen(actual.precios);
-      const b2 = mejorFranja(actual.precios, 2);
-      const texto = `💡 Luz del ${fechaLarga(actual.fecha)}: lo más barato ${b2 ? franja(b2.inicio, 2) : ""} (${ekwh(r.min.p)}). Evita las ${String(r.max.h).padStart(2, "0")}:00 (${ekwh(r.max.p)}).`;
-      const url = location.href.split("#")[0];
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "Precio de la luz", text: texto, url });
-          return;
-        } catch {
-          /* cancelado: se ofrecen los enlaces */
-        }
-      }
-      const t = encodeURIComponent(`${texto} ${url}`);
-      estado.innerHTML = `Compartir en <a href="https://wa.me/?text=${t}" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Telegram</a>`;
-      try {
-        await navigator.clipboard.writeText(`${texto} ${url}`);
-        estado.innerHTML += " · Texto copiado.";
-      } catch {
-        /* sin portapapeles */
-      }
     });
 
     // De dónde viene la luz hoy (REData, generación del día).
@@ -203,9 +123,6 @@ const { modo } = Astro.props;
     color: var(--color-bark);
     letter-spacing: 0;
     line-height: 1.3;
-  }
-  .ed-mix {
-    grid-column: 1 / -1;
   }
   .ed-barra {
     display: flex;

@@ -1,7 +1,7 @@
 ---
 titulo: "Mejor tarifa de luz para coche eléctrico en {{fecha-mes}}"
 titulo_seo: "Mejor tarifa de luz para coche eléctrico, {{fecha-mes}}"
-resumen: "Las tarifas más baratas para una casa con coche eléctrico, cuánto cuestan 100 km cargando en casa, qué potencia contratar y cómo aprovechar el valle."
+resumen: "Las tarifas más baratas para una casa con coche eléctrico, cuánto cuestan 100 km y qué potencia contratar."
 respuesta: "{{coche-frase}} Carga de madrugada y, si necesitas más potencia, súbela solo en valle (P2). 100 km en casa cuestan unos 2–3 €, frente a unos 10 € de gasolina."
 categoria: "Coche eléctrico"
 revisado: "2026-12-24"

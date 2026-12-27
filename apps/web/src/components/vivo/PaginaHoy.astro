@@ -4,7 +4,8 @@ import Base from "../../layouts/Base.astro";
 import Anuncio from "../../components/Anuncio.astro";
 import PrecioDia from "../../components/PrecioDia.astro";
 import AvisoDiario from "../../components/AvisoDiario.astro";
-import CanalTelegram from "../../components/CanalTelegram.astro";
+import AhoraOEspera from "../../components/AhoraOEspera.astro";
+import TermometroDia from "../../components/TermometroDia.astro";
 import ExtrasDia from "../../components/ExtrasDia.astro";
 import ComparaDias from "../../components/ComparaDias.astro";
 import PlanDia from "../../components/PlanDia.astro";
@@ -30,7 +31,7 @@ const i = infoDia(hoy);
 const titulo = i ? tituloDia(i, "hoy") : tituloDia({ fechaM: fechaMedia(hoy) }, "hoy");
 const descripcion = i
   ? descripcionDia(i, "hoy")
-  : "Precio de la luz de hoy hora a hora, las horas más baratas para poner la lavadora, el lavavajillas o cargar el coche, con datos de Red Eléctrica.";
+  : "Precio de la luz de hoy, hora a hora, y las horas más baratas para la lavadora o el coche, con datos de Red Eléctrica.";
 // Sin el Dataset del día: ese lo lleva la página fija de la fecha. Aquí, solo las preguntas propias de «hoy».
 const schema = i ? [esquemaFaq(preguntasVivo(i, "hoy"))] : undefined;
 const ayer = sumarDias(hoy, -1);
@@ -38,7 +39,7 @@ const semana = sumarDias(hoy, -7);
 const comp = compararDias([[semana, rotulo("Hace 7 días", semana)], [ayer, rotulo("Ayer", ayer)], [hoy, rotulo("Hoy", hoy)]], ayer, hoy, "Hoy, frente a ayer,");
 ---
 
-<Base ruta="/precio-luz-hoy/" hoy={hoy} titulo={titulo} descripcion={descripcion} schema={schema} alternativas={alternativas("hoy")} migas={[["Precio de la luz", "/precio-luz/"], ["Hoy"]]}>
+<Base ruta="/precio-luz-hoy/" hoy={hoy} dia={hoy} titulo={titulo} descripcion={descripcion} schema={schema} alternativas={alternativas("hoy")} migas={[["Precio de la luz", "/precio-luz/"], ["Hoy"]]}>
   <section class="hero hero--compacto">
     <div class="wrap">
       <span class="eyebrow">Precio de la luz hoy</span>
@@ -56,15 +57,16 @@ const comp = compararDias([[semana, rotulo("Hace 7 días", semana)], [ayer, rotu
     <div class="wrap">
       <PrecioDia fecha={hoy} modo="hoy" />
       {i && <p class="caption" data-dia-fijo={hoy} style="margin-top:12px">Por qué la luz cuesta esto hoy y cómo queda en el mes: <a href={`/precio-luz/${hoy}/`}>análisis del {fechaCorta(hoy)}</a>.</p>}
-      <div style="margin-top:24px"><CanalTelegram tema="luz" /></div>
     </div>
   </section>
+  <AhoraOEspera fecha={hoy} />
+  <TermometroDia fecha={hoy} />
   <Anuncio tipo="horizontal" seccion />
-  {i && <PlanDia i={i} modo="hoy" />}
   <ComparaDias c={comp} titulo="Hoy frente a ayer y la semana pasada" fecha={hoy} />
   <SemanaPrecio hoy={hoy} />
-  <ExtrasDia modo="hoy" />
+  <ExtrasDia />
+  {i && <PlanDia i={i} modo="hoy" />}
   <Anuncio tipo="horizontal" seccion />
-  <MasSobrePrecio dibujo="paginas/precio-luz-hoy" fecha={hoy} vivo />
+  <MasSobrePrecio dibujo="paginas/precio-luz-hoy" fecha={hoy} vivo solo="herramientas" />
   <AvisoDiario />
 </Base>

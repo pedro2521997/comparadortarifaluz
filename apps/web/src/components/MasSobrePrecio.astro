@@ -11,10 +11,12 @@ import { ekwh, fechaCorta, sumarDias } from "../lib/formato";
 interface Props {
   fecha: string;
   vivo?: boolean;
+  /** Deja solo una de las dos listas, para que hoy y mañana no terminen igual. */
+  solo?: "herramientas" | "lecturas";
   /** Dibujo de la página: en el móvil sale aquí, después del precio. */
   dibujo?: string;
 }
-const { fecha, vivo = false, dibujo } = Astro.props;
+const { fecha, vivo = false, solo, dibujo } = Astro.props;
 const porFecha = new Map(dias.map((d) => [d.fecha, d]));
 const alrededor = Array.from({ length: 7 }, (_, i) => sumarDias(fecha, i - 3))
   .filter((f) => f !== fecha && porFecha.has(f))
@@ -55,7 +57,7 @@ const LEER = [
       )
     }
     {
-      vivo ? (
+      vivo && solo !== "lecturas" ? (
         <div>
           <h2 class="msp-h">Herramientas para ahorrar</h2>
           <ul class="msp-leer">
@@ -64,13 +66,13 @@ const LEER = [
         </div>
       ) : null
     }
-    <div>
+    {solo !== "herramientas" && <div>
       <h2 class="msp-h">Para entender el precio</h2>
       <ul class="msp-leer">
         {LEER.map((l) => <li><a href={l.href}>{l.t}</a></li>)}
       </ul>
       {!vivo && <p class="small muted" style="margin-top:12px">¿Te compensa la PVPC o una tarifa fija? <a href="/comparador/">Compáralo con tu consumo</a>.</p>}
-    </div>
+    </div>}
   </div>
 </section>
 
