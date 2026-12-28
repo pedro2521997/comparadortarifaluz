@@ -55,6 +55,9 @@ export interface InfoTarifa {
   validez?: string | null;
   limitaciones?: string | null;
   potencia_max_kw?: number | null;
+  potencia_min_kw?: number;
+  /** Zonas donde se vende, si no se vende en la península. */
+  solo_en?: ("baleares" | "canarias" | "ceuta_melilla")[];
   consumo_max_kwh?: number | null;
   /** Consumo anual mínimo para poder contratarla (ofertas partidas por tramos de consumo). */
   consumo_min_kwh?: number | null;

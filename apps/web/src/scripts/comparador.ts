@@ -439,7 +439,7 @@ function pintar(
   const actual = lista.find((c) => c.tarifa.id === idActual) ?? null;
   const f0 = lista[0].factura;
   // La mejor alternativa: la más barata que puedes contratar, con el precio comprobado (las "por revisar" van detrás).
-  const hogar = { anual: (f0.kwh / f0.dias) * 365, ...potencias, ...extra };
+  const hogar = { anual: (f0.kwh / f0.dias) * 365, ...potencias, ...extra, zona: ctx.zona };
   const otras = lista.filter((c) => c.tarifa.id !== idActual);
   const mejor = otras.find((c) => contratable(c.tarifa, hogar)) ?? otras[0] ?? lista[0];
   const anual = (x: number) => (x / f0.dias) * 365;

@@ -10,7 +10,7 @@ import { hoyMadrid, sumarDias, fechaMedia, fechaCorta, num, nombreMes } from "..
 import { compararTarifas, generarLecturas, PERFILES } from "@lst/tarifa";
 import { aFilas, tablaRanking, marca, nombrePlan, logoHtml, marcoRanking, textoResumen, urlTarifa } from "../lib/ranking";
 import { ORGANIZACION, SITIO } from "../config";
-import { contratable } from "../lib/uso";
+import { contratable, zonasTexto } from "../lib/uso";
 import { mediana } from "../lib/informe-calculo";
 import { mejores } from "../lib/datos-guias";
 
@@ -188,6 +188,8 @@ const schema = [
                         t.permanencia_meses ? "Permanencia" : "Sin permanencia",
                         t.servicio_mes ? `Servicio ${num(t.servicio_mes, 2)} €/mes` : t.info?.servicio_sin_precio ? "Servicio obligatorio" : null,
                         t.info?.descuento_energia ? `−${Math.round(t.info.descuento_energia.pct * 100)} % ${t.info.descuento_energia.meses} meses` : null,
+                        t.info?.solo_en ? `Solo en ${zonasTexto(t.info.solo_en)}` : null,
+                        t.info?.potencia_min_kw ? `Desde ${num(t.info.potencia_min_kw)} kW` : null,
                         t.info?.potencia_max_kw ? `Hasta ${num(t.info.potencia_max_kw)} kW` : null,
                         t.tipo === "indexada" && t.cuota_fija_mes ? `Cuota ${t.cuota_fija_mes.toFixed(2).replace(".", ",")} €/mes` : null,
                         t.indexada && t.indexada.formula !== "oficial" ? "Fórmula aproximada" : null,
@@ -216,7 +218,7 @@ const schema = [
         La mayoría vienen del <a href="https://comparador.cnmc.gob.es/" rel="noopener">comparador oficial de la CNMC</a>, donde las comercializadoras registran sus ofertas. Para no depender de cómo escribe cada una sus precios, pedimos a la CNMC el cálculo de cada oferta con varios consumos y potencias y despejamos el precio exacto de la energía y de la potencia. Usamos el precio estable, sin las promociones del primer año, y sumamos los servicios obligatorios (mantenimiento, asistencia) cuando la oferta los exige.
       </p>
       <p>
-        Algunas compañías grandes no publican allí todas sus ofertas. Las que faltaban de Iberdrola y TotalEnergies las hemos copiado de sus webs oficiales, con el enlace y la fecha.
+        Algunas compañías grandes no publican allí todas sus ofertas. Las que faltaban de Iberdrola, Endesa, TotalEnergies, Pepeenergy, Factorenergia y Nexus Energía las hemos copiado de sus webs oficiales, con el enlace y la fecha.
       </p>
       <h3>Las tarifas indexadas</h3>
       <p>
@@ -225,7 +227,8 @@ const schema = [
       <h3>Lo que todavía no está</h3>
       <ul>
         <li><strong>Tarifas planas personalizadas</strong> (Holaluz, Naturgy Tarifa Plana): la cuota depende de tu historial y no se puede comparar sin pedirles un presupuesto.</li>
-        <li><strong>Pepeenergy</strong> y otras webs que no muestran los precios sin pasar por su calculadora.</li>
+        <li><strong>Tarifas con horarios o descuentos propios</strong> (Plan Volver y Plan Solar de Iberdrola, Luz 24h Mini y Recarga en Casa de Endesa): su precio depende de reglas que nuestro cálculo todavía no sabe aplicar.</li>
+        <li><strong>Compañías que no publican todos los precios</strong> en el comparador de la CNMC ni en una página que podamos comprobar.</li>
       </ul>
       <p>Las tarifas con el precio sin comprobar desde hace más de 45 días, o con un servicio obligatorio sin precio publicado, van al final del ranking. <a href="/como-funciona/">Cómo funciona el comparador</a></p>
     </div>
