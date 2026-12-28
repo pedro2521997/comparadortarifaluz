@@ -30,6 +30,8 @@ export interface Tarifa {
   servicios_obligatorios: string[];
   url_fuente: string;
   fecha_comprobacion: string | null;
+  /** Su precio se lee cada día en la web de la comercializadora (scripts/leer-webs.mjs) */
+  lectura_diaria?: boolean;
   comision: boolean;
   url_contratar: string;
   notas?: string;
@@ -431,10 +433,17 @@ export function diasSinComprobar(tarifa: Tarifa, hoy: string): number | null {
   return diasEntre(tarifa.fecha_comprobacion, hoy) - 1;
 }
 
-/** Una tarifa sin comprobar o con más de 45 días está "por revisar". */
+/** ¿Se copió a mano una oferta «válida hasta el DD/MM/AAAA» que ya ha pasado? */
+function caducada(tarifa: Tarifa, hoy: string): boolean {
+  if (tarifa.origen !== "manual") return false;
+  const f = /hasta el (\d{2})\/(\d{2})\/(\d{4})/.exec(tarifa.info?.validez ?? "");
+  return f !== null && `${f[3]}-${f[2]}-${f[1]}` < hoy;
+}
+
+/** "Por revisar": sin comprobar, caducada, con más de 45 días o, si se lee cada día, con más de 7 sin poder leerla. */
 export function porRevisar(tarifa: Tarifa, hoy: string): boolean {
   const d = diasSinComprobar(tarifa, hoy);
-  return d === null || d > 45;
+  return d === null || d > (tarifa.lectura_diaria ? 7 : 45) || caducada(tarifa, hoy);
 }
 
 export interface Comparacion {

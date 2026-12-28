@@ -721,7 +721,7 @@
    ]
   },
   "totalenergies-a-tu-aire-programa-tu-ahorro-luz": {
-   "fijo": "periodos|hogar|0||||false||||||45h|1nq5kkw",
+   "fijo": "periodos|hogar|0||4000||false||||||45h|1aorplu",
    "precios": [
     0.189,
     0.2236,
@@ -822,9 +822,11 @@
   },
   "endesa": {
    "tarifas": [
-    "endesa-conecta-3-periodos"
+    "endesa-conecta-3-periodos",
+    "endesa-conecta-luz",
+    "endesa-tarifa-luz-24h-online"
    ],
-   "puesto": 8
+   "puesto": 10
   },
   "energia-el-corte-ingles": {
    "tarifas": [
@@ -907,9 +909,10 @@
   },
   "lucera": {
    "tarifas": [
-    "lucera-tarifa-a-precio-de-coste"
+    "lucera-tarifa-a-precio-de-coste",
+    "lucera-tarifa-a-precio-fijo"
    ],
-   "puesto": 11
+   "puesto": 3
   },
   "met-energia": {
    "tarifas": [
@@ -1002,11 +1005,14 @@
   },
   "totalenergies": {
    "tarifas": [
+    "totalenergies-4-estaciones-luz-programa-tu-ahorro",
     "totalenergies-a-tu-aire-programa-tu-ahorro-luz",
+    "totalenergies-a-tu-aire-programa-tu-ahorro-luz-desde-4-000-kwh-ano",
     "totalenergies-a-tu-aire-siempre-luz",
+    "totalenergies-a-tu-aire-siempre-luz-desde-4-000-kwh-ano",
     "totalenergies-plan-ahora-luz"
    ],
-   "puesto": 15
+   "puesto": 20
   },
   "visalia": {
    "tarifas": [

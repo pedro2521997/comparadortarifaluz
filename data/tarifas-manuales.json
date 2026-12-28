@@ -1,5 +1,5 @@
 {
-  "_nota": "Tarifas añadidas a mano desde la web oficial de cada comercializadora, para las que no publican su oferta en el comparador de la CNMC. Precios SIN impuestos. Revisar el día 1 de cada mes: con más de 45 días sin comprobar salen como 'por revisar'. El importador de la CNMC no toca este fichero.",
+  "_nota": "Tarifas de la web oficial de cada comercializadora, para las que no publican su oferta en el comparador de la CNMC. Precios SIN impuestos. Las que tienen lector (scripts/lib/lectores.mjs) se actualizan solas cada día con scripts/leer-webs.mjs; las demás (Iberdrola y Gana Energía, que no dejan leer su web) se copian a mano. El importador de la CNMC no toca este fichero.",
   "tarifas": [
     {
       "id": "iberdrola-plan-online",
@@ -238,13 +238,42 @@
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.totalenergies.es/es/hogares/tarifas-luz/a-tu-aire-siempre",
-      "fecha_comprobacion": "2026-12-23",
+      "fecha_comprobacion": "2026-12-28",
       "comision": false,
       "url_contratar": "https://www.totalenergies.es/es/hogares/tarifas-luz/a-tu-aire-siempre",
       "notas": "Precio publicado para consumos inferiores a 4.000 kWh/año. 2 % de descuento en el consumo contratando el servicio FACILITA (no incluido).",
       "info": {
         "consumo_max_kwh": 4000
-      }
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "totalenergies-a-tu-aire-siempre-4000",
+      "origen": "manual",
+      "comercializadora": "TotalEnergies",
+      "nombre": "A Tu Aire Siempre Luz (desde 4.000 kWh/año)",
+      "tipo": "fijo",
+      "potencia": {
+        "p1": 0.078055,
+        "p2": 0.078055
+      },
+      "energia": {
+        "p1": 0.219,
+        "p2": 0.219,
+        "p3": 0.219
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.totalenergies.es/es/hogares/tarifas-luz/a-tu-aire-siempre",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.totalenergies.es/es/hogares/tarifas-luz/a-tu-aire-siempre",
+      "notas": "Precio publicado para consumos superiores a 4.000 kWh/año. 2 % de descuento en el consumo contratando el servicio FACILITA (no incluido).",
+      "info": {
+        "consumo_min_kwh": 4000
+      },
+      "lectura_diaria": true
     },
     {
       "id": "totalenergies-programa-tu-ahorro",
@@ -265,11 +294,70 @@
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://www.totalenergies.es/es/hogares/tarifas-luz/a-tu-aire-programa-tu-ahorro",
-      "fecha_comprobacion": "2026-12-23",
+      "fecha_comprobacion": "2026-12-28",
       "comision": false,
       "url_contratar": "https://www.totalenergies.es/es/hogares/tarifas-luz/a-tu-aire-programa-tu-ahorro",
-      "notas": "Tres periodos (la web no etiqueta cada precio; se asignan de más caro a más barato a punta, llano y valle). 2 % de descuento con FACILITA (no incluido).",
-      "info": {}
+      "notas": "Tres periodos (la web no etiqueta cada precio; se asignan de más caro a más barato a punta, llano y valle). 2 % de descuento con FACILITA (no incluido). Precio publicado para consumos inferiores a 4.000 kWh/año.",
+      "info": {
+        "consumo_max_kwh": 4000
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "totalenergies-programa-tu-ahorro-4000",
+      "origen": "manual",
+      "comercializadora": "TotalEnergies",
+      "nombre": "A Tu Aire Programa tu Ahorro Luz (desde 4.000 kWh/año)",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.078055,
+        "p2": 0.078055
+      },
+      "energia": {
+        "p1": 0.282672,
+        "p2": 0.21303,
+        "p3": 0.185276
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.totalenergies.es/es/hogares/tarifas-luz/a-tu-aire-programa-tu-ahorro",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.totalenergies.es/es/hogares/tarifas-luz/a-tu-aire-programa-tu-ahorro",
+      "notas": "Tres periodos. Precio publicado para consumos superiores a 4.000 kWh/año. 2 % de descuento con FACILITA (no incluido).",
+      "info": {
+        "consumo_min_kwh": 4000
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "totalenergies-4-estaciones-ahorro",
+      "origen": "manual",
+      "comercializadora": "TotalEnergies",
+      "nombre": "4 Estaciones Luz Programa tu Ahorro",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.092591,
+        "p2": 0.018676
+      },
+      "energia": {
+        "p1": 0.288333,
+        "p2": 0.203726,
+        "p3": 0.165094
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.totalenergies.es/es/hogares/tarifas-luz/trimestrales-4-estaciones-programa-tu-ahorro",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.totalenergies.es/es/hogares/tarifas-luz/trimestrales-4-estaciones-programa-tu-ahorro",
+      "notas": "Tres periodos con un precio que cambia cada trimestre: calculamos el año entero con el del trimestre actual.",
+      "info": {
+        "revision": "Trimestral"
+      },
+      "lectura_diaria": true
     },
     {
       "id": "endesa-conecta-luz",
@@ -304,7 +392,8 @@
           "pct": 0.1,
           "meses": 12
         }
-      }
+      },
+      "lectura_diaria": true
     },
     {
       "id": "endesa-luz-24h-online",
@@ -334,7 +423,8 @@
           "pct": 0.1,
           "meses": 12
         }
-      }
+      },
+      "lectura_diaria": true
     },
     {
       "id": "pepeenergy-estable",
@@ -359,7 +449,8 @@
       "comision": false,
       "url_contratar": "https://www.pepeenergy.com/tarifas-luz/tarifa-estable-luz",
       "notas": "Mismo precio las 24 horas, revisado cada 6 meses y sin permanencia. Cuota de 4 €/mes con IVA, que no pagan los clientes de Pepephone.",
-      "info": {}
+      "info": {},
+      "lectura_diaria": true
     },
     {
       "id": "pepeenergy-potencia-precio-coste",
@@ -384,7 +475,8 @@
       "comision": false,
       "url_contratar": "https://www.pepeenergy.com/tarifas-luz/tarifa-potencia-precio-coste",
       "notas": "Potencia a precio de coste y mismo precio de la energía las 24 horas, revisado cada 6 meses. Sin permanencia. Cuota de 4 €/mes con IVA, que no pagan los clientes de Pepephone.",
-      "info": {}
+      "info": {},
+      "lectura_diaria": true
     },
     {
       "id": "factorenergia-unica",
@@ -414,7 +506,8 @@
           "pct": 0.255,
           "meses": 12
         }
-      }
+      },
+      "lectura_diaria": true
     },
     {
       "id": "factorenergia-respira",
@@ -444,7 +537,39 @@
           "pct": 0.125,
           "meses": 12
         }
-      }
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "factorenergia-variable",
+      "origen": "manual",
+      "comercializadora": "Factorenergia",
+      "nombre": "Tarifa Variable",
+      "tipo": "indexada",
+      "potencia": {
+        "p1": 0.080591,
+        "p2": 0.007233
+      },
+      "energia": null,
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.factorenergia.com/es/luz/tarifa-variable/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.factorenergia.com/es/luz/tarifa-variable/",
+      "notas": "Energía a precio de coste más un margen de 0,008 €/kWh sin impuestos. Contrato de un año sin permanencia. La web no detalla la fórmula: lo calculamos como coste de mercado con pérdidas, peajes y cargos.",
+      "info": {},
+      "indexada": {
+        "factor_perdidas": 1,
+        "fnee": true,
+        "extra_kwh": 0,
+        "factor_tm": 1.015228,
+        "margen_kwh": 0.008,
+        "formula": "aproximada",
+        "descripcion": "Precio de coste de la energía más un margen por kWh. Fórmula completa no publicada en la página de la tarifa."
+      },
+      "lectura_diaria": true
     },
     {
       "id": "nexus-luz-estable",
@@ -469,7 +594,8 @@
       "comision": false,
       "url_contratar": "https://www.nexusenergia.com/hogar/tarifas-luz/",
       "notas": "Mismo precio las 24 horas y sin permanencia.",
-      "info": {}
+      "info": {},
+      "lectura_diaria": true
     },
     {
       "id": "nexus-luz-eficiente",
@@ -494,13 +620,47 @@
       "comision": false,
       "url_contratar": "https://www.nexusenergia.com/hogar/tarifas-luz/",
       "notas": "Tres periodos y sin permanencia.",
-      "info": {}
+      "info": {},
+      "lectura_diaria": true
+    },
+    {
+      "id": "nexus-luz-precio-coste",
+      "origen": "manual",
+      "comercializadora": "Nexus Energía",
+      "nombre": "Luz a precio de coste",
+      "tipo": "indexada",
+      "potencia": {
+        "p1": 0.075912,
+        "p2": 0.001973
+      },
+      "energia": null,
+      "cuota_fija_mes": 4.5,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.nexusenergia.com/hogar/tarifas-luz/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.nexusenergia.com/hogar/tarifas-luz/",
+      "notas": "Energía al precio del mercado diario (OMIE) más una cuota de gestión de 4,50 €/mes sin impuestos. Potencia según el BOE. La web no detalla la fórmula: lo calculamos como coste de mercado con pérdidas, peajes y cargos.",
+      "info": {
+        "verde": true
+      },
+      "indexada": {
+        "factor_perdidas": 1,
+        "fnee": true,
+        "extra_kwh": 0,
+        "factor_tm": 1.015228,
+        "margen_kwh": 0,
+        "formula": "aproximada",
+        "descripcion": "Precio del mercado diario OMIE más una cuota de gestión al mes. Fórmula completa no publicada en la página de la tarifa."
+      },
+      "lectura_diaria": true
     },
     {
       "energia": null,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
-      "fecha_comprobacion": "2026-12-23",
+      "fecha_comprobacion": "2026-12-28",
       "comision": false,
       "origen": "manual",
       "tipo": "indexada",
@@ -532,7 +692,36 @@
           "telefono": true,
           "oficina": false
         }
-      }
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "lucera-precio-fijo",
+      "origen": "manual",
+      "comercializadora": "Lucera",
+      "nombre": "Tarifa a precio fijo",
+      "tipo": "fijo",
+      "potencia": {
+        "p1": 0.088,
+        "p2": 0.088
+      },
+      "energia": {
+        "p1": 0.125,
+        "p2": 0.125,
+        "p3": 0.125
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://lucera.es/tarifas-luz/precio-fijo",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://lucera.es/tarifas-luz/precio-fijo",
+      "notas": "Mismo precio las 24 horas durante 12 meses, sin permanencia.",
+      "info": {
+        "verde": true
+      },
+      "lectura_diaria": true
     },
     {
       "energia": null,
@@ -576,7 +765,7 @@
       "energia": null,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
-      "fecha_comprobacion": "2026-12-23",
+      "fecha_comprobacion": "2026-12-28",
       "comision": false,
       "origen": "manual",
       "tipo": "indexada",
@@ -608,13 +797,14 @@
           "telefono": true,
           "oficina": false
         }
-      }
+      },
+      "lectura_diaria": true
     },
     {
       "energia": null,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
-      "fecha_comprobacion": "2026-12-23",
+      "fecha_comprobacion": "2026-12-28",
       "comision": false,
       "origen": "manual",
       "tipo": "indexada",
@@ -644,7 +834,135 @@
           "telefono": true,
           "oficina": false
         }
-      }
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "som-energia-periodos",
+      "origen": "manual",
+      "comercializadora": "Som Energia",
+      "nombre": "Tarifa Periodos 2.0TD",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.083551,
+        "p2": 0.009636
+      },
+      "energia": {
+        "p1": 0.31,
+        "p2": 0.218,
+        "p3": 0.197
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.somenergia.coop/es/tarifas-luz/domestico-periodos",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.somenergia.coop/es/tarifas-luz/domestico-periodos",
+      "notas": "Tres periodos, sin permanencia. Los servicios de ajuste se cobran aparte: sumamos a cada precio el valor medio del último mes que publica Som Energia. Compensación de excedentes a 0,03 €/kWh. Es una cooperativa: hay que asociarse con una aportación de 100 € que se devuelve al darse de baja (no incluida en el cálculo).",
+      "info": {
+        "verde": true,
+        "validez": "Precios válidos a partir del 1 de enero de 2027"
+      },
+      "excedente_eur_kwh": 0.03,
+      "lectura_diaria": true
+    },
+    {
+      "id": "som-energia-indexada",
+      "origen": "manual",
+      "comercializadora": "Som Energia",
+      "nombre": "Tarifa Indexada 2.0TD",
+      "tipo": "indexada",
+      "potencia": {
+        "p1": 0.083551,
+        "p2": 0.009636
+      },
+      "energia": null,
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.somenergia.coop/es/tarifas-luz/domestico-indexada",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.somenergia.coop/es/tarifas-luz/domestico-indexada",
+      "notas": "Energía al precio del mercado hora a hora más una franja de 0,02 €/kWh para la cooperativa. Sin permanencia. Es una cooperativa: hay que asociarse con una aportación de 100 € que se devuelve al darse de baja (no incluida en el cálculo).",
+      "info": {
+        "verde": true,
+        "validez": "Precios válidos a partir del 1 de enero de 2027"
+      },
+      "indexada": {
+        "factor_perdidas": 1,
+        "fnee": true,
+        "extra_kwh": 0,
+        "factor_tm": 1.015228,
+        "margen_kwh": 0.02,
+        "formula": "aproximada",
+        "descripcion": "Precio del mercado mayorista de cada hora más la franja de la cooperativa, peajes y cargos. Calculada de forma aproximada."
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "goiener-fija",
+      "origen": "manual",
+      "comercializadora": "Goiener",
+      "nombre": "Tarifa 2.0TD Fija",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.081382,
+        "p2": 0.007467
+      },
+      "energia": {
+        "p1": 0.344871,
+        "p2": 0.258543,
+        "p3": 0.213641
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.goiener.com/es/tarifas/fijas/2-0td/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.goiener.com/es/tarifas/fijas/2-0td/",
+      "notas": "Tres periodos, con peajes y cargos incluidos. Compensación de excedentes a 0,06 €/kWh. Es una cooperativa: hay que asociarse para contratar (aportación no incluida en el cálculo).",
+      "info": {
+        "verde": true,
+        "validez": "Precios válidos hasta el 31/03/2027"
+      },
+      "excedente_eur_kwh": 0.06,
+      "lectura_diaria": true
+    },
+    {
+      "id": "goiener-indexada",
+      "origen": "manual",
+      "comercializadora": "Goiener",
+      "nombre": "Tarifa 2.0TD Indexada",
+      "tipo": "indexada",
+      "potencia": {
+        "p1": 0.081382,
+        "p2": 0.007467
+      },
+      "energia": null,
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.goiener.com/es/tarifas/indexadas/2-0-index/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.goiener.com/es/tarifas/indexadas/2-0-index/",
+      "notas": "Energía al precio del mercado hora a hora más un coste de gestión de 0,022 €/kWh, con un mínimo de 0,17 € al día (no incluido en el cálculo: solo afecta a consumos de menos de unos 2.800 kWh al año). Es una cooperativa: hay que asociarse para contratar (aportación no incluida en el cálculo).",
+      "info": {
+        "verde": true
+      },
+      "indexada": {
+        "factor_perdidas": 1,
+        "fnee": true,
+        "extra_kwh": 0,
+        "factor_tm": 1.015228,
+        "margen_kwh": 0.022,
+        "formula": "aproximada",
+        "descripcion": "Coste de la energía en el mercado mayorista de cada hora más el coste de gestión de Goiener, peajes y cargos. Calculada de forma aproximada."
+      },
+      "lectura_diaria": true
     }
   ]
 }

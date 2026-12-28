@@ -63,11 +63,11 @@ f Elekluz: aviso legal|https://elekluz.com/aviso-legal/
 
 @endesa
 p Endesa, filial del grupo italiano Enel, es una de las dos grandes eléctricas del país por número de clientes. Precisamente por eso es fácil confundirse: en su grupo conviven la compañía de mercado libre, Endesa Energía, y Energía XXI, que gestiona la tarifa regulada. Son contratos distintos y solo el segundo admite bono social.
-p En nuestro catálogo entra con una tarifa de tres precios que está entre las buenas del mercado. Las que ofrece por teléfono o en sus oficinas pueden ser otras y con servicios añadidos, así que pide siempre el nombre exacto. En noviembre de 2025 la CNMC le autorizó además a quedarse con Lucera.
+p Sus tarifas Conecta, de precio único o de tres precios, son las económicas; la Luz 24h Online cuesta bastante más por el mismo servicio. Las que ofrece por teléfono o en sus oficinas pueden ser otras y con servicios añadidos, así que pide siempre el nombre exacto. En noviembre de 2025 la CNMC le autorizó además a quedarse con Lucera.
 q ¿Cómo sé si estoy en Endesa o en Energía XXI?
 r Mira el nombre de la empresa que emite la factura. Si pone Energía XXI, estás en la regulada; si pone Endesa Energía, en el mercado libre.
-q ¿Por qué solo analizáis una tarifa suya?
-r Porque es la que hoy cumple los requisitos para compararse con las demás en el catálogo oficial. Si publican otras, se incorporan en la actualización diaria.
+q ¿Están aquí todas las tarifas de Endesa?
+r No. Faltan las que tienen reglas propias, como la Luz 24h Mini o la Recarga en Casa, y las de 3 y 5 años, porque su web no indica el precio de la potencia junto al de la energía.
 f CNMC: compra de Energía Colectiva (Lucera) por Endesa|https://cnmc.es/prensa/concentraciones-noviembre-20251209
 
 @energia-el-corte-ingles
@@ -153,11 +153,11 @@ f Iner Energía: web oficial|https://inerenergia.es/
 
 @lucera
 p Lucera se hizo un nombre con una idea sencilla: no ganar nada por cada kWh y cobrar solo una cuota mensual. Durante años fue la alternativa independiente; después entró en el grupo MasOrange, y en noviembre de 2025 la CNMC autorizó su venta a Endesa.
-p De momento mantiene marca y tarifas. Analizamos la que la hizo conocida, la de precio de coste, muy parecida en funcionamiento a la PVPC pero con cuota. Tiene sentido si valoras la aplicación y la atención, o si no puedes acceder a la regulada por tener más de 10 kW contratados.
+p De momento mantiene marca y tarifas. La que la hizo conocida es la de precio de coste, muy parecida en funcionamiento a la PVPC pero con cuota. La otra es de precio fijo: lo mismo a todas horas durante doce meses y sin cuota, para quien prefiere no estar pendiente del mercado.
 q ¿Qué cambia para mí que la haya comprado Endesa?
 r Hoy, en principio, nada: tu contrato sigue con las mismas condiciones. Si quisieran cambiarlas, deben avisarte y podrías irte sin penalización.
 q ¿Lucera tiene también precio fijo?
-r Su web habla de dos tarifas, y una de ellas es de precio fijo. En nuestro catálogo está por ahora la de precio de coste.
+r Sí, con el mismo precio las 24 horas durante un año y sin permanencia. Pasado ese tiempo lo revisan según cómo esté el mercado.
 f CNMC: autorización de la compra de Lucera|https://cnmc.es/prensa/concentraciones-noviembre-20251209
 
 @met-energia
@@ -252,7 +252,7 @@ f CNMC: control conjunto de CHC Energía por Repsol|https://www.cnmc.es/sites/de
 
 @totalenergies
 p Si eras cliente doméstico de EDP, un día tu factura empezó a llegar con el logotipo de TotalEnergies. En 2020 la petrolera francesa compró a EDP su cartera de hogares en España, unos dos millones y medio de contratos, y con ella heredó también una comercializadora regulada, Baser.
-p Hoy ofrece tres caminos bajo la familia «A Tu Aire» y «Ahora»: precio plano, tres precios o seguir al mercado. Los tres dan resultados parecidos para un hogar normal, en la mitad alta de la tabla. La compañía es menos generosa en información que otras: ni detalla la fórmula de la indexada ni etiqueta bien los precios por horas.
+p Hoy ofrece cuatro caminos: precio plano, tres precios, tres precios que cambian cada trimestre o seguir al mercado. Lo que más cuenta es tu consumo: las dos tarifas «A Tu Aire» tienen un precio hasta 4.000 kWh al año y otro, con la energía bastante más cara, a partir de ahí. De la indexada no detalla la fórmula, así que su cálculo es aproximado.
 q ¿Baser y TotalEnergies son lo mismo?
 r Son empresas del mismo grupo. Baser gestiona la tarifa regulada y el bono social; TotalEnergies, los contratos de mercado libre.
 q ¿Merece la pena el servicio Facilita?
