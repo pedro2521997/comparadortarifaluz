@@ -12,6 +12,9 @@ export const USO_TEXTO: Record<Uso, string> = {
   coche: "Con coche eléctrico",
 };
 
+const ZONAS = { baleares: "Baleares", canarias: "Canarias", ceuta_melilla: "Ceuta y Melilla" };
+export const zonasTexto = (z: (keyof typeof ZONAS)[]) => z.map((x) => ZONAS[x]).join(", ");
+
 export function usoDe(t: Tarifa): Uso {
   const limite = t.info?.limitaciones ?? "";
   if (/no dom[eé]sticos|solo para comercios/i.test(limite) || /\b(pyme|empresas?)\b/i.test(t.nombre)) return "negocio";
@@ -30,6 +33,8 @@ export interface Hogar {
   placas?: boolean;
   /** Tiene coche eléctrico: entran las ofertas para recargarlo */
   coche?: boolean;
+  /** Dónde vive; si no se sabe, la península */
+  zona?: string;
 }
 
 /** ¿Puede contratarla ese hogar? Mira a quién va dirigida y sus límites de potencia y consumo. */
@@ -40,7 +45,9 @@ export function contratable(t: Tarifa, h: Hogar): boolean {
   if (uso === "negocio" || uso === "requisitos" || (uso === "solar" && !h.placas) || (uso === "coche" && !h.coche)) return false;
   const i = t.info ?? {};
   return (
+    !(i.solo_en && !i.solo_en.some((z) => z === h.zona)) &&
     !(i.potencia_max_kw && potencia > i.potencia_max_kw) &&
+    !(i.potencia_min_kw && potencia < i.potencia_min_kw) &&
     !(i.consumo_max_kwh && h.anual > i.consumo_max_kwh) &&
     !(i.consumo_min_kwh && h.anual < i.consumo_min_kwh)
   );

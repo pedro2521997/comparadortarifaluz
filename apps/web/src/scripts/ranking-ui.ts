@@ -64,7 +64,7 @@ export function montarRanking(raiz: HTMLElement, inicial: EntradaRanking | (() =
   /** Aplica filtros y orden. Devuelve lo necesario para pintar. */
   function preparar(e: EntradaRanking) {
     const { lista, kwh, dias } = calcular(e);
-    const hogar = { anual: (kwh / Math.max(1, dias)) * 365, ...e.potencias, placas: e.placas, coche: e.coche };
+    const hogar = { anual: (kwh / Math.max(1, dias)) * 365, ...e.potencias, placas: e.placas, coche: e.coche, zona: e.ctx.zona };
     const q = estado.texto.trim().toLowerCase();
     let noAptas = 0;
     const filtradas = lista.filter((c) => {

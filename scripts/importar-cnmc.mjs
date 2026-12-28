@@ -47,19 +47,35 @@ async function get(ruta, params) {
 }
 
 // ---------- 1. Lista de ofertas (todas las variantes de filtros) ----------
+// La CNMC solo devuelve las ofertas que admite el suministro por el que se pregunta: con un único hogar de Madrid
+// se perdían las de poco consumo, las de más de 10 kW y las que solo se venden en Canarias.
 const lista = new Map();
+const enPeninsula = new Set();
 for (const permanencia of [1, 2]) for (const serviciosAdicionales of [1, 2]) for (const revisionPrecios of [1, 2]) {
   const j = await get("ofertas/electricidad", { ...BASE, permanencia, serviciosAdicionales, revisionPrecios });
-  for (const o of j.resultadoComparador) lista.set(o.id, o);
+  for (const o of j.resultadoComparador) {
+    lista.set(o.id, { ...o, codigoPostal: BASE.codigoPostal });
+    enPeninsula.add(o.id);
+  }
+  await espera(300);
+}
+const ZONAS = { "28001": null, "07001": "baleares", "35001": "canarias", "51001": "ceuta_melilla" };
+for (const [codigoPostal, zona] of Object.entries(ZONAS)) for (const kw of [4.6, 15]) for (const consumoAnualE of [1000, 3500, 20000]) {
+  const j = await get("ofertas/electricidad", { ...BASE, codigoPostal, consumoAnualE, potencia: kw, potenciaPrimeraFranja: kw, potenciaSegundaFranja: kw });
+  for (const o of j.resultadoComparador) {
+    if (!lista.has(o.id)) lista.set(o.id, { ...o, codigoPostal });
+    if (!zona) enPeninsula.add(o.id);
+    else if (!enPeninsula.has(o.id)) lista.get(o.id).soloEn = [...new Set([...(lista.get(o.id).soloEn ?? []), zona])];
+  }
   await espera(300);
 }
 console.log(`${lista.size} ofertas en la CNMC`);
 
 // ---------- 2. Desglose de cada oferta y precios unitarios ----------
 const desglose = (ficha) => Object.fromEntries((ficha.datosElectricidadSegundoAnio ?? []).map((x) => [x.cabecera, x.valor]));
-const consulta = (id, p1, p2, c) =>
+const consulta = ({ id, codigoPostal }, p1, p2, c) =>
   get("oferta", {
-    ...BASE, idOferta: id, potencia: p1, potenciaPrimeraFranja: p1, potenciaSegundaFranja: p2,
+    ...BASE, codigoPostal, idOferta: id, potencia: p1, potenciaPrimeraFranja: p1, potenciaSegundaFranja: p2,
     consumoPrimeraFranja: c[0], consumoSegundaFranja: c[1], consumoTerceraFranja: c[2], consumoAnualE: c[0] + c[1] + c[2],
   });
 
@@ -73,9 +89,9 @@ for (const o of lista.values()) {
     continue; // la PVPC la calculamos hora a hora con los precios de Red Eléctrica
   }
   try {
-    const fA = await consulta(o.id, 9, 5, [10000, 0, 0]); await espera(250);
-    const fB = await consulta(o.id, 5, 9, [0, 10000, 0]); await espera(250);
-    const fC = await consulta(o.id, 9, 5, [0, 0, 10000]); await espera(250);
+    const fA = await consulta(o, 9, 5, [10000, 0, 0]); await espera(250);
+    const fB = await consulta(o, 5, 9, [0, 10000, 0]); await espera(250);
+    const fC = await consulta(o, 9, 5, [0, 0, 10000]); await espera(250);
     const A = desglose(fA), B = desglose(fB), C = desglose(fC);
     const c = fA.caracteristicas ?? {};
     brutas.push({ resumen: o, desgloses: { A, B, C }, caracteristicas: c });

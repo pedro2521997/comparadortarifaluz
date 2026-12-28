@@ -62,6 +62,8 @@ export function calcularTarifa(o, { A, B, C }, c, hoy) {
         validez: c.periodoValidez ?? null,
         limitaciones: c.limitaciones ?? o.validez ?? null,
         potencia_max_kw: c.potenciaMaximaElectricidad ?? null,
+        ...(c.potenciaMinimaElectricidad > 2 && { potencia_min_kw: c.potenciaMinimaElectricidad }),
+        ...(o.soloEn && { solo_en: o.soloEn }),
         consumo_max_kwh: tramo.max ?? c.consumoMaximoElectricidad ?? null,
         consumo_min_kwh: tramo.min ?? (c.consumoMinimoElectricidad || null),
         revision: c.periocidadRevisionPrecios ?? null,

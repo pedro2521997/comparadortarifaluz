@@ -118,6 +118,56 @@
    }
   },
   {
+   "id": "cnmc-5398",
+   "comercializadora": "AUDAX RENOVABLES, S.A",
+   "nombre": "Tarifa Fija por Periodos",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.077706,
+    "p2": 0.077706
+   },
+   "energia": {
+    "p1": 0.279457,
+    "p2": 0.19211,
+    "p3": 0.145583
+   },
+   "cuota_fija_mes": 0.42,
+   "servicio_mes": 0,
+   "permanencia_meses": 12,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.audaxenergy.es/es/tarifa-fija-por-periodos/",
+   "fecha_comprobacion": "2026-12-28",
+   "comision": false,
+   "url_contratar": "https://www.audaxenergy.es/es/tarifa-fija-por-periodos/",
+   "notas": "PRECIO SIN IEE e IVA 1. Término de potencia: P1: 37,2112 (€/kW/año) P2: 31,2186 (€/kW/año) 2. Término de energía: P1: 0,279457 (€/kW) P2: 0,192110 (€/kW) P3: 0,145583 (€/kW) Se añadira el coste regulado asociado al mecanismo de financiación del bono social: Coste fijo por CUPS 0,750964 €/mes",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 5398,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "penalizacion": "Permanencia 12 meses.\nPenalización por baja anticipada 5% energía estimada pendiente de suministro. \nEl compromiso de permanencia no será de aplicación para el suministro eléctrico de la vivienda habitual de personas físicas con potencia contratada igual o inferior a 10kW que se cambien al PVPC con derecho a percepción de bono social, según lo establecido en el R.D 897/2017.",
+    "validez": "Oferta válida desde 01-dic-2026 hasta 12-ene-2027",
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "potencia_min_kw": 10,
+    "consumo_max_kwh": 999999,
+    "consumo_min_kwh": null,
+    "revision": "Anual",
+    "condiciones_revision": "Los peajes, cargos, impuestos y demás conceptos regulados se repercutirán al CLIENTE según la normativa vigente. Sus variaciones no supondrán una modificación contractual y se reflejarán en factura.\n\nADX comunicará cualquier cambio en las condiciones comerciales, incluidos precios o márgenes, con un mes de antelación, indicando fechas, comparativa de precios y estimación del coste anual. El CLIENTE podrá resolver el contrato sin coste antes de su aplicación. Si no lo hace en el plazo de un mes, ",
+    "contratacion": {
+     "internet": true,
+     "telefono": true,
+     "oficina": false
+    },
+    "url_contrato": "https://www.audaxenergy.es/wp-content/uploads/2026/07/CG-CONTRATO-_AUDAX_Junio26.pdf",
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
    "id": "cnmc-7221",
    "comercializadora": "AXEO ENERGIA SL",
    "nombre": "Calma",
@@ -605,6 +655,58 @@
      "oficina": true
     },
     "url_contrato": "https://chcenergia.es/condiciones-generales",
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-7149",
+   "comercializadora": "DISA ENERGIA ELECTRICA S.L.",
+   "nombre": "DISA ALISIOS",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.090247,
+    "p2": 0.022192
+   },
+   "energia": {
+    "p1": 0.16826,
+    "p2": 0.16826,
+    "p3": 0.16826
+   },
+   "cuota_fija_mes": 0,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://www.disagrupo.es/electricidad/tarifa-disa-alisios/",
+   "fecha_comprobacion": "2026-12-28",
+   "comision": false,
+   "url_contratar": "https://www.disagrupo.es/electricidad/tarifa-disa-alisios/",
+   "notas": "Tarifa para clientes que contraten con potencia <10kW con dos precios de potencia y un único precio de energía para todos los periodos. Precio Término de Potencia Punta: 32,940155 €/kW/año. Precio Término de Potencia Valle: 8,10000 €/kW/año. Precio Final Término Energía durante 3 meses (40% DTO): 0,100956 €/kWh. Precio Final Término Energía sin descuento: 0,168260 €/kWh. Limitada a suministros con consumos anuales inferiores a 6.000 kWh. Limitada a suministros de Canarias. No compatible con puntos de suministro con Autoconsumo. Se añadirá el coste regulado asociado al mecanismo de financiación del bono social (Orden TED/1524/2025): Coste fijo por cliente 0,024688 €/día.",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 7149,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": true,
+    "servicios_adicionales": false,
+    "penalizacion": "Sin permanencia",
+    "validez": "Oferta válida desde 29-nov-2026 hasta 29-dic-2026",
+    "limitaciones": "Oferta válida solo para nuevos clientes y consumidores domésticos",
+    "potencia_max_kw": 10,
+    "solo_en": [
+     "canarias"
+    ],
+    "consumo_max_kwh": 6000,
+    "consumo_min_kwh": null,
+    "revision": "Anual",
+    "condiciones_revision": "Las condiciones económicas establecidas en el presente contrato tendrán una vigencia de 12 meses desde la fecha de activación del suministro.\n\nCon una antelación mínima de un mes respecto a la finalización de dicho periodo, se comunicarán al cliente los precios y las condiciones económicas aplicables al siguiente periodo de suministro, indicando la fecha de entrada en vigor de las nuevas condiciones. Dicha comunicación incluirá, además, una estimación del coste del suministro calculada conforme ",
+    "contratacion": {
+     "internet": true,
+     "telefono": true,
+     "oficina": true
+    },
+    "url_contrato": "https://www.disagrupo.es/assets/static/electricidad/CCGG_BT_Alisios.pdf",
     "promo_primer_anio_eur": 0,
     "descuento_energia": null
    }
@@ -1391,6 +1493,104 @@
      "oficina": false
     },
     "url_contrato": "https://www.energyavm.es/wp-content/uploads/2023/10/Energya_generalConditionsLuz_261029.pdf",
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6157",
+   "comercializadora": "ENERXIA GALEGA MAIS SLU",
+   "nombre": "Máis Estable",
+   "tipo": "periodos",
+   "potencia": {
+    "p1": 0.099,
+    "p2": 0.099
+   },
+   "energia": {
+    "p1": 0.234607,
+    "p2": 0.147188,
+    "p3": 0.109532
+   },
+   "cuota_fija_mes": 1.73,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://maisenerxia.com/luz/mais-estable/",
+   "fecha_comprobacion": "2026-12-28",
+   "comision": false,
+   "url_contratar": "https://maisenerxia.com/luz/mais-estable/",
+   "notas": "Potencia Punta (P1): 36,135 €/kW/año Valle (P2): 36,135 €/kW/año Energía Punta (P1): 0,234607 €/kWh Llano (P2): 0,147188 €/kWh Valle (P3): 0,109532 €/kWh Precios antes de impuestos. En su factura se incluirá una línea con el siguiente concepto: 'Coste financiero' igual a 0,056888 €/día. En su factura se incluirá una línea con el siguiente concepto: 'Repercusión Bono Social’ igual a 0,024688 €/día.",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6157,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "penalizacion": "DURACIÓN DE 12 MESES SIN PERMANENCIA. RENOVACIÓN AUTOMÁTICA.",
+    "validez": "Oferta válida desde 23-nov-2026 hasta 31-ene-2027",
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 3000,
+    "consumo_min_kwh": null,
+    "revision": "Anual",
+    "condiciones_revision": "Los precios de la potencia y de la energía permanecerán fijos durante los primeros 12 meses de contrato, sin perjuicio de las variaciones, al alza o a la baja, derivadas de modificaciones en los peajes o en cualquier otro concepto regulado. Con un mes de antelación a la renovación del contrato, se comunicarán al cliente los precios de potencia y energía aplicables al nuevo periodo contractual.",
+    "contratacion": {
+     "internet": true,
+     "telefono": false,
+     "oficina": false
+    },
+    "url_contrato": "https://maisenerxia.com/luz/mais-estable/",
+    "promo_primer_anio_eur": 0,
+    "descuento_energia": null
+   }
+  },
+  {
+   "id": "cnmc-6182",
+   "comercializadora": "ENERXIA GALEGA MAIS SLU",
+   "nombre": "Máis Estable Única",
+   "tipo": "fijo",
+   "potencia": {
+    "p1": 0.099,
+    "p2": 0.099
+   },
+   "energia": {
+    "p1": 0.149,
+    "p2": 0.149,
+    "p3": 0.149
+   },
+   "cuota_fija_mes": 1.73,
+   "servicio_mes": 0,
+   "permanencia_meses": 0,
+   "servicios_obligatorios": [],
+   "url_fuente": "https://maisenerxia.com/luz/mais-estable-unica/",
+   "fecha_comprobacion": "2026-12-28",
+   "comision": false,
+   "url_contratar": "https://maisenerxia.com/luz/mais-estable-unica/",
+   "notas": "Potencia Punta (P1): 36,135 €/kW/año Valle (P2): 36,135 €/kW/año Energía Punta (P1): 0,149 €/kWh Llano (P2): 0,149 €/kWh Valle (P3): 0,149 €/kWh Precios antes de impuestos. • En su factura se incluirá una línea con el siguiente concepto: 'Coste financiero' igual a 0,056888 €/día. • En su factura se incluirá una línea con el siguiente concepto: 'Repercusión Bono Social’ igual a 0,024688 €/día.",
+   "origen": "cnmc",
+   "info": {
+    "cnmc_id": 6182,
+    "incluye_bono_social": false,
+    "servicio_sin_precio": false,
+    "horario_propio": false,
+    "verde": false,
+    "servicios_adicionales": false,
+    "penalizacion": "DURACIÓN DE 12 MESES SIN PERMANENCIA. RENOVACIÓN AUTOMÁTICA.",
+    "validez": "Oferta válida desde 23-nov-2026 hasta 31-ene-2027",
+    "limitaciones": "Válida para cualquier consumidor",
+    "potencia_max_kw": 15,
+    "consumo_max_kwh": 3000,
+    "consumo_min_kwh": null,
+    "revision": "Anual",
+    "condiciones_revision": "Los precios de la potencia y de la energía permanecerán fijos durante los primeros 12 meses de contrato, sin perjuicio de las variaciones, al alza o a la baja, derivadas de modificaciones en los peajes o en cualquier otro concepto regulado. Con un mes de antelación a la renovación del contrato, se comunicarán al cliente los precios de potencia y energía aplicables al nuevo periodo contractual.",
+    "contratacion": {
+     "internet": true,
+     "telefono": false,
+     "oficina": false
+    },
+    "url_contrato": "https://maisenerxia.com/luz/mais-estable-unica/",
     "promo_primer_anio_eur": 0,
     "descuento_energia": null
    }

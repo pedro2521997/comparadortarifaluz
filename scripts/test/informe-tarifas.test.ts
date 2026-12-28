@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { aCsv, calcular, compararFotos, mediana, resumir, usoDe, type DatosPrecio, type Foto } from "../../apps/web/src/lib/informe-calculo";
 import { sumarDias } from "../../apps/web/src/lib/formato";
+import { contratable } from "../../apps/web/src/lib/uso";
 import { fotoDe } from "../archivar-catalogo.mjs";
 
 const D = new URL("../../data/", import.meta.url);
@@ -31,6 +32,19 @@ describe("a quién va dirigida cada oferta", () => {
     expect(u("OCTOPUS GO (Vehículo eléctrico)")).toBe("coche");
     expect(u("Tarifa", "Válida sólo para consumidores domésticos")).toBe("hogar");
     expect(u("Tarifa", "Válida para consumidores domésticos y pequeños negocios")).toBe("hogar");
+  });
+});
+
+describe("ofertas con límites de zona o de potencia", () => {
+  const con = (info: object) => oferta("t", 0.1, { info }) as any;
+  it("las que solo se venden en Canarias solo salen a quien vive allí", () => {
+    expect(contratable(con({ solo_en: ["canarias"] }), E)).toBe(false);
+    expect(contratable(con({ solo_en: ["canarias"] }), { ...E, zona: "peninsula" })).toBe(false);
+    expect(contratable(con({ solo_en: ["canarias"] }), { ...E, zona: "canarias" })).toBe(true);
+  });
+  it("las de más de 10 kW no salen a un hogar de 4,6 kW", () => {
+    expect(contratable(con({ potencia_min_kw: 10 }), E)).toBe(false);
+    expect(contratable(con({ potencia_min_kw: 10 }), { ...E, p1: 12, p2: 12 })).toBe(true);
   });
 });
 

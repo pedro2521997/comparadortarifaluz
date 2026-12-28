@@ -4,7 +4,7 @@
 import { calcularFactura, compararTarifas, generarExcedentes, generarLecturas, type Tarifa, type TipoPerfil } from "@lst/tarifa";
 import { tarifas, regulados, festivos, dias, ajustesMercado } from "./datos";
 import { hoyMadrid, sumarDias } from "./formato";
-import { contratable, usoDe, USO_TEXTO } from "./uso";
+import { contratable, usoDe, USO_TEXTO, zonasTexto } from "./uso";
 import { aFilas, marca, nombrePlan, slugMarca, slugTarifa, type Fila } from "./ranking";
 
 export interface Escenario {
@@ -107,7 +107,7 @@ export function paraNegocio(f: Fila, e: Escenario, comunidad = false): boolean {
   const limite = f.tarifa.info?.limitaciones ?? "", uso = usoDe(f.tarifa), i = f.tarifa.info ?? {};
   if (f.incompleta || f.porRevisar || f.tarifa.tipo === "pvpc" || uso === "requisitos" || uso === "solar" || uso === "coche") return false;
   if (/s[oó]lo para consumidores dom[eé]sticos|y consumidores dom[eé]sticos$/i.test(limite) || (comunidad && /comercios o negocios/i.test(limite)) || /\bhogar\b/i.test(f.tarifa.nombre)) return false;
-  return !(i.potencia_max_kw && Math.max(e.p1, e.p2) > i.potencia_max_kw) && !(i.consumo_max_kwh && e.anual > i.consumo_max_kwh) && !(i.consumo_min_kwh && e.anual < i.consumo_min_kwh);
+  return !i.solo_en && !(i.potencia_min_kw && Math.max(e.p1, e.p2) < i.potencia_min_kw) && !(i.potencia_max_kw && Math.max(e.p1, e.p2) > i.potencia_max_kw) && !(i.consumo_max_kwh && e.anual > i.consumo_max_kwh) && !(i.consumo_min_kwh && e.anual < i.consumo_min_kwh);
 }
 /** La más barata que puede contratar un hogar (la referencia del ranking). */
 export const referencia = (e: Escenario) => filasEscenario(e).find((f) => paraHogar(f, e))!;
@@ -116,7 +116,7 @@ const totalHogar = (e: Escenario) => filasEscenario(e).filter((f) => f.pos).leng
 export function puestoTexto(f: Fila, e: Escenario): string {
   if (f.pos) return `puesto ${f.pos} de ${totalHogar(e)}`;
   const uso = usoDe(f.tarifa);
-  return `fuera del ranking para hogares (${uso === "hogar" ? "no admite este consumo o potencia" : USO_TEXTO[uso].toLowerCase()})`;
+  return `fuera del ranking para hogares (${f.tarifa.info?.solo_en ? `solo en ${zonasTexto(f.tarifa.info.solo_en)}` : uso === "hogar" ? "no admite este consumo o potencia" : USO_TEXTO[uso].toLowerCase()})`;
 }
 /** La tarifa más barata de una compañía para ese hogar (si solo tiene ofertas para otros, la más barata de ellas). */
 export function mejorDe(ts: Tarifa[], e: Escenario): Fila {

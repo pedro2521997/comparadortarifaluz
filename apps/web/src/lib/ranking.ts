@@ -3,7 +3,7 @@
 
 import type { Comparacion, Factura, Tarifa } from "@lst/tarifa";
 import { eur2, eur, num, fechaCorta } from "./formato";
-import { usoDe } from "./uso";
+import { usoDe, zonasTexto } from "./uso";
 import logos from "../../../../data/logos.json";
 
 export interface Fila extends Comparacion {
@@ -69,6 +69,9 @@ const MARCAS: [RegExp, string][] = [
   [/^NATURGY/i, "Naturgy"],
   [/^TELECOR/i, "Energía El Corte Inglés"],
   [/ELECTRICIDAD ELEIA/i, "Eleia Energía"],
+  [/^DISA ENERG/i, "DISA"],
+  [/ENERXIA GALEGA MAIS/i, "Máis Enerxía"],
+  [/^AUDAX/i, "Audax"],
   [/Comercializadora de referencia/i, "Tarifa regulada"],
 ];
 
@@ -222,6 +225,7 @@ export function insignias(t: Tarifa, porRevisar: boolean, esActual: boolean, inc
   const uso = usoDe(t);
   if (uso === "negocio") b.push(`<span class="pill pill--aviso">Solo negocios</span>`);
   if (uso === "requisitos") b.push(`<span class="pill pill--aviso">Plazas o requisitos</span>`);
+  if (i.solo_en) b.push(`<span class="pill pill--aviso">Solo en ${zonasTexto(i.solo_en)}</span>`);
   if (i.verde) b.push(`<span class="pill">100 % renovable</span>`);
   return b.join("");
 }
@@ -272,6 +276,8 @@ function condiciones(t: Tarifa): string {
   if (i.promo_primer_anio_eur) li.push(`<strong>Promoción:</strong> unos ${eur(i.promo_primer_anio_eur)} de ahorro el primer año según la CNMC.`);
   if (i.validez) li.push(`<strong>Validez:</strong> ${esc(i.validez)}.`);
   if (i.limitaciones) li.push(`<strong>Para quién:</strong> ${esc(i.limitaciones)}.`);
+  if (i.solo_en) li.push(`<strong>Dónde:</strong> solo en ${zonasTexto(i.solo_en)}.`);
+  if (i.potencia_min_kw) li.push(`<strong>Potencia mínima:</strong> ${num(i.potencia_min_kw)} kW.`);
   if (i.potencia_max_kw) li.push(`<strong>Potencia máxima:</strong> ${num(i.potencia_max_kw)} kW.`);
   if (i.consumo_max_kwh && i.consumo_max_kwh < 50000) li.push(`<strong>Consumo máximo:</strong> ${num(i.consumo_max_kwh)} kWh al año.`);
   if (i.consumo_min_kwh) li.push(`<strong>Consumo mínimo:</strong> ${num(i.consumo_min_kwh)} kWh al año.`);
