@@ -29,6 +29,16 @@ describe("controles del catálogo diario", () => {
     const con = (p2: number) => t(0, 0.12, { potencia: { p1: 0.002, p2 } });
     expect(controlar(cat([con(0.002), ...base.slice(1)]), cat([con(0.004), ...base.slice(1)])).motivos).toEqual([]);
   });
+  it("avisa, sin parar la publicación, si una compañía entera se va o si vuelve una que leemos en su web", () => {
+    const de = (n: number, comercializadora: string) => t(n, 0.12, { comercializadora });
+    const antes = cat([...base, de(100, "ENI PLENITUDE IBERIA, S.L."), de(101, "OTRA, S.L.")]);
+    const r = controlar(antes, cat([...base, de(102, "NEXUS ENERGIA SA")]), [], [de(1, "ENI PLENITUDE IBERIA, S.L."), de(2, "Nexus Energía")]);
+    expect(r.motivos).toEqual([]);
+    expect(r.avisos).toHaveLength(2);
+    expect(r.avisos[0]).toMatch(/^OTRA, S\.L\. ya no tiene/);
+    expect(r.avisos[1]).toMatch(/NEXUS ENERGIA SA/);
+    expect(resumenMd(r)).toContain("**Avisos (2)**");
+  });
   it("no se publica si la CNMC no contesta o devuelve un catálogo vacío", () => {
     expect(controlar(cat(base), cat(base), [{ problemas: ["La CNMC no responde: oferta"] }]).motivos).toHaveLength(1);
     expect(controlar(cat(base), cat([])).motivos.length).toBeGreaterThan(0);

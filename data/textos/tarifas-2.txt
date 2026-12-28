@@ -356,7 +356,7 @@ r Con 4,6 kW y los precios del último año, {cruce:pvpc}. Si tienes derecho al 
 
 @plenitude-tarifa-facil-plus-luz
 p La hermana corta de la familia: precio fijo durante un año en lugar de tres. Y no hay color, porque pagarías {vs:plenitude-tarifa-facil-plus-36-meses-hasta-5-000-kwh-ano} al año que con la versión de 36 meses y sin ganar libertad, ya que ninguna de las dos penaliza la salida.
-p Tampoco gana en las casas que gastan más de 5.000 kWh al año, porque esas tienen su propia versión de 36 meses, también más barata por kWh. Y pone un techo muy bajo de potencia: 5 kW como máximo. Al contratar, pide la de 36 meses por su nombre completo.
+p Tampoco gana en las casas que gastan más de 5.000 kWh al año, porque esas tienen su propia versión de 36 meses, también más barata por kWh. Y este precio es solo hasta 5 kW de potencia: por encima hay otra versión, más cara todavía. Al contratar, pide la de 36 meses por su nombre completo.
 q ¿Por qué iban a ofrecerme esta y no la barata?
 r Las compañías mantienen varias tarifas a la vez y no siempre te proponen la mejor. Lleva apuntado el nombre exacto de la que quieres.
 q ¿Quién es Plenitude?

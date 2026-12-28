@@ -173,6 +173,28 @@ const goienerIndexada = (t) => ({
   potencia: potenciaGoiener(t),
 });
 
+/** Tabla de Plenitude: potencia (la misma en P1 y P2) y uno o tres precios de energía, por tramo de consumo o potencia. */
+function plenitude(tramo) {
+  return (t) => {
+    const s = entre(t, tramo, /Con impuestos/);
+    const v = busca(s, /Sin impuestos((?: \d+[.,]\d+)+)/, "los precios")[1].trim().split(" ").map(n);
+    if (v.length !== 2 && v.length !== 4) throw new Error(`la tabla tiene ${v.length} precios`);
+    return { potencia: { p1: v[0], p2: v[0] }, energia: v.length === 2 ? unico(v[1]) : { p1: v[1], p2: v[2], p3: v[3] } };
+  };
+}
+const HASTA_5KW = /Hasta 5 ?kW de POTENCIA P1/, DESDE_5KW = /Más de 5 ?kW de POTENCIA/;
+const plenitudeTendencia = (t) => {
+  const s = entre(t, /Según Precio de Mercado SPM/, /Términos y condiciones/);
+  return {
+    potencia: {
+      p1: n(busca(s, new RegExp(`Potencia P1 ${N} ?€/kW/día`), "la potencia P1")[1]),
+      p2: n(busca(s, new RegExp(`P2 ${N} ?€/kW/día`), "la potencia P2")[1]),
+    },
+    cuota_fija_mes: n(busca(s, /Sin descuento (\d+(?:[.,]\d+)?) €\/mes/, "la cuota")[1]),
+    margen_kwh: n(busca(s, /FEE (\d+(?:[.,]\d+)?) €\/MWh/, "el margen")[1]) / 1000,
+  };
+};
+
 /** Lector de cada tarifa de data/tarifas-manuales.json, por id. La página es su url_fuente. */
 export const LECTORES = {
   "endesa-conecta-luz": endesa,
@@ -198,4 +220,11 @@ export const LECTORES = {
   "som-energia-indexada": somIndexada,
   "goiener-fija": goienerFija,
   "goiener-indexada": goienerIndexada,
+  "plenitude-facil-plus-36-hasta-5000": plenitude(/Hasta 5 MWh de consumo anual P1/),
+  "plenitude-facil-plus-36-desde-5000": plenitude(/Más de 5 MWh de consumo anual/),
+  "plenitude-facil-plus-luz": plenitude(HASTA_5KW),
+  "plenitude-facil-plus-luz-5kw": plenitude(DESDE_5KW),
+  "plenitude-facil-plus-3-periodos": plenitude(HASTA_5KW),
+  "plenitude-facil-plus-3-periodos-5kw": plenitude(DESDE_5KW),
+  "plenitude-tendencia": plenitudeTendencia,
 };

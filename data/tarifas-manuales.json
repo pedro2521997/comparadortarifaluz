@@ -963,6 +963,330 @@
         "descripcion": "Coste de la energía en el mercado mayorista de cada hora más el coste de gestión de Goiener, peajes y cargos. Calculada de forma aproximada."
       },
       "lectura_diaria": true
+    },
+    {
+      "id": "plenitude-facil-plus-36-hasta-5000",
+      "comercializadora": "ENI PLENITUDE IBERIA, S.L.",
+      "nombre": "Tarifa Fácil Plus 36 Meses (hasta 5.000 kWh/año)",
+      "tipo": "fijo",
+      "potencia": {
+        "p1": 0.112498,
+        "p2": 0.112498
+      },
+      "energia": {
+        "p1": 0.089992,
+        "p2": 0.089992,
+        "p3": 0.089992
+      },
+      "cuota_fija_mes": 0,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://eniplenitude.es/hogar/tarifas-luz/facil-plus-36-meses/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://eniplenitude.es/hogar/tarifas-luz/facil-plus-36-meses/",
+      "notas": "Oferta para HOGAR con tarifa 2.0TD. El precio del término de potencia es en el periodo 1 41,061770 €/kW año, en el periodo 2 41,061770 €/kW año. El precio del término de energía es igual en todos los períodos: 0,089992 €/kWh. El coste regulado asociado al mecanismo de financiación del bono social, establecido en 0,024688 €/día conforme a la Orden TED/634/2026, de 17 de junio, se encuentra ya incluido en los precios indicados, por lo que no supone ningún importe adicional.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": true,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": true,
+        "servicios_adicionales": false,
+        "penalizacion": "El contrato tendrá una duración de tres años. Para suministros de electricidad con tarifa 2.0 TD correspondientes a hogares: no se procederá a la aplicación de penalización alguna a estos suministros.",
+        "limitaciones": "Válida sólo para consumidores domésticos",
+        "potencia_max_kw": 15,
+        "consumo_max_kwh": 5000,
+        "consumo_min_kwh": null,
+        "revision": "A los tres años",
+        "contratacion": {
+          "internet": true,
+          "telefono": false,
+          "oficina": false
+        },
+        "promo_primer_anio_eur": 0
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "plenitude-facil-plus-36-desde-5000",
+      "comercializadora": "ENI PLENITUDE IBERIA, S.L.",
+      "nombre": "Tarifa Fácil Plus 36 Meses (desde 5.000 kWh/año)",
+      "tipo": "fijo",
+      "potencia": {
+        "p1": 0.112498,
+        "p2": 0.112498
+      },
+      "energia": {
+        "p1": 0.138437,
+        "p2": 0.138437,
+        "p3": 0.138437
+      },
+      "cuota_fija_mes": 0,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://eniplenitude.es/hogar/tarifas-luz/facil-plus-36-meses/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://eniplenitude.es/hogar/tarifas-luz/facil-plus-36-meses/",
+      "notas": "Oferta para HOGAR con tarifa 2.0TD. El precio del término de potencia es en el periodo 1 41,06177 €/kW año, en el periodo 2 41,06177 €/kW año. El precio del término de energía es igual en todos los períodos: 0,138437 €/kWh. El coste regulado asociado al mecanismo de financiación del bono social, establecido en 0,024688 €/día conforme a la Orden TED/634/2026, de 17 de junio, se encuentra ya incluido en los precios indicados, por lo que no supone ningún importe adicional.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": true,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": true,
+        "servicios_adicionales": false,
+        "penalizacion": "El contrato tendrá una duración de tres año. Para suministros de electricidad con tarifa 2.0 TD correspondientes a hogares: no se procederá a la aplicación de penalización alguna a estos suministros.\n",
+        "limitaciones": "Válida sólo para consumidores domésticos",
+        "potencia_max_kw": 15,
+        "consumo_max_kwh": 100000,
+        "consumo_min_kwh": 5000,
+        "revision": "A los tres años",
+        "contratacion": {
+          "internet": true,
+          "telefono": false,
+          "oficina": false
+        },
+        "promo_primer_anio_eur": 0
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "plenitude-facil-plus-luz",
+      "comercializadora": "ENI PLENITUDE IBERIA, S.L.",
+      "nombre": "Tarifa Fácil Plus Luz",
+      "tipo": "fijo",
+      "potencia": {
+        "p1": 0.112498,
+        "p2": 0.112498
+      },
+      "energia": {
+        "p1": 0.156636,
+        "p2": 0.156636,
+        "p3": 0.156636
+      },
+      "cuota_fija_mes": 0,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://eniplenitude.es/hogar/tarifas-luz/facil/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://eniplenitude.es/hogar/tarifas-luz/facil/",
+      "notas": "Oferta para HOGAR con tarifa 2.0TD. El precio del término de potencia es en el periodo 1 41,061770 €/kW año, en el periodo 2 41,061770 €/kW año. El precio del término de energía es igual en todos los períodos: 0,156636 €/kWh. El coste regulado asociado al mecanismo de financiación del bono social, establecido en 0,024688 €/día conforme a la Orden TED/634/2026, de 17 de junio, se encuentra ya incluido en los precios indicados, por lo que no supone ningún importe adicional.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": true,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": true,
+        "servicios_adicionales": false,
+        "penalizacion": "El contrato tendrá una duración de un año. Para suministros de electricidad con tarifa 2.0 TD correspondientes a hogares: no se procederá a la aplicación de penalización alguna a estos suministros.",
+        "limitaciones": "Válida sólo para consumidores domésticos",
+        "potencia_max_kw": 5,
+        "consumo_max_kwh": 100000,
+        "consumo_min_kwh": null,
+        "revision": "Anual",
+        "contratacion": {
+          "internet": true,
+          "telefono": false,
+          "oficina": false
+        },
+        "promo_primer_anio_eur": 0
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "plenitude-facil-plus-luz-5kw",
+      "comercializadora": "ENI PLENITUDE IBERIA, S.L.",
+      "nombre": "Tarifa Fácil Plus Luz (más de 5 kW)",
+      "tipo": "fijo",
+      "potencia": {
+        "p1": 0.112498,
+        "p2": 0.112498
+      },
+      "energia": {
+        "p1": 0.176964,
+        "p2": 0.176964,
+        "p3": 0.176964
+      },
+      "cuota_fija_mes": 0,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://eniplenitude.es/hogar/tarifas-luz/facil/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://eniplenitude.es/hogar/tarifas-luz/facil/",
+      "notas": "Mismo precio las 24 horas durante 12 meses, para potencias de más de 5 kW y hasta 15 kW. Sin permanencia. La financiación del bono social va incluida en el precio.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": true,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": true,
+        "servicios_adicionales": false,
+        "penalizacion": "El contrato tendrá una duración de un año. Para suministros de electricidad con tarifa 2.0 TD correspondientes a hogares: no se procederá a la aplicación de penalización alguna a estos suministros.",
+        "limitaciones": "Válida sólo para consumidores domésticos",
+        "potencia_max_kw": 15,
+        "consumo_max_kwh": 100000,
+        "consumo_min_kwh": null,
+        "revision": "Anual",
+        "contratacion": {
+          "internet": true,
+          "telefono": false,
+          "oficina": false
+        },
+        "promo_primer_anio_eur": 0,
+        "potencia_min_kw": 5
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "plenitude-facil-plus-3-periodos",
+      "comercializadora": "ENI PLENITUDE IBERIA, S.L.",
+      "nombre": "Fácil Plus 3 Periodos",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.099984,
+        "p2": 0.099984
+      },
+      "energia": {
+        "p1": 0.291209,
+        "p2": 0.223568,
+        "p3": 0.118912
+      },
+      "cuota_fija_mes": 0,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://eniplenitude.es/hogar/tarifas-luz/plus-3-periodos/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://eniplenitude.es/hogar/tarifas-luz/plus-3-periodos/",
+      "notas": "Tres periodos con precio fijo durante 12 meses, para potencias de hasta 5 kW. Sin permanencia.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": false,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": true,
+        "servicios_adicionales": false,
+        "penalizacion": "El contrato tendrá una duración de un año. Para suministros de electricidad con tarifa 2.0 TD correspondientes a hogares: no se procederá a la aplicación de penalización alguna a estos suministros.",
+        "limitaciones": "Válida sólo para consumidores domésticos",
+        "consumo_max_kwh": 100000,
+        "consumo_min_kwh": null,
+        "revision": "Anual",
+        "contratacion": {
+          "internet": true,
+          "telefono": false,
+          "oficina": false
+        },
+        "promo_primer_anio_eur": 0,
+        "potencia_max_kw": 5
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "plenitude-facil-plus-3-periodos-5kw",
+      "comercializadora": "ENI PLENITUDE IBERIA, S.L.",
+      "nombre": "Fácil Plus 3 Periodos (más de 5 kW)",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.099984,
+        "p2": 0.099984
+      },
+      "energia": {
+        "p1": 0.298314,
+        "p2": 0.228643,
+        "p3": 0.136167
+      },
+      "cuota_fija_mes": 0,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://eniplenitude.es/hogar/tarifas-luz/plus-3-periodos/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://eniplenitude.es/hogar/tarifas-luz/plus-3-periodos/",
+      "notas": "Tres periodos con precio fijo durante 12 meses, para potencias de más de 5 kW y hasta 15 kW. Sin permanencia.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": false,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": true,
+        "servicios_adicionales": false,
+        "penalizacion": "El contrato tendrá una duración de un año. Para suministros de electricidad con tarifa 2.0 TD correspondientes a hogares: no se procederá a la aplicación de penalización alguna a estos suministros.",
+        "limitaciones": "Válida sólo para consumidores domésticos",
+        "consumo_max_kwh": 100000,
+        "consumo_min_kwh": null,
+        "revision": "Anual",
+        "contratacion": {
+          "internet": true,
+          "telefono": false,
+          "oficina": false
+        },
+        "promo_primer_anio_eur": 0,
+        "potencia_min_kw": 5,
+        "potencia_max_kw": 15
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "plenitude-tendencia",
+      "comercializadora": "ENI PLENITUDE IBERIA, S.L.",
+      "nombre": "Tarifa Tendencia Luz",
+      "tipo": "indexada",
+      "potencia": {
+        "p1": 0.075902,
+        "p2": 0.001987
+      },
+      "energia": null,
+      "cuota_fija_mes": 3.5,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://eniplenitude.es/hogar/tarifas-luz/tendencia/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://eniplenitude.es/hogar/tarifas-luz/tendencia/",
+      "notas": "Energía al precio del mercado diario (OMIE), potencia al precio regulado y una cuota de gestión de 3,50 €/mes sin impuestos. Sin permanencia. La tarifa Tu Segundo Hogar tiene estos mismos precios.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": true,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": true,
+        "servicios_adicionales": false,
+        "penalizacion": "El contrato tendrá una duración de un año. Para suministros de electricidad con tarifa 2.0 TD correspondientes a hogares: no se procederá a la aplicación de penalización alguna a estos suministros.",
+        "limitaciones": "Válida sólo para consumidores domésticos",
+        "potencia_max_kw": 15,
+        "consumo_max_kwh": 100000,
+        "consumo_min_kwh": null,
+        "revision": "Anual",
+        "contratacion": {
+          "internet": true,
+          "telefono": false,
+          "oficina": false
+        },
+        "promo_primer_anio_eur": 0,
+        "descuento_energia": null
+      },
+      "indexada": {
+        "factor_perdidas": 1,
+        "fnee": true,
+        "extra_kwh": 0,
+        "factor_tm": 1.015,
+        "margen_kwh": 0,
+        "formula": "oficial",
+        "descripcion": "Precio Energía = [(PPC + CM) × (1 + Cperd)] × 1,015 + Fee + ATRe, con un Fee de 0 €/MWh y una cuota de 3,50 €/mes.",
+        "url_formula": "https://eniplenitude.es/hogar/tarifas-luz/tendencia/"
+      },
+      "lectura_diaria": true
     }
   ]
 }

@@ -24,7 +24,9 @@ function reducir(t) {
  */
 export function fotoDe(tarifas, manuales) {
   const fecha = tarifas.actualizado.slice(0, 10);
-  const delMes = manuales.tarifas.filter((t) => String(t.fecha_comprobacion).slice(0, 7) === fecha.slice(0, 7));
+  const clave = (t) => `${t.comercializadora}|${t.nombre}`;
+  const enCnmc = new Set(tarifas.tarifas.map(clave));
+  const delMes = manuales.tarifas.filter((t) => String(t.fecha_comprobacion).slice(0, 7) === fecha.slice(0, 7) && !enCnmc.has(clave(t)));
   return {
     _nota: "Foto del catálogo en esa fecha. Precios SIN impuestos. La genera scripts/archivar-catalogo.mjs; no editar a mano.",
     fecha,

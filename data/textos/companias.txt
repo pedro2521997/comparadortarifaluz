@@ -225,7 +225,7 @@ f papernest: prensa y presentación|https://www.papernest.es/prensa/?page=2
 
 @plenitude
 p Plenitude es la marca de luz y gas del grupo italiano Eni. Entró en España en 2021 comprando Aldro Energía, una comercializadora de Torrelavega (Cantabria), y más tarde sumó los clientes de Wekiwi. Si tenías contrato con alguna de las dos, hoy eres cliente suyo.
-p Su catálogo tiene una estrella y dos secundarias que se llaman casi igual. La Fácil Plus de 36 meses para consumos de hasta 5.000 kWh es excelente; la de un año y la de consumos altos, no tanto. La palabra que hay que buscar en el contrato es «36 meses», junto con el límite de consumo.
+p Su catálogo tiene una estrella y varias secundarias que se llaman casi igual. La Fácil Plus de 36 meses para consumos de hasta 5.000 kWh es excelente; la de consumos altos, las de un año y las de tres periodos, no tanto. La palabra que hay que buscar en el contrato es «36 meses», junto con el límite de consumo. Si prefieres seguir al mercado, tiene también una indexada, Tendencia, que publica su fórmula.
 q ¿Tenéis algún acuerdo con Plenitude?
 r No. Está donde está por precio, calculado con los mismos datos que las demás. Si algún día un enlace nos diera comisión, lo verías indicado.
 q ¿Plenitude tiene tarifa regulada?
