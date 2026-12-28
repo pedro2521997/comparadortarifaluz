@@ -10,7 +10,7 @@ import companiasTxt from "../../../../data/textos/companias.txt?raw";
 import huellasJson from "../../../../data/textos/huellas.json";
 import { tarifas } from "./datos";
 import { leer, type TextoPropio } from "./leer-textos";
-import { ESCENARIOS, filaDe, filaPvpc, marcas, mejorDe, slugTarifa } from "./catalogo";
+import { ESCENARIOS, filaDe, filaPvpc, filasEscenario, marcas, mejorDe, slugTarifa } from "./catalogo";
 import { eur, num } from "./formato";
 import type { Fila } from "./ranking";
 import { usoDe } from "./uso";
@@ -22,6 +22,8 @@ export interface HuellaTarifa {
 export interface HuellaCompania {
   tarifas: string[];
   puesto: number;
+  /** Tarifas que había en ese ranking */
+  de: number;
 }
 
 export const TEXTOS_TARIFA = new Map([...leer(tarifas1), ...leer(tarifas2)]);
@@ -55,8 +57,11 @@ export const mismaOferta = (a: HuellaTarifa | undefined, b: HuellaTarifa) =>
   !!a && a.fijo === b.fijo && a.precios.every((x, i) => Math.abs(x - b.precios[i]!) <= 0.15 * Math.max(x, 0.001));
 
 type Marca = ReturnType<typeof marcas>[number];
-export const huellaCompania = (m: Marca): HuellaCompania => ({ tarifas: m.tarifas.map(slugTarifa).sort(), puesto: mejorDe(m.tarifas, MEDIO).pos });
-const mismaCompania = (a: HuellaCompania | undefined, b: HuellaCompania) => !!a && a.tarifas.join() === b.tarifas.join() && Math.abs(a.puesto - b.puesto) <= 12;
+/** Cuántas tarifas tiene el ranking de los hogares. */
+const enRanking = (e: (typeof ESCENARIOS)[0]) => filasEscenario(e).filter((f) => f.pos).length;
+export const huellaCompania = (m: Marca): HuellaCompania => ({ tarifas: m.tarifas.map(slugTarifa).sort(), puesto: mejorDe(m.tarifas, MEDIO).pos, de: enRanking(MEDIO) });
+/** Mismo catálogo y más o menos la misma altura del ranking. En proporción: si entran tarifas de otras, bajan todas. */
+const mismaCompania = (a: HuellaCompania | undefined, b: HuellaCompania) => !!a && a.tarifas.join() === b.tarifas.join() && Math.abs(a.puesto / a.de - b.puesto / b.de) <= 0.15;
 
 const HUELLAS = huellasJson as { tarifas: Record<string, HuellaTarifa>; companias: Record<string, HuellaCompania> };
 
@@ -112,7 +117,8 @@ function variables(t: Tarifa) {
   };
   const cumple = (c: string | null) => {
     if (!c) return true;
-    const v: Record<string, number> = { puesto: f.pos, puestoPeq: filaDe(t, PEQ).pos, puestoGra: filaDe(t, GRA).pos, anual: f.anual, pvpc: pvpc.anual };
+    const pct = (e: (typeof ESCENARIOS)[0]) => (100 * filaDe(t, e).pos) / enRanking(e);
+    const v: Record<string, number> = { puesto: f.pos, puestoPeq: filaDe(t, PEQ).pos, puestoGra: filaDe(t, GRA).pos, pct: pct(MEDIO), pctPeq: pct(PEQ), pctGra: pct(GRA), anual: f.anual, pvpc: pvpc.anual };
     return c.split("&&").every((parte) => {
       const [, a, op, b] = /^\s*(\w+)\s*(===|<=|<)\s*(\w+)\s*$/.exec(parte) ?? [];
       const x = v[a!], y = v[b!] ?? Number(b);

@@ -775,27 +775,31 @@
     "agri-energia-tarifa-10-eficient",
     "agri-energia-tarifa-10-tranquilidad"
    ],
-   "puesto": 32
+   "puesto": 32,
+   "de": 81
   },
   "axeo-energia": {
    "tarifas": [
     "axeo-energia-calma",
     "axeo-energia-ritmo"
    ],
-   "puesto": 64
+   "puesto": 64,
+   "de": 81
   },
   "birou-gas": {
    "tarifas": [
     "birou-gas-delta-fijo-hogar-unico",
     "birou-gas-delta-hogar"
    ],
-   "puesto": 76
+   "puesto": 76,
+   "de": 81
   },
   "catgas-energia": {
    "tarifas": [
     "catgas-energia-2-0tdl"
    ],
-   "puesto": 45
+   "puesto": 45,
+   "de": 81
   },
   "chc-energia": {
    "tarifas": [
@@ -805,20 +809,23 @@
     "chc-energia-plan-ilumina-duo-promo",
     "chc-energia-plan-vehiculo-electrico"
    ],
-   "puesto": 10
+   "puesto": 10,
+   "de": 81
   },
   "eleia-energia": {
    "tarifas": [
     "eleia-energia-balance-of-energy-3"
    ],
-   "puesto": 55
+   "puesto": 55,
+   "de": 81
   },
   "elek": {
    "tarifas": [
     "elek-2-0td-on-line-precio-unico",
     "elek-2-0td-on-line-trihorario"
    ],
-   "puesto": 61
+   "puesto": 61,
+   "de": 81
   },
   "endesa": {
    "tarifas": [
@@ -826,7 +833,8 @@
     "endesa-conecta-luz",
     "endesa-tarifa-luz-24h-online"
    ],
-   "puesto": 10
+   "puesto": 15,
+   "de": 113
   },
   "energia-el-corte-ingles": {
    "tarifas": [
@@ -835,7 +843,8 @@
     "energia-el-corte-ingles-despreocupate",
     "energia-el-corte-ingles-despreocupate-mas"
    ],
-   "puesto": 37
+   "puesto": 37,
+   "de": 81
   },
   "energia-nufri": {
    "tarifas": [
@@ -844,7 +853,8 @@
     "energia-nufri-energia-nufri-universal-con-horarios",
     "energia-nufri-energia-nufri-universal-sin-horarios"
    ],
-   "puesto": 28
+   "puesto": 28,
+   "de": 81
   },
   "energya-vm": {
    "tarifas": [
@@ -854,14 +864,16 @@
     "energya-vm-telefonico-flexible-3-periodos",
     "energya-vm-telefonico-precio-unico"
    ],
-   "puesto": 13
+   "puesto": 13,
+   "de": 81
   },
   "estabanell": {
    "tarifas": [
     "estabanell-tarifa-con-discriminacion-horaria",
     "estabanell-tarifa-de-luz-24-horas"
    ],
-   "puesto": 58
+   "puesto": 58,
+   "de": 81
   },
   "fenie-energia": {
    "tarifas": [
@@ -870,13 +882,15 @@
     "fenie-energia-fijo-energetico-3p-2-0td",
     "fenie-energia-fijo-uniprecio-2-0td"
    ],
-   "puesto": 50
+   "puesto": 50,
+   "de": 81
   },
   "gana-energia": {
    "tarifas": [
     "gana-energia-precio-de-mercado"
    ],
-   "puesto": 17
+   "puesto": 17,
+   "de": 81
   },
   "iberdrola": {
    "tarifas": [
@@ -889,14 +903,16 @@
     "iberdrola-plan-recarga-inteligente",
     "iberdrola-plan-super-tranquilidad"
    ],
-   "puesto": 3
+   "puesto": 3,
+   "de": 81
   },
   "imagina-energia": {
    "tarifas": [
     "imagina-energia-plan-base-noche-y-findes",
     "imagina-energia-plan-base-sin-horas"
    ],
-   "puesto": 19
+   "puesto": 19,
+   "de": 81
   },
   "iner-castilla-la-mancha": {
    "tarifas": [
@@ -905,20 +921,23 @@
     "iner-castilla-la-mancha-solar",
     "iner-castilla-la-mancha-tranquilidad"
    ],
-   "puesto": 59
+   "puesto": 59,
+   "de": 81
   },
   "lucera": {
    "tarifas": [
     "lucera-tarifa-a-precio-de-coste",
     "lucera-tarifa-a-precio-fijo"
    ],
-   "puesto": 3
+   "puesto": 4,
+   "de": 113
   },
   "met-energia": {
    "tarifas": [
     "met-energia-precio-fijo-24-h-electricidad"
    ],
-   "puesto": 70
+   "puesto": 70,
+   "de": 81
   },
   "naturgy": {
    "tarifas": [
@@ -927,20 +946,23 @@
     "naturgy-plan-fijo-luz-24h",
     "naturgy-por-uso-luz"
    ],
-   "puesto": 16
+   "puesto": 16,
+   "de": 81
   },
   "niba": {
    "tarifas": [
     "niba-niba-tres",
     "niba-niba-zen"
    ],
-   "puesto": 20
+   "puesto": 20,
+   "de": 81
   },
   "nobe-energia": {
    "tarifas": [
     "nobe-energia-tarifa-tipo-2-0-td"
    ],
-   "puesto": 9
+   "puesto": 9,
+   "de": 81
   },
   "numinarion": {
    "tarifas": [
@@ -952,7 +974,8 @@
     "numinarion-tarifa-tranquilidad",
     "numinarion-tarifa-tranquilidad-empresas-24h-2-0td"
    ],
-   "puesto": 66
+   "puesto": 66,
+   "de": 81
   },
   "octopus-energy": {
    "tarifas": [
@@ -963,13 +986,15 @@
     "octopus-energy-octopus-relax-duo",
     "octopus-energy-octopus-solar"
    ],
-   "puesto": 7
+   "puesto": 7,
+   "de": 81
   },
   "papernest-energia": {
    "tarifas": [
     "papernest-energia-tarifa-24h"
    ],
-   "puesto": 69
+   "puesto": 69,
+   "de": 81
   },
   "plenitude": {
    "tarifas": [
@@ -981,13 +1006,15 @@
     "plenitude-tarifa-facil-plus-luz-mas-de-5-kw",
     "plenitude-tarifa-tendencia-luz"
    ],
-   "puesto": 1
+   "puesto": 1,
+   "de": 113
   },
   "quantum-lux": {
    "tarifas": [
     "quantum-lux-hogar-plan-constante-2-0td"
    ],
-   "puesto": 26
+   "puesto": 26,
+   "de": 81
   },
   "repsol": {
    "tarifas": [
@@ -1005,7 +1032,8 @@
     "repsol-tarifa-sin-horarios-pyme-con-mantenimiento-luz",
     "repsol-tarifa-tranquilisima-con-mantenimiento-luz"
    ],
-   "puesto": 12
+   "puesto": 12,
+   "de": 81
   },
   "totalenergies": {
    "tarifas": [
@@ -1016,7 +1044,8 @@
     "totalenergies-a-tu-aire-siempre-luz-desde-4-000-kwh-ano",
     "totalenergies-plan-ahora-luz"
    ],
-   "puesto": 20
+   "puesto": 28,
+   "de": 113
   },
   "visalia": {
    "tarifas": [
@@ -1024,7 +1053,8 @@
     "visalia-visalia-3-precios",
     "visalia-visalia-luz-fijo-plan-ahorro-3-meses"
    ],
-   "puesto": 4
+   "puesto": 4,
+   "de": 81
   }
  }
 }

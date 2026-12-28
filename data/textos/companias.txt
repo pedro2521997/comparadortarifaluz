@@ -234,7 +234,7 @@ f Eni: compra de Aldro Energía|https://corporate.eniplenitude.com/en/media/pres
 
 @quantum-lux
 p En el registro figura como Quantum Lux 6.4 y en su web como Quantium. Es una comercializadora pequeña y reciente, con domicilio registral en Valencia, que además de luz ofrece instalaciones fotovoltaicas y gestión a medida para empresas.
-p Para casas tiene un solo producto, el Plan Constante: precio plano y potencia contenida. Se queda en el primer tercio de la tabla, que no está mal para un nombre desconocido. El peaje es un año de permanencia, cuando hay ofertas parecidas que no lo piden.
+p Para casas tiene un solo producto, el Plan Constante: precio plano y potencia contenida. Se queda en la mitad barata de la tabla, que no está mal para un nombre desconocido. El peaje es un año de permanencia, cuando hay ofertas parecidas que no lo piden.
 q ¿Dónde puedo comprobar que está autorizada?
 r En el listado de comercializadoras de la CNMC, que es público. Todas las tarifas que tomamos del comparador oficial son de empresas que aparecen allí.
 q ¿Hay oficinas?
@@ -261,7 +261,7 @@ f CNMC: resolución sobre TotalEnergies Clientes|https://www.cnmc.es/sites/defau
 
 @visalia
 p Visalia es el resultado de juntar muchas marcas. El grupo reunió bajo un mismo nombre a Doméstica, Watium, Syder o GasHogar, y ahora vende luz, gas, fibra y móvil. Muchos clientes llegaron sin moverse, porque su antigua compañía cambió de nombre.
-p En luz es una de las sorpresas del catálogo: sus tres tarifas están entre las diez más baratas para un piso pequeño. No es casualidad, porque cobran la potencia a precio de peaje o poco más. Son renovables, sin penalización por irse y con atención en oficina, aunque limitadas a viviendas de hasta 10 kW.
+p En luz es una de las sorpresas del catálogo: sus tres tarifas están entre las más baratas para un piso pequeño. No es casualidad, porque cobran la potencia a precio de peaje o poco más. Son renovables, sin penalización por irse y con atención en oficina, aunque limitadas a viviendas de hasta 10 kW.
 q ¿Cuál de las tres elijo?
 r Con muy poco consumo, la de 3 Precios o el Plan Ahorro. Si gastas lo normal y no quieres pensar en horarios, la Fijo 24 h.
 q Era cliente de Syder o de Doméstica, ¿tengo estas tarifas?
