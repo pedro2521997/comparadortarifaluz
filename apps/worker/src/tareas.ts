@@ -21,7 +21,7 @@ const HORARIO: Record<string, Tarea> = {
   "07:30": { flujo: "redes" }, // la luz de hoy
   "12:30": { flujo: "redes" }, // consejo del día
   "13:15": { flujo: "diario" }, // publica el catálogo de la mañana
-  "20:30": { flujo: "redes", conManana: true }, // la luz de mañana, en cuanto está; los viernes, la invitación al canal de gasolina
+  "20:30": { flujo: "redes", conManana: true }, // la luz de mañana, en cuanto está; los viernes, la invitación al canal de gasolina, y los domingos, a compartir este
   "20:45": { flujo: "diario", conManana: true },
   "21:30": { flujo: "redes", conManana: true },
 };

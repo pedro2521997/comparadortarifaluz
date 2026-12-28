@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 // @ts-expect-error módulo .mjs sin tipos
 import { publicacionLuzHoy, publicacionConsejo, publicacionPromo, diaSemana, precios } from "../redes-canales.mjs";
 // @ts-expect-error módulo .mjs sin tipos
-import { imagenLuz } from "../redes.mjs";
+import { conUtm, imagenLuz } from "../redes.mjs";
 import { readdirSync } from "node:fs";
 
 const ultimo = readdirSync(new URL("../../data/precios/", import.meta.url)).filter((f) => f.endsWith(".json")).sort().at(-1)!.slice(0, 10);
@@ -43,6 +43,17 @@ describe("publicaciones de los canales", () => {
 
   it("solo invita al canal de gasolina los viernes", () => {
     expect(publicacionPromo("2026-12-11").redes).toEqual(["telegramLuz"]);
+    expect(publicacionPromo("2026-12-11").clave).toBe("promo-gasolina");
     expect(publicacionPromo("2026-12-12")).toBeNull();
+  });
+
+  it("los domingos invita a compartir el canal, con un texto distinto cada semana del mes", () => {
+    const c = ["2027-01-03", "2027-01-10", "2027-01-17", "2027-01-24"].map((f) => publicacionPromo(f));
+    expect(c.every((x) => x.clave === "compartir" && x.redes.join() === "telegramLuz")).toBe(true);
+    expect(new Set(c.map((x) => x.texto)).size).toBe(4);
+    const [whatsapp, telegram] = c[0].botones.flat().map((b: { url: string }) => new URL(conUtm(b.url, "telegram", c[0].clave)));
+    expect(whatsapp.searchParams.get("text")).toMatch(/ https:\/\/t\.me\/comparadortarifaluz$/);
+    expect(telegram.searchParams.get("url")).toBe("https://t.me/comparadortarifaluz");
+    expect(telegram.href).not.toContain("utm_");
   });
 });
