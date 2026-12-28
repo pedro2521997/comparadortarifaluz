@@ -28,10 +28,18 @@ function conserva(guardado, leido) {
 }
 const precios = (guardado, leido) => Object.fromEntries(Object.entries(leido).map(([k, v]) => [k, conserva(guardado?.[k], v)]));
 
+/** Potencia de peajes y cargos del BOE (€/kW·día): la de la PVPC sin los 3,113 €/kW·año de margen que lleva la punta. */
+export function potenciaBoe(hoy) {
+  const { pvpc_potencia_eur_kw_dia: l } = JSON.parse(readFileSync(new URL("../data/regulados.json", import.meta.url), "utf8"));
+  const v = l.find((x) => x.vigente_desde <= hoy && (!x.vigente_hasta || x.vigente_hasta >= hoy));
+  if (!v) throw new Error("no hay precio regulado de la potencia para hoy");
+  return { p1: Math.round((v.p1 - 3.113 / 365) * 1e4) / 1e4, p2: v.p2 };
+}
+
 /** Devuelve la tarifa con lo leído, o lanza un error con el motivo para no tocarla. */
 export function aplicar(t, leido, hoy, aceptar = false) {
   if (!leido.potencia || (t.tipo !== "indexada" && !leido.energia)) throw new Error("lectura incompleta");
-  const nueva = { ...t, potencia: precios(t.potencia, leido.potencia), fecha_comprobacion: hoy, lectura_diaria: true, info: { ...t.info } };
+  const nueva = { ...t, potencia: precios(t.potencia, leido.potencia === "boe" ? potenciaBoe(hoy) : leido.potencia), fecha_comprobacion: hoy, lectura_diaria: true, info: { ...t.info } };
   if (leido.energia) nueva.energia = precios(t.energia, leido.energia);
   if (leido.cuota_fija_mes !== undefined) nueva.cuota_fija_mes = leido.cuota_fija_mes;
   if (leido.margen_kwh !== undefined) nueva.indexada = { ...t.indexada, margen_kwh: leido.margen_kwh };

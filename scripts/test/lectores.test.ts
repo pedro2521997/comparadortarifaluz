@@ -7,7 +7,7 @@ import webs from "./webs.json";
 // @ts-expect-error módulo .mjs sin tipos
 import { LECTORES, textoDe } from "../lib/lectores.mjs";
 // @ts-expect-error módulo .mjs sin tipos
-import { aplicar } from "../leer-webs.mjs";
+import { aplicar, potenciaBoe } from "../leer-webs.mjs";
 
 const HOY = "2026-12-28";
 const tarifa = (id: string) => (manuales.tarifas as any[]).find((t) => t.id === id);
@@ -30,6 +30,9 @@ describe("lectores", () => {
     expect(lee("nexus-luz-eficiente").energia).toEqual({ p1: 0.2189, p2: 0.1661, p3: 0.0956 });
     expect(lee("totalenergies-a-tu-aire-siempre-4000").energia.p1).toBe(0.219);
     expect(lee("som-energia-periodos").energia).toEqual({ p1: 0.31, p2: 0.218, p3: 0.197 });
+    expect(lee("bonarea-triple")).toEqual({ energia: { p1: 0.2, p2: 0.15, p3: 0.125 }, potencia: { p1: 0.11, p2: 0.11 } });
+    expect(lee("lumisa-3")).toMatchObject({ energia: { p1: 0.269271 }, descuento: { pct: 0.15, meses: 12 }, conDescuento: 0.22888 });
+    expect(lee("silleda-eficiente").energia).toEqual({ p1: 0.207734, p2: 0.181916, p3: 0.164151 });
   });
   it("si la página ya no es la misma, falla en lugar de inventar", () => {
     for (const [id, leer] of Object.entries(LECTORES) as [string, (t: string) => unknown][]) {
@@ -37,7 +40,7 @@ describe("lectores", () => {
     }
   });
   it("textoDe quita etiquetas, scripts y entidades", () => {
-    expect(textoDe("<p>Potencia &le; 10&nbsp;kW</p><script>0,1</script> <b>0,2</b> &euro;/kWh")).toBe(" Potencia ≤ 10 kW 0,2 €/kWh");
+    expect(textoDe("<p>Potencia &le; 10&nbsp;kW</p><script>0,1</script> <b>0,2</b> &euro;/d&#xED;a")).toBe(" Potencia ≤ 10 kW 0,2 €/día");
   });
 });
 
@@ -54,6 +57,10 @@ describe("aplicar una lectura", () => {
     expect(() => aplicar(t, loco, HOY)).toThrow(/un precio cambia/);
     expect(aplicar(t, loco, HOY, true).energia.p1).toBe(0.24);
     expect(() => aplicar(t, { ...leido, energia: { p1: 12, p2: 12, p3: 12 } }, HOY, true)).toThrow(/fuera de lo normal/);
+  });
+  it("la potencia «al precio del BOE» sale de los valores regulados", () => {
+    expect(potenciaBoe("2026-12-28")).toEqual({ p1: 0.0759, p2: 0.00199 });
+    expect(aplicar({ ...t, tipo: "indexada", energia: null, indexada: { margen_kwh: 0 }, potencia: { p1: 0.08, p2: 0.002 } }, { potencia: "boe", cuota_fija_mes: 6.08 }, "2026-12-28").potencia).toEqual({ p1: 0.0759, p2: 0.00199 });
   });
   it("avisa si aparece o cambia un descuento", () => {
     expect(() => aplicar(t, { ...leido, descuento: { pct: 0.2, meses: 12 } }, HOY)).toThrow(/descuento/);

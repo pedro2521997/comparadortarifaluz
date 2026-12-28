@@ -412,5 +412,201 @@
    "cuota_fija_mes": 3.5,
    "margen_kwh": 0
   }
+ },
+ "gesternova-facil": {
+  "texto": "Precio de la energía consumida A cualquier hora 0,175000 €/kWh Precio de la potencia contratada Punta 0,082781 €/kW día Valle 0,082781 €/kW día",
+  "lee": {
+   "potencia": {
+    "p1": 0.082781,
+    "p2": 0.082781
+   },
+   "energia": {
+    "p1": 0.175,
+    "p2": 0.175,
+    "p3": 0.175
+   }
+  }
+ },
+ "gesternova-horas": {
+  "texto": "Precio de la energía consumida Punta 0,347425 €/kWh Llano 0,263615 €/kWh Valle 0,219919 €/kWh Precio de la potencia contratada Punta 0,084122 €/kW día Valle 0,010207 €/kW día",
+  "lee": {
+   "potencia": {
+    "p1": 0.084122,
+    "p2": 0.010207
+   },
+   "energia": {
+    "p1": 0.347425,
+    "p2": 0.263615,
+    "p3": 0.219919
+   }
+  }
+ },
+ "gesternova-mercado": {
+  "texto": "Precio de la energía consumida Coste mercado + 0,01 €/kWh Precio de la potencia contratada Punta 0,084122 €/kW día Valle 0,010207 €/kW día",
+  "lee": {
+   "potencia": {
+    "p1": 0.084122,
+    "p2": 0.010207
+   },
+   "margen_kwh": 0.01
+  }
+ },
+ "gesternova-bateria-virtual": {
+  "texto": "Precio de la energía consumida Coste mercado + 0,01 €/kWh Precio de la potencia contratada Punta 0,078246 €/kW día Valle 0,078246 €/kW día",
+  "lee": {
+   "potencia": {
+    "p1": 0.078246,
+    "p2": 0.078246
+   },
+   "margen_kwh": 0.01
+  }
+ },
+ "lumisa-3": {
+  "texto": "15% dto. en energía incluido Lumisa 3 Sin impuestos La Tarifa Lumisa 3 está pensada para hogares y pequeños negocios con una potencia de hasta 15 kW. Gracias a su discriminación horaria en tres periodos , puedes ahorrar en tu factura adaptando tu consumo a las horas más baratas. Precio Energía P1 : 0,269271 € 0,22888 € /kWh P2 : 0,222212 € 0,18888 € /kWh P3 : 0,175153 € 0,14888 € /kWh Precio Potencia P1 : 0,108888 € /kW/día P2 : 0,108888 € /kW/día",
+  "lee": {
+   "energia": {
+    "p1": 0.269271,
+    "p2": 0.222212,
+    "p3": 0.175153
+   },
+   "potencia": {
+    "p1": 0.108888,
+    "p2": 0.108888
+   },
+   "descuento": {
+    "pct": 0.15,
+    "meses": 12
+   },
+   "conDescuento": 0.22888
+  }
+ },
+ "lumisa-simple-24h": {
+  "texto": "Precio Energía Las 24 horas : 0,18888 € /kWh Precio Potencia P1 : 0,108888 € /kW/día P2 : 0,108888 € /kW/día",
+  "lee": {
+   "energia": {
+    "p1": 0.18888,
+    "p2": 0.18888,
+    "p3": 0.18888
+   },
+   "potencia": {
+    "p1": 0.108888,
+    "p2": 0.108888
+   }
+  }
+ },
+ "lumisa-indexada": {
+  "texto": "cuota mensual de 3,90 € (4,72 € IVA incluido) por punto de suministro. Sin permanencia. 🕒 Precio de coste Lumisa Indexada Sin impuestos Ahorra pagando la luz al precio real del mercado mayorista . Sin márgenes ni precios fijos: si consumes en las horas baratas, pagas menos. Ideal para hogares y pequeñas empresas (≤ 15 kW). Precio Energía Precio según cálculo OMIE Precio Potencia P1 : 0,075903 € /kW/día P2 : 0,001987 € /kW/día",
+  "lee": {
+   "potencia": {
+    "p1": 0.075903,
+    "p2": 0.001987
+   },
+   "cuota_fija_mes": 3.9
+  }
+ },
+ "bonarea-relax": {
+  "texto": "Energía Consumida Punta (P1) 0,18442023 €/kWh 0,14500000 €/kWh Llano (P2) 0,18442023 €/kWh 0,14500000 €/kWh Valle (P3) 0,18442023 €/kWh 0,14500000 €/kWh Potencia Punta (P1) 0,13990500 €/kW/día 0,11000000 €/kW/día Valle (P3) 0,13990500 €/kW/día 0,11000000 €/kW/día",
+  "lee": {
+   "energia": {
+    "p1": 0.145,
+    "p2": 0.145,
+    "p3": 0.145
+   },
+   "potencia": {
+    "p1": 0.11,
+    "p2": 0.11
+   }
+  }
+ },
+ "bonarea-triple": {
+  "texto": "Energía Consumida Punta (P1) 0,25437272 €/kWh 0,20000000 €/kWh Llano (P2) 0,19077954 €/kWh 0,15000000 €/kWh Valle (P3) 0,15898295 €/kWh 0,12500000 €/kWh Potencia Punta (P1) 0,13990500 €/kW/día 0,11000000 €/kW/día Valle (P3) 0,13990500 €/kW/día 0,11000000 €/kW/día",
+  "lee": {
+   "energia": {
+    "p1": 0.2,
+    "p2": 0.15,
+    "p3": 0.125
+   },
+   "potencia": {
+    "p1": 0.11,
+    "p2": 0.11
+   }
+  }
+ },
+ "bonarea-relax-solar": {
+  "texto": "Energía Consumida Punta (P1) 0,21494495 €/kWh 0,16900000 €/kWh Llano (P2) 0,21494495 €/kWh 0,16900000 €/kWh Valle (P3) 0,21494495 €/kWh 0,16900000 €/kWh Potencia Punta (P1) 0,15262363 €/kW/día 0,12000000 €/kW/día Valle (P3) 0,15262363 €/kW/día 0,12000000 €/kW/día",
+  "lee": {
+   "energia": {
+    "p1": 0.169,
+    "p2": 0.169,
+    "p3": 0.169
+   },
+   "potencia": {
+    "p1": 0.12,
+    "p2": 0.12
+   }
+  }
+ },
+ "bonarea-triple-solar": {
+  "texto": "Energía Consumida Punta (P1) 0,27981000 €/kWh 0,22000000 €/kWh Llano (P2) 0,21621682 €/kWh 0,17000000 €/kWh Valle (P3) 0,18442023 €/kWh 0,14500000 €/kWh Potencia Punta (P1) 0,15262363 €/kW/día 0,12000000 €/kW/día Valle (P3) 0,15262363 €/kW/día 0,12000000 €/kW/día",
+  "lee": {
+   "energia": {
+    "p1": 0.22,
+    "p2": 0.17,
+    "p3": 0.145
+   },
+   "potencia": {
+    "p1": 0.12,
+    "p2": 0.12
+   }
+  }
+ },
+ "silleda-eficiente": {
+  "texto": "TARIFA EFICIENTE 2.0TD Potencia contratada hasta 15kW Periodo 1 Periodo 2 Término de potencia (€/kW año) 31,021753 4,721064 Término de energía (€/kWh) Periodo 1 Periodo 2 Periodo 3 Término de energía (TEU)(€/kWh) - 3 Periodos 0,205077 0,179259 0,161494 Término de energía (TEU)(€/kWh) con FNEE - 3 Periodos 0,207734 0,181916 0,164151",
+  "lee": {
+   "potencia": {
+    "p1": 0.084991,
+    "p2": 0.012934
+   },
+   "energia": {
+    "p1": 0.207734,
+    "p2": 0.181916,
+    "p3": 0.164151
+   }
+  }
+ },
+ "silleda-e-luz-3-periodos": {
+  "texto": "TARIFA e-LUZ 3 PERIODOS 2.0TD * 5 % de descuento en energía Potencia contratada hasta 15kW Periodo 1 Periodo 2 Término de potencia (€/kW año) 31,021753 4,721064 Término de energía (€/kWh) Periodo 1 Periodo 2 Periodo 3 Término de energía (TEU)(€/kWh) - 3 Periodos 0,194823 0,170296 0,153419 Término de energía (TEU)(€/kWh) con FNEE - 3 Periodos 0,197480 0,172953 0,156076",
+  "lee": {
+   "potencia": {
+    "p1": 0.084991,
+    "p2": 0.012934
+   },
+   "energia": {
+    "p1": 0.19748,
+    "p2": 0.172953,
+    "p3": 0.156076
+   }
+  }
+ },
+ "silleda-e-luz-24h": {
+  "texto": "TARIFA e-LUZ 24 H 2.0TD * 5 % de descuento en energía Potencia contratada hasta 15kW Periodo 1 Periodo 2 Término de potencia (€/kW año) 31,021753 4,721064 Término de energía (€/kWh) Periodo 1 Periodo 2 Periodo 3 Término de energía (TEU)(€/kWh) - 24H 0,172577 0,172577 0,172577 Término de energía (TEU)(€/kWh) con FNEE - 24H 0,175234 0,175234 0,175234",
+  "lee": {
+   "potencia": {
+    "p1": 0.084991,
+    "p2": 0.012934
+   },
+   "energia": {
+    "p1": 0.175234,
+    "p2": 0.175234,
+    "p3": 0.175234
+   }
+  }
+ },
+ "masnorte-precio-coste": {
+  "texto": "sumamos 0,20 €/día por nuestro servicio",
+  "lee": {
+   "potencia": "boe",
+   "cuota_fija_mes": 6.08
+  }
  }
 }

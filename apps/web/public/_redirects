@@ -40,13 +40,13 @@
 /tarifas/hidroelectrica-de-silleda-eficiente-20td/ /tarifas/ 301
 /tarifas/iner-euskadi-la-clasica/ /tarifas/ 301
 /tarifas/iner-euskadi-tranquilidad/ /tarifas/ 301
-/tarifas/masnorte-masnorte-loto-2-0td/ /tarifas/ 301
+/tarifas/masnorte-masnorte-loto-2-0td/ /comercializadoras/masnorte/ 301
 /tarifas/nexus-energia-luz-eficiente/ /tarifas/ 301
 /tarifas/repsol-tarifa-vehiculo-electrico-con-mantenimiento-luz/ /comercializadoras/repsol/ 301
 /tarifas/adx-renovables-luz-fija-24h/ /tarifas/ 301
 /tarifas/adx-renovables-programa-tu-ahorro-luz-fijo-24h/ /tarifas/ 301
-/tarifas/compania-lumisa-energias-2-0td-3-periodos/ /tarifas/ 301
-/tarifas/compania-lumisa-energias-2-0td-precio-fijo-24h/ /tarifas/ 301
+/tarifas/compania-lumisa-energias-2-0td-3-periodos/ /tarifas/lumisa-lumisa-3/ 301
+/tarifas/compania-lumisa-energias-2-0td-precio-fijo-24h/ /tarifas/lumisa-lumisa-simple-24h/ 301
 /tarifas/energia-nufri-energia-nufri-sin-horarios/ /comercializadoras/energia-nufri/ 301
 /tarifas/energyasset-tarifa-plana-lanzamiento/ /tarifas/ 301
 /tarifas/energyasset-tarifa-precio-por-periodo/ /tarifas/ 301
@@ -56,5 +56,5 @@
 /tarifas/repsol-tarifa-te-da-mas/ /comercializadoras/repsol/ 301
 /tarifas/repsol-tarifa-te-da-mas-con-mantenimiento-luz/ /comercializadoras/repsol/ 301
 /comercializadoras/adx-renovables/ /comercializadoras/ 301
-/comercializadoras/compania-lumisa-energias/ /comercializadoras/ 301
+/comercializadoras/compania-lumisa-energias/ /comercializadoras/lumisa/ 301
 /comercializadoras/energyasset/ /comercializadoras/ 301

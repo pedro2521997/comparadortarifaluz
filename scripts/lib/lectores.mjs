@@ -11,6 +11,7 @@ export const textoDe = (html) =>
   html
     .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
+    .replace(/&#x([\da-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&(\w+);/g, (m, k) => ENTIDADES[k] ?? m)
     .replace(/\s+/g, " ");
 
@@ -195,6 +196,65 @@ const plenitudeTendencia = (t) => {
   };
 };
 
+/** Página de Contigo Energía (Gesternova): cada tarifa tiene la suya. */
+function contigo(t) {
+  const s = entre(t, /Precio de la energía consumida/, /Impuestos indirectos/);
+  const p = busca(s, new RegExp(`Punta ${N} €/kW día Valle ${N} €/kW día`), "la potencia");
+  const potencia = { p1: n(p[1]), p2: n(p[2]) };
+  const fijo = new RegExp(`A cualquier hora ${N} €/kWh`).exec(s), mercado = new RegExp(`Coste mercado \\+ ${N} €/kWh`).exec(s);
+  if (fijo) return { potencia, energia: unico(n(fijo[1])) };
+  if (mercado) return { potencia, margen_kwh: n(mercado[1]) };
+  const e = busca(s, new RegExp(`Punta ${N} €/kWh Llano ${N} €/kWh Valle ${N} €/kWh`), "la energía");
+  return { potencia, energia: { p1: n(e[1]), p2: n(e[2]), p3: n(e[3]) } };
+}
+
+const potenciaLumisa = (s) => {
+  const p = busca(s, new RegExp(`Precio Potencia P1 : ${N} € /kW/día P2 : ${N} € /kW/día`), "la potencia");
+  return { p1: n(p[1]), p2: n(p[2]) };
+};
+function lumisa3(t) {
+  const s = entre(t, /% dto\. en energía incluido/, /Ver horarios/);
+  const pct = n(busca(t, /(\d+)% dto\. en energía incluido/, "el descuento")[1]) / 100;
+  const e = [1, 2, 3].map((p) => busca(s, new RegExp(`P${p} : ${N} € ${N} € /kWh`), `la energía P${p}`));
+  if (e.some((x) => Math.abs(n(x[2]) / n(x[1]) - (1 - pct)) > 0.002)) throw new Error("el descuento no cuadra con los precios");
+  return { energia: { p1: n(e[0][1]), p2: n(e[1][1]), p3: n(e[2][1]) }, potencia: potenciaLumisa(s), descuento: { pct, meses: 12 }, conDescuento: n(e[0][2]) };
+}
+const lumisaSimple = (t) => {
+  const s = entre(t, /Precio Energía Las 24 horas/, /Ver horarios/);
+  return { energia: unico(n(busca(s, new RegExp(`Las 24 horas : ${N} € /kWh`), "la energía")[1])), potencia: potenciaLumisa(s) };
+};
+const lumisaIndexada = (t) => ({ potencia: potenciaLumisa(t), cuota_fija_mes: n(busca(t, new RegExp(`cuota mensual de ${N} €`), "la cuota")[1]) });
+
+/** bonÀrea: cada precio sale dos veces, primero con impuestos y luego sin ellos. */
+function bonarea(t) {
+  const s = entre(t, /Energía Consumida Punta/, /Contrata ahora/);
+  const sin = (nombre, u) => {
+    const m = busca(s, new RegExp(`${nombre} ${N} €/${u} ${N} €/${u}`), `${nombre} (${u})`);
+    if (n(m[2]) >= n(m[1])) throw new Error("no distingo el precio sin impuestos");
+    return n(m[2]);
+  };
+  return {
+    energia: { p1: sin("Punta \\(P1\\)", "kWh"), p2: sin("Llano \\(P2\\)", "kWh"), p3: sin("Valle \\(P3\\)", "kWh") },
+    potencia: { p1: sin("Punta \\(P1\\)", "kW/día"), p2: sin("Valle \\(P3\\)", "kW/día") },
+  };
+}
+
+/** Hidroeléctrica de Silleda: el precio de la energía completo es el que lleva el FNEE. */
+function silleda(titulo) {
+  return (t) => {
+    const s = entre(t, titulo, /TARIFA e-LUZ|\*Tarifas vinculadas/);
+    const p = busca(s, new RegExp(`Término de potencia \\(€/kW año\\) ${N} ${N}`), "la potencia");
+    const e = busca(s, new RegExp(`con FNEE - (?:3 Periodos|24H) ${N} ${N} ${N}`), "la energía");
+    return { potencia: { p1: delAnio(n(p[1])), p2: delAnio(n(p[2])) }, energia: { p1: n(e[1]), p2: n(e[2]), p3: n(e[3]) } };
+  };
+}
+
+/** «Potencia: exactamente lo que marca el BOE»: scripts/leer-webs.mjs la saca de data/regulados.json. */
+const masnorte = (t) => ({
+  potencia: "boe",
+  cuota_fija_mes: Math.round(((n(busca(t, new RegExp(`sumamos ${N} ?€/día por nuestro servicio`), "la cuota")[1]) * 365) / 12) * 100) / 100,
+});
+
 /** Lector de cada tarifa de data/tarifas-manuales.json, por id. La página es su url_fuente. */
 export const LECTORES = {
   "endesa-conecta-luz": endesa,
@@ -227,4 +287,19 @@ export const LECTORES = {
   "plenitude-facil-plus-3-periodos": plenitude(HASTA_5KW),
   "plenitude-facil-plus-3-periodos-5kw": plenitude(DESDE_5KW),
   "plenitude-tendencia": plenitudeTendencia,
+  "gesternova-facil": contigo,
+  "gesternova-horas": contigo,
+  "gesternova-mercado": contigo,
+  "gesternova-bateria-virtual": contigo,
+  "lumisa-3": lumisa3,
+  "lumisa-simple-24h": lumisaSimple,
+  "lumisa-indexada": lumisaIndexada,
+  "bonarea-relax": bonarea,
+  "bonarea-triple": bonarea,
+  "bonarea-relax-solar": bonarea,
+  "bonarea-triple-solar": bonarea,
+  "silleda-eficiente": silleda(/TARIFA EFICIENTE 2\.0TD/),
+  "silleda-e-luz-3-periodos": silleda(/TARIFA e-LUZ 3 PERIODOS/),
+  "silleda-e-luz-24h": silleda(/TARIFA e-LUZ 24 H/),
+  "masnorte-precio-coste": masnorte,
 };
