@@ -1,5 +1,5 @@
 // Lee los textos escritos a mano de data/textos/*.txt. Cada línea empieza por su tipo: «@dirección», «t título»,
-// «p párrafo», «q pregunta» y «r respuesta», «c condición» que debe cumplirse y «f nombre|url» con la fuente.
+// «p párrafo», «q pregunta» y «r respuesta», «c condición» que debe cumplirse (puesto, puestoPeq, puestoGra o, en % del ranking, pct, pctPeq, pctGra) y «f nombre|url» con la fuente.
 import type { Pregunta } from "./faq";
 
 export interface TextoPropio {

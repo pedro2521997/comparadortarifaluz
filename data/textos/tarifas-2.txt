@@ -39,7 +39,7 @@ q ¿De quién es Gana Energía?
 r Nació en Valencia en 2015 como empresa independiente y hoy su accionista mayoritario es Repsol.
 
 @iberdrola-2-0td-plan-online-3-precios-0-10kw
-c puesto <= 6
+c pct <= 7
 p Es la mejor oferta de Iberdrola con diferencia y una de las primeras de todo el catálogo: {anual} al año para un hogar medio, {pvpc}. Junta lo que pocas juntan, una potencia barata y un valle por debajo de la media, sin permanencia ni servicios añadidos.
 p Que sea buena no significa que valga para todos. Hay que contratarla por internet, está limitada a 10 kW y el precio dura doce meses. Pon una alarma para el mes once: las renovaciones de las tarifas de captación no siempre mantienen el nivel.
 q ¿Por qué sale mucho mejor que el resto de planes de Iberdrola?
@@ -216,7 +216,7 @@ q ¿Qué hago si olvido el código de descuento?
 r Escríbeles antes de que se active el contrato. Según la oferta, hay que añadirlo en el momento de la contratación.
 
 @nobe-energia-tarifa-tipo-2-0-td
-c puesto <= 14
+c pct <= 18
 p Una comercializadora de Valladolid poco conocida que se cuela entre las más baratas para un hogar medio, con {anual} al año. Lo consigue con un kWh moderado y una potencia de valle barata, sin promociones que caduquen.
 p La pega es el compromiso de un año: si te marchas antes, tienes que indemnizar a la compañía. Como el precio es bueno desde el principio, es un riesgo asumible para quien no tenga prevista una mudanza. Frente a la regulada, {cruce:pvpc}.
 q ¿Qué más hace Nobe?
@@ -321,7 +321,7 @@ q ¿Cuánto dura el precio?
 r Doce meses desde que empieza el contrato, y después puede actualizarse con el IPC. No hay permanencia.
 
 @octopus-energy-octopus-flexi
-c puesto <= 14
+c pct <= 18
 p La mejor de Octopus con los precios del último año: {anual} para un hogar medio. Sigue al mercado, tiene la potencia prácticamente a coste y cobra unos 12 céntimos al día por la gestión, menos que otras indexadas.
 p El dato tiene una pega que preferimos contar. Octopus no publica en su web la fórmula completa y hemos usado la que recoge un comparador, así que tómalo como una aproximación. Y, como en toda indexada, un invierno caro lo pagas tú. Frente a la regulada habría salido {vs:pvpc}.
 q ¿Qué pasa cuando el precio del mercado es cero?
@@ -371,7 +371,7 @@ q ¿El precio incluye los costes regulados?
 r Sí, salvo la financiación del bono social, que se suma aparte, y los impuestos y el alquiler del contador.
 
 @repsol-tarifa-10-horas-con-descuento
-c puesto <= 20
+c pct <= 25
 p Aquí el horario lo pones tú. Eliges diez horas al día en las que el kWh cuesta la mitad, y puedes cambiarlas hasta seis veces al año desde el área de cliente. De entrada vienen de 7 a 10 de la mañana y de 5 de la tarde a medianoche, justo cuando casi todas las demás tarifas son más caras.
 p Para una familia que cena, cocina y pone la tele en casa es una idea muy buena. Nuestro cálculo es aproximado, porque depende de cómo encajen esas horas con tu vida, pero sale {anual} al año, la mejor de Repsol. Cuanto más gastes, más se nota.
 q ¿Cómo elijo bien las diez horas?
@@ -500,8 +500,8 @@ q ¿Qué ventaja tiene frente a la PVPC?
 r Por precio, ninguna clara: habría costado {vs:pvpc}. La regulada, además, te deja acceder al bono social.
 
 @visalia-fijo-24-h
-c puesto <= 10 && puestoPeq <= 10 && puestoGra <= 10
-p Entre las diez primeras para los tres tamaños de vivienda que calculamos, algo que muy pocas consiguen. La razón es que no hace trampas con el reparto: la potencia es barata y el kWh también. Un hogar medio pagaría {anual}.
+c pct <= 15 && pctPeq <= 15 && pctGra <= 15
+p Entre las más baratas para los tres tamaños de vivienda que calculamos, algo que pocas consiguen. La razón es que no hace trampas con el reparto: la potencia es barata y el kWh también. Un hogar medio pagaría {anual}.
 p Se queda a un paso de la regulada ({pvpc}) sin la incertidumbre de los precios por hora, y la compañía no penaliza si te vas. Está limitada a 10 kW y a 10.000 kWh al año, márgenes de sobra para una casa. Es una de nuestras referencias cuando alguien pide una tarifa plana y sencilla.
 q ¿Por qué Visalia tiene dos tarifas de precio único?
 r El Plan Ahorro 3 Meses abarata la potencia y encarece un poco la energía. Esta {cruce:visalia-visalia-luz-fijo-plan-ahorro-3-meses}.

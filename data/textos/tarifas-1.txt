@@ -71,7 +71,7 @@ q ¿Puedo contratarla con autoconsumo compartido?
 r No. Las condiciones hablan de instalaciones individuales con excedentes. Para las colectivas, CHC ofrece la Batería Virtual.
 
 @chc-energia-plan-estrella-duo
-c puesto <= 20
+c pct <= 25
 p Es la mejor carta de CHC Energía para un hogar normal, con {anual} al año. Combina un kWh barato las 24 horas con un término de potencia contenido, y además regala 10 € al mes durante los cinco primeros meses, que nosotros no contamos en el total.
 p Dos detalles antes de lanzarse. Solo la pueden contratar clientes nuevos, y solo por teléfono: pide que te envíen las condiciones antes de decir que sí y guarda el documento. Respecto al Plan Ilumina de la misma compañía, {cruce:chc-energia-plan-ilumina-duo-promo}.
 q ¿Hay que contratar también el gas?
@@ -120,7 +120,7 @@ q ¿Cuál es la diferencia real con la de precio único?
 r Solo el reparto del precio por horas; la potencia es idéntica. Además, esta sí figura como contratable por internet.
 
 @endesa-conecta-3-periodos
-c puesto <= 16
+c pct <= 20
 p Es la propuesta más competitiva de Endesa para hogares: {anual} al año para uno medio, {pvpc}. Su fuerte es una potencia barata, que cuesta lo mismo en punta que en valle, y un valle que baja bastante: la punta cuesta {veces} veces lo mismo.
 p Endesa añade un 10 % de descuento en la energía durante el primer año que no está en nuestro cálculo, de modo que los doce primeros meses salen algo mejor. A cambio, solo se contrata por internet y solo pueden hacerlo clientes nuevos.
 q ¿Es lo mismo que la tarifa regulada de Endesa?
@@ -201,7 +201,7 @@ q ¿Es la misma que «Telefónico Flexible 3 Periodos»?
 r Los precios son iguales. Cambia el canal y, sobre todo, el compromiso: la que se contrata por teléfono tiene un año de permanencia y esta no tiene ninguno.
 
 @energya-vm-formula-fija-unica-24horas
-c puesto <= 20
+c pct <= 25
 p Una de las mejores tarifas planas del catálogo para hogares de consumo medio: {anual} al año, sin permanencia y con el bono social ya incluido en el precio. No hay que contratar nada más ni estar pendiente de la hora.
 p La potencia se paga igual en punta y en valle, a un precio intermedio, y el kWh está en la zona baja de las ofertas de precio único. Ese equilibrio hace que aguante bien tanto con poco consumo como con bastante, siempre por debajo de los 5.000 kWh al año que marca como tope.
 q ¿Por qué hay una versión con «Asistencia» más barata?
