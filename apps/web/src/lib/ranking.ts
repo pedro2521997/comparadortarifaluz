@@ -72,6 +72,7 @@ const MARCAS: [RegExp, string][] = [
   [/^DISA ENERG/i, "DISA"],
   [/ENERXIA GALEGA MAIS/i, "Máis Enerxía"],
   [/^AUDAX/i, "Audax"],
+  [/LUMISA/i, "Lumisa"],
   [/Comercializadora de referencia/i, "Tarifa regulada"],
 ];
 

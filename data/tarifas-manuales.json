@@ -1287,6 +1287,562 @@
         "url_formula": "https://eniplenitude.es/hogar/tarifas-luz/tendencia/"
       },
       "lectura_diaria": true
+    },
+    {
+      "id": "gesternova-facil",
+      "comercializadora": "GESTERNOVA, S.A",
+      "nombre": "Tarifa Facil",
+      "tipo": "fijo",
+      "potencia": {
+        "p1": 0.082781,
+        "p2": 0.082781
+      },
+      "energia": {
+        "p1": 0.175,
+        "p2": 0.175,
+        "p3": 0.175
+      },
+      "cuota_fija_mes": 0,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://contigoenergia.com/tarifas/tarifa-de-luz-facil/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://contigoenergia.com/tarifas/tarifa-de-luz-facil/",
+      "notas": "Mismo precio las 24 horas durante 12 meses, sin permanencia.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": false,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": true,
+        "servicios_adicionales": false,
+        "penalizacion": "Precio vigente durante 12 meses desde la fecha pactada de inicio del contrato. \nContratos de Suministro en Baja Tensión en cualquier modalidad de contratación: Gesternova no aplicará penalización alguna al cliente por incumplimiento del plazo de duración pactado en el Contrato.",
+        "limitaciones": "Válida para cualquier consumidor",
+        "potencia_max_kw": 15,
+        "consumo_max_kwh": 999999,
+        "consumo_min_kwh": null,
+        "revision": "Anual",
+        "contratacion": {
+          "internet": true,
+          "telefono": false,
+          "oficina": true
+        },
+        "promo_primer_anio_eur": 0
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "gesternova-horas",
+      "origen": "manual",
+      "comercializadora": "GESTERNOVA, S.A",
+      "nombre": "Tarifa Horas",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.084122,
+        "p2": 0.010207
+      },
+      "energia": {
+        "p1": 0.347425,
+        "p2": 0.263615,
+        "p3": 0.219919
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://contigoenergia.com/tarifas/tarifa-luz-horas/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://contigoenergia.com/tarifas/tarifa-luz-horas/",
+      "notas": "Tres periodos con precio fijo durante 12 meses, sin permanencia. Se puede añadir la etiqueta EKOenergía (no incluida).",
+      "info": {
+        "potencia_max_kw": 15,
+        "verde": true
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "gesternova-mercado",
+      "origen": "manual",
+      "comercializadora": "GESTERNOVA, S.A",
+      "nombre": "Tarifa Mercado",
+      "tipo": "indexada",
+      "potencia": {
+        "p1": 0.084122,
+        "p2": 0.010207
+      },
+      "energia": null,
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://contigoenergia.com/tarifas/tarifa-de-luz-mercado/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://contigoenergia.com/tarifas/tarifa-de-luz-mercado/",
+      "notas": "Energía al precio del mercado mayorista de cada hora, más los costes del sistema, los peajes y cargos y un margen de 0,01 €/kWh. Sin permanencia.",
+      "indexada": {
+        "factor_perdidas": 1,
+        "fnee": true,
+        "extra_kwh": 0,
+        "factor_tm": 1.015,
+        "margen_kwh": 0.01,
+        "formula": "aproximada",
+        "descripcion": "Precio del mercado mayorista + costes de operación del sistema + peajes y cargos + 0,01 €/kWh. La página no detalla las pérdidas ni la tasa municipal.",
+        "url_formula": "https://contigoenergia.com/tarifas/tarifa-de-luz-mercado/"
+      },
+      "info": {
+        "potencia_max_kw": 15,
+        "verde": true
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "gesternova-bateria-virtual",
+      "origen": "manual",
+      "comercializadora": "GESTERNOVA, S.A",
+      "nombre": "Tarifa Batería Virtual (autoconsumo solar)",
+      "tipo": "indexada",
+      "potencia": {
+        "p1": 0.078246,
+        "p2": 0.078246
+      },
+      "energia": null,
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://contigoenergia.com/tarifas/bateria-virtual/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://contigoenergia.com/tarifas/bateria-virtual/",
+      "notas": "Para quien tiene placas. Energía al precio del mercado más 0,01 €/kWh. Paga los excedentes al precio de OMIE y guarda el saldo sobrante para las facturas siguientes, sin cuota (no incluido en el cálculo).",
+      "indexada": {
+        "factor_perdidas": 1,
+        "fnee": true,
+        "extra_kwh": 0,
+        "factor_tm": 1.015,
+        "margen_kwh": 0.01,
+        "formula": "aproximada",
+        "descripcion": "Coste de mercado + 0,01 €/kWh. La página no detalla la fórmula completa.",
+        "url_formula": "https://contigoenergia.com/tarifas/bateria-virtual/"
+      },
+      "info": {
+        "potencia_max_kw": 15,
+        "verde": true
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "lumisa-3",
+      "origen": "manual",
+      "comercializadora": "COMPAÑIA LUMISA ENERGIAS, SL",
+      "nombre": "Lumisa 3",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.108888,
+        "p2": 0.108888
+      },
+      "energia": {
+        "p1": 0.269271,
+        "p2": 0.222212,
+        "p3": 0.175153
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://lumisa.es/es/tarifa-fija",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://lumisa.es/es/tarifa-fija",
+      "notas": "Tres periodos, contrato de 12 meses sin permanencia. 15 % de descuento en la energía el primer año (punta a 0,22888 €/kWh).",
+      "info": {
+        "potencia_max_kw": 15,
+        "descuento_energia": {
+          "pct": 0.15,
+          "meses": 12
+        }
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "lumisa-simple-24h",
+      "origen": "manual",
+      "comercializadora": "COMPAÑIA LUMISA ENERGIAS, SL",
+      "nombre": "Lumisa Simple 24h",
+      "tipo": "fijo",
+      "potencia": {
+        "p1": 0.108888,
+        "p2": 0.108888
+      },
+      "energia": {
+        "p1": 0.18888,
+        "p2": 0.18888,
+        "p3": 0.18888
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://lumisa.es/es/tarifa-fija",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://lumisa.es/es/tarifa-fija",
+      "notas": "Mismo precio las 24 horas, contrato de 12 meses sin permanencia. La página habla de un descuento del 15 % el primer año sin aclarar si este precio ya lo lleva: pregunta cuánto pagarías después.",
+      "info": {
+        "potencia_max_kw": 15
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "lumisa-indexada",
+      "origen": "manual",
+      "comercializadora": "COMPAÑIA LUMISA ENERGIAS, SL",
+      "nombre": "Lumisa Indexada",
+      "tipo": "indexada",
+      "potencia": {
+        "p1": 0.075903,
+        "p2": 0.001987
+      },
+      "energia": null,
+      "cuota_fija_mes": 3.9,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://lumisa.es/es/tarifa-indexada",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://lumisa.es/es/tarifa-indexada",
+      "notas": "Energía al precio del mercado de cada hora, potencia al precio regulado y 3,90 €/mes de gestión sin impuestos. La fórmula incluye además el coste de los desvíos y de comercialización, que la página no cuantifica.",
+      "indexada": {
+        "factor_perdidas": 1,
+        "fnee": true,
+        "extra_kwh": 0,
+        "factor_tm": 1.015,
+        "margen_kwh": 0,
+        "formula": "aproximada",
+        "descripcion": "Precio = {[OMIE + servicios de ajuste + pagos por capacidad + operadores] × (1 + pérdidas) + desvíos + comercialización + FNEE} × (1 + 1,5 %) + peajes y cargos, más 3,90 €/mes.",
+        "url_formula": "https://lumisa.es/es/tarifa-indexada"
+      },
+      "info": {
+        "potencia_max_kw": 15
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "bonarea-relax",
+      "comercializadora": "CORPORACIÓN ALIMENTARIA GUISSONA, S.A.",
+      "nombre": "TARIFA RELAX",
+      "tipo": "fijo",
+      "potencia": {
+        "p1": 0.11,
+        "p2": 0.11
+      },
+      "energia": {
+        "p1": 0.145,
+        "p2": 0.145,
+        "p3": 0.145
+      },
+      "cuota_fija_mes": 0,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.bonarea-energia.com/es/Electricitat/TarifaRelaxElectricitat",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.bonarea-energia.com/es/Electricitat/TarifaRelaxElectricitat",
+      "notas": "Precio fijo las 24 horas durante un año, sin permanencia.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": false,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": false,
+        "servicios_adicionales": false,
+        "penalizacion": "Sin permanencia ni penalizaciones.",
+        "limitaciones": "Válida para cualquier consumidor",
+        "potencia_max_kw": 15,
+        "consumo_max_kwh": 10000,
+        "consumo_min_kwh": null,
+        "revision": "Anual",
+        "contratacion": {
+          "internet": true,
+          "telefono": true,
+          "oficina": true
+        },
+        "promo_primer_anio_eur": 0
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "bonarea-triple",
+      "comercializadora": "CORPORACIÓN ALIMENTARIA GUISSONA, S.A.",
+      "nombre": "TARIFA TRIPLE",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.11,
+        "p2": 0.11
+      },
+      "energia": {
+        "p1": 0.2,
+        "p2": 0.15,
+        "p3": 0.125
+      },
+      "cuota_fija_mes": 0,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.bonarea-energia.com/es/Electricitat/TarifaTripleElectricitat",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.bonarea-energia.com/es/Electricitat/TarifaTripleElectricitat",
+      "notas": "Precio fijo en tres periodos durante un año, sin permanencia.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": false,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": false,
+        "servicios_adicionales": false,
+        "penalizacion": "Sin permanencia ni penalizaciones.",
+        "limitaciones": "Válida para cualquier consumidor",
+        "potencia_max_kw": 15,
+        "consumo_max_kwh": 10000,
+        "consumo_min_kwh": null,
+        "revision": "Anual",
+        "contratacion": {
+          "internet": true,
+          "telefono": true,
+          "oficina": true
+        },
+        "promo_primer_anio_eur": 0
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "bonarea-relax-solar",
+      "comercializadora": "CORPORACIÓN ALIMENTARIA GUISSONA, S.A.",
+      "nombre": "TARIFA RELAX SOLAR",
+      "tipo": "fijo",
+      "potencia": {
+        "p1": 0.12,
+        "p2": 0.12
+      },
+      "energia": {
+        "p1": 0.169,
+        "p2": 0.169,
+        "p3": 0.169
+      },
+      "cuota_fija_mes": 0,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.bonarea-energia.com/es/Electricitat/TarifaSolarRelaxElectricitat",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.bonarea-energia.com/es/Electricitat/TarifaSolarRelaxElectricitat",
+      "notas": "Precio fijo las 24 horas para clientes con autoconsumo durante un año, sin permanencia. Paga los excedentes a 0,04 €/kWh.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": false,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": false,
+        "servicios_adicionales": false,
+        "penalizacion": "Sin permanencia ni penalizaciones.",
+        "limitaciones": "Válida para cualquier consumidor",
+        "potencia_max_kw": 15,
+        "consumo_max_kwh": 10000,
+        "consumo_min_kwh": null,
+        "revision": "Anual",
+        "contratacion": {
+          "internet": true,
+          "telefono": true,
+          "oficina": true
+        },
+        "promo_primer_anio_eur": 0
+      },
+      "excedente_eur_kwh": 0.04,
+      "lectura_diaria": true
+    },
+    {
+      "id": "bonarea-triple-solar",
+      "comercializadora": "CORPORACIÓN ALIMENTARIA GUISSONA, S.A.",
+      "nombre": "TARIFA TRIPLE SOLAR",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.12,
+        "p2": 0.12
+      },
+      "energia": {
+        "p1": 0.22,
+        "p2": 0.17,
+        "p3": 0.145
+      },
+      "cuota_fija_mes": 0,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.bonarea-energia.com/es/Electricitat/TarifaSolarTripleElectricitat",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.bonarea-energia.com/es/Electricitat/TarifaSolarTripleElectricitat",
+      "notas": "Precio fijo en tres periodos para clientes con autoconsumo durante un año, sin permanencia. Paga los excedentes a 0,04 €/kWh.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": false,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": false,
+        "servicios_adicionales": false,
+        "penalizacion": "Sin permanencia ni penalizaciones.",
+        "limitaciones": "Válida para cualquier consumidor",
+        "potencia_max_kw": 15,
+        "consumo_max_kwh": 10000,
+        "consumo_min_kwh": null,
+        "revision": "Anual",
+        "contratacion": {
+          "internet": true,
+          "telefono": true,
+          "oficina": true
+        },
+        "promo_primer_anio_eur": 0
+      },
+      "excedente_eur_kwh": 0.04,
+      "lectura_diaria": true
+    },
+    {
+      "id": "silleda-eficiente",
+      "comercializadora": "HIDROELECTRICA DE SILLEDA COMERCIALIZADORA, S.L",
+      "nombre": "Eficiente 20TD",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.084991,
+        "p2": 0.012934
+      },
+      "energia": {
+        "p1": 0.207734,
+        "p2": 0.181916,
+        "p3": 0.164151
+      },
+      "cuota_fija_mes": 0,
+      "servicio_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.hscomercializadora.com/tarifas-precios-periodo-3/hogar",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.hscomercializadora.com/tarifas-precios-periodo-3/hogar",
+      "notas": "Precio con peajes, cargos y la aportación al Fondo de Eficiencia Energética. Sin permanencia.",
+      "origen": "manual",
+      "info": {
+        "incluye_bono_social": false,
+        "servicio_sin_precio": false,
+        "horario_propio": false,
+        "verde": false,
+        "servicios_adicionales": false,
+        "penalizacion": "No tiene permanencia",
+        "limitaciones": "Válida para cualquier consumidor",
+        "potencia_max_kw": 15,
+        "consumo_max_kwh": 999999,
+        "consumo_min_kwh": null,
+        "revision": "Mensual",
+        "contratacion": {
+          "internet": true,
+          "telefono": true,
+          "oficina": true
+        },
+        "promo_primer_anio_eur": 0
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "silleda-e-luz-3-periodos",
+      "origen": "manual",
+      "comercializadora": "HIDROELECTRICA DE SILLEDA COMERCIALIZADORA, S.L",
+      "nombre": "e-LUZ 3 Periodos",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.084991,
+        "p2": 0.012934
+      },
+      "energia": {
+        "p1": 0.19748,
+        "p2": 0.172953,
+        "p3": 0.156076
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.hscomercializadora.com/tarifas-precios-periodo-3/hogar",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.hscomercializadora.com/tarifas-precios-periodo-3/hogar",
+      "notas": "Precio con peajes, cargos y la aportación al Fondo de Eficiencia Energética. Sin permanencia. Incluye un 5 % de descuento por darse de alta en su área de clientes digital.",
+      "info": {
+        "potencia_max_kw": 15
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "silleda-e-luz-24h",
+      "origen": "manual",
+      "comercializadora": "HIDROELECTRICA DE SILLEDA COMERCIALIZADORA, S.L",
+      "nombre": "e-LUZ 24 H",
+      "tipo": "fijo",
+      "potencia": {
+        "p1": 0.084991,
+        "p2": 0.012934
+      },
+      "energia": {
+        "p1": 0.175234,
+        "p2": 0.175234,
+        "p3": 0.175234
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.hscomercializadora.com/tarifas-precios-periodo-3/hogar",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.hscomercializadora.com/tarifas-precios-periodo-3/hogar",
+      "notas": "Precio con peajes, cargos y la aportación al Fondo de Eficiencia Energética. Sin permanencia. Incluye un 5 % de descuento por darse de alta en su área de clientes digital.",
+      "info": {
+        "potencia_max_kw": 15
+      },
+      "lectura_diaria": true
+    },
+    {
+      "id": "masnorte-precio-coste",
+      "origen": "manual",
+      "comercializadora": "MASNORTE GLOBAL POWER, S.L.",
+      "nombre": "Tarifa a precio de coste",
+      "tipo": "indexada",
+      "potencia": {
+        "p1": 0.075903,
+        "p2": 0.001987
+      },
+      "energia": null,
+      "cuota_fija_mes": 6.08,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "url_fuente": "https://www.masnorte.es/planes-de-precios/tarifas-para-hogares/",
+      "fecha_comprobacion": "2026-12-28",
+      "comision": false,
+      "url_contratar": "https://www.masnorte.es/planes-de-precios/tarifas-para-hogares/",
+      "notas": "Energía al precio real del mercado más 0,20 € al día por la gestión, sin impuestos. Potencia al precio del BOE, sin margen. Sin permanencia.",
+      "indexada": {
+        "factor_perdidas": 1,
+        "fnee": true,
+        "extra_kwh": 0,
+        "factor_tm": 1.015,
+        "margen_kwh": 0,
+        "formula": "aproximada",
+        "descripcion": "Precio real del mercado mayorista más 0,20 € al día. La página de la tarifa no detalla la fórmula completa.",
+        "url_formula": "https://www.masnorte.es/planes-de-precios/tarifas-para-hogares/"
+      },
+      "info": {
+        "potencia_max_kw": 15,
+        "verde": true
+      },
+      "lectura_diaria": true
     }
   ]
 }
