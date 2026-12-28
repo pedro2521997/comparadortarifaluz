@@ -15,7 +15,7 @@ export const MAX_CAMBIO = 0.25;
 const MIN_DIFERENCIA = 0.02;
 const MIN_TARIFAS = 20;
 
-const salto = (a, b) => (Math.abs(b - a) >= MIN_DIFERENCIA && a > 0 ? Math.abs(b / a - 1) : 0);
+export const salto = (a, b) => (Math.abs(b - a) >= MIN_DIFERENCIA && a > 0 ? Math.abs(b / a - 1) : 0);
 const pct = (x) => `${Math.round(x * 100)} %`;
 
 /** Compara dos catálogos ({ tarifas }). `motivos` vacío = se puede publicar. */

@@ -446,7 +446,7 @@ function pintar(
   const mensual = (x: number) => (x / f0.dias) * 30.4;
   const nombre = (t: Tarifa) => `${esc(marca(t.comercializadora))} · ${esc(nombrePlan(t.nombre))}`;
   const avisoRevisar = mejor.porRevisar && mejor.tarifa.id !== "otra" && mejor.tarifa.tipo !== "pvpc"
-    ? `<p class="notice notice--warn small" style="margin-bottom:16px">Ojo: el precio de <strong>${nombre(mejor.tarifa)}</strong> lleva más de 45 días sin comprobar. Confírmalo antes de contratar.</p>`
+    ? `<p class="notice notice--warn small" style="margin-bottom:16px">Ojo: el precio de <strong>${nombre(mejor.tarifa)}</strong> está sin comprobar desde hace días o la oferta ha caducado. Confírmalo antes de contratar.</p>`
     : "";
 
   let cabecera: string;

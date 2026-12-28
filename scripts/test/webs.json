@@ -1,0 +1,321 @@
+{
+ "totalenergies-a-tu-aire-siempre": {
+  "texto": "consumos inferiores a 4.000kWh/año: Precios Luz A tu Aire Siempre sin impuestos Tipo de suministro Potencia P1(€/kW día) Potencia P2(€/kW día) Consumo (€/kWh) Potencia ≤ 10 kW 0.094493 0.094493 0.1599",
+  "lee": {
+   "potencia": {
+    "p1": 0.094493,
+    "p2": 0.094493
+   },
+   "energia": {
+    "p1": 0.1599,
+    "p2": 0.1599,
+    "p3": 0.1599
+   }
+  }
+ },
+ "totalenergies-a-tu-aire-siempre-4000": {
+  "texto": "consumos superiores a 4.000kWh/año: Precios Luz A tu Aire Siempre sin impuestos Tipo de suministro Potencia P1(€/kW día) Potencia P2(€/kW día) Consumo (€/kWh) Potencia ≤ 10 kW 0.078055 0.078055 0.219",
+  "lee": {
+   "potencia": {
+    "p1": 0.078055,
+    "p2": 0.078055
+   },
+   "energia": {
+    "p1": 0.219,
+    "p2": 0.219,
+    "p3": 0.219
+   }
+  }
+ },
+ "totalenergies-programa-tu-ahorro": {
+  "texto": "consumos inferiores a 4.000kWh/año: Precios Luz A tu Aire Ahorro sin impuestos Tipo de suministro Potencia P1 (€/kW día) Potencia P2 (€/kW día) Consumo P1 (€/kWh) Consumo P2 (€/kWh) Consumo P3 (€/kWh) Potencia ≤ 10 kW 0.094493 0.094493 0.223572 0.15393 0.126176",
+  "lee": {
+   "potencia": {
+    "p1": 0.094493,
+    "p2": 0.094493
+   },
+   "energia": {
+    "p1": 0.223572,
+    "p2": 0.15393,
+    "p3": 0.126176
+   }
+  }
+ },
+ "totalenergies-programa-tu-ahorro-4000": {
+  "texto": "consumos superiores a 4.000kWh/año: Precios Luz A tu Aire Ahorro sin impuestos Tipo de suministro Potencia P1 (€/kW día) Potencia P2 (€/kW día) Consumo P1 (€/kWh) Consumo P2 (€/kWh) Consumo P3 (€/kWh) Potencia ≤ 10 kW 0.078055 0.078055 0.282672 0.21303 0.185276",
+  "lee": {
+   "potencia": {
+    "p1": 0.078055,
+    "p2": 0.078055
+   },
+   "energia": {
+    "p1": 0.282672,
+    "p2": 0.21303,
+    "p3": 0.185276
+   }
+  }
+ },
+ "totalenergies-4-estaciones-ahorro": {
+  "texto": "Precios Luz 4 Estaciones Ahorro sin impuestos Tipo de suministro Potencia P1 (€/kW día) Potencia P2 (€/kW día) Consumo P1 (€/kWh) Consumo P2 (€/kWh) Consumo P3 (€/kWh) Potencia ≤ 10 kW 0.092591 0.018676 0.288333 0.203726 0.165094",
+  "lee": {
+   "potencia": {
+    "p1": 0.092591,
+    "p2": 0.018676
+   },
+   "energia": {
+    "p1": 0.288333,
+    "p2": 0.203726,
+    "p3": 0.165094
+   }
+  }
+ },
+ "endesa-conecta-luz": {
+  "texto": "Precio para nuevas contrataciones. 0,129990 0,144433 €/kWh €/kWh Término potencia hora valle Es el precio por kW/mes de potencia que contratas en las horas más baratas, se paga mensualmente. De lunes a viernes no festivos (todos los meses): 00:00 h a 08:00 h Sábados, domingos, festivos y 6 de enero (todos los meses): 24 horas. 2,849000 €/kW Término potencia hora punta-llano Es el precio por kW/mes de potencia que contratas en las horas más caras, se paga mensualmente. De lunes a viernes no festivos (todos los meses): 08:00 a 00:00. 2,849000 €/kW Contratar Te llamamos Precios sin impuestos incluidos y con el 10 % de descuento aplicado en el consumo. durante 1 año",
+  "lee": {
+   "energia": {
+    "p1": 0.144433,
+    "p2": 0.144433,
+    "p3": 0.144433
+   },
+   "potencia": {
+    "p1": 0.093666,
+    "p2": 0.093666
+   },
+   "descuento": {
+    "pct": 0.1,
+    "meses": 12
+   },
+   "conDescuento": 0.12999
+  }
+ },
+ "endesa-luz-24h-online": {
+  "texto": "Precio para nuevas contrataciones. 0,169990 0,188878 €/kWh €/kWh Término potencia hora valle Es el precio por kW/mes de potencia que contratas en las horas más baratas, se paga mensualmente. De lunes a viernes no festivos (todos los meses): 00:00 h a 08:00 h Sábados, domingos, festivos y 6 de enero (todos los meses): 24 horas. 3,050000 €/kW Término potencia hora punta-llano Es el precio por kW/mes de potencia que contratas en las horas más caras, se paga mensualmente. De lunes a viernes no festivos (todos los meses): 08:00 a 00:00. 3,050000 €/kW Contratar Te llamamos Precios sin impuestos incluidos y con el 10 % de descuento aplicado en el consumo. durante 1 año",
+  "lee": {
+   "energia": {
+    "p1": 0.188878,
+    "p2": 0.188878,
+    "p3": 0.188878
+   },
+   "potencia": {
+    "p1": 0.100274,
+    "p2": 0.100274
+   },
+   "descuento": {
+    "pct": 0.1,
+    "meses": 12
+   },
+   "conDescuento": 0.16999
+  }
+ },
+ "pepeenergy-estable": {
+  "texto": "cuota mensual de 4€ (impuestos y principios incluidos). Si eres cliente de Pepephone, te descontamos esta cuota . Es nuestra forma de darte las gracias por tu fidelidad y confianza. Contratar Mismo precio todo el día: 0,1199 €/kWh con impuestos : Incluye IVA del 21% e Impuesto Eléctrico del 5,113% (con un mínimo de 1€/MWh). Para Islas Canarias , el precio con IGIC del 3% e Impuesto Eléctrico del 5,113% es de 0,1298 €/kWh. Si eres persona física con vivienda habitual y potencia menor a 10 kW, el IGIC está exento y el precio sería de 0,1260 €/kWh. 0,1525 €/kWh Precio de la potencia: Valle 0,0595 €/kW día con impuestos : Incluye IVA del 21% e Impuesto Eléctrico del 5,113% (con un mínimo de 1€/MWh). Para Islas Canarias , el precio con IGIC del 3% e Impuesto Eléctrico del 5,113% es de 0,0644 €/kW día. Si eres persona física con vivienda habitual y potencia menor a 10 kW, el IGIC está exento y el precio sería de 0,0626 €/kW día. 0,0757 €/kW día Punta 0,1334 €/kW día con impuestos",
+  "lee": {
+   "energia": {
+    "p1": 0.1199,
+    "p2": 0.1199,
+    "p3": 0.1199
+   },
+   "potencia": {
+    "p1": 0.1334,
+    "p2": 0.0595
+   },
+   "cuota_fija_mes": 3.31
+  }
+ },
+ "pepeenergy-potencia-precio-coste": {
+  "texto": "cuota mensual de 4€ (impuestos y principios incluidos). Y si eres cliente de Pepephone, te descontamos la cuota . Es nuestra forma de darte las gracias por tu fidelidad. Contratar Mismo precio todo el día: 0,1980 €/kWh con impuestos : Incluye IVA del 21% e Impuesto Eléctrico del 5,113% (con un mínimo de 1€/MWh). Para Islas Canarias , el precio con IGIC del 3% e Impuesto Eléctrico del 5,113% es de 0,2144 €/kWh. Si eres persona física con vivienda habitual y potencia menor a 10 kW, el IGIC está exento y el precio sería de 0,2081 €/kWh. 0,2518 €/kWh Precio real de la potencia: En ocasiones, las compañías eléctricas que ofrecen un precio de la energía (kWh) muy atractivo, es porque esconden un sobrecoste en el precio de la potencia. No olvides fijarte bien, pues influirá en el coste final de tu factura. En Pepeenergy nuestra potencia es a precio de coste, es decir, el más bajo del mercado . Valle 0,0020 €/kW día con impuestos : Incluye IVA del 21% e Impuesto Eléctrico del 5,113% (con un mínimo de 1€/MWh). Para Islas Canarias , el precio con IGIC del 3% e Impuesto Eléctrico del 5,113% es de 0,0022 €/kW día. Si eres persona física con vivienda habitual y potencia menor a 10 kW, el IGIC está exento y el precio sería de 0,0021 €/kW día. 0,0025 €/kW día Punta 0,0759 €/kW día con impuestos",
+  "lee": {
+   "energia": {
+    "p1": 0.198,
+    "p2": 0.198,
+    "p3": 0.198
+   },
+   "potencia": {
+    "p1": 0.0759,
+    "p2": 0.002
+   },
+   "cuota_fija_mes": 3.31
+  }
+ },
+ "factorenergia-unica": {
+  "texto": "25,5% dto · Mismos precios todo el año Energía ? Precio de la energía en cada tramo horario. Estos precios se mantendrán durante el primer año. 24 horas 0,1908 €/kWh Potencia ? Precio oficial de la potencia sin margen añadido. Los precios mostrados tienen aplicadas las medidas aprobadas por el Gobierno en el Real Decreto Ley 17/2021 para disminuir el coste de la luz. Valle 0,1324 €/kW día Punta 0,1324 €/kW día Calcula tu cuota Condiciones generales de contratación Condiciones particulares de contratación Duración contrato 1 año, sin permanencia. Información sobre Derecho al desistimiento Precios con descuento e impuestos incluidos: IVA del 21% e IEE del 5,11%. Precios de la energía sin descuentos ni impuestos: Valle: 0,2013 €/kWh; Llano: 0,2013 €/kWh; Punta: 0,2013 €/kWh. Precios de la potencia sin descuentos ni impuestos: Valle 0.1041 €/kW día y Punta 0.1041 €/kW",
+  "lee": {
+   "energia": {
+    "p1": 0.2013,
+    "p2": 0.2013,
+    "p3": 0.2013
+   },
+   "potencia": {
+    "p1": 0.1041,
+    "p2": 0.1041
+   },
+   "descuento": {
+    "pct": 0.255,
+    "meses": 12
+   },
+   "conDescuento": 0.15
+  }
+ },
+ "factorenergia-respira": {
+  "texto": "12.5% dto · Mismos precios todo el año Energía ? Precio de la energía en cada tramo horario. Estos precios se mantendrán durante el primer año. Valle 0,2329 €/kWh Llano 0,3079 €/kWh Punta 0,3598 €/kWh Potencia ? Precio oficial de la potencia sin margen añadido. Los precios mostrados tienen aplicadas las medidas aprobadas por el Gobierno en el Real Decreto Ley 17/2021 para disminuir el coste de la luz. Valle 0,0025 €/kW dia Punta 0,0965 €/kW dia Calcula tu cuota Condiciones generales de contratación Condiciones particulares de contratación Duración contrato 1 año, sin permanencia. Información sobre Derecho al desistimiento Precios con descuento e impuestos incluidos: IVA del 10% (si potencia igual o inferior a 10 kW y precio medio del mes anterior superior a 45 €/MWh; si no, 21%) e IEE del 5,11%. Precios de la energía sin descuentos ni impuestos: Punta: 0,2093 €/kWh; Llano: 0,2767 €/kWh; Valle: 0,3234 €/kWh. Precios de la potencia sin descuentos ni impuestos: Valle 0.001987 €/kW día y 0.075903 €/kW",
+  "lee": {
+   "energia": {
+    "p1": 0.3234,
+    "p2": 0.2767,
+    "p3": 0.2093
+   },
+   "potencia": {
+    "p1": 0.075903,
+    "p2": 0.001987
+   },
+   "descuento": {
+    "pct": 0.125,
+    "meses": 12
+   },
+   "conDescuento": 0.283
+  }
+ },
+ "factorenergia-variable": {
+  "texto": "a precio de coste + 0,0102 €/kWh Potencia ? Precio oficial de la potencia sin margen añadido. Los precios mostrados tienen aplicadas las medidas aprobadas por el Gobierno en el Real Decreto Ley 17/2021 para disminuir el coste de la luz. Valle 0,0092 €/kW dia Punta 0,1025 €/kW dia",
+  "lee": {
+   "margen_kwh": 0.008,
+   "potencia": {
+    "p1": 0.08059,
+    "p2": 0.007233
+   }
+  }
+ },
+ "nexus-luz-estable": {
+  "texto": "Precios de la luz estable Paga el mismo precio a cualquier hora para que no tengas que estar pendiente de cuándo consumes. Consulta las condiciones generales de contratación. Precio energía PUNTA 0,1490 €/kWh con impuestos 0,1895€/kWh LLANO 0,1490 €/kWh con impuestos 0,1895€/kWh VALLE 0,1490 €/kWh con impuestos 0,1895€/kWh Precio potencia PUNTA 3,434 €/kW mes con impuestos 4,368€/kW mes VALLE 3,434 €/kW mes",
+  "lee": {
+   "potencia": {
+    "p1": 0.112899,
+    "p2": 0.112899
+   },
+   "energia": {
+    "p1": 0.149,
+    "p2": 0.149,
+    "p3": 0.149
+   }
+  }
+ },
+ "nexus-luz-eficiente": {
+  "texto": "Precios de luz eficiente Contrata una tarifa fija para cada tramo del día y lleva un consumo más eficiente. Consulta las condiciones generales de contratación. Precio energía PUNTA 0,2189 €/kWh con impuestos 0,2784€/kWh LLANO 0,1661 €/kWh con impuestos 0,2112€/kWh VALLE 0,0956 €/kWh con impuestos 0,1216€/kWh Precio potencia PUNTA 3,434 €/kW mes con impuestos 4,368€/kW mes VALLE 3,434 €/kW mes",
+  "lee": {
+   "potencia": {
+    "p1": 0.112899,
+    "p2": 0.112899
+   },
+   "energia": {
+    "p1": 0.2189,
+    "p2": 0.1661,
+    "p3": 0.0956
+   }
+  }
+ },
+ "nexus-luz-precio-coste": {
+  "texto": "Precios de luz a precio de coste* Cada mes pagarás según lo consumido y el precio diario de cada momento. Solamente pagarás una pequeña cuota de gestión mensual. Consulta las condiciones generales de contratación. Precio energía PUNTA 0,2107 €/kWh con impuestos 0,2680€/kWh LLANO 0,1129 €/kWh con impuestos 0,1436€/kWh VALLE 0,0828 €/kWh con impuestos 0,1053€/kWh Precio potencia PUNTA 2,309 €/kW mes con impuestos 2,936€/kW mes VALLE 0,060 €/kW mes con impuestos 0,077€/kW mes Menos de 10KW Entre 10KW y 15KW Cuota de gestión Consume energía renovable a precio de coste y paga tu energía al mismo precio que la compramos más una cuota mensual por la gestión. ¡Así de fácil! 4,50 €/mes con impuestos",
+  "lee": {
+   "potencia": {
+    "p1": 0.075912,
+    "p2": 0.001973
+   },
+   "cuota_fija_mes": 4.5
+  }
+ },
+ "lucera-precio-coste": {
+  "texto": "Sin impuestos Con impuestos Precio según mercado Precio medio de la luz en Noviembre 2026: 0,278 €/kWh Precio medio de la luz en Noviembre 2026: 0,354 €/kWh Potencia Valle 0,0020 €/kW día Valle 0,0025 €/kW día Punta 0,0759 €/kW día Punta 0,0965 €/kW día Cuota mensual 4,90 €",
+  "lee": {
+   "potencia": {
+    "p1": 0.0759,
+    "p2": 0.002
+   },
+   "cuota_fija_mes": 4.9
+  }
+ },
+ "lucera-precio-fijo": {
+  "texto": "Sin impuestos Con impuestos 0,125 €/kWh 0,159 €/kWh Potencia Valle 0,0880 €/kW día Valle 0,1119 €/kW día Punta 0,0880 €/kW día",
+  "lee": {
+   "energia": {
+    "p1": 0.125,
+    "p2": 0.125,
+    "p3": 0.125
+   },
+   "potencia": {
+    "p1": 0.088,
+    "p2": 0.088
+   }
+  }
+ },
+ "octopus-flexi": {
+  "texto": "Precio según mercado Precio medio de la luz el último mes 0,267 €/kWh Costes de gestión 0,123 €/día Potencia Punta (P1) 2,28 €/kW/mes Valle (P2) 0,06 €/kW/mes",
+  "lee": {
+   "potencia": {
+    "p1": 0.074959,
+    "p2": 0.001973
+   },
+   "cuota_fija_mes": 3.74
+  }
+ },
+ "totalenergies-plan-ahora": {
+  "texto": "sin impuestos Tipo de suministro Potencia ≤ 10 kW Potencia > 10 kW y ≤ 15 kW Potencia P1 (€/kW día) 0.080167 0.080167 Potencia P2 (€/kW día) 0.006252 0.006252 Cuota (€/mes) Luz 5",
+  "lee": {
+   "potencia": {
+    "p1": 0.080167,
+    "p2": 0.006252
+   },
+   "cuota_fija_mes": 5
+  }
+ },
+ "som-energia-periodos": {
+  "texto": "Tarifa 2.0 TD Hasta 15 kW de potencia contratada Precios energía Punta 0,288 euros/kWh Llano 0,196 euros/kWh Valle 0,175 euros/kWh Precios potencia Punta - Llano 30,496 euros/kW año Valle 3,517 euros/kW año El precio de la energía no incluye los Servicios de Ajuste. Compensación de excedentes de autoproducción 0,0300 euros/kWh. Precios válidos a partir del 1 de enero de 2027. Contratar Descubre más sobre esta tarifa A estos precios hay que añadir Servicios de Ajuste : 0,022 euros/kWh",
+  "lee": {
+   "energia": {
+    "p1": 0.31,
+    "p2": 0.218,
+    "p3": 0.197
+   },
+   "potencia": {
+    "p1": 0.083551,
+    "p2": 0.009636
+   },
+   "validez": "Precios válidos a partir del 1 de enero de 2027"
+  }
+ },
+ "som-energia-indexada": {
+  "texto": "Tarifa 2.0 TD Hasta 15 kW de potencia contratada Precios energía Según la fórmula Ver aquí Franja de la cooperativa 0,020 euros/kWh Precios potencia Punta - Llano 30,496 euros/kW año Valle 3,517 euros/kW año Compensación de excedentes de autoproducción. El precio que establece el OMIE para cada hora de cada día. Precios válidos a partir del 1 de enero de 2027",
+  "lee": {
+   "margen_kwh": 0.02,
+   "potencia": {
+    "p1": 0.083551,
+    "p2": 0.009636
+   },
+   "validez": "Precios válidos a partir del 1 de enero de 2027"
+  }
+ },
+ "goiener-fija": {
+  "texto": "€/kW-año P1 29,704413 P2 2,725423 Desglose de la potencia Periodo Margen Goiener Marg.Gnr. Peajes T&D Cargos sistema Carg.Sist. Total P1 2,000000 23,324952 4,379461 29,704413 P2 2,000000 0,443770 0,281653 2,725423 * OMIE considera días festivos para 2026 : el 1 de enero, 1 de mayo, 15 de agosto, 12 de octubre, los días 8 y 25 de diciembre. * OMIE considera días festivos para 2027 : el 1 de enero, 1 de mayo, 12 de octubre, 1 de noviembre, y los días 6, 8 y 25 de diciembre. Energía El precio total del término de energía es la suma del precio libre de la energía más los precios de peajes y cargos del sistema aplicables al consumo, estos últimos son precios regulados. El precio libre de la energía lo fijamos previamente. Incluye los costes de aprovisionamiento de energía que estimamos tener para su periodo de vigencia, otros costes regulados, y el coste de gestión de Goiener. Los precios aplicables al consumo para los gastos de transporte y distribución de la electricidad (peajes), así como los cargos del sistema variarán según el momento en el que consumas la energía teniendo en cuenta los períodos tarifarios oficiales. Periodo Per. €/kWh P1 0,344871 P2 0,258543 P3 0,213641 Desglose de la energía Periodo D.tartea Precio libre Peajes T&D G&B Cargos sistema Sist.karguak Total P1 0,247318 0,033261 0,064292 0,344871 P2 0,229276 0,016409 0,012858 0,258543 P3 0,210349 0,000077 0,003215 0,213641 * OMIE considera días festivos para 2026 : el 1 de enero, 6 de enero, 3 de abril, 1 de mayo, 15 de agosto, 12 de octubre, los días 8 y 25 de diciembre. * OMIE considera días festivos para 2027 : el 1 de enero, 1 de mayo, 12 de octubre, 1 de noviembre, y los días 6, 8 y 25 de diciembre. Válido desde: 01/10/2026. Válido hasta : 31/03/2027",
+  "lee": {
+   "energia": {
+    "p1": 0.344871,
+    "p2": 0.258543,
+    "p3": 0.213641
+   },
+   "potencia": {
+    "p1": 0.081382,
+    "p2": 0.007467
+   },
+   "validez": "Precios válidos hasta el 31/03/2027"
+  }
+ },
+ "goiener-indexada": {
+  "texto": "€/kW-año P1 29,704413 P2 2,725423 Desglose de la potencia Periodo Margen Goiener Marg.Gnr. Peajes T&D Cargos sistema Carg.Sist. Total P1 2,000000 23,324952 4,379461 29,704413 P2 2,000000 0,443770 0,281653 2,725423 * OMIE considera días festivos para 2026 : el 1 de enero, 6 de enero, 3 de abril, 1 de mayo, 15 de agosto, 12 de octubre, los días 8 y 25 de diciembre. — Energía El precio total del término de energía es la suma del precio libre de la energía más los precios de peajes y cargos del sistema aplicables al consumo, estos últimos son precios regulados. El precio libre de la energía cambiará cada hora dependiendo del coste real en el mercado mayorista. A este coste se le suma una cantidad adicional por la gestión de Goiener, que incluye el margen de la comercializadora, el gasto adicional que esta asume por suministrar energía 100% renovable y la contribución obligatoria al Fondo Nacional de Eficiencia Energética. Aquí se puede conocer con mayor detalle la formación del precio final. El coste de gestión de Goiener se calcula según el consumo y es de 0,022 euros por cada kWh consumido",
+  "lee": {
+   "margen_kwh": 0.022,
+   "potencia": {
+    "p1": 0.081382,
+    "p2": 0.007467
+   }
+  }
+ }
+}

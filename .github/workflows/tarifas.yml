@@ -1,4 +1,5 @@
-# Cada día: importa las ofertas del comparador oficial de la CNMC y las publica solas si pasan los controles
+# Cada día: lee los precios de las compañías que no están en la CNMC (scripts/leer-webs.mjs) y los guarda; después
+# importa las ofertas del comparador oficial de la CNMC y las publica solas si pasan los controles
 # (scripts/controlar-catalogo.mjs), los tests y el build. El siguiente build diario las pone en la web.
 # Si algo no pasa, no se publica: queda un PR para revisarlo (siempre el mismo, con el último catálogo) y la ejecución
 # acaba en rojo para que GitHub mande un correo.
@@ -11,6 +12,11 @@ on:
   schedule:
     - cron: "0 5 * * *"
   workflow_dispatch:
+    inputs:
+      todas:
+        description: Volver a leer las webs aunque ya se hayan leído hoy
+        type: boolean
+        default: false
 
 concurrency:
   group: catalogo-cnmc
@@ -26,7 +32,7 @@ env:
 jobs:
   importar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -38,10 +44,22 @@ jobs:
         run: |
           echo "hecho=$(jq -r --arg d "$(date -u +%F)" '.actualizado == $d' data/tarifas.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
-        if: ${{ steps.hoy.outputs.hecho != 'true' }}
         with:
           node-version: 24
           cache: npm
+      # Va aparte del catálogo de la CNMC: si uno de los dos falla, el otro se publica igual. No repite lo ya leído hoy.
+      - name: Leer las webs de las compañías
+        id: webs
+        run: |
+          node scripts/leer-webs.mjs ${{ inputs.todas && '--todas' || '' }} > "$RUNNER_TEMP/webs.md" && echo "ok=true" >> "$GITHUB_OUTPUT" || echo "ok=false" >> "$GITHUB_OUTPUT"
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/webs.md"
+          git config user.name "comparadortarifaluz-bot"
+          git config user.email "bot@comparadortarifaluz.es"
+          git add data/tarifas-manuales.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Precios de las webs de las compañías $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 15; done
+          exit 1
       - name: Importar de la CNMC
         if: ${{ steps.hoy.outputs.hecho != 'true' }}
         run: |
@@ -90,4 +108,11 @@ jobs:
             gh pr create --head "$RAMA" --title "$T" --body-file "$RUNNER_TEMP/resumen.md"
           fi
           echo "::error::El catálogo de la CNMC no se ha publicado: revisa el PR"
+          exit 1
+      # Al final, para no parar lo demás: la ejecución en rojo hace que GitHub mande un correo.
+      - name: Avisar si hay que mirar alguna web
+        if: ${{ !cancelled() && steps.webs.outputs.ok == 'false' }}
+        run: |
+          cat "$RUNNER_TEMP/webs.md"
+          echo "::error::Hay precios de compañías que mirar (scripts/leer-webs.mjs)"
           exit 1

@@ -112,6 +112,15 @@ Para activarlos:
 3. Crea cuatro bloques de anuncios: *display* adaptable (horizontal), *in-article* (articulo), *display* vertical (lateral) y *multiplex*. Copia el `ca-pub-…` y los `data-ad-slot` en `anuncios.json` y pon `"activo": true`.
 4. Despliega: se generan `ads.txt` con tu `pub-…`, el script de AdSense y la sección de publicidad de las páginas de cookies y privacidad.
 
+## Precios de las webs de las compañías, a diario
+
+Muchas compañías no publican su oferta en la CNMC. Sus tarifas están en `data/tarifas-manuales.json` y `scripts/leer-webs.mjs` las actualiza cada día en la web oficial, dentro de `.github/workflows/tarifas.yml` y antes del catálogo de la CNMC.
+
+- **Añadir una tarifa:** se pone en `data/tarifas-manuales.json` con su `url_fuente`, se escribe su lector en `scripts/lib/lectores.mjs` (mismo `id`) y se guarda el extracto para los tests con `node scripts/extractos-webs.mjs`.
+- **Si algo no cuadra** (la página cambia, el precio salta más de un 25 % o cambia el descuento) se queda el último precio. La ejecución acaba en rojo, y GitHub manda un correo, si hay un salto o si una web lleva 2 días sin poder leerse. Si el precio nuevo es bueno: `node scripts/leer-webs.mjs --aceptar=id`.
+- **Por revisar:** a los 7 días sin poder leerla, la tarifa baja al final del ranking.
+- **A mano:** Iberdrola y Gana Energía no dejan leer su web a programas que se identifican. Hay que copiar sus precios; cuando pasa la fecha de `validez`, salen «por revisar» y llega el aviso.
+
 ## Catálogo de la CNMC, a diario
 
 `.github/workflows/tarifas.yml` importa cada día las ofertas de la CNMC y las guarda en `main` sin intervención si pasan los controles, los tests y el build. El siguiente build diario las publica.

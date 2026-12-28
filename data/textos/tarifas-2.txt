@@ -485,9 +485,9 @@ r En Baser, la comercializadora de referencia del mismo grupo. TotalEnergies sol
 
 @totalenergies-a-tu-aire-programa-tu-ahorro-luz
 p «Programar el ahorro» quiere decir que hay tres precios y que te toca a ti aprovecharlos. La punta cuesta {veces} veces el valle. Sin hacer nada, un hogar pagaría {vs:totalenergies-a-tu-aire-siempre-luz} que con la versión de precio único, o sea, casi lo mismo.
-p A diferencia de aquella, no vemos publicado un límite de 4.000 kWh, así que es la alternativa natural de TotalEnergies para casas con bastante consumo y electrodomésticos programables. Una vivienda grande quedaría en {gra} al año.
+p Estos precios son para quien gasta menos de 4.000 kWh al año. Por encima, TotalEnergies aplica otra tabla con la energía bastante más cara y la potencia algo más barata; la tenemos en una ficha aparte. Mira tu consumo de los últimos doce meses antes de pedirla.
 q ¿Los precios por periodo son oficiales?
-r Son los que publica la web, pero sin indicar a qué hora corresponde cada uno. Los hemos asignado de más caro a más barato, que es lo lógico; compruébalo en el contrato.
+r Sí. Los leemos cada día en la tabla de su web, que da el precio sin impuestos de la punta (P1), el llano (P2) y el valle (P3).
 q ¿Qué programo primero?
 r El termo, si es eléctrico, porque es lo que más gasta. Después, el lavavajillas y la lavadora.
 
