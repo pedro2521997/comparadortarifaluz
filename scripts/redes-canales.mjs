@@ -185,11 +185,39 @@ export async function publicacionConsejo(hoy) {
   return c && { clave: "consejo", fecha: hoy, redes: ["telegramLuz"], html: true, ...c };
 }
 
-// ---------------- Promoción cruzada (una vez por semana) ----------------
+// ---------------- Promoción (una vez por semana cada una) ----------------
 
-/** Viernes: el canal de gasolina, para el fin de semana. (El sábado, el de gasolina invita a este: eso lo publica su repositorio.) */
+const CANAL_LUZ = "https://t.me/comparadortarifaluz";
+/** Lo que recibe la otra persona al pulsar «Enviar». */
+const RECOMENDACION = "Este canal gratis de Telegram avisa cada día de las horas más baratas de la luz de hoy y de mañana:";
+/** Cuatro textos que se turnan, para no repetir el mismo todos los domingos. */
+const COMPARTIR = [
+  ["🙌 <b>¿Nos ayudas a crecer?</b>", "En ComparadorTarifaLuz queremos que más gente sepa a qué hora le sale más barata la luz. Si invitas a una sola persona al canal, ya nos ayudas muchísimo. ¡Es gratis para todos!"],
+  ["👨‍👩‍👧 <b>¡Comparte el canal con los tuyos!</b>", "¿Tienes un grupo de familia, de amigos o de vecinos? Al equipo de ComparadorTarifaLuz nos encantaría que les pasaras este canal: verán gratis, cada día, las mejores horas para poner la lavadora. ¡Gracias por ayudarnos!"],
+  ["💚 <b>¡Queremos llegar a más gente!</b>", "Cada día publicamos aquí, gratis, las horas más baratas de la luz. Si te resulta útil, el equipo de ComparadorTarifaLuz te agradecería mucho que compartieras el canal con tu familia y tus amigos. ¡Es solo un momento y nos ayudas un montón!"],
+  ["💡 <b>¡Gracias por estar aquí!</b>", "Si el canal te ayuda a elegir mejor cuándo usar la luz, compártelo con alguien a quien también le venga bien. Es gratuito, y para el equipo de ComparadorTarifaLuz cada persona nueva cuenta."],
+];
+
+/** Domingo: invitación a compartir el canal, con botones que abren WhatsApp o Telegram con el mensaje ya escrito. */
+function invitacionCompartir(hoy) {
+  const [titulo, cuerpo] = COMPARTIR[Math.floor(nDia(hoy) / 7) % COMPARTIR.length];
+  return {
+    clave: "compartir",
+    fecha: hoy,
+    redes: ["telegramLuz"],
+    html: true,
+    texto: [titulo, ``, cuerpo].join("\n"),
+    botones: [
+      [{ text: "💬 Enviar por WhatsApp", url: `https://wa.me/?text=${encodeURIComponent(`${RECOMENDACION} ${CANAL_LUZ}`)}` }],
+      [{ text: "📲 Enviar por Telegram", url: `https://t.me/share/url?url=${encodeURIComponent(CANAL_LUZ)}&text=${encodeURIComponent(RECOMENDACION)}` }],
+    ],
+  };
+}
+
+/** Domingo: compartir este canal. Viernes: el canal de gasolina, para el fin de semana. (El sábado, el de gasolina invita a este: eso lo publica su repositorio.) */
 export function publicacionPromo(hoy) {
   const d = diaSemana(hoy);
+  if (d === 0) return invitacionCompartir(hoy);
   if (d === 5)
     return {
       clave: "promo-gasolina",

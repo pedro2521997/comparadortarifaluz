@@ -1,6 +1,6 @@
 // Publica en redes sociales los datos del día, sin intervención:
 //  - Luz de mañana (PVPC) en cuanto Red Eléctrica la publica (ejecución de la tarde del build diario).
-//  - La luz de hoy, el consejo del día y la invitación de los viernes, solo en Telegram (scripts/redes-canales.mjs).
+//  - La luz de hoy, el consejo del día y las invitaciones de los viernes y los domingos, solo en Telegram (scripts/redes-canales.mjs).
 // La gasolina la publica powerpricenow.com, que está en otro repositorio, en su propio canal.
 // Cada red solo se usa si sus secretos existen; sin ninguno, el script no hace nada.
 //   X:        X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET (OAuth 1.0a, permiso de lectura y escritura)
@@ -25,8 +25,9 @@ const ESTADO = new URL("redes.json", DATA);
 const LUZ = "https://comparadortarifaluz.es";
 const PPN = "https://powerpricenow.com/es";
 
-/** Marca la visita como venida de la red (Telegram no manda «referer»: sin esto no se distingue en la analítica). */
-export const conUtm = (url, red, campana) => `${url}?utm_source=${red}&utm_medium=social&utm_campaign=${campana}`;
+/** Marca la visita como venida de la red (Telegram no manda «referer»: sin esto no se distingue en la analítica).
+ *  Los enlaces que ya llevan parámetros (los de compartir) se dejan igual: la marca acabaría dentro del mensaje. */
+export const conUtm = (url, red, campana) => (url.includes("?") ? url : `${url}?utm_source=${red}&utm_medium=social&utm_campaign=${campana}`);
 
 // ---------------- Fechas y formato ----------------
 
@@ -325,7 +326,7 @@ async function main() {
   const candidatas = [];
   if (toca("luz-hoy", 7, 11)) candidatas.push(publicacionLuzHoy(hoy, imagenLuz));
   if (toca("consejo", 12, 16)) candidatas.push(await publicacionConsejo(hoy));
-  if (toca("promo", 17, 22)) candidatas.push(publicacionPromo(hoy) ?? (simular ? publicacionPromo("2026-12-11") : null));
+  if (toca("promo", 17, 22)) candidatas.push(...(simular ? ["2026-12-11", "2026-12-13"] : [hoy]).map(publicacionPromo));
   if (toca("luz", 18, 23)) candidatas.push(publicacionLuz(hoy) ?? (simular ? publicacionLuz(sumarDias(hoy, -1)) : null));
 
   const sharp = (await import("sharp")).default;
