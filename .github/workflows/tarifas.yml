@@ -76,6 +76,7 @@ jobs:
           npm run build || { ok=false; printf '\n**No se puede construir la web.** El detalle está en la ejecución.\n' >> "$R"; }
           [ "$ok" = true ] && node scripts/redirecciones-fichas.mjs --guardar
           cat "$R" >> "$GITHUB_STEP_SUMMARY"
+          grep -q '^\*\*Avisos' "$R" && echo "avisos=true" >> "$GITHUB_OUTPUT"
           echo "ok=$ok" >> "$GITHUB_OUTPUT"
       - name: Publicar
         if: ${{ steps.control.outputs.ok == 'true' }}
@@ -110,9 +111,10 @@ jobs:
           echo "::error::El catálogo de la CNMC no se ha publicado: revisa el PR"
           exit 1
       # Al final, para no parar lo demás: la ejecución en rojo hace que GitHub mande un correo.
-      - name: Avisar si hay que mirar alguna web
-        if: ${{ !cancelled() && steps.webs.outputs.ok == 'false' }}
+      - name: Avisar si hay algo que mirar
+        if: ${{ !cancelled() && (steps.webs.outputs.ok == 'false' || steps.control.outputs.avisos == 'true') }}
         run: |
           cat "$RUNNER_TEMP/webs.md"
-          echo "::error::Hay precios de compañías que mirar (scripts/leer-webs.mjs)"
+          [ ! -f "$RUNNER_TEMP/resumen.md" ] || cat "$RUNNER_TEMP/resumen.md"
+          echo "::error::Hay precios o compañías que mirar"
           exit 1

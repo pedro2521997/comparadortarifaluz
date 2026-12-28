@@ -18,8 +18,14 @@ const MIN_TARIFAS = 20;
 export const salto = (a, b) => (Math.abs(b - a) >= MIN_DIFERENCIA && a > 0 ? Math.abs(b / a - 1) : 0);
 const pct = (x) => `${Math.round(x * 100)} %`;
 
-/** Compara dos catálogos ({ tarifas }). `motivos` vacío = se puede publicar. */
-export function controlar(anterior, nuevo, descartadas = []) {
+/** Primera palabra del nombre: «ENDESA ENERGÍA S.A.U.» y «Endesa» son la misma compañía. */
+const compania = (t) => t.comercializadora.replace(/^ENI /i, "").split(/[\s,]/)[0].toLowerCase();
+
+/**
+ * Compara dos catálogos ({ tarifas }). `motivos` vacío = se puede publicar. Los `avisos` no lo impiden, pero hay que mirarlos:
+ * el 28/12/2026 Plenitude dejó la CNMC y seguía vendiendo en su web una de las tarifas más baratas.
+ */
+export function controlar(anterior, nuevo, descartadas = [], manuales = []) {
   const deCnmc = (c) => new Map(c.tarifas.filter((t) => t.origen === "cnmc").map((t) => [t.id, t]));
   const antes = deCnmc(anterior), ahora = deCnmc(nuevo);
   const altas = [...ahora.values()].filter((t) => !antes.has(t.id));
@@ -35,20 +41,25 @@ export function controlar(anterior, nuevo, descartadas = []) {
     const mayor = Math.max(...["p1", "p2", "p3"].map((p) => salto(a.energia[p], t.energia[p])), salto(a.potencia.p1 + a.potencia.p2, t.potencia.p1 + t.potencia.p2));
     if (mayor > MAX_CAMBIO) motivos.push(`${t.comercializadora} · ${t.nombre}: un precio cambia un ${pct(mayor)}`);
   }
+  const avisos = [];
+  const siguen = new Set([...ahora.values(), ...manuales].map(compania)), enWebs = new Set(manuales.map(compania));
+  for (const c of new Set(bajas.filter((t) => !siguen.has(compania(t))).map((t) => t.comercializadora))) avisos.push(`${c} ya no tiene ninguna tarifa en la CNMC: mira si las sigue vendiendo en su web`);
+  for (const t of altas) if (enWebs.has(compania(t))) avisos.push(`${t.comercializadora} · ${t.nombre} entra en la CNMC y ya leemos la web de esa compañía: mira si sale repetida`);
   if (ahora.size < MIN_TARIFAS) motivos.push(`Solo hay ${ahora.size} tarifas de la CNMC`);
   if (antes.size && bajas.length / antes.size > MAX_BAJAS) motivos.push(`Desaparecen ${bajas.length} de ${antes.size} tarifas (${pct(bajas.length / antes.size)})`);
   const sinRespuesta = descartadas.filter((d) => d.problemas.some((p) => /no responde/i.test(p)));
   if (sinRespuesta.length) motivos.push(`La CNMC no ha dado el detalle de ${sinRespuesta.length} ofertas`);
-  return { altas, bajas, cambios, motivos };
+  return { altas, bajas, cambios, motivos, avisos };
 }
 
 /** Resumen en Markdown (texto del PR y de la ejecución en GitHub). */
-export function resumenMd({ altas, bajas, cambios, motivos }) {
+export function resumenMd({ altas, bajas, cambios, motivos, avisos = [] }) {
   const lista = (titulo, l) => (l.length ? [``, `**${titulo} (${l.length})**`, ``, ...l] : []);
   const n = (t) => `- ${t.comercializadora} · ${t.nombre}`;
   const e = (t) => [t.energia.p1, t.energia.p2, t.energia.p3].join(" / ");
   return [
     motivos.length ? `**No se ha publicado solo. Revisa:**\n\n${motivos.map((m) => `- ${m}`).join("\n")}` : `Controles superados.`,
+    ...lista("Avisos", avisos.map((x) => `- ${x}`)),
     ...lista("Nuevas", altas.map(n)),
     ...lista("Desaparecen", bajas.map(n)),
     ...lista("Cambian de precio", cambios.map((c) => `${n(c.ahora)}: energía ${e(c.antes)} → ${e(c.ahora)} €/kWh`)),
@@ -58,7 +69,7 @@ export function resumenMd({ altas, bajas, cambios, motivos }) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const leer = (f) => JSON.parse(readFileSync(f, "utf8"));
   const [anterior, nuevo = "data/tarifas.json", descartadas = "data/cnmc/descartadas-ultima.json"] = process.argv.slice(2);
-  const r = controlar(leer(anterior), leer(nuevo), existsSync(descartadas) ? leer(descartadas) : []);
+  const r = controlar(leer(anterior), leer(nuevo), existsSync(descartadas) ? leer(descartadas) : [], leer("data/tarifas-manuales.json").tarifas);
   console.log(resumenMd(r));
   if (r.motivos.length) process.exitCode = 1;
 }

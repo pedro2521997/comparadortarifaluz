@@ -317,5 +317,100 @@
     "p2": 0.007467
    }
   }
+ },
+ "plenitude-facil-plus-36-hasta-5000": {
+  "texto": "Hasta 5 MWh de consumo anual P1-P2 (P. Punta y P. Valle) P1-P2-P3 Sin impuestos 0,112498 0,089992",
+  "lee": {
+   "potencia": {
+    "p1": 0.112498,
+    "p2": 0.112498
+   },
+   "energia": {
+    "p1": 0.089992,
+    "p2": 0.089992,
+    "p3": 0.089992
+   }
+  }
+ },
+ "plenitude-facil-plus-36-desde-5000": {
+  "texto": "Más de 5 MWh de consumo anual P1-P2 (P. Punta y P. Valle) P1-P2-P3 Sin impuestos 0,112498 0,138437",
+  "lee": {
+   "potencia": {
+    "p1": 0.112498,
+    "p2": 0.112498
+   },
+   "energia": {
+    "p1": 0.138437,
+    "p2": 0.138437,
+    "p3": 0.138437
+   }
+  }
+ },
+ "plenitude-facil-plus-luz": {
+  "texto": "Hasta 5kW de POTENCIA P1-P2 (P. Punta y P. Valle) P1-P2-P3 Sin impuestos 0,112498 0,156636",
+  "lee": {
+   "potencia": {
+    "p1": 0.112498,
+    "p2": 0.112498
+   },
+   "energia": {
+    "p1": 0.156636,
+    "p2": 0.156636,
+    "p3": 0.156636
+   }
+  }
+ },
+ "plenitude-facil-plus-luz-5kw": {
+  "texto": "Más de 5kW de POTENCIA (Hasta 15kW) P1-P2 (P. Punta y P. Valle) P1-P2-P3 Sin impuestos 0,112498 0,176964",
+  "lee": {
+   "potencia": {
+    "p1": 0.112498,
+    "p2": 0.112498
+   },
+   "energia": {
+    "p1": 0.176964,
+    "p2": 0.176964,
+    "p3": 0.176964
+   }
+  }
+ },
+ "plenitude-facil-plus-3-periodos": {
+  "texto": "Hasta 5kW de POTENCIA P1-P2 (P. Punta y P. Valle) P1 P2 P3 Sin impuestos 0,099984 0,291209 0,223568 0,118912",
+  "lee": {
+   "potencia": {
+    "p1": 0.099984,
+    "p2": 0.099984
+   },
+   "energia": {
+    "p1": 0.291209,
+    "p2": 0.223568,
+    "p3": 0.118912
+   }
+  }
+ },
+ "plenitude-facil-plus-3-periodos-5kw": {
+  "texto": "Más de 5kW de POTENCIA (Hasta 15kW) P1-P2 (P. Punta y P. Valle) P1 P2 P3 Sin impuestos 0,099984 0,298314 0,228643 0,136167",
+  "lee": {
+   "potencia": {
+    "p1": 0.099984,
+    "p2": 0.099984
+   },
+   "energia": {
+    "p1": 0.298314,
+    "p2": 0.228643,
+    "p3": 0.136167
+   }
+  }
+ },
+ "plenitude-tendencia": {
+  "texto": "Según Precio de Mercado SPM P2 SPM SPM P3 SPM SPM Potencia P1 0,075902 €/kW/día 0,096537 €/kW/día P2 0,001987 €/kW/día 0,002527 €/kW/día Con impuestos Sin descuento 3,5 €/mes 4,24 €/mes Luz Hogar Tarifa Tendencia FEE 0 €/MWh",
+  "lee": {
+   "potencia": {
+    "p1": 0.075902,
+    "p2": 0.001987
+   },
+   "cuota_fija_mes": 3.5,
+   "margen_kwh": 0
+  }
  }
 }

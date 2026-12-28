@@ -9,6 +9,7 @@ import aparatosGuiaJson from "../../../../data/aparatos-guia.json";
 import provinciasJson from "../../../../data/provincias.json";
 import ajustesJson from "../../../../data/mercado-ajustes.json";
 import type { Regulados, Tarifa } from "@lst/tarifa";
+import { slugTarifa } from "./ranking";
 
 export interface DiaPrecios {
   fecha: string;
@@ -40,8 +41,10 @@ export interface Aparato {
   fuente: { nombre: string; url: string };
 }
 
-/** Catálogo completo: PVPC + tarifas importadas de la CNMC + tarifas añadidas a mano. */
-export const tarifas = [...tarifasJson.tarifas, ...tarifasManualesJson.tarifas] as Tarifa[];
+/** Catálogo completo: PVPC + tarifas importadas de la CNMC + las de las webs que no estén ya en la CNMC. */
+const deCnmc = tarifasJson.tarifas as Tarifa[];
+const enCnmc = new Set(deCnmc.map(slugTarifa));
+export const tarifas = [...deCnmc, ...(tarifasManualesJson.tarifas as Tarifa[]).filter((t) => !enCnmc.has(slugTarifa(t)))];
 export const catalogoActualizado = tarifasJson.actualizado as string;
 export const regulados = reguladosJson as unknown as Regulados;
 export const festivos = festivosJson.fechas;
