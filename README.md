@@ -147,7 +147,7 @@ Si el token caduca, todo vuelve a depender de los horarios de GitHub: apunta la 
 `scripts/redes.mjs` se ejecuta en cada «Build diario» y publica sin intervención, con texto de plantilla y una imagen generada con los datos (sin IA, para que ninguna cifra sea inventada):
 
 - **Luz de mañana** (de 18 a 23 h de Madrid, en cuanto está el PVPC): franja más barata y más cara, media y comparación con hoy. Enlaza a `comparadortarifaluz.es/precio-luz-manana/`.
-- **La luz de hoy, el consejo del día y la invitación de los viernes**: solo en el canal de Telegram.
+- **La luz de hoy, el consejo del día y las invitaciones de los viernes y los domingos**: solo en el canal de Telegram.
 
 En X los tuits van sin enlace: X los enseña menos y, con la API de pago por uso, un tuit con URL cuesta 0,20 $ frente a 0,015 $ (unos 0,05 $ al día en total con la imagen y su texto alternativo). La web está en el perfil y en la imagen. Cada red se activa al poner sus secretos en GitHub (*Settings → Secrets and variables → Actions*); sin ellos no se publica nada:
 
@@ -170,6 +170,7 @@ En el canal de Telegram, «la luz de hoy» y «la luz de mañana» las publica e
 | 7:30 (Worker) | ☀️ La luz de hoy, con la tabla de las 24 horas |
 | ~13 h | 💡 Consejo: lunes y jueves tarifas más baratas, martes y viernes cuánto cuesta un aparato hoy, miércoles y sábado una guía, domingo la semana |
 | ~18 h o con la luz de mañana | 🚗 Viernes: invitación al canal de gasolina de powerpricenow.com |
+| ~20:30, con la luz de mañana | 💚 Domingo: invitación a compartir el canal, con botones de WhatsApp y Telegram (cuatro textos que se turnan) |
 | ~20:30 (Worker) | 🌙 La luz de mañana, en cuanto la publica Red Eléctrica |
 
 La web promociona el canal en las páginas de precio, comparador, aparatos y guías, y en `/telegram/`. Los enlaces están en `apps/web/src/config.ts` (`TELEGRAM_LUZ_URL`, `TELEGRAM_URL`, `BOT_LUZ_URL`).
