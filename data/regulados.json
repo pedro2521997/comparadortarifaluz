@@ -84,10 +84,19 @@
       "p1": 0.084429,
       "p2": 0.00199,
       "vigente_desde": "2026-01-01",
-      "vigente_hasta": null,
+      "vigente_hasta": "2026-12-31",
       "fuente": "https://comparador.cnmc.gob.es/",
       "verificar": false,
       "nota": "Comparador oficial de la CNMC, oferta PVPC 2026–2027: 30,816429 €/kW·año en P1 y 0,726429 €/kW·año en P2 (peajes, cargos y margen de comercialización)."
+    },
+    {
+      "p1": 0.083182,
+      "p2": 0.001923,
+      "fuente": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27471",
+      "verificar": false,
+      "nota": "Peajes BOE-A-2026-27471 + cargos BOE-A-2026-27419 (scripts/regulados-boe.mjs).",
+      "vigente_desde": "2027-01-01",
+      "vigente_hasta": null
     }
   ],
   "peajes_cargos_energia_eur_kwh": [
@@ -106,10 +115,20 @@
       "p2": 0.029267,
       "p3": 0.003292,
       "vigente_desde": "2026-01-01",
-      "vigente_hasta": null,
+      "vigente_hasta": "2026-12-31",
       "fuente": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26348",
       "verificar": false,
       "nota": "Peajes (Resolución CNMC de 18/12/2025) + cargos 2026. P1 = 0,033261 peaje + 0,064292 cargo. Coinciden varias fuentes."
+    },
+    {
+      "p1": 0.092542,
+      "p2": 0.027513,
+      "p3": 0.00315,
+      "fuente": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27471",
+      "verificar": false,
+      "nota": "Peajes BOE-A-2026-27471 + cargos BOE-A-2026-27419 (scripts/regulados-boe.mjs).",
+      "vigente_desde": "2027-01-01",
+      "vigente_hasta": null
     }
   ],
   "perdidas_2_0td": [
