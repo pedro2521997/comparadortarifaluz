@@ -50,6 +50,17 @@ describe("periodos 2.0TD", () => {
 });
 
 describe("factura", () => {
+  it("descuenta la energía a ciertas horas, como Sun Club (45 % de 12 a 18 h)", () => {
+    const ls = mesPlano("2026-10-01", 31); // 0,5 kWh cada hora: 93 kWh de 12 a 18 h
+    const pot = { p1: 4.6, p2: 4.6 };
+    const sin = calcularFactura(ls, fija, pot, ctx);
+    const con = calcularFactura(ls, { ...fija, descuento_horas: { pct: 0.45, desde: 12, hasta: 18 } }, pot, ctx);
+    expect(con.kwhConDescuento).toBeCloseTo(93, 6);
+    expect(con.descuentoHoras).toBeCloseTo(93 * 0.12 * 0.45, 2);
+    expect(sin.energia - con.energia).toBeCloseTo(con.descuentoHoras, 1);
+    expect(sin.total - con.total).toBeCloseTo(con.descuentoHoras * 1.0511 * 1.21, 1);
+    expect(sin.descuentoHoras).toBe(0);
+  });
   it("aplica la rebaja de impuestos del 22 de marzo al 31 de mayo de 2026", () => {
     const abril = calcularFactura(mesPlano("2026-04-01", 30), fija, { p1: 4.6, p2: 4.6 }, ctx);
     expect(abril.iva / abril.baseIva).toBeCloseTo(0.1, 3);
