@@ -1,0 +1,59 @@
+---
+// Fecha siempre en dd/mm/aaaa. <input type="date"> la enseña en el idioma del navegador (mm/dd/aaaa si está en inglés),
+// así que se escribe en un campo de texto y el del navegador solo pone el calendario. Lógica en scripts/fechas.ts.
+import { fechaCorta } from "../lib/formato";
+interface Props {
+  id: string;
+  etiqueta: string;
+  /** AAAA-MM-DD */
+  valor?: string;
+  ayuda?: string;
+}
+const { id, etiqueta, valor, ayuda } = Astro.props;
+---
+
+<div class="field">
+  <label for={id}>{etiqueta}</label>
+  <div class="fecha">
+    <input id={id} type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" maxlength="10" value={valor ? fechaCorta(valor) : undefined} data-fecha />
+    <button type="button" class="fecha__boton" aria-label={`Abrir el calendario: ${etiqueta.replace(" *", "")}`} hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm-2 8h14v10H5V10z"></path></svg>
+    </button>
+    <input type="date" class="fecha__nativa" tabindex="-1" aria-hidden="true" />
+  </div>
+  {ayuda && <span class="hint">{ayuda}</span>}
+</div>
+
+<style>
+  .fecha {
+    position: relative;
+  }
+  .fecha > [data-fecha] {
+    padding-right: 48px;
+  }
+  .fecha__boton {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 48px;
+    border: 0;
+    background: none;
+    color: var(--color-canopy);
+    cursor: pointer;
+  }
+  .fecha__boton:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+  .fecha > .fecha__nativa {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Dibujo from "../components/Dibujo.astro";
 import Base from "../layouts/Base.astro";
+import CampoFecha from "../components/CampoFecha.astro";
 import SubirFichero from "../components/SubirFichero.astro";
 import DondeEnFactura from "../components/DondeEnFactura.astro";
 import { tarifas, festivos } from "../lib/datos";
@@ -64,8 +65,8 @@ const schema = [
           </fieldset>
           <div id="cf-m-manual" class="stack" style="--stack:16px;margin-top:16px">
             <div class="form-grid form-grid--2">
-              <div class="field"><label for="cf-desde">Primer día de la factura</label><input id="cf-desde" type="date" value={iniMesPasado} /></div>
-              <div class="field"><label for="cf-hasta">Último día de la factura</label><input id="cf-hasta" type="date" value={finMesPasado} /></div>
+              <CampoFecha id="cf-desde" etiqueta="Primer día de la factura" valor={iniMesPasado} />
+              <CampoFecha id="cf-hasta" etiqueta="Último día de la factura" valor={finMesPasado} />
             </div>
             <div class="form-grid form-grid--3">
               <div class="field"><label for="cf-k1">kWh en punta</label><input id="cf-k1" type="number" min="0" step="1" inputmode="decimal" value="60" /><span class="hint">P1: de 10 a 14 y de 18 a 22 h</span></div>
@@ -201,6 +202,7 @@ const schema = [
 <script>
   import { facturasPorCiclo, calcularFactura, generarLecturas, diasEntre, type Lectura, type Tarifa, type TipoPerfil } from "@lst/tarifa";
   import { montarSubida } from "../scripts/fichero-ui";
+  import { leerFecha } from "../scripts/fechas";
   import { cargarRango, cargarMercado } from "../lib/precios-cliente";
   import { adelantarDatos, cargarCatalogo, SIN_CATALOGO } from "../lib/catalogo-cliente";
   import { barras } from "../lib/graficas";
@@ -239,9 +241,10 @@ const schema = [
 
   /** Consumo hora a hora del periodo de la factura, repartiendo los kWh que escribe el usuario. */
   function lecturasManuales(): { ls: Lectura[]; desde: string; hasta: string } | string {
-    const desde = $<HTMLInputElement>("cf-desde").value;
-    const hasta = $<HTMLInputElement>("cf-hasta").value;
-    if (!desde || !hasta || hasta < desde) return "Revisa las fechas: el último día tiene que ser igual o posterior al primero.";
+    const desde = leerFecha("cf-desde");
+    const hasta = leerFecha("cf-hasta");
+    if (!desde || !hasta) return "Escribe las fechas de la factura con día, mes y año: dd/mm/aaaa.";
+    if (hasta < desde) return "Revisa las fechas: el último día tiene que ser igual o posterior al primero.";
     const dias = diasEntre(desde, hasta);
     if (dias > 366) return "El periodo no puede pasar de un año.";
     const total = v("cf-ktotal");

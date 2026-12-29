@@ -24,6 +24,10 @@ export function usoDe(t: Tarifa): Uso {
   return "hogar";
 }
 
+/** Por qué una factura puede ser más barata que todo el catálogo. */
+export const PAGAS_MENOS =
+  "Suele ser por un precio contratado hace tiempo que ya no se ofrece, un descuento temporal o un saldo a favor (placas, bono social, regularización). Antes de cambiar, mira hasta cuándo te mantienen esas condiciones.";
+
 export interface Hogar {
   /** kWh al año */
   anual: number;

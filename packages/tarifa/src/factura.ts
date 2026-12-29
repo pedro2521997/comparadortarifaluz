@@ -112,6 +112,12 @@ export function impuestoZona(zona: Zona | undefined, ivaPeninsula: number, poten
   return ivaPeninsula;
 }
 
+/** IVA de ese día para esa potencia: el reducido puede tener un límite de kW. */
+function ivaPara(iva: Regulados["iva"][number], potencias: Potencias): number {
+  const fuera = iva.potencia_max_kw !== undefined && Math.max(potencias.p1, potencias.p2) > iva.potencia_max_kw;
+  return fuera ? (iva.valor_resto ?? iva.valor) : iva.valor;
+}
+
 export interface Factura {
   tarifaId: string;
   desde: string;
@@ -178,7 +184,7 @@ interface DiaPreparado {
   bono: number;
   iee: { valor: number; minimo_eur_mwh: number };
   alquiler: number;
-  iva: number;
+  iva: Regulados["iva"][number];
   /** Todos los impuestos y costes regulados tienen valor vigente ese día */
   exacto: boolean;
   indexada: ReguladosIndexada;
@@ -222,7 +228,7 @@ export function prepararCalculo(lecturas: Lectura[], ctx: Contexto): Preparado {
     dias.push({
       fecha, lecturas: delDia, periodos, kwh,
       potenciaPvpc: vigenteEn(ctx.regulados.pvpc_potencia_eur_kw_dia, fecha),
-      bono: bono.valor.valor, iee: iee.valor, alquiler: alquiler.valor.valor, iva: iva.valor.valor,
+      bono: bono.valor.valor, iee: iee.valor, alquiler: alquiler.valor.valor, iva: iva.valor,
       exacto: bono.exacto && iee.exacto && alquiler.exacto && iva.exacto,
       indexada: reguladosIndexada(fecha, ctx.regulados),
     });
@@ -348,7 +354,7 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
     bonoSocial += bonoDia;
     iee += ieeDia;
     alquiler += dia.alquiler;
-    const ivaDia = impuestoZona(ctx.zona, dia.iva, potencias);
+    const ivaDia = impuestoZona(ctx.zona, ivaPara(dia.iva, potencias), potencias);
     iva += baseDia * ivaDia;
     if (exc) {
       const m = meses.get(fecha.slice(0, 7)) ?? { energia: 0, valor: 0, iee: 0, iva: 0 };
