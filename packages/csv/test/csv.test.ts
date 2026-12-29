@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { leerConsumos, leerConMapeo, numero, fechaISO, horaDecimal } from "../src/index";
+import { decodificar, leerConsumos, leerConMapeo, primerasLineas, numero, fechaISO, horaDecimal } from "../src/index";
 
 // Ficheros de ejemplo sintéticos con la forma de cada fuente. Sustituir por ficheros reales
 // anonimizados en cuanto se reúnan (Fase 0).
@@ -110,6 +110,57 @@ describe("cuartohorario en Wh", () => {
     if (!r.ok) return;
     expect(r.lecturas).toHaveLength(24);
     expect(r.lecturas.every((l) => Math.abs(l.kwh - 0.1) < 1e-9)).toBe(true);
+  });
+});
+
+describe("ficheros abiertos y guardados con Excel o Numbers", () => {
+  const datadis = ["CUPS;Fecha;Hora;Consumo_kWh;Metodo_obtencion", ...filas(["2026/01/05", "2026/01/20"], (f, h, k) => `${CUPS};${f};${String(h).padStart(2, "0")}:00;${k};Real`)];
+  const horas = (t: string) => {
+    const r = leerConsumos(t);
+    expect(r.ok).toBe(true);
+    return r.ok ? r : null;
+  };
+  const utf16 = (t: string, marca: boolean, le = true) => {
+    const b = [...(marca ? "\ufeff" : "") + t].flatMap((c) => (le ? [c.charCodeAt(0) & 255, c.charCodeAt(0) >> 8] : [c.charCodeAt(0) >> 8, c.charCodeAt(0) & 255]));
+    return new Uint8Array(b);
+  };
+  it("lee UTF-16 con y sin marca, UTF-8 y Windows-1252", () => {
+    const t = datadis.join("\r\n");
+    for (const b of [utf16(t, true), utf16(t, false), utf16(t, true, false), utf16(t, false, false), new TextEncoder().encode(t)]) {
+      expect(horas(decodificar(b))?.lecturas).toHaveLength(48);
+    }
+    expect(decodificar(new Uint8Array([0x64, 0xed, 0x61]))).toBe("día");
+  });
+  it("explica qué hacer con un ZIP, un Excel o un PDF", () => {
+    expect(() => decodificar(new Uint8Array([0x50, 0x4b, 3, 4]))).toThrow(/descomprímelo/);
+    expect(() => decodificar(new Uint8Array([0x25, 0x50, 0x44, 0x46]))).toThrow(/PDF/);
+  });
+  it("entiende mm/dd/aa y horas AM/PM de un ordenador en inglés", () => {
+    const ls = ["CUPS,Fecha,Hora,Consumo_kWh"];
+    for (const d of ["1/5/26", "1/20/26"]) for (let h = 0; h < 24; h++) ls.push(`${CUPS},${d},${h % 12 || 12}:00:00 ${h < 12 ? "AM" : "PM"},0.2`);
+    const r = horas(ls.join("\n"));
+    expect(r?.lecturas).toHaveLength(48);
+    expect([r?.desde, r?.hasta]).toEqual(["2026-01-05", "2026-01-20"]);
+    expect(r?.lecturas[13]).toEqual({ fecha: "2026-01-05", hora: 13, kwh: 0.2 });
+  });
+  it("lee cada línea metida en una sola celda", () => {
+    expect(horas(datadis.map((l) => `"${l}"`).join("\r"))?.lecturas).toHaveLength(48);
+  });
+  it("lee cabeceras en inglés y en catalán y las franjas «00:00 - 01:00»", () => {
+    const f = (cab: string) => [cab, ...Array.from({ length: 24 }, (_, h) => `${CUPS};05/01/2026;${String(h).padStart(2, "0")}:00 - ${String(h + 1).padStart(2, "0")}:00;0,2`)].join("\n");
+    for (const cab of ["cups;date;time;consumptionKWh", "CUPS;Data;Hora;AE_kWh"]) expect(horas(f(cab))?.lecturas.map((l) => l.hora)).toEqual(Array.from({ length: 24 }, (_, h) => h));
+  });
+  it("dice qué falla cuando no se lee nada", () => {
+    const error = (t: string) => {
+      const r = leerConsumos(t);
+      return r.ok ? "" : r.error;
+    };
+    expect(error("Fecha;Consumo_kWh\n2026/01/05;4,2\n2026/01/06;5,1")).toMatch(/por días/);
+    expect(error("Fecha;Hora;Consumo_kWh\nayer;1;4,2")).toMatch(/«ayer»/);
+    expect(error("Fecha;Hora;Consumo_kWh\n2026/01/05;1;nada")).toMatch(/«nada»/);
+  });
+  it("tapa el CUPS en las líneas que se pueden mandar", () => {
+    expect(primerasLineas(datadis.join("\n"))).not.toContain(CUPS.slice(6));
   });
 });
 

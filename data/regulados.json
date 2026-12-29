@@ -12,9 +12,11 @@
       "valor": 0.1,
       "vigente_desde": "2026-03-22",
       "vigente_hasta": "2026-05-31",
-      "fuente": "https://www.endesa.com/es/blog/blog-de-endesa/luz/iva-luz-gas-vuelve-21-junio-2026-actua-antes",
+      "potencia_max_kw": 10,
+      "valor_resto": 0.21,
+      "fuente": "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/marzo/23/medidas-materia-tributacion.html",
       "verificar": true,
-      "nota": "IVA reducido temporal; confirmar en el BOE las condiciones (potencia contratada máxima)."
+      "nota": "Real Decreto-ley 7/2026: 10 % hasta 10 kW de potencia (y con bono social por vulnerabilidad severa). Preveía llegar al 30 de junio; el IPC de abril lo cortó el 1 de junio."
     },
     {
       "valor": 0.21,
@@ -27,10 +29,27 @@
   "iee": [
     {
       "valor": 0.0511269632,
-      "minimo_eur_mwh": 0.5,
+      "minimo_eur_mwh": 1,
       "vigente_desde": "2025-01-01",
-      "vigente_hasta": null,
+      "vigente_hasta": "2026-03-21",
       "fuente": "https://www.endesa.com/es/te-ayudamos/sobre-tu-factura/impuestos-luz-gas",
+      "verificar": true
+    },
+    {
+      "valor": 0.005,
+      "minimo_eur_mwh": 1,
+      "vigente_desde": "2026-03-22",
+      "vigente_hasta": "2026-05-31",
+      "fuente": "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/marzo/23/medidas-materia-tributacion.html",
+      "verificar": true,
+      "nota": "Real Decreto-ley 7/2026. Mismo final que la rebaja del IVA."
+    },
+    {
+      "valor": 0.0511269632,
+      "minimo_eur_mwh": 1,
+      "vigente_desde": "2026-06-01",
+      "vigente_hasta": null,
+      "fuente": "https://axarenergy.com/blog/cambios-factura-luz-2026",
       "verificar": true
     }
   ],

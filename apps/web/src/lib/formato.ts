@@ -48,6 +48,15 @@ export function fechaCorta(fecha: string): string {
   const { y, m, d } = partes(fecha);
   return `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
 }
+/** Lo que escribe una persona ("1/2/2026", "01-02-26", "01022026") → "2026-02-01"; null si no es una fecha real. */
+export function fechaDeTexto(texto: string): string | null {
+  const t = texto.trim();
+  const m = t.match(/^(\d{1,2})[\s/.-]+(\d{1,2})[\s/.-]+(\d{4}|\d{2})$/) ?? t.match(/^(\d{2})(\d{2})(\d{4})$/);
+  if (!m) return null;
+  const iso = `${m[3].length === 2 ? "20" : ""}${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  const d = new Date(`${iso}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === iso ? iso : null;
+}
 export function nombreMes(mes: string): string {
   const [y, m] = mes.split("-").map(Number);
   return `${MESES[m - 1]} de ${y}`;

@@ -2,7 +2,7 @@
 // reconoce el formato y guarda las lecturas en sessionStorage (solo esta pestaña y esta sesión) para
 // poder pasar del comparador al analizador o al calculador sin volver a subirlo.
 
-import { leerConsumos, leerConMapeo, ocultarCups, type Lectura, type Mapeo } from "@lst/csv";
+import { decodificar, leerConsumos, leerConMapeo, ocultarCups, primerasLineas, type Lectura, type Mapeo } from "@lst/csv";
 import { fechaCorta, kwh, num, sumarDias, hoyMadrid } from "../lib/formato";
 
 export interface FicheroLeido {
@@ -56,6 +56,19 @@ export function ficheroEjemplo(): string {
   return lineas.join("\n");
 }
 
+/** Lee el fichero elegido. Si no se puede, lanza un Error con el mensaje para el usuario. */
+export async function leerTexto(f: File): Promise<string> {
+  if (f.size > 30 * 1024 * 1024) throw new Error("El fichero es demasiado grande (más de 30 MB).");
+  const datos = await f.arrayBuffer().catch(() => {
+    throw new Error("No se ha podido abrir el fichero.");
+  });
+  return decodificar(datos);
+}
+
+/** Las primeras líneas, sin el CUPS, para que quien no consiga leer su fichero nos las pueda mandar. */
+export const ayudaFormato = (texto: string) =>
+  `<details class="small"><summary>¿No hay manera? Mándanos cómo es tu fichero</summary><p>Copia estas líneas (hemos tapado el CUPS) y <a href="/contacto/">escríbenos</a>: añadiremos tu formato.</p><pre style="overflow-x:auto;user-select:all">${esc(primerasLineas(texto))}</pre></details>`;
+
 /** Monta el componente con id `id`. `alLeer` recibe el fichero cada vez que se carga uno válido. */
 export function montarSubida(id: string, alLeer: (f: FicheroLeido) => void) {
   const raiz = document.querySelector<HTMLElement>(`[data-subir="${id}"]`)!;
@@ -90,7 +103,7 @@ export function montarSubida(id: string, alLeer: (f: FicheroLeido) => void) {
     const r = leerConsumos(t);
     if (r.ok) return aceptar({ lecturas: r.lecturas, cups: r.cups, desde: r.desde, hasta: r.hasta, avisos: r.avisos, ejemplo });
     if (r.cabecera) {
-      mostrar(`<p><strong>No reconocemos este formato automáticamente.</strong> ${esc(r.error)}</p>`, "warn");
+      mostrar(`<p><strong>No reconocemos este formato automáticamente.</strong> ${esc(r.error)}</p>${ayudaFormato(t)}`, "warn");
       pedirMapeo(r.cabecera, r.muestra ?? [], r.mapeoParcial ?? {});
     } else {
       mostrar(`<p><strong>No hemos podido leer el fichero.</strong> ${esc(r.error)}</p><p class="small">Si es de una distribuidora que no reconocemos, mira <a href="/guias/fichero-de-consumos/">el formato del fichero</a>.</p>`, "error");
@@ -119,26 +132,17 @@ export function montarSubida(id: string, alLeer: (f: FicheroLeido) => void) {
         unidad: document.querySelector<HTMLSelectElement>(`#${id}-m-unidad`)!.value as "kWh" | "Wh",
       });
       if (r.ok) aceptar({ lecturas: r.lecturas, cups: r.cups, desde: r.desde, hasta: r.hasta, avisos: r.avisos });
-      else mostrar(`<p><strong>Sigue sin cuadrar.</strong> ${esc(r.error)}</p>`, "error");
+      else mostrar(`<p><strong>Sigue sin cuadrar.</strong> ${esc(r.error)}</p>${ayudaFormato(texto)}`, "error");
     });
   }
 
-  function leerArchivo(f: File) {
-    if (f.size > 30 * 1024 * 1024) return mostrar("<p>El fichero es demasiado grande (más de 30 MB).</p>", "error");
+  async function leerArchivo(f: File) {
     mostrar(`<p>Leyendo ${esc(f.name)}…</p>`, "ok");
-    const lector = new FileReader();
-    lector.onload = () => {
-      const t = String(lector.result ?? "");
-      if (t.includes("�")) {
-        const r2 = new FileReader();
-        r2.onload = () => procesar(String(r2.result ?? ""));
-        r2.readAsText(f, "windows-1252");
-        return;
-      }
-      procesar(t);
-    };
-    lector.onerror = () => mostrar("<p>No se ha podido abrir el fichero.</p>", "error");
-    lector.readAsText(f, "utf-8");
+    try {
+      procesar(await leerTexto(f));
+    } catch (e) {
+      mostrar(`<p>${esc((e as Error).message)}</p>`, "error");
+    }
   }
 
   input.addEventListener("change", () => input.files?.[0] && leerArchivo(input.files[0]));

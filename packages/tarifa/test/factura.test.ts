@@ -50,6 +50,17 @@ describe("periodos 2.0TD", () => {
 });
 
 describe("factura", () => {
+  it("aplica la rebaja de impuestos del 22 de marzo al 31 de mayo de 2026", () => {
+    const abril = calcularFactura(mesPlano("2026-04-01", 30), fija, { p1: 4.6, p2: 4.6 }, ctx);
+    expect(abril.iva / abril.baseIva).toBeCloseTo(0.1, 3);
+    expect(abril.iee).toBeCloseTo(0.36, 2); // 0,5 %, pero como mínimo 1 € por MWh: 360 kWh
+    const junio = calcularFactura(mesPlano("2026-06-01", 30), fija, { p1: 4.6, p2: 4.6 }, ctx);
+    expect(junio.iva / junio.baseIva).toBeCloseTo(0.21, 3);
+    expect(junio.iee / (junio.potencia + junio.energia + junio.bonoSocial)).toBeCloseTo(0.0511, 3);
+    // El IVA reducido es solo hasta 10 kW.
+    const grande = calcularFactura(mesPlano("2026-04-01", 30), fija, { p1: 11, p2: 11 }, ctx);
+    expect(grande.iva / grande.baseIva).toBeCloseTo(0.21, 3);
+  });
   it("calcula a mano un mes plano con IVA del 21 %", () => {
     // Octubre de 2026: 31 días, 0,5 kWh cada hora = 372 kWh
     const f = calcularFactura(mesPlano("2026-10-01", 31), fija, { p1: 4.6, p2: 4.6 }, ctx);

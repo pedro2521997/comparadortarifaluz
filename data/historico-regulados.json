@@ -139,15 +139,15 @@
   },
   {
    "desde": "2026-03-22",
-   "norma": "Rebaja temporal del IVA",
-   "nota": "IVA al 10 % hasta el 31 de mayo",
+   "norma": "Real Decreto-ley 7/2026",
+   "nota": "IVA al 10 % e impuesto eléctrico al 0,5 % hasta el 31 de mayo",
    "iva": 0.1,
-   "iee": 0.0511269632
+   "iee": 0.005
   },
   {
    "desde": "2026-06-01",
    "norma": "Fin de la rebaja",
-   "nota": "IVA al 21 %",
+   "nota": "IVA al 21 % e impuesto eléctrico al 5,11 %",
    "iva": 0.21,
    "iee": 0.0511269632
   },

@@ -18,13 +18,14 @@ import {
 } from "@lst/tarifa";
 import { cargarRango, cargarMercado, type DatosMercado } from "../lib/precios-cliente";
 import { adelantarDatos, cargarCatalogo, SIN_CATALOGO, type Catalogo } from "../lib/catalogo-cliente";
-import { contratable } from "../lib/uso";
+import { contratable, PAGAS_MENOS } from "../lib/uso";
 import { eur, eur2, kwh, pct, fechaCorta, num, sumarDias } from "../lib/formato";
 import { guardarPerfil, perfilDesdeLecturas } from "../lib/consumo-local";
 import { marca, nombrePlan } from "../lib/ranking";
 import { montarRanking } from "./ranking-ui";
 import { compartir } from "../lib/compartir";
-import { ficheroEjemplo, ficheroDeSesion, guardarSesion } from "./fichero-ui";
+import { leerFecha, ponerFecha } from "./fechas";
+import { ayudaFormato, ficheroEjemplo, ficheroDeSesion, guardarSesion, leerTexto } from "./fichero-ui";
 
 interface Datos {
   festivos: string[];
@@ -167,6 +168,31 @@ function lecturasFactura(): { lecturas: Lectura[]; descripcion: string } | { err
   };
 }
 
+/** La primera factura tal cual (sus días y sus kWh, sin pasarla a un año), para compararla con lo que cobraron. */
+interface Cobrada {
+  lecturas: Lectura[];
+  desde: string;
+  hasta: string;
+  importe: number;
+  /** Sin el primer día se calcula con los últimos días */
+  sinFecha: boolean;
+}
+function facturaCobrada(): Cobrada | { error: string } | null {
+  if (document.querySelector<HTMLInputElement>("input[name=fact-dato]:checked")!.value !== "periodos") return null;
+  const importe = valor("fp-total");
+  const dias = Math.round(valor("fp-dias"));
+  const p: Record<PeriodoEnergia, number> = { 1: valor("fp-p1") || 0, 2: valor("fp-p2") || 0, 3: valor("fp-p3") || 0 };
+  const total = p[1] + p[2] + p[3];
+  if (!(importe > 0) || !(dias > 0) || !(total > 0)) return null;
+  const sinFecha = !$<HTMLInputElement>("fp-desde").value.trim();
+  const desde = sinFecha ? sumarDias(datos.hoy, -dias) : leerFecha("fp-desde");
+  if (!desde) return { error: "Escribe el primer día de la factura con día, mes y año: dd/mm/aaaa." };
+  const hasta = sumarDias(desde, dias - 1);
+  if (hasta > datos.hoy) return { error: "La factura terminaría después de hoy: revisa el primer día y los días que cubre." };
+  const tipo = $<HTMLSelectElement>("perfil").value as TipoPerfil;
+  return { lecturas: generarLecturas({ desde, hasta, anualKwh: (total * 365) / dias, tipo, festivos, porPeriodo: p }), desde, hasta, importe, sinFecha };
+}
+
 // ---------- Lectura del fichero ----------
 
 function mostrarEstado(html: string, tipo: "ok" | "warn" | "error") {
@@ -200,7 +226,7 @@ function procesar(texto: string) {
   lecturasFichero = null;
   actualizarBoton();
   if (r.cabecera) {
-    mostrarEstado(`<p><strong>No reconocemos este formato automáticamente.</strong> ${esc(r.error)}</p>`, "warn");
+    mostrarEstado(`<p><strong>No reconocemos este formato automáticamente.</strong> ${esc(r.error)}</p>${ayudaFormato(texto)}`, "warn");
     pedirMapeo(r.cabecera, r.muestra ?? [], r.mapeoParcial ?? {});
   } else {
     mostrarEstado(`<p><strong>No hemos podido leer el fichero.</strong> ${esc(r.error)}</p><p class="small">Si es de una distribuidora que no reconocemos, escríbenos y nos mandas un ejemplo anonimizado.</p>`, "error");
@@ -232,30 +258,21 @@ function pedirMapeo(cabecera: string[], muestra: string[][], parcial: Partial<Ma
       colHora: val("m-hora"),
       colKwh: val("m-kwh"),
       colCups: parcial.colCups ?? -1,
+      colExcedentes: parcial.colExcedentes === val("m-kwh") ? -1 : parcial.colExcedentes,
       unidad: ($("m-unidad") as HTMLSelectElement).value as "kWh" | "Wh",
     });
     if (r.ok) aceptarLecturas(r.lecturas, r.cups, r.desde, r.hasta, r.avisos, true, r.excedentes ?? null);
-    else mostrarEstado(`<p><strong>Sigue sin cuadrar.</strong> ${esc(r.error)}</p>`, "error");
+    else mostrarEstado(`<p><strong>Sigue sin cuadrar.</strong> ${esc(r.error)}</p>${ayudaFormato(textoFichero)}`, "error");
   });
 }
 
-function leerArchivo(f: File) {
-  if (f.size > 30 * 1024 * 1024) return mostrarEstado("<p>El fichero es demasiado grande (más de 30 MB).</p>", "error");
+async function leerArchivo(f: File) {
   mostrarEstado(`<p>Leyendo ${esc(f.name)}…</p>`, "ok");
-  const lector = new FileReader();
-  lector.onload = () => {
-    const texto = String(lector.result ?? "");
-    // Algunos ficheros vienen en Windows-1252: si hay caracteres de reemplazo, se relee.
-    if (texto.includes("�")) {
-      const r2 = new FileReader();
-      r2.onload = () => procesar(String(r2.result ?? ""));
-      r2.readAsText(f, "windows-1252");
-      return;
-    }
-    procesar(texto);
-  };
-  lector.onerror = () => mostrarEstado("<p>No se ha podido abrir el fichero.</p>", "error");
-  lector.readAsText(f, "utf-8");
+  try {
+    procesar(await leerTexto(f));
+  } catch (e) {
+    mostrarEstado(`<p>${esc((e as Error).message)}</p>`, "error");
+  }
 }
 
 input.addEventListener("change", () => input.files?.[0] && leerArchivo(input.files[0]));
@@ -338,6 +355,7 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
   let lecturas: Lectura[];
   let descripcion: string;
+  let cobrada: Cobrada | null = null;
   if (modo === "factura") {
     const r = lecturasFactura();
     if ("error" in r) {
@@ -345,6 +363,13 @@ form.addEventListener("submit", async (e) => {
       resultado.innerHTML = `<div class="notice notice--error"><p>${esc(r.error)}</p></div>`;
       return;
     }
+    const c = facturaCobrada();
+    if (c && "error" in c) {
+      resultado.hidden = false;
+      resultado.innerHTML = `<div class="notice notice--error"><p>${esc(c.error)}</p></div>`;
+      return;
+    }
+    cobrada = c;
     lecturas = r.lecturas;
     descripcion = r.descripcion;
   } else {
@@ -416,7 +441,25 @@ form.addEventListener("submit", async (e) => {
   const potencias = { p1, p2 };
   const lista = compararTarifas(lecturas, catalogo, potencias, ctx, datos.hoy);
   const extra = { placas: chkPlacas.checked, coche: modo === "factura" && $<HTMLSelectElement>("perfil").value === "coche" };
-  pintar(lista, idActual, lecturas, potencias, ctx, cat.regulados, catalogo, extra, Boolean(pvpc), descripcion);
+  let tuFactura = "";
+  if (cobrada) {
+    const { desde: d, hasta: h } = cobrada;
+    const [pvpcF, mercadoF] = await Promise.all([
+      cargarRango(d, h).catch(() => ({}) as Record<string, number[]>),
+      cargarMercado(d, h).catch((): DatosMercado => ({ spot: {}, ajustes: {} })),
+    ]);
+    const ctxF = {
+      ...ctx,
+      pvpc: Object.keys(pvpcF).length ? pvpcF : undefined,
+      mercado: Object.keys(mercadoF.spot).length ? mercadoF : undefined,
+      excedentes: excedentesPara(d, h),
+    };
+    const f0 = lista[0].factura;
+    const hogar = { anual: (f0.kwh / f0.dias) * 365, ...potencias, ...extra, zona: ctx.zona };
+    const barata = compararTarifas(cobrada.lecturas, cat.tarifas, potencias, ctxF, datos.hoy).find((c) => contratable(c.tarifa, hogar));
+    if (barata) tuFactura = htmlCobrada(cobrada, barata);
+  }
+  pintar(tuFactura, lista, idActual, lecturas, potencias, ctx, cat.regulados, catalogo, extra, Boolean(pvpc), descripcion);
 
   botonCalcular.disabled = false;
   botonCalcular.textContent = "Volver a calcular";
@@ -424,7 +467,20 @@ form.addEventListener("submit", async (e) => {
   resultado.focus({ preventScroll: true });
 });
 
+function htmlCobrada(c: Cobrada, { tarifa, factura }: Comparacion): string {
+  const menos = c.importe - factura.total;
+  const comparacion = `Te cobraron ${eur2(c.importe)} y con <strong>${esc(marca(tarifa.comercializadora))} · ${esc(nombrePlan(tarifa.nombre))}</strong>, la más barata que puedes contratar, habrían sido ${eur2(factura.total)}.`;
+  return `<div class="res-cab" style="margin-bottom:24px">
+      <span class="eyebrow">Tu factura de ${kwh(factura.kwh)} en ${factura.dias} días</span>
+      ${menos > 0
+        ? `<p class="answer">Te habría costado <strong>${eur2(menos)}</strong> menos</p><p class="lead">${comparacion}</p>`
+        : `<p class="answer">Pagaste menos que con <strong>cualquiera de las que se venden hoy</strong></p><p class="lead">${comparacion} ${PAGAS_MENOS}</p>`}
+      <p class="caption">Calculada ${c.sinFecha ? "como si fuera de estos últimos días, porque no has puesto la fecha" : `del ${fechaCorta(c.desde)} al ${fechaCorta(c.hasta)}, con los impuestos de esas fechas`}, con el alquiler del contador y sin promociones. Lo que viene debajo es otra cuenta: tu consumo pasado a un año.</p>
+    </div>`;
+}
+
 function pintar(
+  tuFactura: string,
   lista: Comparacion[],
   idActual: string,
   lecturas: Lectura[],
@@ -525,7 +581,7 @@ function pintar(
     <a class="btn" href="/placas-solares/${desdeFichero ? "?consumo=fichero" : ""}">Calcular mis placas</a>
   </div>`;
 
-  resultado.innerHTML = `
+  resultado.innerHTML = `${tuFactura}
     <div class="res-cab">
       <span class="eyebrow">Resultado</span>
       ${cabecera}
@@ -562,7 +618,7 @@ if (previo) {
 // Datos que llegan del lector de facturas (/entender-factura-luz/): modo factura ya relleno.
 try {
   const f = JSON.parse(sessionStorage.getItem("lst-factura-leida") ?? "null") as {
-    kwh: { p1: number; p2: number; p3: number }; dias: number; potencia: { p1: number; p2: number };
+    kwh: { p1: number; p2: number; p3: number }; dias: number; desde?: string; total?: number; potencia: { p1: number; p2: number };
     precioEnergia?: { p1?: number; p2?: number; p3?: number }; precioPotencia?: { p1?: number; p2?: number }; pvpc?: boolean; servicios?: number;
   } | null;
   if (f && location.hash === "#factura") {
@@ -578,6 +634,8 @@ try {
     poner("fp-p2", f.kwh.p2);
     poner("fp-p3", f.kwh.p3);
     poner("fp-dias", f.dias);
+    ponerFecha("fp-desde", f.desde);
+    poner("fp-total", f.total);
     poner("p1", f.potencia.p1);
     poner("p2", f.potencia.p2);
     if (f.pvpc) selActual.value = "pvpc";

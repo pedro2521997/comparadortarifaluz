@@ -6,8 +6,9 @@ import { leerFactura, lineasDesdeTrozos, cupsValido, conceptosEn, type DatosFact
 import { calcularFactura, compararTarifas, generarLecturas, diasEntre, sumarDias, type Factura, type Tarifa, type Contexto } from "@lst/tarifa";
 import { cargarRango, cargarMercado } from "../lib/precios-cliente";
 import { adelantarDatos, cargarCatalogo, SIN_CATALOGO, type Catalogo } from "../lib/catalogo-cliente";
-import { contratable } from "../lib/uso";
+import { contratable, PAGAS_MENOS } from "../lib/uso";
 import { eur, eur2, kwh, num, pct, fechaCorta } from "../lib/formato";
+import { leerFecha, ponerFecha } from "./fechas";
 import { marca, nombrePlan, logoHtml } from "../lib/ranking";
 
 interface Datos {
@@ -114,8 +115,6 @@ function contar(d: DatosFactura) {
 const CAMPOS: [string, (d: DatosFactura) => number | string | undefined][] = [
   ["comercializadora", (d) => d.comercializadora],
   ["cups", (d) => d.cups],
-  ["desde", (d) => d.desde],
-  ["hasta", (d) => d.hasta],
   ["dias", (d) => d.dias],
   ["pot1", (d) => d.potencia.p1],
   ["pot2", (d) => d.potencia.p2],
@@ -150,6 +149,10 @@ function mostrarFormulario(d: DatosFactura | null) {
     const v = d ? f(d) : undefined;
     el.value = v === undefined ? "" : typeof v === "number" ? String(+v.toFixed(6)) : v;
     el.closest(".field")?.classList.toggle("ef-leido", v !== undefined);
+  }
+  for (const [id, v] of [["ef-desde", d?.desde], ["ef-hasta", d?.hasta]] as const) {
+    ponerFecha(id, v);
+    $(id).closest(".field")?.classList.toggle("ef-leido", v !== undefined);
   }
   $<HTMLInputElement>("ef-pvpc").checked = Boolean(d?.pvpc);
   res.hidden = true;
@@ -190,15 +193,15 @@ const NOMBRES: Record<Clave, string> = {
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const desde = txt("desde");
-  const hasta0 = txt("hasta");
+  const desde = leerFecha("ef-desde");
+  const hasta0 = leerFecha("ef-hasta");
   const total = val("total");
   const k = { p1: val("k1"), p2: val("k2"), p3: val("k3") };
   const ktotal = val("ktotal") ?? (k.p1 ?? 0) + (k.p2 ?? 0) + (k.p3 ?? 0);
   const p1 = val("pot1");
   if (!desde || !hasta0 || hasta0 < desde || !(ktotal > 0) || !(p1! > 0) || !(total! > 0)) {
     res.hidden = false;
-    res.innerHTML = `<div class="notice notice--error"><p>Para explicarte la factura necesitamos al menos las fechas, los kWh, la potencia contratada y el total.</p></div>`;
+    res.innerHTML = `<div class="notice notice--error"><p>Para explicarte la factura necesitamos al menos las fechas (dd/mm/aaaa), los kWh, la potencia contratada y el total.</p></div>`;
     return;
   }
   const dias = val("dias") ?? diasEntre(desde, hasta0);
@@ -259,7 +262,7 @@ form.addEventListener("submit", async (e) => {
   sessionStorage.setItem(
     "lst-factura-leida",
     JSON.stringify({
-      kwh: conPeriodos ? k : { p1: ktotal * 0.3, p2: ktotal * 0.3, p3: ktotal * 0.4 }, dias, potencia: potencias, pvpc,
+      kwh: conPeriodos ? k : { p1: ktotal * 0.3, p2: ktotal * 0.3, p3: ktotal * 0.4 }, dias, desde, total, potencia: potencias, pvpc,
       precioEnergia: { p1: e1, p2: val("e2"), p3: val("e3") }, precioPotencia: { p1: pp1, p2: val("pp2") }, servicios: imp.servicios,
     }),
   );
@@ -350,7 +353,8 @@ function pintar(c: Contexto2) {
   if (cups && !cupsValido(cups)) obs.push(`El CUPS «${esc(cups)}» no pasa la comprobación de letras de control: revisa que esté bien copiado. <a href="/herramientas/distribuidora/">Comprobar CUPS</a>`);
 
   // Alternativas.
-  const referencia = calc?.total ?? c.total;
+  // Se compara con lo que te cobraron, no con lo que calculamos: así cuentan los descuentos que tengas.
+  const referencia = c.total - regularizacion;
   // Las tres más baratas, una por compañía, para que se vea el mercado y no tres planes del mismo.
   const vistas = new Set<string>();
   const mejores = c.alternativas.filter((a) => !vistas.has(marca(a.tarifa.comercializadora)) && vistas.add(marca(a.tarifa.comercializadora))).slice(0, 3);
@@ -361,7 +365,8 @@ function pintar(c: Contexto2) {
           return `<li><span class="ef-alt__n">${logoHtml(a.tarifa)}<span><strong>${esc(marca(a.tarifa.comercializadora))}</strong> · ${esc(nombrePlan(a.tarifa.nombre))}</span></span><span>${eur2(a.factura.total)}${ahorro > 5 ? ` <span class="pill pill--barata">−${eur(ahorro)}/año</span>` : ""}</span></li>`;
         })
         .join("")}</ol>
-      <p class="caption">Misma factura (${c.dias} días, ${kwh(c.ktotal)}, ${num(c.potencias.p1, 2)} kW) calculada con cada tarifa, impuestos incluidos y sin promociones. El ahorro está pasado a un año.</p>`
+      <p class="caption">Misma factura (${c.dias} días, ${kwh(c.ktotal)}, ${num(c.potencias.p1, 2)} kW) calculada con cada tarifa, impuestos incluidos y sin promociones. El ahorro está pasado a un año.</p>
+      ${mejores[0]!.factura.total >= referencia ? `<p class="notice small" style="margin-top:12px"><strong>Pagaste menos que con cualquiera de las que se venden hoy</strong> (${eur2(referencia)}). ${PAGAS_MENOS}</p>` : ""}`
     : `<p class="muted small">No hemos podido calcular las alternativas ahora mismo.</p>`;
 
   res.innerHTML = `

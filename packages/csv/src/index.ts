@@ -47,6 +47,36 @@ export type Resultado =
       mapeoParcial?: Partial<Mapeo>;
     };
 
+/**
+ * Bytes del fichero → texto. Excel y Numbers pueden guardar el CSV en UTF-16 o en Windows-1252. También llegan libros
+ * de Excel y ZIP sin descomprimir: esos lanzan un Error que dice qué hacer.
+ */
+export function decodificar(datos: ArrayBuffer | Uint8Array): string {
+  const b = datos instanceof Uint8Array ? datos : new Uint8Array(datos);
+  const empieza = (...x: number[]) => x.every((v, i) => b[i] === v);
+  if (empieza(0x50, 0x4b) || empieza(0xd0, 0xcf, 0x11, 0xe0)) {
+    throw new Error("Es un ZIP o una hoja de cálculo (Excel o Numbers), no un CSV. Si es un ZIP, descomprímelo; si es una hoja de cálculo, ábrela y expórtala como CSV.");
+  }
+  if (empieza(0x25, 0x50, 0x44, 0x46)) throw new Error("Es un PDF, no un CSV. Descarga el consumo horario en formato CSV.");
+  if (empieza(0xff, 0xfe)) return new TextDecoder("utf-16le").decode(b);
+  if (empieza(0xfe, 0xff)) return new TextDecoder("utf-16be").decode(b);
+  // UTF-16 sin marca: con letras y cifras, uno de cada dos bytes es cero.
+  const inicio = b.subarray(0, 200);
+  const ceros = [0, 0];
+  inicio.forEach((v, i) => v === 0 && ceros[i % 2]++);
+  if (Math.max(...ceros) > inicio.length / 4) return new TextDecoder(ceros[1] > ceros[0] ? "utf-16le" : "utf-16be").decode(b);
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(b);
+  } catch {
+    return new TextDecoder("windows-1252").decode(b);
+  }
+}
+
+/** Primeras líneas del fichero con los CUPS tapados, para que el usuario nos las pueda mandar. */
+export function primerasLineas(texto: string, n = 4): string {
+  return lineas(texto).slice(0, n).map((l) => l.replace(/ES\d{4}[\dA-Z]{10,18}/gi, "ES…").slice(0, 300)).join("\n");
+}
+
 const normalizar = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/["']/g, "").trim();
 
@@ -80,7 +110,7 @@ export function dividir(linea: string, sep: string): string[] {
 
 /** "0,123" · "0.123" · "1.234,5" · "1,234.5" → número */
 export function numero(s: string): number {
-  let t = s.replace(/\s/g, "").replace(/"/g, "");
+  let t = s.replace(/\s/g, "").replace(/"/g, "").replace(/k?wh$/i, "");
   if (t === "") return NaN;
   const coma = t.lastIndexOf(",");
   const punto = t.lastIndexOf(".");
@@ -92,15 +122,24 @@ export function numero(s: string): number {
   return Number(t);
 }
 
-/** Fecha en formatos dd/mm/aaaa, aaaa/mm/dd, aaaa-mm-dd, dd-mm-aaaa (con o sin hora detrás). */
-export function fechaISO(s: string): string | null {
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+/**
+ * Fecha en formatos dd/mm/aaaa, aaaa/mm/dd, aaaa-mm-dd, dd-mm-aaaa, aaaammdd y 5-ene-2026 (con o sin hora detrás).
+ * `mesPrimero`: mm/dd/aaaa, como la guardan Excel y Numbers en un ordenador en inglés.
+ */
+export function fechaISO(s: string, mesPrimero = false): string | null {
   const t = s.trim().replace(/"/g, "");
   let m = t.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
   if (m) return iso(+m[1], +m[2], +m[3]);
   m = t.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);
-  if (m) return iso(+m[3], +m[2], +m[1]);
+  if (m) return mesPrimero ? iso(+m[3], +m[1], +m[2]) : iso(+m[3], +m[2], +m[1]);
   m = t.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2})(?!\d)/);
-  if (m) return iso(2000 + +m[3], +m[2], +m[1]);
+  if (m) return mesPrimero ? iso(2000 + +m[3], +m[1], +m[2]) : iso(2000 + +m[3], +m[2], +m[1]);
+  m = t.match(/^(20\d{2})(\d{2})(\d{2})(?!\d)/);
+  if (m) return iso(+m[1], +m[2], +m[3]);
+  m = normalizar(t).match(/^(\d{1,2})[-/. ]([a-z]{3})[a-z]*\.?[-/. ](\d{4}|\d{2})(?!\d)/);
+  if (m) return iso(2000 + (+m[3] % 100), MESES.indexOf(m[2]) + 1, +m[1]);
   return null;
 }
 
@@ -109,24 +148,37 @@ function iso(y: number, m: number, d: number): string | null {
   return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
 
-/** Hora como número decimal: "01:00" → 1, "1" → 1, "00:15" → 0.25, "2024/01/01 13:00" → 13. */
+/** ¿Las fechas van en mm/dd? Solo si alguna no puede ser dd/mm y ninguna lo es con seguridad. */
+function esMesPrimero(fechas: string[]): boolean {
+  let prueba = false;
+  for (const f of fechas) {
+    const m = f.replace(/"/g, "").trim().match(/^(\d{1,2})[-/.](\d{1,2})[-/.]\d{2}/);
+    if (!m) continue;
+    if (+m[1] > 12) return false;
+    if (+m[2] > 12) prueba = true;
+  }
+  return prueba;
+}
+
+/** Hora como número decimal: "01:00" → 1, "1" → 1, "00:15" → 0.25, "2024/01/01 13:00" → 13, "1:00 PM" → 13, "00:00 - 01:00" → 0. */
 export function horaDecimal(s: string): number | null {
-  const t = s.trim().replace(/"/g, "");
-  const conFecha = t.match(/\d[-/.]\d{1,2}[-/.]\d{2,4}[ T]+(\d{1,2})(?::(\d{2}))?/);
-  if (conFecha) return +conFecha[1] + (conFecha[2] ? +conFecha[2] / 60 : 0);
-  const m = t.match(/^(\d{1,2})(?::(\d{2}))?(?::\d{2})?(?:\s*-.*)?$/);
+  const t = s.replace(/"/g, "").replace(/\s+/g, " ").trim();
+  const m =
+    t.match(/\d[-/.]\d{1,2}[-/.]\d{2,4}[ T]+(\d{1,2})(?::(\d{2}))?(?::\d{2})?(?: ?([ap])\.? ?m)?/i) ??
+    t.match(/^h?(\d{1,2})(?::(\d{2}))?(?::\d{2})?(?: ?([ap])\.? ?m\.?| ?h(?:oras?)?\.?)?(?: ?(?:-|–|a) ?.*)?$/i);
   if (!m) return null;
-  return +m[1] + (m[2] ? +m[2] / 60 : 0);
+  const h = m[3] ? (+m[1] % 12) + (/p/i.test(m[3]) ? 12 : 0) : +m[1];
+  return h + (m[2] ? +m[2] / 60 : 0);
 }
 
 const PISTAS = {
   cups: ["cups"],
-  fecha: ["fecha", "date", "dia", "day"],
-  hora: ["hora", "hour", "periodo horario"],
+  fecha: ["fecha", "date", "data", "dia", "day"],
+  hora: ["hora", "hour", "time", "periodo horario"],
   kwh: ["consumo", "ae_kwh", "kwh", "energia activa", "energia", "ae", "valor", "consumption"],
 };
 
-const DESCARTAR_KWH = ["metodo", "real", "estimad", "generacion", "excedent", "as_", "reactiva", "export"];
+const DESCARTAR_KWH = ["metodo", "real", "estimad", "generacion", "excedent", "as_", "reactiva", "export", "surplus", "generation", "autocons", "selfcons"];
 
 export function detectarColumnas(cabecera: string[]): Partial<Mapeo> {
   const norm = cabecera.map(normalizar);
@@ -142,7 +194,7 @@ export function detectarColumnas(cabecera: string[]): Partial<Mapeo> {
   let colHora = buscar(PISTAS.hora, (c) => c.includes("fecha"));
   const colKwh = buscar(PISTAS.kwh, (c) => DESCARTAR_KWH.some((d) => c.includes(d)) || c === norm[colFecha]);
   // Energía vertida (autoconsumo): «AS_kWh» en Datadis, «excedentes», «energía vertida», «exportada»…
-  const colExcedentes = norm.findIndex((c, i) => i !== colKwh && (/^as(_|\s|$)/.test(c) || /excedent|vertid|export|saliente/.test(c)) && !/autocons|generad|reactiva/.test(c));
+  const colExcedentes = norm.findIndex((c, i) => i !== colKwh && (/^as(_|\s|$)/.test(c) || /excedent|vertid|export|saliente|surplus/.test(c)) && !/autocons|generad|reactiva/.test(c));
   if (colHora === colFecha) colHora = -1;
   const unidad: "kWh" | "Wh" =
     colKwh >= 0 && /(^|[^k])wh/.test(norm[colKwh]) && !norm[colKwh].includes("kwh") ? "Wh" : "kWh";
@@ -150,7 +202,10 @@ export function detectarColumnas(cabecera: string[]): Partial<Mapeo> {
 }
 
 function lineas(texto: string): string[] {
-  return texto.replace(/^﻿/, "").split(/\r\n|\n|\r/).filter((l) => l.trim() !== "");
+  const ls = texto.replace(/^﻿/, "").split(/\r\n|\n|\r/).filter((l) => l.trim() !== "");
+  // Hojas de cálculo que guardan cada línea en una sola celda: "CUPS;Fecha;Hora;…" entre comillas.
+  const unaCelda = (l: string) => /^"(?:[^"]|"")*[;\t,](?:[^"]|"")*"[;,\t]*$/.test(l);
+  return ls.every(unaCelda) ? ls.map((l) => l.slice(1, l.lastIndexOf('"')).replace(/""/g, '"')) : ls;
 }
 
 /** Busca la fila de cabecera: la primera de las 10 primeras con letras y separador. */
@@ -208,9 +263,10 @@ export function leerConMapeo(texto: string, mapeo: Mapeo): Resultado {
   // 1. Filas crudas: fecha + hora decimal + kWh
   const crudas: { fecha: string; h: number; kwh: number; exc: number }[] = [];
   const colExc = mapeo.colExcedentes ?? -1;
-  for (const linea of ls) {
-    const c = dividir(linea, mapeo.separador);
-    const fecha = fechaISO(c[mapeo.colFecha] ?? "");
+  const filas = ls.map((l) => dividir(l, mapeo.separador));
+  const mesPrimero = esMesPrimero(filas.map((c) => c[mapeo.colFecha] ?? ""));
+  for (const c of filas) {
+    const fecha = fechaISO(c[mapeo.colFecha] ?? "", mesPrimero);
     const h = mapeo.colHora >= 0 ? horaDecimal(c[mapeo.colHora] ?? "") : horaDecimal(c[mapeo.colFecha] ?? "");
     let kwh = numero(c[mapeo.colKwh] ?? "");
     if (!fecha || h === null || !Number.isFinite(kwh)) {
@@ -229,7 +285,7 @@ export function leerConMapeo(texto: string, mapeo: Mapeo): Resultado {
     crudas.push({ fecha, h, kwh, exc });
   }
   if (crudas.length === 0) {
-    return { ok: false, error: "No hemos podido leer ninguna fila con fecha, hora y consumo válidos." };
+    return { ok: false, error: porQueNoSeLee(filas, mapeo, mesPrimero) };
   }
   if (descartadas > 0) avisos.push(`Se han ignorado ${descartadas} filas que no tenían fecha, hora o consumo válidos.`);
 
@@ -286,6 +342,20 @@ export function leerConMapeo(texto: string, mapeo: Mapeo): Resultado {
   const totalExc = excedentes.reduce((a, x) => a + x.kwh, 0);
   if (totalExc > 0) avisos.push(`El fichero trae ${Math.round(totalExc)} kWh vertidos a la red (autoconsumo): se compensarán en cada tarifa.`);
   return { ok: true, lecturas, ...(totalExc > 0 ? { excedentes } : {}), cups, desde: fechas[0], hasta: fechas[fechas.length - 1], mapeo, avisos };
+}
+
+/** Qué dato falla cuando no se lee ninguna fila, con el valor de la primera. */
+function porQueNoSeLee(filas: string[][], mapeo: Mapeo, mesPrimero: boolean): string {
+  const celda = (col: number) => filas[0]?.[col] ?? "";
+  const alguna = (col: number, vale: (s: string) => boolean) => filas.some((c) => vale(c[col] ?? ""));
+  if (!alguna(mapeo.colFecha, (s) => fechaISO(s, mesPrimero) !== null)) return `En la columna de la fecha pone «${celda(mapeo.colFecha)}» y no lo entendemos como una fecha.`;
+  if (!alguna(mapeo.colHora >= 0 ? mapeo.colHora : mapeo.colFecha, (s) => horaDecimal(s) !== null)) {
+    return mapeo.colHora >= 0
+      ? `En la columna de la hora pone «${celda(mapeo.colHora)}» y no lo entendemos como una hora.`
+      : "Las fechas no llevan hora. Si el fichero tiene una columna con la hora, elígela; si no la tiene, es un consumo por días o por meses: descarga el consumo horario.";
+  }
+  if (!alguna(mapeo.colKwh, (s) => Number.isFinite(numero(s)))) return `En la columna del consumo pone «${celda(mapeo.colKwh)}» y no es un número.`;
+  return "No hemos podido leer ninguna fila con fecha, hora y consumo válidos.";
 }
 
 /** Último domingo de marzo: día de 23 horas en España peninsular. */

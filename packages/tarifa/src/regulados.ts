@@ -6,7 +6,8 @@ export interface Vigencia {
 }
 
 export interface Regulados {
-  iva: (Vigencia & { valor: number })[];
+  /** Una rebaja puede ser solo hasta cierta potencia: por encima se paga `valor_resto`. */
+  iva: (Vigencia & { valor: number; potencia_max_kw?: number; valor_resto?: number })[];
   iee: (Vigencia & { valor: number; minimo_eur_mwh: number })[];
   bono_social_eur_dia: (Vigencia & { valor: number })[];
   alquiler_contador_eur_dia: (Vigencia & { valor: number })[];
