@@ -42,6 +42,17 @@ export interface Tarifa {
   indexada?: ParamsIndexada;
   /** Autoconsumo: lo que paga por cada kWh de excedentes, sin impuestos (si no está, se busca en las notas). */
   excedente_eur_kwh?: number | null;
+  /** Descuento sobre la energía a ciertas horas, todos los días (p. ej. Sun Club de Octopus: 45 % de 12 a 18 h). */
+  descuento_horas?: DescuentoHoras;
+}
+
+export interface DescuentoHoras {
+  /** Tanto por uno */
+  pct: number;
+  /** Primera hora con descuento (0–23) */
+  desde: number;
+  /** Hora en que termina (1–24) */
+  hasta: number;
 }
 
 /** Datos adicionales de una tarifa: condiciones, promociones y particularidades del cálculo. */
@@ -148,6 +159,10 @@ export interface Factura {
   total: number;
   /** Horas sin precio PVPC que se han valorado con la media del periodo. */
   horasSinPrecio: number;
+  /** Lo que baja la energía por el descuento a ciertas horas (sin impuestos); ya está restado de `energia`. */
+  descuentoHoras: number;
+  /** kWh consumidos en esas horas */
+  kwhConDescuento: number;
   avisos: string[];
 }
 
@@ -269,6 +284,17 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
   const cobraBono = !tarifa.info?.incluye_bono_social;
   const bonoSocial_ = tarifa.tipo === "pvpc" && ctx.bonoSocial ? ctx.bonoSocial : null;
   let descuentoBonoSocial = 0;
+  const porHoras = tarifa.descuento_horas;
+  let descuentoHoras = 0;
+  let kwhConDescuento = 0;
+  /** Coste de una lectura a su precio, con el descuento de esa hora si lo hay. */
+  const coste = (l: Lectura, precio: number) => {
+    const c = l.kwh * precio;
+    if (!porHoras || l.hora < porHoras.desde || l.hora >= porHoras.hasta) return c;
+    kwhConDescuento += l.kwh;
+    descuentoHoras += c * porHoras.pct;
+    return c * (1 - porHoras.pct);
+  };
 
   // Autoconsumo: valor de los excedentes y energía de cada mes, para aplicar el tope mensual al final.
   const exc = previo.excedentes;
@@ -291,9 +317,9 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
         const precio = precios?.[l.hora];
         if (precio === undefined || !Number.isFinite(precio)) {
           horasSinPrecio++;
-          energiaDia += l.kwh * mediaPvpc;
+          energiaDia += coste(l, mediaPvpc);
         } else {
-          energiaDia += l.kwh * precio;
+          energiaDia += coste(l, precio);
         }
       }
     } else if (tarifa.tipo === "indexada") {
@@ -301,13 +327,13 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
         const h = precioIndexado(fecha, lecturasDia[j].hora, periodos[j], tarifa.indexada!, mercado!, ctx.regulados, dia.indexada);
         if (h.sinSpot) horasSinPrecio++;
         if (h.sinAjuste) horasSinAjuste++;
-        energiaDia += lecturasDia[j].kwh * h.precio;
+        energiaDia += coste(lecturasDia[j], h.precio);
       }
     } else {
       const { p1, p2, p3 } = tarifa.energia!;
       for (let j = 0; j < lecturasDia.length; j++) {
         const p = periodos[j];
-        energiaDia += lecturasDia[j].kwh * (p === 1 ? p1 : p === 2 ? p2 : p3);
+        energiaDia += coste(lecturasDia[j], p === 1 ? p1 : p === 2 ? p2 : p3);
       }
     }
     kwh += kwhDia;
@@ -404,6 +430,7 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
   // Promoción global del primer año que da la CNMC: se reparte por días (máximo un año).
   const promociones = ctx.promociones && tarifa.info?.promo_primer_anio_eur ? (tarifa.info.promo_primer_anio_eur * Math.min(dias, 365)) / 365 : 0;
   if (descuento) avisos.add(`Incluye el ${Math.round(descuento.pct * 100)} % de descuento en la energía durante ${descuento.meses} meses.`);
+  if (porHoras) avisos.add(`Incluye tu descuento del ${Math.round(porHoras.pct * 100)} % en la energía de ${porHoras.desde} a ${porHoras.hasta} h.`);
   if (promociones) avisos.add(`Incluye ${r2(promociones)} € de promoción del primer año.`);
   if (tarifa.info?.horario_propio) avisos.add("Esta tarifa tiene horas baratas elegidas por el cliente: el cálculo con los periodos 2.0TD es aproximado.");
   return {
@@ -429,6 +456,8 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
     excedentesSinPrecio,
     total: r2(baseIva + iva - promociones),
     horasSinPrecio,
+    descuentoHoras: r2(descuentoHoras),
+    kwhConDescuento,
     avisos: [...avisos],
   };
 }

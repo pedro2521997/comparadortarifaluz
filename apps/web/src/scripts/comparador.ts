@@ -15,6 +15,7 @@ import {
   type Comparacion,
   type TipoPerfil,
   type PeriodoEnergia,
+  type DescuentoHoras,
 } from "@lst/tarifa";
 import { cargarRango, cargarMercado, type DatosMercado } from "../lib/precios-cliente";
 import { adelantarDatos, cargarCatalogo, SIN_CATALOGO, type Catalogo } from "../lib/catalogo-cliente";
@@ -315,8 +316,19 @@ function excedentesPara(desde: string, hasta: string): Lectura[] | null {
   return generarExcedentes({ desde, hasta, anualKwh: anual });
 }
 
+const chkHoras = $<HTMLInputElement>("dh-si");
+chkHoras.addEventListener("change", () => ($("dh-datos").hidden = !chkHoras.checked));
+
+/** Descuento a ciertas horas de tu tarifa: null si no tienes, "error" si los datos no valen. */
+function descuentoPropio(): DescuentoHoras | null | "error" {
+  if (!selActual.value || !chkHoras.checked) return null;
+  const d = { pct: valor("dh-pct") / 100, desde: Number($<HTMLSelectElement>("dh-desde").value), hasta: Number($<HTMLSelectElement>("dh-hasta").value) };
+  return d.pct > 0 && d.pct <= 1 && d.hasta > d.desde ? d : "error";
+}
+
 selActual.addEventListener("change", () => {
   otra.hidden = selActual.value !== "otra";
+  $("dh").hidden = !selActual.value;
 });
 $<HTMLInputElement>("habitos").addEventListener("input", (e) => {
   const v = Number((e.target as HTMLInputElement).value);
@@ -401,6 +413,13 @@ form.addEventListener("submit", async (e) => {
     }
   }
 
+  const descuento = descuentoPropio();
+  if (descuento === "error") {
+    resultado.hidden = false;
+    resultado.innerHTML = `<div class="notice notice--error"><p>Revisa el descuento a ciertas horas: tiene que ser de entre el 1 y el 100 %, y la hora final, posterior a la inicial.</p></div>`;
+    return;
+  }
+
   botonCalcular.disabled = true;
   botonCalcular.textContent = "Calculando…";
   resultado.hidden = false;
@@ -420,7 +439,7 @@ form.addEventListener("submit", async (e) => {
     botonCalcular.textContent = "Ver el ranking de tarifas";
     return;
   }
-  const catalogo = tuya ? [tuya, ...cat.tarifas] : cat.tarifas;
+  const catalogo = (tuya ? [tuya, ...cat.tarifas] : cat.tarifas).map((t) => (descuento && t.id === idActual ? { ...t, descuento_horas: descuento } : t));
   const pvpc = Object.keys(precios).length ? precios : undefined;
   const mercado = Object.keys(spot.spot).length ? spot : undefined;
 
@@ -479,6 +498,15 @@ function htmlCobrada(c: Cobrada, { tarifa, factura }: Comparacion): string {
     </div>`;
 }
 
+/** Lo que te ahorra al año el descuento a ciertas horas de tu tarifa. */
+function htmlDescuento(actual: Comparacion | null, lecturas: Lectura[], potencias: { p1: number; p2: number }, ctx: Parameters<typeof calcularFactura>[3]): string {
+  const d = actual?.tarifa.descuento_horas;
+  if (!actual || !d) return "";
+  const f = actual.factura;
+  const ahorro = calcularFactura(lecturas, { ...actual.tarifa, descuento_horas: undefined }, potencias, ctx).total - f.total;
+  return `<div class="notice" style="margin-bottom:16px"><p><strong>Tu descuento de ${d.desde} a ${d.hasta} h te ahorra unos ${eur((ahorro / f.dias) * 365)} al año.</strong> En esas horas gastas el ${pct(f.kwhConDescuento / Math.max(1, f.kwh))} de tu consumo${modo === "factura" ? ", según el perfil que has elegido: con tu fichero de consumos sabríamos el dato real" : ""}. Ya está restado del precio de tu tarifa.</p></div>`;
+}
+
 function pintar(
   tuFactura: string,
   lista: Comparacion[],
@@ -527,7 +555,10 @@ function pintar(
   const pot = tarifaBase.potencia ?? regulados.pvpc_potencia_eur_kw_dia[regulados.pvpc_potencia_eur_kw_dia.length - 1];
   const precioPotencia = pot.p1 + pot.p2;
   let desplazarHtml: string;
-  if (tarifaBase.tipo === "fijo") {
+  const dh = tarifaBase.descuento_horas;
+  if (dh) {
+    desplazarHtml = `<p>Con tu descuento, lo barato es de <strong>${dh.desde} a ${dh.hasta} h</strong>: pon a esas horas la lavadora, el lavavajillas o el termo.</p>`;
+  } else if (tarifaBase.tipo === "fijo") {
     desplazarHtml = `<p>Con un precio único da igual a qué hora consumas. Si puedes mover consumo a la noche, mira en la tabla las tarifas de 3 periodos o la PVPC.</p>`;
   } else {
     const movido = calcularFactura(desplazarPuntaAValle(lecturas, festivos, 0.1), tarifaBase, potencias, ctx);
@@ -567,7 +598,7 @@ function pintar(
       : `<h3>Cada kW cuesta unos ${eur(precioPotencia * 365 * 1.27)} al año</h3><p>Con tu fichero de consumos te diríamos si te sobra potencia. <a href="/guias/descargar-consumo-datadis/">Cómo descargarlo</a></p>`}
     </div>
     <div class="card stack" style="--stack:12px">
-      <span class="eyebrow">Mover consumo a la noche</span>
+      <span class="eyebrow">${dh ? "Mover consumo a tus horas con descuento" : "Mover consumo a la noche"}</span>
       <h3>Si cambias de hora la lavadora…</h3>
       ${desplazarHtml}
     </div>
@@ -586,6 +617,7 @@ function pintar(
       <span class="eyebrow">Resultado</span>
       ${cabecera}
       ${avisoEstimacion ? `<div class="notice notice--warn" style="margin-bottom:16px"><p><strong>Ojo, es una estimación.</strong> ${esc(avisoEstimacion)}</p></div>` : ""}
+      ${htmlDescuento(actual, lecturas, potencias, ctx)}
       ${avisoRevisar}
       <p class="btn-row" style="margin:4px 0 12px"><button type="button" class="btn btn--ghost btn--small" id="compartir-res">Compartir el resultado</button><span class="caption" id="compartir-estado" aria-live="polite"></span></p>
       <p class="caption">Calculado con ${esc(descripcion)}, los precios de cada tarifa sin impuestos ni promociones y los impuestos vigentes cada día. ${ctx.bonoSocial ? "Con el descuento del bono social en la PVPC (las demás tarifas no lo tienen). " : ""}${ctx.zona === "canarias" ? "Con IGIC de Canarias. " : ctx.zona === "ceuta_melilla" ? "Con IPSI de Ceuta y Melilla. " : ""}Es una estimación, no una oferta vinculante. ${hayPvpc ? "" : "<strong>No hemos podido traer los precios PVPC, así que la tarifa regulada no aparece.</strong>"} ${ctx.mercado ? "" : "<strong>No hemos podido traer el precio del mercado, así que las tarifas indexadas no aparecen.</strong>"} <a href="/como-funciona/">Cómo lo calculamos</a></p>
