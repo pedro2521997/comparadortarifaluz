@@ -147,6 +147,17 @@ describe("perfiles y promociones", () => {
     expect(rep.kwh[3]).toBeCloseTo(1500, 0);
   });
 
+  it("reparte en horas los totales mensuales sin cambiar la punta, el llano y el valle de cada mes", async () => {
+    const { lecturasDeMeses } = await import("../src/index");
+    const meses = [{ mes: "2026-02", kwh: { 1: 96.584, 2: 60.817, 3: 206.954 } }, { mes: "2026-03", kwh: { 1: 102.709, 2: 75.241, 3: 204.505 } }];
+    const l = lecturasDeMeses(meses, "estandar", festivos);
+    expect([l[0].fecha, l[l.length - 1].fecha]).toEqual(["2026-02-01", "2026-03-31"]);
+    for (const m of meses) {
+      const rep = repartoPorPeriodos(l.filter((x) => x.fecha.startsWith(m.mes)), festivos);
+      for (const p of [1, 2, 3] as const) expect(rep.kwh[p]).toBeCloseTo(m.kwh[p], 2);
+    }
+  });
+
   it("descuenta la promoción solo si se pide y no cobra el bono social si va incluido", () => {
     const conPromo: Tarifa = { ...fija, info: { descuento_energia: { pct: 0.5, meses: 12 }, incluye_bono_social: true } };
     const lect = mesPlano("2026-10-01", 31);

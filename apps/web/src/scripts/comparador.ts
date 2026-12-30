@@ -1,7 +1,7 @@
 // Comparador de tarifas. Dos formas de dar el consumo: el fichero horario de la distribuidora
 // (lo más preciso) o los datos de la factura con un perfil tipo. Todo ocurre en el navegador.
 
-import { leerConsumos, leerConMapeo, ocultarCups, type Mapeo, type Lectura } from "@lst/csv";
+import { leerConsumos, leerConMapeo, ocultarCups, type Mapeo, type Lectura, type MesConsumo } from "@lst/csv";
 import {
   compararTarifas,
   calcularFactura,
@@ -9,6 +9,8 @@ import {
   picosDeConsumo,
   desplazarPuntaAValle,
   generarLecturas,
+  lecturasDeMeses,
+  limitesMes,
   escalarConsumo,
   generarExcedentes,
   type Tarifa,
@@ -54,6 +56,8 @@ const resultado = $<HTMLDivElement>("resultado");
 let lecturasFichero: Lectura[] | null = null;
 /** Autoconsumo: kWh vertidos por hora que trae el fichero (columna AS_kWh de Datadis) */
 let excedentesFichero: Lectura[] | null = null;
+/** El fichero es el mensual de Datadis: los kWh por periodo son reales, pero las horas son estimadas */
+let ficheroMensual = false;
 /** Aviso destacado cuando el consumo sale de una sola factura o de lo que se paga */
 let avisoEstimacion = "";
 let textoFichero = "";
@@ -203,6 +207,7 @@ function mostrarEstado(html: string, tipo: "ok" | "warn" | "error") {
 
 function aceptarLecturas(l: Lectura[], cups: string | null, desde: string, hasta: string, avisos: string[], guardar = true, excedentes: Lectura[] | null = null) {
   lecturasFichero = l;
+  ficheroMensual = false;
   excedentesFichero = excedentes?.length ? excedentes : null;
   mostrarPlacas();
   if (guardar) guardarSesion({ lecturas: l, cups, desde, hasta, avisos });
@@ -220,11 +225,34 @@ function aceptarLecturas(l: Lectura[], cups: string | null, desde: string, hasta
   actualizarBoton();
 }
 
+/** Consumo mensual de Datadis: se reparte en horas respetando la punta, el llano y el valle de cada mes. */
+function aceptarMensual(todos: MesConsumo[]): boolean {
+  const meses = todos.filter((m) => m.mes < datos.hoy.slice(0, 7)); // el mes en curso está a medias
+  if (!meses.length) return false;
+  const l = lecturasDeMeses(meses, "estandar", festivos);
+  const exc = meses.filter((m) => m.vertida > 0).flatMap((m) => {
+    const { desde, hasta } = limitesMes(m.mes);
+    return generarExcedentes({ desde, hasta, anualKwh: (m.vertida * 365) / Number(hasta.slice(8)) });
+  });
+  // No se guarda para las demás herramientas: el analizador enseñaría como tuyas unas horas estimadas.
+  aceptarLecturas(l, null, l[0].fecha, l[l.length - 1].fecha, [], false, exc);
+  ficheroMensual = true;
+  mostrarPlacas();
+  mostrarEstado(
+    `<p><strong>Fichero mensual de Datadis leído:</strong> ${meses.length === 1 ? "1 mes" : `${meses.length} meses`}, ${kwh(l.reduce((a, x) => a + x.kwh, 0))} en total${todos.length > meses.length ? " (sin contar el mes en curso, que está a medias)" : ""}.</p>
+    <p class="small">Trae los kWh de punta, llano y valle de cada mes, pero no los de cada hora. Con eso basta para las tarifas de precio fijo o por periodos; la PVPC y las indexadas serán aproximadas. Para afinar, descarga en Datadis el <a href="/guias/descargar-consumo-datadis/">consumo horario</a>.</p>`,
+    "ok",
+  );
+  return true;
+}
+
 function procesar(texto: string) {
   textoFichero = texto;
   const r = leerConsumos(texto);
   if (r.ok) return aceptarLecturas(r.lecturas, r.cups, r.desde, r.hasta, r.avisos, true, r.excedentes ?? null);
+  if (r.mensual && aceptarMensual(r.mensual)) return;
   lecturasFichero = null;
+  mapeoBox.hidden = true;
   actualizarBoton();
   if (r.cabecera) {
     mostrarEstado(`<p><strong>No reconocemos este formato automáticamente.</strong> ${esc(r.error)}</p>${ayudaFormato(texto)}`, "warn");
@@ -303,7 +331,7 @@ function mostrarPlacas() {
   $("placas-manual").hidden = usaFichero;
   const nota = $("placas-fichero");
   nota.hidden = !usaFichero;
-  if (usaFichero) nota.textContent = `Usaremos los ${kwh(excedentesFichero!.reduce((a, x) => a + x.kwh, 0))} vertidos que trae tu fichero, hora a hora.`;
+  if (usaFichero) nota.textContent = `Usaremos los ${kwh(excedentesFichero!.reduce((a, x) => a + x.kwh, 0))} vertidos que trae tu fichero, ${ficheroMensual ? "repartidos en las horas de sol de cada mes" : "hora a hora"}.`;
 }
 chkPlacas.addEventListener("change", mostrarPlacas);
 
@@ -387,10 +415,13 @@ form.addEventListener("submit", async (e) => {
   } else {
     if (!lecturasFichero) return;
     lecturas = recortar(lecturasFichero);
-    descripcion = "tu fichero de consumos hora a hora";
+    descripcion = ficheroMensual ? "los kWh de punta, llano y valle de cada mes de tu fichero" : "tu fichero de consumos hora a hora";
     // Lo que se enseña «al año» sale de multiplicar: con pocos meses, la estación pesa mucho.
     const dias = new Set(lecturas.map((l) => l.fecha)).size;
     avisoEstimacion = dias < 330 ? `Estos datos cubren ${dias} días y lo pasamos a un año. Si son solo de invierno o de verano, el ahorro puede salir inflado o quedarse corto. Descarga los últimos 12 meses para un resultado fiable.` : "";
+    if (ficheroMensual) {
+      avisoEstimacion = `Tu fichero trae totales por mes, sin las horas, y las hemos repartido con un hogar tipo: la PVPC y las indexadas son aproximadas. ${avisoEstimacion}`.trim();
+    }
   }
   const habitos = Number($<HTMLInputElement>("habitos").value);
   if (habitos) {
@@ -504,7 +535,7 @@ function htmlDescuento(actual: Comparacion | null, lecturas: Lectura[], potencia
   if (!actual || !d) return "";
   const f = actual.factura;
   const ahorro = calcularFactura(lecturas, { ...actual.tarifa, descuento_horas: undefined }, potencias, ctx).total - f.total;
-  return `<div class="notice" style="margin-bottom:16px"><p><strong>Tu descuento de ${d.desde} a ${d.hasta} h te ahorra unos ${eur((ahorro / f.dias) * 365)} al año.</strong> En esas horas gastas el ${pct(f.kwhConDescuento / Math.max(1, f.kwh))} de tu consumo${modo === "factura" ? ", según el perfil que has elegido: con tu fichero de consumos sabríamos el dato real" : ""}. Ya está restado del precio de tu tarifa.</p></div>`;
+  return `<div class="notice" style="margin-bottom:16px"><p><strong>Tu descuento de ${d.desde} a ${d.hasta} h te ahorra unos ${eur((ahorro / f.dias) * 365)} al año.</strong> En esas horas gastas el ${pct(f.kwhConDescuento / Math.max(1, f.kwh))} de tu consumo${modo === "factura" || ficheroMensual ? `, según ${modo === "factura" ? "el perfil que has elegido" : "un hogar tipo"}: con tu fichero de consumos por horas sabríamos el dato real` : ""}. Ya está restado del precio de tu tarifa.</p></div>`;
 }
 
 function pintar(
@@ -567,7 +598,9 @@ function pintar(
   }
 
   const desdeFichero = modo === "fichero";
-  if (desdeFichero) {
+  /** Con las horas reales: el fichero mensual no sirve para los picos ni para la calculadora solar. */
+  const conHoras = desdeFichero && !ficheroMensual;
+  if (conHoras) {
     const perfil = perfilDesdeLecturas(lecturas);
     guardarPerfil({ ...perfil, precioEnergia: base.energia / Math.max(1, base.kwh), guardado: new Date().toISOString() });
   }
@@ -591,11 +624,11 @@ function pintar(
     </div>
     <div class="card stack" style="--stack:12px">
       <span class="eyebrow">Potencia contratada</span>
-      ${desdeFichero ? `<h3>${sobra ? "Parece que te sobra potencia" : "Tu potencia parece ajustada"}</h3>
+      ${conHoras ? `<h3>${sobra ? "Parece que te sobra potencia" : "Tu potencia parece ajustada"}</h3>
       <p>Tu hora de más consumo fue el ${fechaCorta(picos.maximo.fecha)} a las ${String(picos.maximo.hora).padStart(2, "0")}:00, con una media de <strong>${num(picos.maximo.kw, 2)} kW</strong>. Tienes contratados ${num(potencias.p1, 2)} kW.</p>
       ${sobra ? `<p>Podrías mirar bajar a unos <strong>${num(picos.sugerida, 1)} kW</strong>, lo que ahorraría unos <strong>${eur((potencias.p1 - picos.sugerida) * precioPotencia * 365 * 1.27)}</strong> al año en el término de potencia.</p>` : ""}
       <p class="small muted">El fichero da la media de cada hora; los picos de unos segundos son mayores. Por eso dejamos un 30 % de margen. <a href="/guias/potencia-contratada/">Cómo saber si te sobra potencia</a></p>`
-      : `<h3>Cada kW cuesta unos ${eur(precioPotencia * 365 * 1.27)} al año</h3><p>Con tu fichero de consumos te diríamos si te sobra potencia. <a href="/guias/descargar-consumo-datadis/">Cómo descargarlo</a></p>`}
+      : `<h3>Cada kW cuesta unos ${eur(precioPotencia * 365 * 1.27)} al año</h3><p>Con tu fichero de consumos por horas te diríamos si te sobra potencia. <a href="/guias/descargar-consumo-datadis/">Cómo descargarlo</a></p>`}
     </div>
     <div class="card stack" style="--stack:12px">
       <span class="eyebrow">${dh ? "Mover consumo a tus horas con descuento" : "Mover consumo a la noche"}</span>
@@ -607,9 +640,9 @@ function pintar(
     <div>
       <span class="eyebrow eyebrow--violet">Placas solares</span>
       <h3 style="margin-top:8px">¿Te compensan las placas con este consumo?</h3>
-      <p class="muted" style="margin-top:8px">${desdeFichero ? `Hemos guardado tu perfil de consumo <strong>solo en este navegador</strong> para que la calculadora lo use hora a hora.` : "Con tu fichero de consumos el cálculo solar es mucho más preciso."}</p>
+      <p class="muted" style="margin-top:8px">${conHoras ? `Hemos guardado tu perfil de consumo <strong>solo en este navegador</strong> para que la calculadora lo use hora a hora.` : "Con tu fichero de consumos por horas el cálculo solar es mucho más preciso."}</p>
     </div>
-    <a class="btn" href="/placas-solares/${desdeFichero ? "?consumo=fichero" : ""}">Calcular mis placas</a>
+    <a class="btn" href="/placas-solares/${conHoras ? "?consumo=fichero" : ""}">Calcular mis placas</a>
   </div>`;
 
   resultado.innerHTML = `${tuFactura}

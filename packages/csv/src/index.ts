@@ -25,6 +25,16 @@ export interface Mapeo {
   colExcedentes?: number;
 }
 
+/** Un mes del fichero mensual de Datadis: solo totales por periodo, sin horas. */
+export interface MesConsumo {
+  /** aaaa-mm */
+  mes: string;
+  /** kWh en punta (1), llano (2) y valle (3) */
+  kwh: Record<1 | 2 | 3, number>;
+  /** kWh vertidos a la red (autoconsumo) */
+  vertida: number;
+}
+
 export type Resultado =
   | {
       ok: true;
@@ -45,6 +55,8 @@ export type Resultado =
       cabecera?: string[];
       muestra?: string[][];
       mapeoParcial?: Partial<Mapeo>;
+      /** Si es el consumo mensual de Datadis: los totales de cada mes, para quien pueda usarlos sin las horas */
+      mensual?: MesConsumo[];
     };
 
 /**
@@ -220,6 +232,37 @@ function filaCabecera(ls: string[], sep: string): number {
   return 0;
 }
 
+/** "2026/01", "01/2026" o "ene-26" → "2026-01". Una fecha con día no es un mes. */
+function mesISO(s: string): string | null {
+  const t = normalizar(s);
+  let m = t.match(/^(\d{4})[-/.](\d{1,2})$/);
+  if (m) return iso(+m[1], +m[2], 1)?.slice(0, 7) ?? null;
+  m = t.match(/^(\d{1,2})[-/.](\d{4})$/);
+  if (m) return iso(+m[2], +m[1], 1)?.slice(0, 7) ?? null;
+  m = t.match(/^([a-z]{3})[a-z]*\.?[-/. ](\d{4}|\d{2})$/);
+  return m ? (iso(2000 + (+m[2] % 100), MESES.indexOf(m[1]) + 1, 1)?.slice(0, 7) ?? null) : null;
+}
+
+/** Consumo mensual de Datadis (CUPS;Fecha;Valle;Llano;Punta;Energia_vertida_kWh;…). Null si no es ese fichero. */
+function leerMensual(cabecera: string[], filas: string[][]): MesConsumo[] | null {
+  const norm = cabecera.map(normalizar);
+  const [fecha, punta, llano, valle, vertida] = ["fecha", "punta", "llano", "valle", "vertida"].map((p) => norm.findIndex((c) => c.includes(p)));
+  if ([fecha, punta, llano, valle].some((i) => i < 0)) return null;
+  const meses = new Map<string, MesConsumo>();
+  for (const c of filas) {
+    const mes = mesISO(c[fecha] ?? "");
+    if (!mes) continue;
+    const v = (i: number) => Math.max(0, numero(c[i] ?? "") || 0);
+    const kwh = { 1: v(punta), 2: v(llano), 3: v(valle) };
+    if (!(kwh[1] + kwh[2] + kwh[3] > 0)) continue; // mes sin datos
+    const m = meses.get(mes) ?? { mes, kwh: { 1: 0, 2: 0, 3: 0 }, vertida: 0 };
+    for (const p of [1, 2, 3] as const) m.kwh[p] += kwh[p];
+    m.vertida += v(vertida);
+    meses.set(mes, m);
+  }
+  return meses.size ? [...meses.values()].sort((a, b) => a.mes.localeCompare(b.mes)) : null;
+}
+
 /** Lee el fichero detectando el formato. */
 export function leerConsumos(texto: string): Resultado {
   const ls = lineas(texto);
@@ -227,6 +270,10 @@ export function leerConsumos(texto: string): Resultado {
   const sep = detectarSeparador(ls.slice(0, 5).join("\n"));
   const fila = filaCabecera(ls, sep);
   const cabecera = dividir(ls[fila], sep);
+  const mensual = leerMensual(cabecera, ls.slice(fila + 1).map((l) => dividir(l, sep)));
+  if (mensual) {
+    return { ok: false, error: "Es el consumo mensual de Datadis, con un total por mes, y aquí hace falta el de cada hora. En Datadis, elige el consumo horario y vuelve a descargar el CSV.", mensual };
+  }
   const det = detectarColumnas(cabecera);
   const muestra = ls.slice(fila + 1, fila + 6).map((l) => dividir(l, sep));
   const mapeo: Mapeo = {

@@ -31,6 +31,10 @@ ES0021000000000000AB0F;2026/01/05;02:00;0,168;Real
 ES0021000000000000AB0F;2026/01/05;03:00;0,138;Real
 ```
 
+## El fichero mensual de Datadis
+
+Si en Datadis descargas el consumo **mensual**, el CSV no tiene columna de hora: trae los kWh de **valle, llano y punta** de cada mes. El [comparador](/comparador/) lo lee y reparte esos kWh en horas con un hogar tipo. Las tarifas de precio fijo y por periodos salen bien; la PVPC y las indexadas, aproximadas. El analizador de consumo sí necesita el horario.
+
 ## Crear un fichero a mano
 
 Sirve para **simular** cambios: un coche eléctrico, una bomba de calor, teletrabajar… Abre el bloc de notas y escribe:

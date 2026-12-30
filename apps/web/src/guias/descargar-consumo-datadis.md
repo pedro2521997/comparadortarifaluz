@@ -27,7 +27,7 @@ fuentes:
 2. **Entra** en el área privada. Verás tus suministros (tus CUPS).
 3. **Elige el suministro** del que quieres el consumo.
 4. Ve a la sección de **consumos** y elige el periodo: lo ideal es **un año completo**, para que el comparador vea verano e invierno.
-5. Elige consumo **horario** y **descarga en CSV**.
+5. Elige consumo **horario** y **descarga en CSV**. El mensual solo trae un total por mes: el comparador también lo lee, pero la PVPC y las indexadas salen aproximadas.
 6. **Sube el fichero** al [comparador](/comparador/). No hace falta abrirlo ni tocarlo.
 
 ## Si no te deja o no ves tu suministro

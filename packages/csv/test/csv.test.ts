@@ -164,6 +164,27 @@ describe("ficheros abiertos y guardados con Excel o Numbers", () => {
   });
 });
 
+describe("consumo mensual de Datadis", () => {
+  const cab = "CUPS;Fecha;Valle;Llano;Punta;Energia_vertida_kWh;Energia_generada_kWh;Energia_autoconsumida_kWh;Consumo_Anual";
+  it("reconoce los totales por mes y no los toma por horas", () => {
+    const r = leerConsumos([cab, `${CUPS};2026/02;206,954;60,817;96,584;;;;;`, `${CUPS};2026/01;252,429;79,842;136,104;12,5;;;;`, `${CUPS};2026/03;;;;;;;;`].join("\n"));
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error).toMatch(/mensual/);
+    expect(r.cabecera).toBeUndefined(); // no se piden columnas que no existen
+    expect(r.mensual).toEqual([
+      { mes: "2026-01", kwh: { 1: 136.104, 2: 79.842, 3: 252.429 }, vertida: 12.5 },
+      { mes: "2026-02", kwh: { 1: 96.584, 2: 60.817, 3: 206.954 }, vertida: 0 },
+    ]);
+  });
+  it("entiende los meses como los reescribe una hoja de cálculo", () => {
+    for (const mes of ["01/2026", "ene-26", "2026-01"]) {
+      const r = leerConsumos([cab, `${CUPS};${mes};252,429;79,842;136,104;;;;`].join("\n"));
+      expect(!r.ok && r.mensual?.[0].mes).toBe("2026-01");
+    }
+  });
+});
+
 describe("formato desconocido", () => {
   const texto = ["col1;col2;col3", "05/01/2026;1;0,2", "05/01/2026;2;0,3"].join("\n");
   it("pide el mapeo manual en lugar de fallar en silencio", () => {
