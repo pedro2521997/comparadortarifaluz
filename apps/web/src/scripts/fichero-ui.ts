@@ -106,7 +106,7 @@ export function montarSubida(id: string, alLeer: (f: FicheroLeido) => void) {
       mostrar(`<p><strong>No reconocemos este formato automáticamente.</strong> ${esc(r.error)}</p>${ayudaFormato(t)}`, "warn");
       pedirMapeo(r.cabecera, r.muestra ?? [], r.mapeoParcial ?? {});
     } else {
-      mostrar(`<p><strong>No hemos podido leer el fichero.</strong> ${esc(r.error)}</p><p class="small">Si es de una distribuidora que no reconocemos, mira <a href="/guias/fichero-de-consumos/">el formato del fichero</a>.</p>`, "error");
+      mostrar(`<p><strong>No hemos podido leer el fichero.</strong> ${esc(r.error)}</p><p class="small">${r.mensual ? `Con este mismo fichero sí puedes <a href="/comparador/">comparar tarifas</a>.` : `Si es de una distribuidora que no reconocemos, mira <a href="/guias/fichero-de-consumos/">el formato del fichero</a>.`}</p>`, "error");
     }
   }
 

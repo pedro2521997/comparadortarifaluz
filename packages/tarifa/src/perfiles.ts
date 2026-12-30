@@ -86,6 +86,24 @@ export function generarLecturas(o: OpcionesPerfil): Lectura[] {
   return lecturas;
 }
 
+/** "2026-02" → del 2026-02-01 al 2026-02-28 */
+export function limitesMes(mes: string): { desde: string; hasta: string } {
+  const [y, m] = mes.split("-").map(Number);
+  return { desde: `${mes}-01`, hasta: new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10) };
+}
+
+/**
+ * Lecturas horarias a partir de totales mensuales por periodo (`mes`: aaaa-mm). Los kWh de punta, llano y valle de cada
+ * mes son los reales; dentro de cada periodo se reparten con el perfil tipo.
+ */
+export function lecturasDeMeses(meses: { mes: string; kwh: Record<PeriodoEnergia, number> }[], tipo: TipoPerfil, festivos: ReadonlySet<string>): Lectura[] {
+  return meses.flatMap(({ mes, kwh }) => {
+    const { desde, hasta } = limitesMes(mes);
+    const anualKwh = ((kwh[1] + kwh[2] + kwh[3]) * 365) / diasEntre(desde, hasta);
+    return generarLecturas({ desde, hasta, anualKwh, tipo, festivos, porPeriodo: kwh });
+  });
+}
+
 /** Escala el consumo (cambio de hábitos: +10 % → 1.1). */
 export function escalarConsumo(lecturas: Lectura[], factor: number): Lectura[] {
   return lecturas.map((l) => ({ ...l, kwh: l.kwh * factor }));
