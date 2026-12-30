@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error módulo .mjs sin tipos
+import { distinguirNombres } from "../lib/cnmc.mjs";
+// @ts-expect-error módulo .mjs sin tipos
 import { controlar, resumenMd } from "../controlar-catalogo.mjs";
 // @ts-expect-error módulo .mjs sin tipos
 import { redirecciones } from "../redirecciones-fichas.mjs";
@@ -62,5 +64,20 @@ describe("redirecciones de las fichas retiradas", () => {
     expect(r.match(/\/tarifas\/acme-a-mano\//g)).toHaveLength(1);
     expect(r).not.toContain("acme-vuelve");
     expect(r).not.toContain("/tarifas/acme-luz-hogar-uno/");
+  });
+});
+
+describe("ofertas que se llaman igual", () => {
+  const t = (id: number, nombre: string, extra: any = {}) => ({ comercializadora: "ADX RENOVABLES, S.L.", nombre, tipo: "fijo", ...extra, info: { cnmc_id: id, consumo_min_kwh: null, consumo_max_kwh: 999999, ...extra.info } });
+  const nombres = (...ts: any[]) => distinguirNombres(ts).map((x: any) => x.nombre);
+  it("distingue por el tipo de precio las que solo cambian en una mayúscula", () => {
+    expect(nombres(t(7001, "Luz fija 24h", { tipo: "periodos" }), t(6779, "Luz Fija 24h"), t(1, "Otra"))).toEqual(["Luz fija 24h (3 periodos)", "Luz Fija 24h (precio único)", "Otra"]);
+  });
+  it("por el tramo de consumo si lo tienen y, si no hay otra cosa, por el número", () => {
+    expect(nombres(t(1, "Fácil", { info: { consumo_max_kwh: 5000 } }), t(2, "Fácil", { info: { consumo_min_kwh: 5000 } }))).toEqual(["Fácil (hasta 5.000 kWh/año)", "Fácil (desde 5.000 kWh/año)"]);
+    expect(nombres(t(1, "Fácil"), t(2, "Fácil"))).toEqual(["Fácil (oferta 1)", "Fácil (oferta 2)"]);
+  });
+  it("«Plan» y «Plan +» son dos nombres distintos", () => {
+    expect(nombres(t(1, "Plan"), t(2, "Plan +"))).toEqual(["Plan", "Plan +"]);
   });
 });

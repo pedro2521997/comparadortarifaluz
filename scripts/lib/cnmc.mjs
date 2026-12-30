@@ -76,3 +76,29 @@ export function calcularTarifa(o, { A, B, C }, c, hoy) {
     },
   };
 }
+
+/** El nombre tal como queda en la dirección de la ficha (slug de apps/web/src/lib/ranking.ts): sin mayúsculas, tildes ni signos. */
+const enDireccion = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\+/g, " mas ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/**
+ * Ofertas de una compañía que se llaman igual, o casi («Luz fija 24h» y «Luz Fija 24h»): se añade al nombre lo que las
+ * distingue, para que cada una tenga su propia ficha y no choquen las direcciones /tarifas/<marca>-<nombre>/.
+ * Suele ser el tramo de consumo; si no, el tipo de precio y, en último caso, el número de la oferta.
+ */
+export function distinguirNombres(tarifas) {
+  const grupos = new Map();
+  for (const t of tarifas) {
+    const k = `${t.comercializadora}|${enDireccion(t.nombre)}`;
+    grupos.set(k, [...(grupos.get(k) ?? []), t]);
+  }
+  const miles = (n) => n.toLocaleString("es-ES", { useGrouping: "always" }); // «5.000», no «5000»: va en la dirección de la ficha
+  for (const g of grupos.values()) {
+    if (g.length < 2) continue;
+    const porTipo = new Set(g.map((t) => t.tipo)).size === g.length;
+    for (const t of g) {
+      const { consumo_min_kwh: min, consumo_max_kwh: max } = t.info;
+      t.nombre += min && min > 0 ? ` (desde ${miles(min)} kWh/año)` : max && max < 50000 ? ` (hasta ${miles(max)} kWh/año)` : porTipo ? (t.tipo === "fijo" ? " (precio único)" : " (3 periodos)") : ` (oferta ${t.info.cnmc_id})`;
+    }
+  }
+  return tarifas;
+}

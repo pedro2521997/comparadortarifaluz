@@ -16,7 +16,7 @@
 // API pública no documentada: peticiones en serie, con pausa y reintentos.
 
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
-import { calcularTarifa } from "./lib/cnmc.mjs";
+import { calcularTarifa, distinguirNombres } from "./lib/cnmc.mjs";
 import { archivarCatalogo } from "./archivar-catalogo.mjs";
 
 const API = "https://comparador.cnmc.gob.es/api/publico";
@@ -108,23 +108,7 @@ for (const o of lista.values()) {
 }
 console.log();
 
-// Ofertas con el mismo nombre (la misma tarifa partida por consumo anual): se les añade el tramo al nombre
-// para que cada una tenga su propia ficha y no choquen las direcciones /tarifas/<marca>-<nombre>/.
-{
-  const grupos = new Map();
-  for (const t of tarifas) {
-    const k = `${t.comercializadora}|${t.nombre}`;
-    grupos.set(k, [...(grupos.get(k) ?? []), t]);
-  }
-  const miles = (n) => n.toLocaleString("es-ES", { useGrouping: "always" }); // «5.000», no «5000»: va en la dirección de la ficha
-  for (const g of grupos.values()) {
-    if (g.length < 2) continue;
-    for (const t of g) {
-      const { consumo_min_kwh: min, consumo_max_kwh: max } = t.info;
-      t.nombre += min && min > 0 ? ` (desde ${miles(min)} kWh/año)` : max && max < 50000 ? ` (hasta ${miles(max)} kWh/año)` : ` (oferta ${t.info.cnmc_id})`;
-    }
-  }
-}
+distinguirNombres(tarifas);
 
 // ---------- 3. Guardar ----------
 const dir = new URL("../data/cnmc/", import.meta.url);
