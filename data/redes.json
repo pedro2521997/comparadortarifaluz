@@ -613,6 +613,14 @@
     0.100274,
     0
    ],
+   "/tarifas/adx-renovables-luz-fija-24h-3-periodos/": [
+    0.279457,
+    0.19211,
+    0.145583,
+    0.101948,
+    0.08553,
+    0
+   ],
    "/tarifas/factorenergia-tarifa-respira/": [
     0.3234,
     0.2767,
@@ -627,6 +635,14 @@
     0.1443,
     0.12,
     0.12,
+    0
+   ],
+   "/tarifas/adx-renovables-luz-fija-24h-precio-unico/": [
+    0.199162,
+    0.199162,
+    0.199162,
+    0.101948,
+    0.08553,
     0
    ],
    "/tarifas/repsol-tarifa-tranquilisima-con-mantenimiento-luz/": [
