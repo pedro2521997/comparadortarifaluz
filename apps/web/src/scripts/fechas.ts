@@ -11,16 +11,7 @@ export function ponerFecha(id: string, iso: string | undefined) {
 }
 
 for (const el of document.querySelectorAll<HTMLInputElement>("[data-fecha]")) {
-  // Las barras se ponen solas: el teclado numérico del móvil no las tiene.
-  el.addEventListener("input", (e) => {
-    if ((e as InputEvent).inputType !== "insertText" || el.selectionStart !== el.value.length) return;
-    if (/^\d{2}$|^\d{1,2}\/\d{2}$/.test(el.value)) el.value += "/";
-    else el.value = el.value.replace(/\/{2,}/g, "/");
-  });
-  el.addEventListener("change", () => {
-    const iso = fechaDeTexto(el.value);
-    if (iso) el.value = fechaCorta(iso);
-  });
+  prepararFecha(el);
   const caja = el.parentElement!;
   const nativa = caja.querySelector<HTMLInputElement>(".fecha__nativa")!;
   const boton = caja.querySelector<HTMLButtonElement>(".fecha__boton")!;
@@ -32,5 +23,19 @@ for (const el of document.querySelectorAll<HTMLInputElement>("[data-fecha]")) {
   });
   nativa.addEventListener("change", () => {
     if (nativa.value) el.value = fechaCorta(nativa.value);
+  });
+}
+
+/** Lo que se escribe acaba en dd/mm/aaaa. Para los campos que se añaden después de cargar la página. */
+export function prepararFecha(el: HTMLInputElement) {
+  // Las barras se ponen solas: el teclado numérico del móvil no las tiene.
+  el.addEventListener("input", (e) => {
+    if ((e as InputEvent).inputType !== "insertText" || el.selectionStart !== el.value.length) return;
+    if (/^\d{2}$|^\d{1,2}\/\d{2}$/.test(el.value)) el.value += "/";
+    else el.value = el.value.replace(/\/{2,}/g, "/");
+  });
+  el.addEventListener("change", () => {
+    const iso = fechaDeTexto(el.value);
+    if (iso) el.value = fechaCorta(iso);
   });
 }

@@ -2,6 +2,7 @@
 
 import tarifasJson from "../../../../data/tarifas.json";
 import tarifasManualesJson from "../../../../data/tarifas-manuales.json";
+import cerradasJson from "../../../../data/tarifas-cerradas.json";
 import bateriasJson from "../../../../data/baterias-virtuales.json";
 import reguladosJson from "../../../../data/regulados.json";
 import festivosJson from "../../../../data/festivos.json";
@@ -46,6 +47,9 @@ export interface Aparato {
 const deCnmc = tarifasJson.tarifas as Tarifa[];
 const enCnmc = new Set(deCnmc.map(slugTarifa));
 export const tarifas = [...deCnmc, ...(tarifasManualesJson.tarifas as Tarifa[]).filter((t) => !enCnmc.has(slugTarifa(t)))].map(conBateria);
+
+/** Ya no se venden: solo para elegirlas como tarifa actual en el comparador. */
+export const tarifasCerradas = cerradasJson.tarifas as Tarifa[];
 
 /** Añade la batería virtual de la compañía y lo que paga por los excedentes (la CNMC no siempre lo trae). */
 function conBateria(t: Tarifa): Tarifa {

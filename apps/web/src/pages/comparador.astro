@@ -6,8 +6,9 @@ import Base from "../layouts/Base.astro";
 import AyudaHerramienta from "../components/AyudaHerramienta.astro";
 import { esquemaFaq } from "../lib/faq";
 import CampoFecha from "../components/CampoFecha.astro";
+import GuiaDescarga from "../components/GuiaDescarga.astro";
 import DondeEnFactura from "../components/DondeEnFactura.astro";
-import { tarifas, festivos, dias } from "../lib/datos";
+import { tarifas, tarifasCerradas, festivos, dias } from "../lib/datos";
 import { hoyMadrid, num } from "../lib/formato";
 import { descuentosBono } from "../lib/bono";
 import { marca, nombrePlan } from "../lib/ranking";
@@ -16,7 +17,7 @@ import { PERFILES } from "@lst/tarifa";
 const hoy = hoyMadrid();
 const descBono = descuentosBono(hoy);
 const ultimoPvpc = [...dias].reverse().find((d) => d.fecha <= hoy)?.fecha ?? hoy;
-const datos = { festivos, hoy, ultimoPvpc }; // el catálogo va aparte (/datos/catalogo.json)
+const datos = { festivos, hoy, ultimoPvpc, cerradas: tarifasCerradas }; // el catálogo va aparte (/datos/catalogo.json)
 // Tarifa actual: agrupadas por comercializadora para encontrarla rápido.
 const grupos = new Map<string, typeof tarifas>();
 for (const t of tarifas.filter((x) => x.tipo !== "pvpc")) {
@@ -27,7 +28,7 @@ const conBateria = [...new Set(tarifas.filter((t) => t.bateria_virtual).map((t) 
 const gruposOrdenados = [...grupos.entries()].sort((a, b) => a[0].localeCompare(b[0], "es"));
 const preguntasAyuda = [
   { p: "¿Cuál es la tarifa de luz más barata?", r: "Depende de cuánto gastas y a qué horas. Por eso el comparador calcula la factura de cada tarifa con tu consumo: la más barata para tu vecino puede no serlo para ti." },
-  { p: "¿Necesito el fichero de consumos?", r: "No. Puedes poner tu consumo anual, los kWh de una factura o solo lo que pagas al mes. Con el fichero el resultado es más exacto, sobre todo para comparar PVPC e indexadas." },
+  { p: "¿Necesito el fichero de consumos?", r: "No. Puedes subir tus facturas en PDF, poner tu consumo anual o solo lo que pagas al mes. Con el fichero el resultado es más exacto, sobre todo para comparar PVPC e indexadas." },
   { p: "¿Cambiar de compañía tiene coste o corte de luz?", r: "No. El cambio es gratis, no hay corte y no cambia el contador. Solo hay que vigilar si tu tarifa actual tiene permanencia." },
   { p: "¿Por qué el comparador no recomienda la tarifa que me paga comisión?", r: "Porque ordenamos solo por precio. Si una tarifa nos da comisión, lo verás indicado, pero no cambia su posición." },
 ];
@@ -66,14 +67,15 @@ const faqComparador = esquemaFaq(preguntasAyuda);
               <strong>Con mi fichero</strong><span>Hora a hora. Lo más preciso.</span>
             </button>
             <button type="button" role="tab" class="modo" data-modo="factura" aria-selected="false" aria-controls="panel-factura">
-              <strong>Con mi factura</strong><span>Consumo anual o por periodos.</span>
+              <strong>Con mis facturas</strong><span>En PDF, o escribe tu consumo.</span>
             </button>
           </div>
 
           <div id="panel-fichero" role="tabpanel" class="stack" style="--stack:12px">
             <p class="muted">
-              Descárgalo en <a href="https://datadis.es" rel="noopener">Datadis</a> o en la web de tu distribuidora (consumo horario en CSV; lo ideal es un año). <a href="/guias/descargar-consumo-datadis/">Cómo descargarlo</a>
+              Descárgalo en <a href="https://datadis.es" rel="noopener">Datadis</a> o en la web de tu distribuidora (consumo horario en CSV; lo ideal es un año).
             </p>
+            <GuiaDescarga />
             <label class="dropzone" for="fichero" id="dropzone">
               <input id="fichero" type="file" accept=".csv,.txt,text/csv,text/plain" class="sr-only" />
               <span class="dropzone__icono" aria-hidden="true">
@@ -90,10 +92,19 @@ const faqComparador = esquemaFaq(preguntasAyuda);
           </div>
 
           <div id="panel-factura" role="tabpanel" class="stack" style="--stack:16px" hidden>
+            <label class="dropzone" for="facturas-pdf" id="dropzone-pdf">
+              <input id="facturas-pdf" type="file" accept="application/pdf,.pdf" multiple class="sr-only" />
+              <span class="dropzone__icono" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M19 15v4H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4h-2zM11 4.8V16h2V4.8l3.6 3.6L18 7l-6-6-6 6 1.4 1.4L11 4.8z"></path></svg>
+              </span>
+              <span class="dropzone__t">Sube tus facturas en PDF, todas las que tengas</span>
+              <span class="caption">Hasta 12. Con las de un año entero no hay que estimar ningún mes. No salen de tu navegador.</span>
+            </label>
+            <div id="estado-pdf" aria-live="polite"></div>
             <fieldset class="seg-f">
-              <legend class="label">¿Qué dato tienes?</legend>
+              <legend class="label">O escribe el dato que tengas</legend>
               <label class="check"><input type="radio" name="fact-dato" value="anual" checked /> <span>Consumo anual (kWh)</span></label>
-              <label class="check"><input type="radio" name="fact-dato" value="periodos" /> <span>kWh de punta, llano y valle de una factura</span></label>
+              <label class="check"><input type="radio" name="fact-dato" value="periodos" /> <span>kWh de punta, llano y valle de una o varias facturas</span></label>
               <label class="check"><input type="radio" name="fact-dato" value="euros" /> <span>Solo sé lo que pago al mes (€)</span></label>
             </fieldset>
             <div id="fact-anual" class="form-grid form-grid--2">
@@ -115,11 +126,11 @@ const faqComparador = esquemaFaq(preguntasAyuda);
               <div class="field"><label for="fp-p2">kWh en llano (P2)</label><input id="fp-p2" type="number" inputmode="numeric" min="0" step="1" value="65" /></div>
               <div class="field"><label for="fp-p3">kWh en valle (P3)</label><input id="fp-p3" type="number" inputmode="numeric" min="0" step="1" value="115" /></div>
               <div class="field"><label for="fp-dias">Días de la factura</label><input id="fp-dias" type="number" inputmode="numeric" min="7" max="400" step="1" value="30" /></div>
-              <CampoFecha id="fp-desde" etiqueta="Primer día de la factura (opcional)" ayuda="Los impuestos y la PVPC cambian según la fecha." />
+              <CampoFecha id="fp-desde" etiqueta="Primer día de la factura (opcional)" ayuda="Con la fecha sabemos de qué época es y qué impuestos tocaban." />
               <div class="field"><label for="fp-total">Lo que te cobraron, en € (opcional)</label><input id="fp-total" type="number" inputmode="decimal" min="0" step="0.01" /><span class="hint">El total con IVA. Te decimos cuánto habría costado esa misma factura con la tarifa más barata.</span></div>
               <div id="mas-facturas" class="stack" style="grid-column:1/-1;--stack:12px"></div>
               <p style="grid-column:1/-1"><button type="button" class="btn btn--ghost btn--small" id="otra-factura">Añadir otra factura</button> <span class="caption" id="facturas-suma" role="status"></span></p>
-              <p class="notice notice--warn small aviso-una-factura" style="grid-column:1/-1">Con una sola factura pasamos ese consumo a un año entero, y una factura de invierno o de verano no se parece a la media. Añade varias, mejor de estaciones distintas. Lo más fiable es el <strong>consumo anual</strong> o tu <strong>fichero de Datadis</strong>.</p>
+              <p class="notice notice--warn small aviso-una-factura" style="grid-column:1/-1">Pon la fecha de cada factura: contará en sus meses, y los que falten los estimamos según la época. Cuantas más añadas, mejor. Lo más fiable es tu <strong>fichero de consumos</strong>.</p>
             </div>
             <DondeEnFactura datos={["anual", "kwh", "potencia", "total"]} />
             <div class="field" style="max-width:420px">
@@ -161,6 +172,9 @@ const faqComparador = esquemaFaq(preguntasAyuda);
                     </optgroup>
                   ))
                 }
+                <optgroup label="Ya no se venden">
+                  {tarifasCerradas.map((t) => <option value={t.id}>{marca(t.comercializadora)} · {t.nombre}</option>)}
+                </optgroup>
                 <option value="otra">Otra: escribir sus precios</option>
               </select>
             </div>

@@ -1,0 +1,64 @@
+---
+// Guía para descargar el fichero de consumos sin salir de la página: con el principio del CUPS (o eligiendo la zona)
+// salen los pasos de su distribuidora. Lógica en scripts/guia-descarga.ts.
+import { DISTRIBUIDORAS } from "../lib/distribuidoras";
+const lista = Object.entries(DISTRIBUIDORAS);
+---
+
+<details class="guia-d" id="guia-descarga">
+  <summary>¿No tienes el fichero? Te guiamos para descargarlo</summary>
+  <div class="stack" style="--stack:16px;padding-top:12px">
+    <p class="small">Lo tiene tu <strong>distribuidora</strong>, la empresa de los cables de tu zona. No es tu compañía de la luz. Es gratis, pero la primera vez hay que registrarse.</p>
+    <div class="form-grid form-grid--2">
+      <div class="field">
+        <label for="gd-cups">Principio de tu CUPS</label>
+        <input id="gd-cups" type="text" autocomplete="off" spellcheck="false" maxlength="26" placeholder="ES0021…" />
+        <span class="hint">Está en la primera página de tu factura. Bastan los 6 primeros caracteres y no sale de tu navegador.</span>
+      </div>
+      <div class="field">
+        <label for="gd-dist">O elige tu distribuidora</label>
+        <select id="gd-dist">
+          <option value="">No lo sé</option>
+          {lista.map(([c, d]) => <option value={c}>{d.n} ({d.grupo})</option>)}
+          <option value="otra">Otra más pequeña</option>
+        </select>
+      </div>
+    </div>
+    <div aria-live="polite">
+      {lista.map(([c, d]) => (
+        <div class="stack" style="--stack:8px" data-dist={c} hidden>
+          <p><strong>Tu distribuidora es {d.n}.</strong> <a href={d.web} target="_blank" rel="noopener">Abrir {d.web.replace(/^https:\/\/(www\.)?|\/$/g, "")}</a></p>
+          <ol class="small">{d.pasos.map((p) => <li>{p}</li>)}<li>Vuelve aquí y sube el fichero sin abrirlo.</li></ol>
+          <p class="caption">Los menús cambian a menudo. <a href={d.guia}>Más detalles en la guía</a>. Si se te resiste, prueba con Datadis.</p>
+        </div>
+      ))}
+      <div class="stack" style="--stack:8px" data-dist="otra" hidden>
+        <p>Es una de las distribuidoras pequeñas. Casi todas están en Datadis; si la tuya no, <a href="/guias/descargar-consumo-por-distribuidora/#si-tu-distribuidora-es-pequeña">pídele el fichero</a>: tiene obligación de dártelo.</p>
+      </div>
+    </div>
+    <div class="stack" style="--stack:8px">
+      <p><strong>Con Datadis, para cualquier distribuidora.</strong> <a href="https://datadis.es" target="_blank" rel="noopener">Abrir datadis.es</a></p>
+      <ol class="small">
+        <li>Regístrate como persona física con el DNI del titular y activa la cuenta con el correo que te llega.</li>
+        <li>Entra, elige tu suministro y ve a los consumos.</li>
+        <li>Elige el último año y consumo <strong>horario</strong>, no mensual.</li>
+        <li>Descárgalo en CSV y súbelo aquí sin abrirlo.</li>
+      </ol>
+      <p class="caption"><a href="/guias/descargar-consumo-datadis/">Más detalles en la guía de Datadis</a></p>
+    </div>
+  </div>
+</details>
+
+<style>
+  .guia-d {
+    padding: 12px 16px;
+    border: 1px solid var(--color-pale-sage);
+    border-radius: var(--radius-buttons);
+    background: var(--color-sheet-white);
+  }
+  .guia-d summary {
+    cursor: pointer;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-canopy);
+  }
+</style>
