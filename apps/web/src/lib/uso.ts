@@ -19,7 +19,7 @@ export function usoDe(t: Tarifa): Uso {
   const limite = t.info?.limitaciones ?? "";
   if (/no dom[eé]sticos|solo para comercios/i.test(limite) || /\b(pyme|empresas?)\b/i.test(t.nombre)) return "negocio";
   if (/ciertos requisitos/i.test(limite)) return "requisitos";
-  if (/\bsolar\b/i.test(t.nombre)) return "solar";
+  if (/\bsolar\b|bater[ií]a virtual/i.test(t.nombre)) return "solar";
   if (/veh[ií]culo el[eé]ctrico|recarga/i.test(t.nombre)) return "coche";
   return "hogar";
 }

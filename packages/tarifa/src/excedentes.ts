@@ -5,6 +5,7 @@
 //   es ese mismo menos el coste de los desvíos, que es pequeño: es una aproximación).
 // - La compensación de cada mes nunca puede superar el término de energía de ese mes (el «tope»).
 // - Se descuenta antes del impuesto eléctrico y del IVA.
+// - Con batería virtual, lo que no cabe en el tope se guarda en euros y baja el total de las facturas siguientes.
 
 import type { Lectura, Tarifa } from "./factura";
 
@@ -31,6 +32,7 @@ export function precioExcedentesDeTexto(texto: string | undefined | null): numbe
 /** Precio de excedentes de una tarifa: el dato explícito, el de su letra pequeña o, en la PVPC, el mercado. */
 export function precioExcedentes(tarifa: Tarifa): PrecioExcedentes {
   if (tarifa.tipo === "pvpc") return { tipo: "mercado" };
+  if (tarifa.excedente_eur_kwh === "mercado") return { tipo: "mercado" };
   const v = tarifa.excedente_eur_kwh ?? precioExcedentesDeTexto(tarifa.notas);
   return v != null && v >= 0 ? { tipo: "fijo", eurKwh: v } : null;
 }

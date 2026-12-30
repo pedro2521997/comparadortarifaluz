@@ -250,6 +250,7 @@ function desglose(f: Factura): string {
     ${fila("Impuesto eléctrico", f.iee)}
     ${fila("Alquiler del contador", f.alquiler)}
     ${fila("IVA", f.iva)}
+    ${f.bateria ? fila("Saldo de la batería virtual", -f.bateria) : ""}
     ${f.promociones ? fila("Promoción primer año", -f.promociones) : ""}
     <tr class="total"><th scope="row">Total (${f.dias} días, ${num(f.kwh)} kWh)</th><td class="r num">${eur2(f.total)}</td></tr>
   </tbody></table>`;
@@ -273,6 +274,10 @@ function condiciones(t: Tarifa): string {
   li.push(`<strong>Permanencia:</strong> ${t.permanencia_meses ? `sí${i.penalizacion ? `. ${esc(i.penalizacion)}` : ""}` : "no"}.`);
   if (t.servicios_obligatorios.length) li.push(`<strong>Servicios obligatorios:</strong> ${t.servicios_obligatorios.map(esc).join(", ")}.`);
   else if (i.servicios_adicionales) li.push(`<strong>Servicios adicionales:</strong> la oferta incluye o exige algún servicio (mantenimiento, asistencia…). Revisa la ficha.`);
+  if (t.bateria_virtual?.url) {
+    const b = t.bateria_virtual;
+    li.push(`<strong>Batería virtual (con placas):</strong> guarda los excedentes que no caben en la factura y los descuenta del total de las siguientes. ${t.servicio_mes ? "Su cuota es el servicio obligatorio" : "Sin cuota"} y el saldo ${b.caduca_meses ? `caduca a los ${b.caduca_meses} meses` : "no caduca"}. <a href="${esc(b.url!)}" rel="noopener" target="_blank">Condiciones</a>${b.fecha ? `, comprobadas el ${fechaCorta(b.fecha)}` : ""}.`);
+  }
   if (i.descuento_energia) li.push(`<strong>Promoción:</strong> ${Math.round(i.descuento_energia.pct * 100)} % de descuento en la energía durante ${i.descuento_energia.meses} meses.`);
   if (i.promo_primer_anio_eur) li.push(`<strong>Promoción:</strong> unos ${eur(i.promo_primer_anio_eur)} de ahorro el primer año según la CNMC.`);
   if (i.validez) li.push(`<strong>Validez:</strong> ${esc(i.validez)}.`);
@@ -394,7 +399,7 @@ export function tablaRanking(filas: Fila[], o: OpcionesTabla): string {
       <td role="cell" class="rk-pos" data-label="Puesto"><span>${f.pos ?? i + 1}º</span></td>
       <th role="rowheader" scope="row" class="rk-tarifa" data-label="Tarifa"><div class="rk-tarifa__in">
         ${logoHtml(t)}
-        <span class="rk-nombre">${conFicha(t) && t.tipo !== "pvpc" ? `<a class="rk-marca" href="${urlMarca(m)}">${esc(m)}</a>` : `<span class="rk-marca">${esc(m)}</span>`}${conFicha(t) ? `<a class="rk-plan" href="${urlTarifa(t)}">${esc(nombrePlan(t.nombre))}</a>` : `<span class="rk-plan">${esc(nombrePlan(t.nombre))}</span>`}<span class="rk-badges">${insignias(t, f.porRevisar, esActual, f.incompleta, f.factura.excedentesSinPrecio)}</span></span>
+        <span class="rk-nombre">${conFicha(t) && t.tipo !== "pvpc" ? `<a class="rk-marca" href="${urlMarca(m)}">${esc(m)}</a>` : `<span class="rk-marca">${esc(m)}</span>`}${conFicha(t) ? `<a class="rk-plan" href="${urlTarifa(t)}">${esc(nombrePlan(t.nombre))}</a>` : `<span class="rk-plan">${esc(nombrePlan(t.nombre))}</span>`}<span class="rk-badges">${insignias(t, f.porRevisar, esActual, f.incompleta, f.factura.excedentesSinPrecio)}${f.factura.bateria ? `<span class="pill pill--barata">Batería virtual</span>` : ""}</span></span>
       </div></th>
       <td role="cell" class="rk-precios" data-label="Tipo y precios"><span class="rk-tipo">${tipoTexto(t)}</span>${precios(t, f.factura)}</td>
       <td role="cell" class="rk-c-rep" data-label="Reparto">${reparto(f)}</td>

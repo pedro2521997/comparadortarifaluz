@@ -30,7 +30,7 @@ Lo que paga cada compañía está en [tarifas con placas solares](/guias/tarifas
 
 ## Batería virtual
 
-Algunas comercializadoras guardan en euros los excedentes que no caben en la factura del mes y los aplican después, a veces incluso en otros suministros. No está regulada como tal: **lee las condiciones**, porque suele ir ligada a una tarifa concreta, a veces con cuota mensual.
+Algunas comercializadoras guardan en euros los excedentes que no caben en la factura del mes y los aplican después, a veces incluso en otros suministros. No está regulada como tal: **lee las condiciones**, porque suele ir ligada a una tarifa concreta, a veces con cuota mensual. En el [comparador](/comparador/), marca que tienes placas y la tendremos en cuenta en las compañías que publican sus condiciones.
 
 ## Qué significa para tu instalación
 
