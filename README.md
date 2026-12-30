@@ -140,7 +140,7 @@ El PR es siempre el mismo y lleva el último catálogo. Fusiónalo si los cambio
 
 ## Tareas a su hora (Cloudflare lanza, GitHub ejecuta)
 
-GitHub lanza sus horarios con horas de retraso. El cron del Worker es puntual y da la orden a GitHub según `apps/worker/src/tareas.ts` (hora de Madrid): publicaciones a las 7:30, 12:30, 20:30 y 21:30; builds a las 13:15 y 20:45; catálogo a las 5:00. Los horarios de GitHub quedan de reserva: nada se publica dos veces y el build de reserva se salta si ya ha habido uno.
+GitHub lanza sus horarios con horas de retraso. El cron del Worker es puntual y da la orden a GitHub según `apps/worker/src/tareas.ts` (hora de Madrid): publicaciones a las 7:30, 12:30, 18:00, 20:30 y 21:30; builds a las 13:15 y 20:45; catálogo a las 5:00. Los horarios de GitHub quedan de reserva: nada se publica dos veces y el build de reserva se salta si ya ha habido uno.
 
 **Minutos de GitHub Actions:** con el repositorio público son gratis. Si vuelve a ser privado, el plan gratuito da unos 2.000 al mes, repartidos entre todos los repositorios privados de la cuenta. Sin powerpricenow.com, que era casi todo el gasto, cada build de esta web tarda menos de 2 minutos.
 
@@ -149,7 +149,7 @@ Sin el secreto `TAREAS_TOKEN`, el Worker no lanza nada. Para activarlo:
 1. GitHub → *Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*: solo este repositorio, permiso **Actions: Read and write** y nada más.
 2. En `apps/worker`: `npx wrangler secret put TAREAS_TOKEN` y pega el token.
 
-Si el token caduca, todo vuelve a depender de los horarios de GitHub: apunta la fecha para renovarlo.
+Si el token caduca, todo vuelve a depender de los horarios de GitHub: apunta la fecha para renovarlo. El actual, puesto el 30/12/2026, caduca el **29/01/2027**.
 
 ## Redes sociales (publicación automática)
 
@@ -178,9 +178,13 @@ En el canal de Telegram, «la luz de hoy» y «la luz de mañana» las publica e
 |---|---|
 | 7:30 (Worker) | ☀️ La luz de hoy, con la tabla de las 24 horas |
 | ~13 h | 💡 Consejo: lunes y jueves tarifas más baratas, martes y viernes cuánto cuesta un aparato hoy, miércoles y sábado una guía, domingo la semana |
-| ~18 h o con la luz de mañana | 🚗 Viernes: invitación al canal de gasolina de powerpricenow.com |
+| 18 h, solo si hay algo que contar | 📊 Del día 1 al 3, lo que habría pagado un hogar medio el mes pasado · 💸 Cambia la tarifa fija más barata o el precio de varias |
+| ~20:30, solo si hay algo que contar | 🚨 Mañana será el día más barato o más caro del último mes |
+| ~20:30, con la luz de mañana | 🚗 Viernes: invitación al canal de gasolina de powerpricenow.com |
 | ~20:30, con la luz de mañana | 💚 Domingo: invitación a compartir el canal, con botones de WhatsApp y Telegram (cuatro textos que se turnan) |
 | ~20:30 (Worker) | 🌙 La luz de mañana, en cuanto la publica Red Eléctrica |
+
+Los avisos con «si hay algo que contar» están en `scripts/redes-avisos.mjs`. Sale uno al día como mucho, y ese día no hay invitación: nunca más de cuatro mensajes. Las tarifas se comparan con las que había en el último aviso (guardadas en `data/redes.json`) a partir de `/datos/canal.json`, que se calcula en el build.
 
 La web promociona el canal en las páginas de precio, comparador, aparatos y guías, y en `/telegram/`. Los enlaces están en `apps/web/src/config.ts` (`TELEGRAM_LUZ_URL`, `TELEGRAM_URL`, `BOT_LUZ_URL`).
 

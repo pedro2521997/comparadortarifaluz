@@ -6,7 +6,7 @@ import { SITIO, TELEGRAM_LUZ_URL, TELEGRAM_URL, BOT_LUZ_URL } from "../config";
 
 const preguntas = [
   ["¿Cuesta algo?", "No. El canal y el bot son gratis, sin publicidad dentro de los mensajes y sin registro: solo necesitas Telegram."],
-  ["¿Me vais a mandar muchos mensajes?", "Tres al día en el canal, siempre a las mismas horas, y uno más los viernes y los domingos. Puedes silenciarlo y mirarlo cuando quieras, o salirte con un toque."],
+  ["¿Me vais a mandar muchos mensajes?", "Tres al día en el canal, siempre a las mismas horas, y como mucho uno más cuando hay algo que contar o una invitación, los viernes y los domingos. Puedes silenciarlo y mirarlo cuando quieras, o salirte con un toque."],
   ["¿De dónde salen los precios?", "Del PVPC que publica Red Eléctrica cada tarde y de las tarifas de las compañías, las mismas que en esta web. Nada está inventado ni hecho con IA."],
   ["¿Sirve si tengo tarifa de precio fijo?", "Con precio fijo pagas lo mismo a cualquier hora, así que las horas baratas no te afectan; pero los lunes y jueves publicamos las tarifas más baratas, por si te conviene cambiar."],
 ];
@@ -34,6 +34,7 @@ const preguntas = [
           <tr><th scope="row">Por la mañana</th><td><span aria-hidden="true">☀️</span> El precio de la luz de hoy hora a hora, con las horas más baratas y más caras y cuándo poner la lavadora.</td></tr>
           <tr><th scope="row">A mediodía</th><td><span aria-hidden="true">💡</span> Un consejo: las tarifas más baratas (lunes y jueves), cuánto cuesta hoy un aparato según la hora (martes y viernes), una guía (miércoles y sábado) y el resumen de la semana (domingo).</td></tr>
           <tr><th scope="row">Por la tarde</th><td><span aria-hidden="true">🌙</span> El precio de mañana en cuanto lo publica Red Eléctrica, hacia las 20:30.</td></tr>
+          <tr><th scope="row">Solo si hay novedades</th><td><span aria-hidden="true">🚨</span> Un aviso si mañana la luz será la más barata o la más cara del último mes, si cambian los precios de las tarifas, y el resumen de cada mes: qué habría pagado un hogar medio con la tarifa regulada y con la fija más barata.</td></tr>
         </tbody>
       </table>
 
