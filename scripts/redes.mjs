@@ -1,6 +1,7 @@
 // Publica en redes sociales los datos del día, sin intervención:
 //  - Luz de mañana (PVPC) en cuanto Red Eléctrica la publica (ejecución de la tarde del build diario).
 //  - La luz de hoy, el consejo del día y las invitaciones de los viernes y los domingos, solo en Telegram (scripts/redes-canales.mjs).
+//  - Un aviso, también en Telegram, los días en que hay algo que contar (scripts/redes-avisos.mjs).
 // La gasolina la publica powerpricenow.com, que está en otro repositorio, en su propio canal.
 // Cada red solo se usa si sus secretos existen; sin ninguno, el script no hace nada.
 //   X:        X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET (OAuth 1.0a, permiso de lectura y escritura)
@@ -12,11 +13,12 @@
 //
 // Uso: node scripts/redes.mjs                 publica lo que toque según la hora de Madrid
 //      node scripts/redes.mjs --simular [dir] genera textos e imágenes sin publicar (por defecto en ./redes-prueba)
-//      node scripts/redes.mjs --forzar luz|luz-hoy|consejo|promo   ignora la hora (no lo ya publicado)
+//      node scripts/redes.mjs --forzar luz|luz-hoy|consejo|aviso|promo   ignora la hora (no lo ya publicado)
 
 import { createHmac, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { avisoDeHoy, publicacionAviso } from "./redes-avisos.mjs";
 import { publicacionConsejo, publicacionLuzHoy, publicacionPromo } from "./redes-canales.mjs";
 
 const DATA = new URL("../data/", import.meta.url);
@@ -324,10 +326,15 @@ async function main() {
   // cortas se perdían publicaciones. El workflow redes.yml se lanza a esas horas; el build diario, por la tarde.
   const toca = (clave, desde, hasta) => forzar ? forzar === clave : simular || (hora >= desde && hora <= hasta);
   const candidatas = [];
+  const estado = existsSync(ESTADO) ? leer(ESTADO) : {};
+  const antes = JSON.stringify(estado);
   if (toca("luz-hoy", 7, 11)) candidatas.push(publicacionLuzHoy(hoy, imagenLuz));
   if (toca("consejo", 12, 16)) candidatas.push(await publicacionConsejo(hoy));
-  if (toca("promo", 17, 22)) candidatas.push(...(simular ? ["2026-12-11", "2026-12-13"] : [hoy]).map(publicacionPromo));
+  // Uno al día como mucho: si hay aviso, la invitación de los viernes y los domingos espera a la semana siguiente.
+  const aviso = toca("aviso", 17, 22) ? await publicacionAviso(hoy, forzar || simular ? 23 : hora, estado) : null;
+  if (toca("promo", 20, 22) && !aviso && !avisoDeHoy(estado, hoy)) candidatas.push(...(simular ? ["2026-12-11", "2026-12-13"] : [hoy]).map(publicacionPromo));
   if (toca("luz", 18, 23)) candidatas.push(publicacionLuz(hoy) ?? (simular ? publicacionLuz(sumarDias(hoy, -1)) : null));
+  candidatas.push(aviso);
 
   const sharp = (await import("sharp")).default;
   if (simular) {
@@ -342,7 +349,8 @@ async function main() {
 
   const activas = Object.entries(REDES).filter(([, r]) => r.activa(process.env));
   if (!activas.length) return console.log("Redes: ninguna configurada (faltan los secretos); no se publica nada.");
-  const estado = existsSync(ESTADO) ? leer(ESTADO) : {};
+  // Los precios de las tarifas que hay que recordar para ver los próximos cambios.
+  if (JSON.stringify(estado) !== antes) writeFileSync(ESTADO, JSON.stringify(estado, null, 1) + "\n");
   let fallos = 0;
   for (const c of candidatas.filter(Boolean)) {
     const pendientes = activas.filter(([nombre]) => (!c.redes || c.redes.includes(nombre)) && estado[c.clave]?.[nombre] !== c.fecha);
@@ -360,7 +368,7 @@ async function main() {
     for (const [nombre, red] of pendientes) {
       try {
         await red.publicar({ ...c, png });
-        (estado[c.clave] ??= {})[nombre] = c.fecha;
+        Object.assign((estado[c.clave] ??= {}), c.recordar, { [nombre]: c.fecha });
         writeFileSync(ESTADO, JSON.stringify(estado, null, 1) + "\n");
         console.log(`Redes: ${c.clave} del ${c.fecha} publicado en ${nombre}.`);
       } catch (e) {

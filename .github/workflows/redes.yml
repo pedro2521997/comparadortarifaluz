@@ -12,13 +12,13 @@ on:
     - cron: "30 6 * * *"  # 7:30 Madrid en invierno (8:30 en verano): la luz de hoy
     - cron: "30 11 * * *" # 12:30 (13:30): consejo del día
     - cron: "0 14 * * *"  # 15:00 (16:00): repaso por si el consejo no salió
-    - cron: "30 16 * * 5" # viernes, 17:30 (18:30): invitación al canal de gasolina
+    - cron: "0 17 * * *"  # 18:00 (19:00): resumen del mes o cambios en las tarifas, si los hay
   workflow_dispatch:
     inputs:
       que:
         description: "Qué publicar"
         type: choice
-        options: [según la hora, luz, luz-hoy, consejo, promo]
+        options: [según la hora, luz, luz-hoy, consejo, aviso, promo]
         default: según la hora
 
 concurrency:

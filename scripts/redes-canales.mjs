@@ -1,6 +1,7 @@
 // Publicaciones extra de los canales de Telegram (las usa scripts/redes.mjs). Solo Telegram: en X cada tuit cuesta.
 //
 //   ~8 h la luz de hoy · ~13 h consejo del día · ~21 h la luz de mañana
+//   Los avisos que solo salen cuando hay algo que contar están en scripts/redes-avisos.mjs.
 //
 // El consejo cambia con el día de la semana: lunes y jueves, la tarifa más barata (dos consumos distintos);
 // martes y viernes, lo que cuesta un aparato hoy según la hora; miércoles y sábado, una guía; domingo, la semana.
@@ -10,15 +11,15 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 const DATA = new URL("../data/", import.meta.url);
 const GUIAS = new URL("../apps/web/src/guias/", import.meta.url);
-const LUZ = "https://comparadortarifaluz.es";
+export const LUZ = "https://comparadortarifaluz.es";
 const PPN = "https://powerpricenow.com";
 
-const num = (v, d = 3) => v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
-const eur = (v) => `${Math.round(v).toLocaleString("es-ES")} €`;
-const hh = (h) => `${String(h % 24).padStart(2, "0")}:00`;
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const sumarDias = (f, n) => new Date(Date.parse(`${f}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-const fechaLarga = (f) => new Intl.DateTimeFormat("es-ES", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(`${f}T12:00:00Z`)).replace(",", "");
+export const num = (v, d = 3) => v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+export const eur = (v) => `${Math.round(v).toLocaleString("es-ES")} €`;
+export const hh = (h) => `${String(h % 24).padStart(2, "0")}:00`;
+export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+export const sumarDias = (f, n) => new Date(Date.parse(`${f}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+export const fechaLarga = (f) => new Intl.DateTimeFormat("es-ES", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(`${f}T12:00:00Z`)).replace(",", "");
 /** Número de día (para rotar aparatos, guías y provincias sin repetir en semanas). */
 const nDia = (f) => Math.floor(Date.parse(`${f}T12:00:00Z`) / 864e5);
 export const diaSemana = (f) => new Date(`${f}T12:00:00Z`).getUTCDay();
@@ -28,7 +29,7 @@ export function precios(fecha) {
   return existsSync(u) ? JSON.parse(readFileSync(u, "utf8")).precios : null;
 }
 
-function franja(p, horas, cara = false) {
+export function franja(p, horas, cara = false) {
   let mejor = null;
   for (let h = 0; h + horas <= p.length; h++) {
     const t = p.slice(h, h + horas);
@@ -38,12 +39,12 @@ function franja(p, horas, cara = false) {
   }
   return mejor;
 }
-const media = (p) => {
+export const media = (p) => {
   const v = p.filter((x) => x != null);
   return v.reduce((a, b) => a + b, 0) / v.length;
 };
 
-async function json(url) {
+export async function json(url) {
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
     return r.ok ? await r.json() : null;
