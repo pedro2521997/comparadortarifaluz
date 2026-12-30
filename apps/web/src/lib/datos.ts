@@ -2,6 +2,7 @@
 
 import tarifasJson from "../../../../data/tarifas.json";
 import tarifasManualesJson from "../../../../data/tarifas-manuales.json";
+import bateriasJson from "../../../../data/baterias-virtuales.json";
 import reguladosJson from "../../../../data/regulados.json";
 import festivosJson from "../../../../data/festivos.json";
 import aparatosJson from "../../../../data/aparatos.json";
@@ -44,7 +45,21 @@ export interface Aparato {
 /** Catálogo completo: PVPC + tarifas importadas de la CNMC + las de las webs que no estén ya en la CNMC. */
 const deCnmc = tarifasJson.tarifas as Tarifa[];
 const enCnmc = new Set(deCnmc.map(slugTarifa));
-export const tarifas = [...deCnmc, ...(tarifasManualesJson.tarifas as Tarifa[]).filter((t) => !enCnmc.has(slugTarifa(t)))];
+export const tarifas = [...deCnmc, ...(tarifasManualesJson.tarifas as Tarifa[]).filter((t) => !enCnmc.has(slugTarifa(t)))].map(conBateria);
+
+/** Añade la batería virtual de la compañía y lo que paga por los excedentes (la CNMC no siempre lo trae). */
+function conBateria(t: Tarifa): Tarifa {
+  const b = bateriasJson.baterias.find((x) => new RegExp(x.comercializadora, "i").test(t.comercializadora) && new RegExp(x.tarifas, "i").test(t.nombre));
+  if (!b || t.tipo === "pvpc") return t;
+  return {
+    ...t,
+    excedente_eur_kwh: b.excedente_eur_kwh as number | "mercado",
+    bateria_virtual: { caduca_meses: b.caduca_meses, url: b.url, fecha: b.fecha },
+    // La cuota obligatoria de la batería es el servicio al que la CNMC no le pone precio.
+    ...(b.servicio_mes ? { servicio_mes: b.servicio_mes, info: { ...t.info, servicio_sin_precio: false } } : {}),
+  };
+}
+
 export const catalogoActualizado = tarifasJson.actualizado as string;
 export const regulados = reguladosJson as unknown as Regulados;
 export const festivos = festivosJson.fechas;

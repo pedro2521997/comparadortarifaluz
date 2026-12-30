@@ -40,10 +40,19 @@ export interface Tarifa {
   info?: InfoTarifa;
   /** Solo tarifas indexadas: cómo se calcula el precio de cada hora a partir del mercado */
   indexada?: ParamsIndexada;
-  /** Autoconsumo: lo que paga por cada kWh de excedentes, sin impuestos (si no está, se busca en las notas). */
-  excedente_eur_kwh?: number | null;
+  /** Autoconsumo: lo que paga por cada kWh de excedentes, sin impuestos, o el precio del mercado (si no está, se busca en las notas). */
+  excedente_eur_kwh?: number | "mercado" | null;
+  /** Autoconsumo: guarda en euros los excedentes que no caben en la factura del mes y los descuenta después. */
+  bateria_virtual?: BateriaVirtual;
   /** Descuento sobre la energía a ciertas horas, todos los días (p. ej. Sun Club de Octopus: 45 % de 12 a 18 h). */
   descuento_horas?: DescuentoHoras;
+}
+
+export interface BateriaVirtual {
+  /** Meses que dura el saldo; null si no caduca */
+  caduca_meses?: number | null;
+  url?: string;
+  fecha?: string;
 }
 
 export interface DescuentoHoras {
@@ -109,6 +118,8 @@ export interface Contexto {
   promociones?: boolean;
   /** Autoconsumo: kWh vertidos a la red cada hora. Se compensan con el precio de excedentes de cada tarifa. */
   excedentes?: Lectura[] | null;
+  /** Autoconsumo: usar la batería virtual en las tarifas que la tienen. */
+  bateriaVirtual?: boolean;
 }
 
 export type Zona = "peninsula" | "canarias" | "ceuta_melilla";
@@ -154,6 +165,8 @@ export interface Factura {
   excedentesKwh: number;
   /** Compensación de excedentes descontada de la energía (sin impuestos) */
   compensacion: number;
+  /** Saldo de la batería virtual descontado del total */
+  bateria: number;
   /** Hay excedentes pero la tarifa no publica cuánto paga por ellos: calculada sin compensación. */
   excedentesSinPrecio: boolean;
   total: number;
@@ -301,7 +314,7 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
   const precioExc = exc ? precioExcedentes(tarifa) : null;
   const mercadoExc = precioExc?.tipo === "mercado" ? previo.mercado : null;
   let excedentesKwh = 0;
-  const meses = new Map<string, { energia: number; valor: number; iee: number; iva: number }>();
+  const meses = new Map<string, { energia: number; valor: number; iee: number; iva: number; total: number }>();
 
   const cuotaDia = (tarifa.cuota_fija_mes * 12) / 365;
   const servicioDia = ((tarifa.servicio_mes ?? 0) * 12) / 365;
@@ -383,11 +396,12 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
     const ivaDia = impuestoZona(ctx.zona, ivaPara(dia.iva, potencias), potencias);
     iva += baseDia * ivaDia;
     if (exc) {
-      const m = meses.get(fecha.slice(0, 7)) ?? { energia: 0, valor: 0, iee: 0, iva: 0 };
+      const m = meses.get(fecha.slice(0, 7)) ?? { energia: 0, valor: 0, iee: 0, iva: 0, total: 0 };
       m.energia += energiaDia;
       m.valor += valorExcDia;
       m.iee = dia.iee.valor;
       m.iva = ivaDia;
+      m.total += baseDia * (1 + ivaDia);
       meses.set(fecha.slice(0, 7), m);
     }
   }
@@ -395,6 +409,8 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
   // Compensación: cada mes, como mucho el término de energía; rebaja también el impuesto eléctrico y el IVA.
   let compensacion = 0;
   let topeAlcanzado = false;
+  /** Lo que queda por pagar cada mes y lo que no ha cabido en el tope */
+  const trasTope: { pagar: number; sobra: number }[] = [];
   for (const m of meses.values()) {
     const c = Math.min(m.valor, m.energia);
     if (m.valor > m.energia + 0.005) topeAlcanzado = true;
@@ -402,14 +418,18 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
     compensacion += c;
     iee -= menosIee;
     iva -= (c + menosIee) * m.iva;
+    trasTope.push({ pagar: m.total - (c + menosIee) * (1 + m.iva), sobra: m.valor - c });
   }
+  const conBateria = Boolean(ctx.bateriaVirtual && tarifa.bateria_virtual && topeAlcanzado);
+  const bateria = conBateria ? usarBateria(trasTope, dias >= 330) : { usado: 0, saldo: 0 };
   const excedentesSinPrecio = Boolean(exc) && excedentesKwh > 0 && (!precioExc || (precioExc.tipo === "mercado" && !mercadoExc));
   if (excedentesSinPrecio) avisos.add("No publica cuánto paga por los excedentes: calculada sin compensación. Pregúntalo antes de contratar.");
   else if (compensacion > 0) {
     avisos.add(precioExc?.tipo === "mercado"
       ? `Compensa ${r2(excedentesKwh)} kWh de excedentes al precio del mercado diario de cada hora (aproximación del precio de la PVPC).`
       : `Compensa ${r2(excedentesKwh)} kWh de excedentes a ${precioExc?.tipo === "fijo" ? precioExc.eurKwh.toFixed(3).replace(".", ",") : "?"} €/kWh.`);
-    if (topeAlcanzado) avisos.add("Algún mes los excedentes valían más que la energía consumida: lo que sobra no se compensa (una batería virtual lo aprovecharía).");
+    if (conBateria) avisos.add(`Con su batería virtual: lo que no cabe en la factura del mes se guarda y baja el total de las siguientes (${r2(bateria.usado)} € en este periodo${bateria.saldo >= 1 ? `; al final quedan ${r2(bateria.saldo)} € de saldo` : ""}).`);
+    else if (topeAlcanzado) avisos.add("Algún mes los excedentes valían más que la energía consumida: lo que sobra no se compensa (una batería virtual lo aprovecharía).");
   }
 
   if (horasSinPrecio > 0) {
@@ -453,13 +473,32 @@ export function calcularFactura(lecturas: Lectura[], tarifa: Tarifa, potencias: 
     descuentoBonoSocial: r2(descuentoBonoSocial),
     excedentesKwh: r2(excedentesKwh),
     compensacion: r2(compensacion),
+    bateria: r2(bateria.usado),
     excedentesSinPrecio,
-    total: r2(baseIva + iva - promociones),
+    total: r2(baseIva + iva - promociones - bateria.usado),
     horasSinPrecio,
     descuentoHoras: r2(descuentoHoras),
     kwhConDescuento,
     avisos: [...avisos],
   };
+}
+
+/**
+ * Batería virtual: lo que sobra un mes baja el total de los siguientes, sin dejar ninguna factura en negativo.
+ * Con un año entero se empieza con el saldo del año anterior, para que el resultado no dependa del mes en que empiezan los datos.
+ */
+function usarBateria(meses: { pagar: number; sobra: number }[], anioEntero: boolean): { usado: number; saldo: number } {
+  const pasada = (saldo: number) => {
+    let usado = 0;
+    for (const m of meses) {
+      const u = Math.min(saldo, Math.max(0, m.pagar));
+      usado += u;
+      saldo += m.sobra - u;
+    }
+    return { usado, saldo };
+  };
+  const primera = pasada(0);
+  return anioEntero ? pasada(primera.saldo) : primera;
 }
 
 /** Días desde la última comprobación; null si nunca se comprobó. */

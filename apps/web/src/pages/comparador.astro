@@ -23,6 +23,7 @@ for (const t of tarifas.filter((x) => x.tipo !== "pvpc")) {
   const m = marca(t.comercializadora);
   grupos.set(m, [...(grupos.get(m) ?? []), t]);
 }
+const conBateria = [...new Set(tarifas.filter((t) => t.bateria_virtual).map((t) => marca(t.comercializadora)))].sort((a, b) => a.localeCompare(b, "es"));
 const gruposOrdenados = [...grupos.entries()].sort((a, b) => a[0].localeCompare(b[0], "es"));
 const preguntasAyuda = [
   { p: "¿Cuál es la tarifa de luz más barata?", r: "Depende de cuánto gastas y a qué horas. Por eso el comparador calcula la factura de cada tarifa con tu consumo: la más barata para tu vecino puede no serlo para ti." },
@@ -196,6 +197,15 @@ const faqComparador = esquemaFaq(preguntasAyuda);
                   <input id="exc-kwh" type="number" inputmode="numeric" min="0" max="50000" step="50" value="1500" />
                   <span class="hint">kWh. Viene en tu factura («energía excedentaria» o «vertida») o en Datadis. Si solo tienes una factura, multiplícalo con cuidado: en verano se vierte mucho más que en invierno.</span>
                 </div>
+                <label class="check"><input type="checkbox" id="bv" checked /> <span>Contar la batería virtual de las compañías que la tienen</span></label>
+                <div id="placas-otra" class="stack" style="--stack:8px" hidden>
+                  <div class="form-grid form-grid--2">
+                    <div class="field"><label for="o-exc">Lo que te pagan ahora por los excedentes (€/kWh)</label><input id="o-exc" type="number" step="0.0001" min="0" max="0.5" inputmode="decimal" placeholder="0,0600" /></div>
+                    <div class="field"><label for="o-bv-cuota">Cuota de tu batería virtual (€/mes)</label><input id="o-bv-cuota" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0 si es gratis" /></div>
+                  </div>
+                  <label class="check"><input type="checkbox" id="o-bv" /> <span>Mi tarifa actual tiene batería virtual</span></label>
+                </div>
+                <p class="caption">La batería virtual guarda en euros los excedentes que no caben en la factura del mes y los descuenta del total de las siguientes. Contamos las que publican sus condiciones y lo que pagan: {conBateria.join(", ")}. Si la tuya es otra, elige «Otra» en tu tarifa actual y copia sus precios.</p>
                 <p class="caption">Cada tarifa compensa los excedentes a su precio (la PVPC, al del mercado de cada hora), con el tope de no superar la energía de cada mes. Las que no publican ese precio se calculan sin compensación y llevan un aviso.</p>
               </div>
             </fieldset>

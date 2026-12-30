@@ -357,6 +357,7 @@ function descuentoPropio(): DescuentoHoras | null | "error" {
 selActual.addEventListener("change", () => {
   otra.hidden = selActual.value !== "otra";
   $("dh").hidden = !selActual.value;
+  $("placas-otra").hidden = selActual.value !== "otra";
 });
 $<HTMLInputElement>("habitos").addEventListener("input", (e) => {
   const v = Number((e.target as HTMLInputElement).value);
@@ -379,6 +380,10 @@ function tarifaOtra(): Tarifa | null {
     cuota_fija_mes: Number.isFinite(v("o-cuota")) ? v("o-cuota") : 0,
     permanencia_meses: 0, servicios_obligatorios: [], url_fuente: "", fecha_comprobacion: datos.hoy, comision: false, url_contratar: "",
     origen: "usuario",
+    ...(chkPlacas.checked && {
+      excedente_eur_kwh: Number.isFinite(v("o-exc")) ? v("o-exc") : null,
+      ...($<HTMLInputElement>("o-bv").checked && { bateria_virtual: {}, servicio_mes: v("o-bv-cuota") || 0 }),
+    }),
   };
 }
 
@@ -483,10 +488,12 @@ form.addEventListener("submit", async (e) => {
     zona: $<HTMLSelectElement>("zona").value as "peninsula" | "canarias" | "ceuta_melilla",
     bonoSocial: bono ? { descuento: Number(bono), limiteAnualKwh: Number($<HTMLSelectElement>("bono-lim").value) } : null,
     excedentes: excedentesPara(desde, hasta),
+    bateriaVirtual: $<HTMLInputElement>("bv").checked,
   };
   if (ctx.excedentes?.length) {
     const total = ctx.excedentes.reduce((a, x) => a + x.kwh, 0);
     descripcion += modo === "fichero" && excedentesFichero ? `, ${kwh(total)} de excedentes de tu fichero` : `, unos ${kwh(total)} de excedentes repartidos en las horas de sol`;
+    if (ctx.bateriaVirtual) descripcion += " y la batería virtual de las compañías que la tienen";
   }
   const potencias = { p1, p2 };
   const lista = compararTarifas(lecturas, catalogo, potencias, ctx, datos.hoy);

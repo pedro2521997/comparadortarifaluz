@@ -74,6 +74,31 @@ describe("compensación en la factura", () => {
     expect(f.avisos.some((a) => a.includes("no se compensa"))).toBe(true);
   });
 
+  it("con batería virtual, lo que sobra en un mes baja el total de los siguientes", () => {
+    const t = tarifa({ excedente_eur_kwh: 0.1, bateria_virtual: {} });
+    const poco = plano("2026-06-01", 61, 0.1); // 7,2–7,4 kWh al mes → unos 8,7 € de energía
+    const exc = plano("2026-06-01", 30, 5, [12]); // solo junio: 15 €
+    const c = { ...ctx, excedentes: exc };
+    const sin = calcularFactura(poco, t, { p1: 4, p2: 4 }, c);
+    const con = calcularFactura(poco, t, { p1: 4, p2: 4 }, { ...c, bateriaVirtual: true });
+    expect(sin.bateria).toBe(0);
+    expect(con.bateria).toBeCloseTo(15 - 72 * 0.12, 2);
+    expect(sin.total - con.total).toBeCloseTo(con.bateria, 2);
+    // Una tarifa sin batería no cambia, y el saldo que llega el último mes aún no se ha usado.
+    expect(calcularFactura(poco, tarifa({ excedente_eur_kwh: 0.1 }), { p1: 4, p2: 4 }, { ...c, bateriaVirtual: true }).total).toBe(sin.total);
+    expect(calcularFactura(plano("2026-06-01", 30, 0.1), t, { p1: 4, p2: 4 }, { ...c, bateriaVirtual: true }).bateria).toBe(0);
+  });
+
+  it("la batería virtual no deja la factura en negativo ni depende del mes en que empieza el año", () => {
+    const t = tarifa({ excedente_eur_kwh: 0.06, bateria_virtual: {} });
+    const anio = (desde: string, hasta: string, kwhVertidos: number) =>
+      calcularFactura(plano(desde, 365, 0.15), t, { p1: 4, p2: 4 }, { ...ctx, excedentes: generarExcedentes({ desde, hasta, anualKwh: kwhVertidos }), bateriaVirtual: true });
+    expect(anio("2025-07-01", "2026-06-30", 50000).total).toBeCloseTo(0, 1);
+    const enero = anio("2025-01-01", "2025-12-31", 4000), julio = anio("2025-07-01", "2026-06-30", 4000);
+    expect(enero.bateria).toBeGreaterThan(20);
+    expect(Math.abs(enero.bateria - julio.bateria)).toBeLessThan(3);
+  });
+
   it("sin precio publicado: se calcula sin compensar y se avisa", () => {
     const exc = plano("2026-06-01", 30, 0.5, [12]);
     const f = calcularFactura(consumo, tarifa(), { p1: 4, p2: 4 }, { ...ctx, excedentes: exc });

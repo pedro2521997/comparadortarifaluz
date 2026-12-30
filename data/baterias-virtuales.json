@@ -1,0 +1,10 @@
+{
+  "_nota": "Baterías virtuales de las comercializadoras del catálogo, leídas a mano en su web oficial. «comercializadora» y «tarifas» son expresiones regulares sobre el nombre en el catálogo. excedente_eur_kwh: precio sin impuestos, o «mercado» si pagan el del mercado diario. servicio_mes: cuota obligatoria de la batería, sin IVA. Todas descuentan el saldo del total de la factura. Solo se apuntan las que publican el precio de los excedentes de esa tarifa.",
+  "baterias": [
+    { "comercializadora": "octopus", "tarifas": "solar", "excedente_eur_kwh": 0.035, "caduca_meses": null, "url": "https://octopusenergy.es/solar-wallet", "fecha": "2026-12-30" },
+    { "comercializadora": "naturgy", "tarifas": "^(?!.*plana)", "excedente_eur_kwh": 0.06, "caduca_meses": 60, "url": "https://www.naturgy.es/hogar/solar/bateria_virtual", "fecha": "2026-12-30" },
+    { "comercializadora": "niba", "tarifas": "zen|tres", "excedente_eur_kwh": 0.06, "caduca_meses": 24, "url": "https://niba.es/blog/plan-solar-autoconsumo-compensacion-excedentes", "fecha": "2026-12-30" },
+    { "comercializadora": "hcenerg", "tarifas": "bater[ií]a virtual", "excedente_eur_kwh": 0.06, "servicio_mes": 2.99, "caduca_meses": null, "url": "https://chcenergia.es/solar/bateria-virtual", "fecha": "2026-12-30" },
+    { "comercializadora": "gesternova", "tarifas": "bater[ií]a virtual", "excedente_eur_kwh": "mercado", "caduca_meses": null, "url": "https://contigoenergia.com/tarifas/bateria-virtual/", "fecha": "2026-12-30" }
+  ]
+}

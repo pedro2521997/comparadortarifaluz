@@ -266,7 +266,7 @@ const conExcedentes = () => libres(SOLAR).flatMap((f) => {
   return x?.tipo === "fijo" ? [{ f, paga: x.eurKwh }] : [];
 });
 function solarTabla(): string {
-  return tabla(["Tarifa", "Paga por kWh vertido", "Al año"], [...conExcedentes().map(({ f, paga }) => ({ f, paga: `${num(paga, 2)} €` })), { f: filaPvpc(SOLAR)!, paga: "Precio de mercado" }].sort((a, b) => a.f.anual - b.f.anual).map(({ f, paga }) => [enlace(f) + (f.tarifa.tipo === "pvpc" ? "" : nota(tipoCorto(f))), paga, eur(f.anual)])) +
+  return tabla(["Tarifa", "Paga por kWh vertido", "Al año"], [...conExcedentes().map(({ f, paga }) => ({ f, paga: `${num(paga, 3)} €` })), { f: filaPvpc(SOLAR)!, paga: "Precio de mercado" }].sort((a, b) => a.f.anual - b.f.anual).map(({ f, paga }) => [enlace(f) + (f.tarifa.tipo === "pvpc" ? "" : nota(tipoCorto(f))), paga, eur(f.anual)])) +
     pie(`Casa con placas: compra ${num(SOLAR.anual)} kWh al año a la red, vierte ${num(SOLAR.vertido!)} y tiene ${num(SOLAR.p1, 1)} kW. El precio de los excedentes va sin impuestos.`);
 }
 

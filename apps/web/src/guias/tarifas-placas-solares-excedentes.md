@@ -41,6 +41,6 @@ Con la PVPC, cada kWh vertido se paga al precio del mercado de esa hora. A medio
 
 ## ¿Y la batería virtual?
 
-Guarda en euros lo que no te cabe en la factura del mes y lo descuenta más adelante. Compensa si viertes mucho en verano y compras bastante en invierno. Mira si tiene **cuota mensual**, si el saldo **caduca** y si lo **pierdes al cambiar** de compañía.
+Guarda en euros lo que no te cabe en la factura del mes y lo descuenta más adelante. Compensa si viertes mucho en verano y compras bastante en invierno. Mira si tiene **cuota mensual**, si el saldo **caduca** y si lo **pierdes al cambiar** de compañía. La tabla de arriba no la cuenta; el [comparador](/comparador/) sí: marca que tienes placas y calcula tu año con ella en las compañías que publican sus condiciones.
 
 Las reglas de la compensación están en [cómo funciona la compensación de excedentes](/guias/autoconsumo-compensacion/). Si ya tienes placas, comprueba con tu factura si [te la calculan bien](/herramientas/excedentes/).
