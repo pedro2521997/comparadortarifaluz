@@ -53,8 +53,8 @@ function esDiaCambioMarzo(fecha: string): boolean {
   return m === 3 && d >= 25 && new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 0;
 }
 
-/** Genera lecturas horarias sintéticas entre dos fechas (ambas incluidas). */
-export function generarLecturas(o: OpcionesPerfil): Lectura[] {
+/** Forma del perfil hora a hora, con lo que varía cada mes, sin ajustar a ningún consumo. */
+function perfilCrudo(o: Pick<OpcionesPerfil, "desde" | "hasta" | "tipo" | "festivos">): Lectura[] {
   const dias = diasEntre(o.desde, o.hasta);
   const lecturas: Lectura[] = [];
   for (let i = 0; i < dias; i++) {
@@ -66,6 +66,13 @@ export function generarLecturas(o: OpcionesPerfil): Lectura[] {
       if (!(corto && hora === 2)) lecturas.push({ fecha, hora, kwh: v * est }); // de 2 a 3 no existe ese día
     });
   }
+  return lecturas;
+}
+
+/** Genera lecturas horarias sintéticas entre dos fechas (ambas incluidas). */
+export function generarLecturas(o: OpcionesPerfil): Lectura[] {
+  const dias = diasEntre(o.desde, o.hasta);
+  const lecturas = perfilCrudo(o);
   const objetivo = (o.anualKwh * dias) / 365;
   const suma = lecturas.reduce((a, l) => a + l.kwh, 0);
   for (const l of lecturas) l.kwh *= objetivo / suma;
@@ -102,6 +109,52 @@ export function lecturasDeMeses(meses: { mes: string; kwh: Record<PeriodoEnergia
     const anualKwh = ((kwh[1] + kwh[2] + kwh[3]) * 365) / diasEntre(desde, hasta);
     return generarLecturas({ desde, hasta, anualKwh, tipo, festivos, porPeriodo: kwh });
   });
+}
+
+/** Consumo de una factura. Sin `desde` no se sabe de qué época es. */
+export interface FacturaConsumo {
+  desde?: string | null;
+  dias: number;
+  kwh: Record<PeriodoEnergia, number>;
+}
+
+/**
+ * Un año hasta `hasta` a partir de varias facturas. Cada una cuenta en sus días del año (si es de un año anterior, en los
+ * mismos días de este); los que no cubre ninguna se estiman con la media de todas y lo que varía un hogar tipo cada mes.
+ */
+export function lecturasDeFacturas(facturas: FacturaConsumo[], o: Pick<OpcionesPerfil, "hasta" | "tipo" | "festivos">): { lecturas: Lectura[]; diasCubiertos: number } {
+  const P = [1, 2, 3] as PeriodoEnergia[];
+  const sumar = (ls: Lectura[]) => {
+    const s: Record<PeriodoEnergia, number> = { 1: 0, 2: 0, 3: 0 };
+    for (const l of ls) s[periodoEnergia(l.fecha, l.hora, o.festivos)] += l.kwh;
+    return s;
+  };
+  const anio = perfilCrudo({ ...o, desde: sumarDias(o.hasta, -364) });
+  const delAnio = sumar(anio);
+  const kwh = { 1: 0, 2: 0, 3: 0 }, perfil = { 1: 0, 2: 0, 3: 0 };
+  /** Por día del año (mm-dd): cuánto gasta más o menos que el perfil. Si dos facturas coinciden, manda la más reciente. */
+  const porDia = new Map<string, Record<PeriodoEnergia, number>>();
+  for (const f of [...facturas].sort((a, b) => (a.desde ?? "").localeCompare(b.desde ?? ""))) {
+    const suyo = f.desde
+      ? sumar(perfilCrudo({ ...o, desde: f.desde, hasta: sumarDias(f.desde, f.dias - 1) }))
+      : { 1: (delAnio[1] * f.dias) / 365, 2: (delAnio[2] * f.dias) / 365, 3: (delAnio[3] * f.dias) / 365 };
+    const factor = { 1: 0, 2: 0, 3: 0 };
+    for (const p of P) {
+      kwh[p] += f.kwh[p];
+      perfil[p] += suyo[p];
+      factor[p] = suyo[p] > 0 ? f.kwh[p] / suyo[p] : 0;
+    }
+    if (f.desde) for (let i = 0; i < f.dias; i++) porDia.set(sumarDias(f.desde, i).slice(5), factor);
+  }
+  const media = { 1: 0, 2: 0, 3: 0 };
+  for (const p of P) media[p] = perfil[p] > 0 ? kwh[p] / perfil[p] : 0;
+  const cubiertos = new Set<string>();
+  const lecturas = anio.map((l) => {
+    const suyo = porDia.get(l.fecha.slice(5));
+    if (suyo) cubiertos.add(l.fecha);
+    return { ...l, kwh: Math.round(l.kwh * (suyo ?? media)[periodoEnergia(l.fecha, l.hora, o.festivos)] * 1e6) / 1e6 };
+  });
+  return { lecturas, diasCubiertos: cubiertos.size };
 }
 
 /** Escala el consumo (cambio de hábitos: +10 % → 1.1). */

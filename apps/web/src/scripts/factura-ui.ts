@@ -2,13 +2,14 @@
 // el usuario los revisa y le explicamos cada concepto, comprobamos si cuadra y le enseñamos qué pagaría
 // con otras tarifas. Nada sale del navegador.
 
-import { leerFactura, lineasDesdeTrozos, cupsValido, conceptosEn, type DatosFactura, type TrozoTexto, type ConceptoDetectado, type TipoConcepto } from "@lst/factura";
+import { leerFactura, cupsValido, conceptosEn, type DatosFactura, type ConceptoDetectado, type TipoConcepto } from "@lst/factura";
 import { calcularFactura, compararTarifas, generarLecturas, diasEntre, sumarDias, type Factura, type Tarifa, type Contexto } from "@lst/tarifa";
 import { cargarRango, cargarMercado } from "../lib/precios-cliente";
 import { adelantarDatos, cargarCatalogo, SIN_CATALOGO, type Catalogo } from "../lib/catalogo-cliente";
 import { contratable, PAGAS_MENOS } from "../lib/uso";
 import { eur, eur2, kwh, num, pct, fechaCorta } from "../lib/formato";
 import { leerFecha, ponerFecha } from "./fechas";
+import { lineasPdf, type ErrorPdf } from "./pdf";
 import { marca, nombrePlan, logoHtml } from "../lib/ranking";
 
 interface Datos {
@@ -27,38 +28,15 @@ const res = $("ef-res");
 
 // ---------- Leer el PDF ----------
 
-async function lineasPdf(fichero: File): Promise<string[]> {
-  const pdfjs = await import("pdfjs-dist");
-  const { default: worker } = await import("pdfjs-dist/build/pdf.worker.min.mjs?url");
-  pdfjs.GlobalWorkerOptions.workerSrc = worker;
-  const doc = await pdfjs.getDocument({ data: new Uint8Array(await fichero.arrayBuffer()) }).promise;
-  const trozos: TrozoTexto[] = [];
-  // Las facturas tienen 2–4 páginas; más allá suele haber publicidad o condiciones.
-  for (let i = 1; i <= Math.min(doc.numPages, 6); i++) {
-    const contenido = await (await doc.getPage(i)).getTextContent();
-    for (const it of contenido.items) if ("str" in it) trozos.push({ str: it.str, x: it.transform[4], y: it.transform[5], pagina: i });
-  }
-  return lineasDesdeTrozos(trozos);
-}
-
 async function procesar(fichero: File) {
-  if (!/pdf$/i.test(fichero.type) && !/\.pdf$/i.test(fichero.name)) {
-    estado.innerHTML = `<div class="notice notice--error"><p>Eso no parece un PDF. Descarga la factura en PDF desde el área de clientes de tu compañía.</p></div>`;
-    return;
-  }
   estado.innerHTML = `<div class="notice"><p>Leyendo tu factura en tu navegador…</p></div>`;
   let lineas: string[];
   try {
     lineas = await lineasPdf(fichero);
   } catch (e) {
-    const clave = (e as Error).name === "PasswordException";
-    estado.innerHTML = `<div class="notice notice--error"><p>${clave ? "El PDF está protegido con contraseña. Ábrelo, guárdalo sin contraseña (Imprimir → Guardar como PDF) y vuelve a subirlo." : "No hemos podido abrir el PDF. Prueba a descargarlo de nuevo o escribe los datos a mano."}</p></div>`;
-    mostrarFormulario(null);
-    return;
-  }
-  if (lineas.join("").replace(/\s/g, "").length < 200) {
-    estado.innerHTML = `<div class="notice notice--warn"><p><strong>Tu PDF parece una foto o un escaneo</strong>: no tiene texto que podamos leer. Escribe abajo los datos que te pedimos, o descarga la factura original en PDF desde el área de clientes de tu compañía.</p></div>`;
-    mostrarFormulario(null);
+    const { message, noEsPdf } = e as ErrorPdf;
+    estado.innerHTML = `<div class="notice notice--error"><p>${esc(message)}${noEsPdf ? "" : " También puedes escribir los datos a mano."}</p></div>`;
+    if (!noEsPdf) mostrarFormulario(null);
     return;
   }
   const d = leerFactura(lineas);

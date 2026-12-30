@@ -2,6 +2,7 @@
 // (lo más preciso) o los datos de la factura con un perfil tipo. Todo ocurre en el navegador.
 
 import { leerConsumos, leerConMapeo, ocultarCups, type Mapeo, type Lectura, type MesConsumo } from "@lst/csv";
+import { leerFactura, type DatosFactura } from "@lst/factura";
 import {
   compararTarifas,
   calcularFactura,
@@ -11,6 +12,7 @@ import {
   generarLecturas,
   lecturasDeMeses,
   limitesMes,
+  lecturasDeFacturas,
   escalarConsumo,
   generarExcedentes,
   type Tarifa,
@@ -27,7 +29,9 @@ import { guardarPerfil, perfilDesdeLecturas } from "../lib/consumo-local";
 import { marca, nombrePlan } from "../lib/ranking";
 import { montarRanking } from "./ranking-ui";
 import { compartir } from "../lib/compartir";
-import { leerFecha, ponerFecha } from "./fechas";
+import { leerFecha, ponerFecha, prepararFecha } from "./fechas";
+import { ErrorPdf, lineasPdf } from "./pdf";
+import { distribuidoraDeCups } from "./guia-descarga";
 import { ayudaFormato, ficheroEjemplo, ficheroDeSesion, guardarSesion, leerTexto } from "./fichero-ui";
 
 interface Datos {
@@ -35,6 +39,8 @@ interface Datos {
   hoy: string;
   /** Último día con precios PVPC en el build (para el modo factura) */
   ultimoPvpc: string;
+  /** Tarifas que ya no se venden, para elegirlas como la actual */
+  cerradas: Tarifa[];
 }
 
 const datos: Datos = JSON.parse(document.getElementById("datos-comparador")!.textContent!);
@@ -84,7 +90,7 @@ function actualizarBoton() {
     ? modo === "factura"
       ? "Repartimos tu consumo en las horas del último año con un perfil tipo y los precios reales de cada hora."
       : "El cálculo se hace en tu navegador."
-    : "Primero sube tu fichero, prueba con el de ejemplo o usa los datos de tu factura.";
+    : "Primero sube tu fichero, prueba con el de ejemplo o usa tus facturas.";
 }
 
 // Para estimar el consumo desde lo que se paga: precios medianos del mercado (€/kW·día y €/kWh con impuestos).
@@ -102,54 +108,233 @@ for (const r of document.querySelectorAll<HTMLInputElement>("input[name=fact-dat
   });
 }
 
-// Varias facturas: cada una es una fila con sus kWh y sus días, y se suman. Con facturas de distintas épocas del año el
-// consumo anual sale mucho más real que con una sola.
+// Varias facturas: cada una es una fila con sus kWh, sus días y su fecha. Con la fecha, cada una cuenta en sus meses.
 const MAX_FACTURAS = 12;
 const masFacturas = $("mas-facturas");
-function sumaFacturas() {
-  const filas = [...masFacturas.querySelectorAll<HTMLElement>("[data-factura]")].map((f) => [...f.querySelectorAll("input")].map((i) => parseFloat(i.value.replace(",", ".")) || 0));
-  const todas = [[valor("fp-p1"), valor("fp-p2"), valor("fp-p3"), valor("fp-dias")], ...filas];
-  // Una fila añadida y dejada en blanco no cuenta.
-  const llenas = todas.filter((f, i) => i === 0 || (f[3]! > 0 && f[0]! + f[1]! + f[2]! > 0));
-  const s = (k: number) => llenas.reduce((a, f) => a + f[k]!, 0);
-  return { p: { 1: s(0), 2: s(1), 3: s(2) } as Record<PeriodoEnergia, number>, dias: s(3), n: llenas.length };
+interface Fila {
+  p: Record<PeriodoEnergia, number>;
+  dias: number;
+  desde: string | null;
+  /** Hay algo escrito en la fecha, pero no es una fecha */
+  malaFecha: boolean;
+}
+function leerFila(pre: string): Fila {
+  const desde = leerFecha(`${pre}-desde`);
+  return {
+    p: { 1: valor(`${pre}-p1`) || 0, 2: valor(`${pre}-p2`) || 0, 3: valor(`${pre}-p3`) || 0 },
+    dias: Math.round(valor(`${pre}-dias`)) || 0,
+    desde,
+    malaFecha: !desde && Boolean($<HTMLInputElement>(`${pre}-desde`).value.trim()),
+  };
+}
+const kwhDe = (f: Pick<Fila, "p">) => f.p[1] + f.p[2] + f.p[3];
+/** Las facturas escritas. Una fila añadida y dejada en blanco no cuenta. */
+function filasFacturas(): Fila[] {
+  const otras = [...masFacturas.querySelectorAll<HTMLElement>("[data-factura]")].map((f) => leerFila(f.dataset.factura!));
+  return [leerFila("fp"), ...otras.filter((f) => f.dias > 0 && kwhDe(f) > 0)];
 }
 function pintarSuma() {
-  const { p, dias, n } = sumaFacturas();
-  $("facturas-suma").textContent = n > 1 ? `${n} facturas: ${kwh(p[1] + p[2] + p[3])} en ${num(dias)} días.` : "";
+  const filas = filasFacturas();
+  $("facturas-suma").textContent = filas.length > 1 ? `${filas.length} facturas: ${kwh(filas.reduce((a, f) => a + kwhDe(f), 0))} en ${num(filas.reduce((a, f) => a + f.dias, 0))} días.` : "";
+  for (const el of masFacturas.querySelectorAll<HTMLElement>("[data-factura]")) {
+    const f = leerFila(el.dataset.factura!);
+    el.querySelector("summary")!.textContent = kwhDe(f) > 0 && f.dias > 0 ? `${f.desde ? `Desde el ${fechaCorta(f.desde)}` : "Sin fecha"}, ${f.dias} días: ${kwh(kwhDe(f))}` : "Otra factura";
+  }
+  $("otra-factura").hidden = masFacturas.children.length + 1 >= MAX_FACTURAS;
 }
-$("otra-factura").addEventListener("click", () => {
-  const n = masFacturas.children.length + 2;
-  const f = document.createElement("fieldset");
-  f.dataset.factura = "";
+let ultimaFila = 1;
+/** Añade una fila vacía y devuelve el prefijo de sus campos. Plegada, solo enseña el resumen. */
+function nuevaFila(plegada = false): string {
+  const pre = `f${++ultimaFila}`;
+  const f = document.createElement("details");
+  f.open = !plegada;
+  f.dataset.factura = pre;
   f.className = "otra";
-  f.innerHTML = `<legend>Factura ${n}</legend><div class="form-grid form-grid--2">${[["p1", "kWh en punta (P1)"], ["p2", "kWh en llano (P2)"], ["p3", "kWh en valle (P3)"], ["dias", "Días de la factura"]]
-    .map(([k, t]) => `<div class="field"><label for="f${n}-${k}">${t}</label><input id="f${n}-${k}" type="number" inputmode="numeric" min="0" step="1" /></div>`)
-    .join("")}</div>`;
+  f.innerHTML = `<summary>Otra factura</summary><div class="form-grid form-grid--2" style="padding-top:12px">${[["p1", "kWh en punta (P1)"], ["p2", "kWh en llano (P2)"], ["p3", "kWh en valle (P3)"], ["dias", "Días de la factura"]]
+    .map(([k, t]) => `<div class="field"><label for="${pre}-${k}">${t}</label><input id="${pre}-${k}" type="number" inputmode="decimal" min="0" step="any" /></div>`)
+    .join("")}<div class="field"><label for="${pre}-desde">Primer día de la factura (opcional)</label><input id="${pre}-desde" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" maxlength="10" /></div></div>
+    <p style="margin-top:12px"><button type="button" class="btn btn--ghost btn--small">Quitar esta factura</button></p>`;
   masFacturas.append(f);
-  f.querySelector("input")!.focus();
-  $("otra-factura").hidden = n >= MAX_FACTURAS;
+  prepararFecha(f.querySelector<HTMLInputElement>(`#${pre}-desde`)!);
+  f.querySelector("button")!.addEventListener("click", () => {
+    f.remove();
+    pintarSuma();
+    $("otra-factura").focus();
+  });
+  pintarSuma();
+  return pre;
+}
+$("otra-factura").addEventListener("click", () => $(`${nuevaFila()}-p1`).focus());
+/** La primera fila trae valores de ejemplo: se pueden pisar mientras nadie los toque. */
+let primeraLibre = true;
+$("fact-periodos").addEventListener("input", (e) => {
+  if ((e.target as HTMLElement).id.startsWith("fp-")) primeraLibre = false;
+  pintarSuma();
 });
-$("fact-periodos").addEventListener("input", pintarSuma);
+
+// ---------- Facturas leídas de un PDF ----------
+
+interface FacturaLeida {
+  kwh: { p1: number; p2: number; p3: number };
+  dias: number;
+  desde?: string;
+  total?: number;
+  potencia: { p1?: number; p2?: number };
+  precioEnergia?: { p1?: number; p2?: number; p3?: number };
+  precioPotencia?: { p1?: number; p2?: number };
+  pvpc?: boolean;
+  servicios?: number;
+}
+function poner(id: string, v: number | undefined) {
+  if (v !== undefined && Number.isFinite(v)) $<HTMLInputElement>(id).value = String(+v.toFixed(6));
+}
+function elegirDato(dato: string) {
+  const r = document.querySelector<HTMLInputElement>(`input[name=fact-dato][value="${dato}"]`)!;
+  r.checked = true;
+  r.dispatchEvent(new Event("change", { bubbles: true }));
+}
+function ponerFila(pre: string, f: FacturaLeida) {
+  poner(`${pre}-p1`, f.kwh.p1);
+  poner(`${pre}-p2`, f.kwh.p2);
+  poner(`${pre}-p3`, f.kwh.p3);
+  poner(`${pre}-dias`, f.dias);
+  ponerFecha(`${pre}-desde`, f.desde);
+  if (pre !== "fp") return;
+  poner("fp-total", f.total);
+  primeraLibre = false;
+}
+/** Potencia y precios de la factura, como tarifa actual. */
+function ponerContrato(f: FacturaLeida) {
+  poner("p1", f.potencia.p1);
+  poner("p2", f.potencia.p2);
+  if (f.pvpc) selActual.value = "pvpc";
+  else if (f.precioEnergia?.p1 && f.precioPotencia?.p1) {
+    selActual.value = "otra";
+    poner("o-e1", f.precioEnergia.p1);
+    poner("o-e2", f.precioEnergia.p2 ?? f.precioEnergia.p1);
+    poner("o-e3", f.precioEnergia.p3 ?? f.precioEnergia.p1);
+    poner("o-p1", f.precioPotencia.p1);
+    poner("o-p2", f.precioPotencia.p2 ?? f.precioPotencia.p1);
+    // Servicios de la factura, pasados a €/mes.
+    if (f.servicios) poner("o-cuota", (f.servicios / f.dias) * 30.4);
+  }
+  selActual.dispatchEvent(new Event("change"));
+}
+
+/** Lo que hace falta para comparar, o el motivo por el que esa factura no sirve. `nota`: algo que conviene revisar. */
+function datosDePdf(d: DatosFactura): { f: FacturaLeida; nota: string } | string {
+  const { p1, p2, p3, total } = d.kwh;
+  if (!d.dias || !d.desde) return "no encontramos las fechas";
+  let k: FacturaLeida["kwh"];
+  let nota = "";
+  if (p1 !== undefined && p3 !== undefined) {
+    k = { p1, p2: p2 ?? 0, p3 };
+    if (total && Math.abs(p1 + (p2 ?? 0) + p3 - total) > Math.max(2, total * 0.03)) nota = "los kWh por periodo no suman el total: revísalos";
+  } else if (total && d.potencia.p1) {
+    k = { p1: total * 0.3, p2: total * 0.3, p3: total * 0.4 };
+    nota = "no trae los kWh por periodo: los hemos repartido como un hogar tipo";
+  } else return "no encontramos los kWh de luz";
+  if (!(k.p1 + k.p2 + k.p3 > 0)) return "no tiene consumo";
+  return {
+    f: { kwh: k, dias: d.dias, desde: d.desde, total: d.importes.total, potencia: d.potencia, precioEnergia: d.precioEnergia, precioPotencia: d.precioPotencia, pvpc: d.pvpc, servicios: d.importes.servicios },
+    nota,
+  };
+}
+
+const cupsLeidos = new Set<string>();
+async function leerFacturas(ficheros: File[]) {
+  const estadoPdf = $("estado-pdf");
+  const buenas: { nombre: string; f: FacturaLeida; nota: string }[] = [];
+  const malas: { nombre: string; motivo: string }[] = [];
+  const conocidas = new Set(primeraLibre ? [] : filasFacturas().map((x) => x.desde));
+  for (const [i, fichero] of ficheros.entries()) {
+    estadoPdf.innerHTML = `<div class="notice"><p>Leyendo ${ficheros.length > 1 ? `la factura ${i + 1} de ${ficheros.length}` : "tu factura"}…</p></div>`;
+    try {
+      const d = leerFactura(await lineasPdf(fichero));
+      const r = datosDePdf(d);
+      if (typeof r === "string") malas.push({ nombre: fichero.name, motivo: `${r}. Si es una factura de luz, puedes escribirla a mano.` });
+      else if (conocidas.has(r.f.desde!)) malas.push({ nombre: fichero.name, motivo: "ya estaba: es del mismo periodo que otra." });
+      else {
+        conocidas.add(r.f.desde!);
+        buenas.push({ nombre: fichero.name, ...r });
+        if (d.cups && d.cupsValido) cupsLeidos.add(d.cups.slice(0, 20));
+      }
+    } catch (e) {
+      malas.push({ nombre: fichero.name, motivo: e instanceof ErrorPdf ? e.message : "no la hemos podido leer. Puedes escribirla a mano." });
+    }
+  }
+  // La más reciente va primero: es la que se compara con lo cobrado y la que dice tu tarifa de ahora.
+  buenas.sort((a, b) => b.f.desde!.localeCompare(a.f.desde!));
+  const primeras = primeraLibre;
+  const puestas: typeof buenas = [];
+  for (const b of buenas) {
+    if (primeraLibre) ponerFila("fp", b.f);
+    else if (masFacturas.children.length + 1 < MAX_FACTURAS) ponerFila(nuevaFila(!b.nota), b.f);
+    else {
+      malas.push({ nombre: b.nombre, motivo: `ya hay ${MAX_FACTURAS} facturas.` });
+      continue;
+    }
+    puestas.push(b);
+  }
+  if (puestas.length) {
+    elegirDato("periodos");
+    pintarSuma();
+    if (primeras) ponerContrato(puestas[0].f);
+    if (cupsLeidos.size) distribuidoraDeCups([...cupsLeidos][0]);
+  }
+  const li = (nombre: string, t: string) => `<li><strong>${esc(nombre)}:</strong> ${esc(t)}</li>`;
+  const cubre = puestas.length ? lecturasDeFacturas(filasFacturas().map((x) => ({ ...x, kwh: x.p })), { hasta: ultimoDia(), tipo: "estandar", festivos }).diasCubiertos : 0;
+  estadoPdf.innerHTML = `${puestas.length ? `<div class="notice">
+      <p><strong>${puestas.length === 1 ? "Hemos leído 1 factura" : `Hemos leído ${puestas.length} facturas`}.</strong> ${cubre >= 350 ? "Ya tienes el año entero." : `Tienes ${mesesTexto(cubre)} de 12; el resto lo estimamos según la época.`}</p>
+      <ul class="small">${puestas.map(({ f, nota }) => li(`Desde el ${fechaCorta(f.desde!)}, ${f.dias} días`, `${kwh(f.kwh.p1 + f.kwh.p2 + f.kwh.p3)}${nota ? `. Ojo: ${nota}` : ""}`)).join("")}</ul>
+      <p class="small">Revisa los datos aquí abajo${primeras ? " y, en el paso 2, tu potencia y tu tarifa, que salen de la más reciente" : ""}.</p></div>` : ""}
+    ${cupsLeidos.size > 1 ? `<div class="notice notice--warn"><p>Hay facturas de <strong>${cupsLeidos.size} viviendas distintas</strong> (el CUPS no coincide). Quita las que no sean de la casa que quieres comparar.</p></div>` : ""}
+    ${malas.length ? `<div class="notice notice--warn"><p><strong>${malas.length === 1 ? "Esta no la hemos añadido" : "Estas no las hemos añadido"}:</strong></p><ul class="small">${malas.map((m) => li(m.nombre, m.motivo)).join("")}</ul></div>` : ""}`;
+}
+const inputPdf = $<HTMLInputElement>("facturas-pdf");
+inputPdf.addEventListener("change", async () => {
+  const ficheros = [...(inputPdf.files ?? [])];
+  inputPdf.disabled = true;
+  if (ficheros.length) await leerFacturas(ficheros);
+  inputPdf.value = ""; // para poder volver a elegir los mismos
+  inputPdf.disabled = false;
+});
+alSoltar($<HTMLLabelElement>("dropzone-pdf"), (fs) => !inputPdf.disabled && void leerFacturas(fs));
+
+/** Días cubiertos → «1 mes», «7 meses» */
+function mesesTexto(dias: number): string {
+  const m = Math.max(1, Math.round(dias / 30.4));
+  return m === 1 ? "1 mes" : `${m} meses`;
+}
+/** Último día con precios PVPC, sin contar hoy */
+const ultimoDia = () => (datos.ultimoPvpc < datos.hoy ? datos.ultimoPvpc : sumarDias(datos.hoy, -1));
 
 function lecturasFactura(): { lecturas: Lectura[]; descripcion: string } | { error: string } {
   const dato = document.querySelector<HTMLInputElement>("input[name=fact-dato]:checked")!.value;
   const porPeriodos = dato === "periodos";
   const tipo = $<HTMLSelectElement>("perfil").value as TipoPerfil;
-  const hasta = datos.ultimoPvpc < datos.hoy ? datos.ultimoPvpc : sumarDias(datos.hoy, -1);
+  const hasta = ultimoDia();
   const desde = sumarDias(hasta, -364);
   if (porPeriodos) {
-    const { p, dias, n } = sumaFacturas();
-    if (![p[1], p[2], p[3]].every((x) => x >= 0) || !(p[1] + p[2] + p[3] > 0) || !(dias >= 7)) {
-      return { error: "Escribe los kWh de punta, llano y valle de tu factura y los días que cubre." };
+    const filas = filasFacturas();
+    const n = filas.length;
+    if (filas.some((f) => ![f.p[1], f.p[2], f.p[3]].every((x) => x >= 0) || !(kwhDe(f) > 0) || !(f.dias >= 7))) {
+      return { error: "Escribe los kWh de punta, llano y valle de cada factura y los días que cubre (7 como mínimo)." };
     }
-    const anual = ((p[1] + p[2] + p[3]) / dias) * 365;
-    avisoEstimacion = dias < 330
-      ? `Calculado con ${n === 1 ? `una sola factura de ${dias} días` : `${n} facturas que suman ${dias} días`}: hemos pasado ese consumo a un año con un perfil tipo. ${n === 1 ? "Si es de invierno o de verano, el ahorro puede salir inflado o quedarse corto. " : "Cuantos más meses distintos, más se acerca a la realidad. "}Para un resultado fiable, usa tu consumo anual (viene en la factura) o el fichero de Datadis de los últimos 12 meses.`
-      : "";
+    if (filas.some((f) => f.malaFecha)) return { error: "Escribe el primer día de cada factura con día, mes y año: dd/mm/aaaa." };
+    if (filas.some((f) => f.desde && sumarDias(f.desde, f.dias - 1) > datos.hoy)) return { error: "Una factura terminaría después de hoy: revisa el primer día y los días que cubre." };
+    const { lecturas, diasCubiertos } = lecturasDeFacturas(filas.map((f) => ({ ...f, kwh: f.p })), { hasta, tipo, festivos });
+    const rep = repartoPorPeriodos(lecturas, festivos);
+    const anual = rep.kwh[1] + rep.kwh[2] + rep.kwh[3];
+    const sinFecha = filas.filter((f) => !f.desde).length;
+    avisoEstimacion = diasCubiertos >= 330
+      ? ""
+      : diasCubiertos
+        ? `${n === 1 ? "Tu factura cubre" : "Tus facturas cubren"} ${mesesTexto(diasCubiertos)} de 12. El resto lo estimamos con tu consumo y lo que suele variar un hogar en cada época${sinFecha ? `; ${sinFecha === 1 ? "una factura no tiene fecha" : `${sinFecha} facturas no tienen fecha`} y solo cuenta${sinFecha === 1 ? "" : "n"} para la media` : ""}. Cuantos más meses añadas, más se acerca a la realidad. Lo más fiable es tu fichero de consumos de los últimos 12 meses.`
+        : `Calculado con ${n === 1 ? "una factura" : `${n} facturas`} sin fecha: hemos pasado ese consumo a un año entero. Si es de invierno o de verano, el resultado puede salir inflado o quedarse corto. Pon el primer día de cada factura y lo ajustamos a la época.`;
     return {
-      lecturas: generarLecturas({ desde, hasta, anualKwh: anual, tipo, festivos, porPeriodo: p }),
-      descripcion: `${kwh(anual)} al año estimados con ${n === 1 ? "tu factura" : `tus ${n} facturas`} (${pct(p[1] / (p[1] + p[2] + p[3]))} en punta, ${pct(p[3] / (p[1] + p[2] + p[3]))} en valle)`,
+      lecturas,
+      descripcion: `${kwh(anual)} al año ${diasCubiertos >= 350 ? "según" : "estimados con"} ${n === 1 ? "tu factura" : `tus ${n} facturas`} (${pct(rep.porcentaje[1])} en punta, ${pct(rep.porcentaje[3])} en valle)`,
     };
   }
   if (dato === "euros") {
@@ -305,13 +490,17 @@ async function leerArchivo(f: File) {
 }
 
 input.addEventListener("change", () => input.files?.[0] && leerArchivo(input.files[0]));
-for (const ev of ["dragenter", "dragover"]) zona.addEventListener(ev, (e) => { e.preventDefault(); zona.classList.add("is-over"); });
-for (const ev of ["dragleave", "drop"]) zona.addEventListener(ev, () => zona.classList.remove("is-over"));
-zona.addEventListener("drop", (e) => {
-  e.preventDefault();
-  const f = (e as DragEvent).dataTransfer?.files?.[0];
-  if (f) leerArchivo(f);
-});
+alSoltar(zona, ([f]) => void leerArchivo(f));
+/** Arrastrar y soltar ficheros sobre una zona */
+function alSoltar(el: HTMLElement, hacer: (ficheros: File[]) => void) {
+  for (const ev of ["dragenter", "dragover"]) el.addEventListener(ev, (e) => { e.preventDefault(); el.classList.add("is-over"); });
+  for (const ev of ["dragleave", "drop"]) el.addEventListener(ev, () => el.classList.remove("is-over"));
+  el.addEventListener("drop", (e) => {
+    e.preventDefault();
+    const fs = [...((e as DragEvent).dataTransfer?.files ?? [])];
+    if (fs.length) hacer(fs);
+  });
+}
 
 // Fichero de ejemplo: el mismo generador que el resto de herramientas.
 $("ejemplo").addEventListener("click", () => {
@@ -438,7 +627,7 @@ form.addEventListener("submit", async (e) => {
   const p2 = valor("p2");
   if (!(p1 > 0 && p2 > 0)) return;
 
-  const idActual = selActual.value;
+  let idActual = selActual.value;
   let tuya: Tarifa | null = null;
   if (idActual === "otra") {
     tuya = tarifaOtra();
@@ -447,6 +636,13 @@ form.addEventListener("submit", async (e) => {
       resultado.innerHTML = `<div class="notice notice--error"><p>Escribe al menos el precio de la energía en punta y el de la potencia P1 de tu tarifa.</p></div>`;
       return;
     }
+  }
+
+  const cerrada = datos.cerradas.find((t) => t.id === idActual);
+  if (cerrada) {
+    // Como si la hubiera escrito el usuario: sin ficha propia ni aviso de precio por revisar.
+    idActual = "tuya";
+    tuya = { ...cerrada, id: idActual, origen: "usuario", url_fuente: "", fecha_comprobacion: datos.hoy };
   }
 
   const descuento = descuentoPropio();
@@ -689,40 +885,14 @@ if (previo) {
 
 // Datos que llegan del lector de facturas (/entender-factura-luz/): modo factura ya relleno.
 try {
-  const f = JSON.parse(sessionStorage.getItem("lst-factura-leida") ?? "null") as {
-    kwh: { p1: number; p2: number; p3: number }; dias: number; desde?: string; total?: number; potencia: { p1: number; p2: number };
-    precioEnergia?: { p1?: number; p2?: number; p3?: number }; precioPotencia?: { p1?: number; p2?: number }; pvpc?: boolean; servicios?: number;
-  } | null;
+  const f = JSON.parse(sessionStorage.getItem("lst-factura-leida") ?? "null") as FacturaLeida | null;
   if (f && location.hash === "#factura") {
     sessionStorage.removeItem("lst-factura-leida");
     ponerModo("factura");
-    const porPeriodos = document.querySelector<HTMLInputElement>('input[name=fact-dato][value="periodos"]')!;
-    porPeriodos.checked = true;
-    porPeriodos.dispatchEvent(new Event("change", { bubbles: true }));
-    const poner = (id: string, v: number | undefined) => {
-      if (v !== undefined && Number.isFinite(v)) $<HTMLInputElement>(id).value = String(+v.toFixed(6));
-    };
-    poner("fp-p1", f.kwh.p1);
-    poner("fp-p2", f.kwh.p2);
-    poner("fp-p3", f.kwh.p3);
-    poner("fp-dias", f.dias);
-    ponerFecha("fp-desde", f.desde);
-    poner("fp-total", f.total);
-    poner("p1", f.potencia.p1);
-    poner("p2", f.potencia.p2);
-    if (f.pvpc) selActual.value = "pvpc";
-    else if (f.precioEnergia?.p1 && f.precioPotencia?.p1) {
-      selActual.value = "otra";
-      poner("o-e1", f.precioEnergia.p1);
-      poner("o-e2", f.precioEnergia.p2 ?? f.precioEnergia.p1);
-      poner("o-e3", f.precioEnergia.p3 ?? f.precioEnergia.p1);
-      poner("o-p1", f.precioPotencia.p1);
-      poner("o-p2", f.precioPotencia.p2 ?? f.precioPotencia.p1);
-      // Servicios de la factura, pasados a €/mes.
-      if (f.servicios) poner("o-cuota", (f.servicios / f.dias) * 30.4);
-    }
-    selActual.dispatchEvent(new Event("change"));
-    $("panel-factura").insertAdjacentHTML("afterbegin", `<div class="notice"><p><strong>Hemos rellenado el comparador con los datos de tu factura.</strong> Revísalos y pulsa comparar.</p></div>`);
+    elegirDato("periodos");
+    ponerFila("fp", f);
+    ponerContrato(f);
+    $("panel-factura").insertAdjacentHTML("afterbegin", `<div class="notice"><p><strong>Hemos rellenado el comparador con los datos de tu factura.</strong> Revísalos y pulsa comparar. Si tienes más facturas, añádelas: el cálculo será más real.</p></div>`);
   }
 } catch {
   // Sin almacenamiento de sesión: el comparador funciona igual, solo que vacío.

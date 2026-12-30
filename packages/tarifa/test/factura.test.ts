@@ -147,6 +147,29 @@ describe("perfiles y promociones", () => {
     expect(rep.kwh[3]).toBeCloseTo(1500, 0);
   });
 
+  it("junta varias facturas: cada una en sus días y el resto según la época", async () => {
+    const { lecturasDeFacturas } = await import("../src/index");
+    const o = { hasta: "2026-12-29", tipo: "estandar" as const, festivos };
+    const suma = (l: { kwh: number }[]) => l.reduce((a, x) => a + x.kwh, 0);
+    const kwh = { 1: 90, 2: 80, 3: 130 };
+    // Sin fecha: los kWh por día, pasados a un año.
+    const sinFecha = lecturasDeFacturas([{ dias: 30, kwh }], o);
+    expect(sinFecha.diasCubiertos).toBe(0);
+    expect(suma(sinFecha.lecturas)).toBeCloseTo((300 / 30) * 365, 0);
+    // De enero: esos días gastan lo de la factura y el resto del año, menos que en enero.
+    const enero = lecturasDeFacturas([{ desde: "2026-01-01", dias: 31, kwh }], o);
+    expect(enero.diasCubiertos).toBe(31);
+    const rep = repartoPorPeriodos(enero.lecturas.filter((x) => x.fecha.startsWith("2026-01")), festivos);
+    for (const p of [1, 2, 3] as const) expect(rep.kwh[p]).toBeCloseTo(kwh[p], 1);
+    expect(suma(enero.lecturas)).toBeLessThan((300 / 31) * 365 * 0.92);
+    // Con otra de mayo, cada una conserva lo suyo; una de otro año cuenta en los mismos días de este.
+    const dos = lecturasDeFacturas([{ desde: "2025-05-01", dias: 31, kwh: { 1: 30, 2: 30, 3: 40 } }, { desde: "2026-01-01", dias: 31, kwh }], o);
+    expect(dos.diasCubiertos).toBe(62);
+    expect(suma(dos.lecturas.filter((x) => x.fecha.startsWith("2026-01")))).toBeCloseTo(300, 0);
+    expect(suma(dos.lecturas.filter((x) => x.fecha.startsWith("2026-05")))).toBeGreaterThan(90);
+    expect(suma(dos.lecturas.filter((x) => x.fecha.startsWith("2026-05")))).toBeLessThan(110);
+  });
+
   it("reparte en horas los totales mensuales sin cambiar la punta, el llano y el valle de cada mes", async () => {
     const { lecturasDeMeses } = await import("../src/index");
     const meses = [{ mes: "2026-02", kwh: { 1: 96.584, 2: 60.817, 3: 206.954 } }, { mes: "2026-03", kwh: { 1: 102.709, 2: 75.241, 3: 204.505 } }];

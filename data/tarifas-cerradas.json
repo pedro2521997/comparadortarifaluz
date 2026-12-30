@@ -1,0 +1,59 @@
+{
+  "_nota": "Tarifas que ya no se pueden contratar pero que mucha gente tiene. Solo salen en el comparador como «tu tarifa actual»; nunca en el ranking ni en el catálogo.",
+  "tarifas": [
+    {
+      "id": "niba-ocu-24h",
+      "comercializadora": "niba",
+      "nombre": "Compra colectiva OCU 24 horas (nov. 2026)",
+      "tipo": "fijo",
+      "potencia": {
+        "p1": 0.077,
+        "p2": 0.077
+      },
+      "energia": {
+        "p1": 0.126,
+        "p2": 0.126,
+        "p3": 0.126
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "excedente_eur_kwh": 0.06,
+      "bateria_virtual": {
+        "caduca_meses": 24
+      },
+      "url_fuente": "https://www.ocu.org/vivienda-y-energia/gas-luz/noticias/ganador-x-cce",
+      "fecha_comprobacion": "2026-12-30",
+      "comision": false,
+      "url_contratar": "",
+      "notas": "X Compra Colectiva de la OCU (noviembre de 2026). Precio fijo durante 12 meses, sin permanencia. Excedentes a 0,06 €/kWh con batería virtual sin coste. La campaña está cerrada: ya no se puede contratar."
+    },
+    {
+      "id": "niba-ocu-3-tramos",
+      "comercializadora": "niba",
+      "nombre": "Compra colectiva OCU 3 tramos (nov. 2026)",
+      "tipo": "periodos",
+      "potencia": {
+        "p1": 0.098,
+        "p2": 0.067
+      },
+      "energia": {
+        "p1": 0.186,
+        "p2": 0.136,
+        "p3": 0.077
+      },
+      "cuota_fija_mes": 0,
+      "permanencia_meses": 0,
+      "servicios_obligatorios": [],
+      "excedente_eur_kwh": 0.06,
+      "bateria_virtual": {
+        "caduca_meses": 24
+      },
+      "url_fuente": "https://www.ocu.org/vivienda-y-energia/gas-luz/noticias/ganador-x-cce",
+      "fecha_comprobacion": "2026-12-30",
+      "comision": false,
+      "url_contratar": "",
+      "notas": "X Compra Colectiva de la OCU (noviembre de 2026). Precio fijo durante 12 meses, sin permanencia. Excedentes a 0,06 €/kWh con batería virtual sin coste. La campaña está cerrada: ya no se puede contratar."
+    }
+  ]
+}
