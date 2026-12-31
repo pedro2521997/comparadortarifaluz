@@ -669,20 +669,20 @@
     0.108888,
     0
    ],
-   "/tarifas/goiener-tarifa-2-0td-fija/": [
-    0.344871,
-    0.258543,
-    0.213641,
-    0.081382,
-    0.007467,
-    0
-   ],
    "/tarifas/numinarion-tarifa-honesta/": [
     0.129,
     0.129,
     0.129,
     0.204701,
     0.130701,
+    0
+   ],
+   "/tarifas/goiener-tarifa-2-0td-fija/": [
+    0.344871,
+    0.258543,
+    0.213641,
+    0.081382,
+    0.007467,
     0
    ],
    "/tarifas/axeo-energia-calma/": [
