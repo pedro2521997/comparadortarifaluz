@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-30",
+ "fecha": "2026-12-31",
  "fuente": "https://comparador.cnmc.gob.es",
  "ofertas": [
   {
@@ -10,7 +10,7 @@
     "idComercializadora": 7,
     "idMarca": 0,
     "comercializadora": "Comercializadora de referencia",
-    "oferta": "PVPC 29/12/2026 - 29/12/2027",
+    "oferta": "PVPC 30/12/2026 - 30/12/2027",
     "tipo": null,
     "tipoElectricidad": "COR",
     "tipoGas": null,
@@ -44,12 +44,12 @@
     "idComercializadora": 7,
     "idMarca": 0,
     "comercializadora": "Comercializadora de referencia",
-    "oferta": "PVPC Histórico 29/12/2025 - 29/12/2026",
+    "oferta": "PVPC Histórico 30/12/2025 - 30/12/2026",
     "tipo": null,
     "tipoElectricidad": "PVPC",
     "tipoGas": null,
     "tipoRevision": 5,
-    "importePrimerAnio": 202.03,
+    "importePrimerAnio": 202.05,
     "importeSegundoAnio": 0,
     "validez": "Válida para consumidores con derecho a PVPC",
     "serviciosAdicionales": false,
