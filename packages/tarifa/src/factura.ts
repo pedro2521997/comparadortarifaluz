@@ -507,11 +507,17 @@ export function diasSinComprobar(tarifa: Tarifa, hoy: string): number | null {
   return diasEntre(tarifa.fecha_comprobacion, hoy) - 1;
 }
 
-/** ¿Se copió a mano una oferta «válida hasta el DD/MM/AAAA» que ya ha pasado? */
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+/**
+ * ¿Ha pasado la fecha de la oferta? Las copiadas a mano dicen «hasta el 31/12/2026» y la CNMC, «hasta 31-dic-2026».
+ * Las de la CNMC solo llegan a caducar aquí si su catálogo lleva días sin publicarse (scripts/controlar-catalogo.mjs).
+ */
 function caducada(tarifa: Tarifa, hoy: string): boolean {
-  if (tarifa.origen !== "manual") return false;
-  const f = /hasta el (\d{2})\/(\d{2})\/(\d{4})/.exec(tarifa.info?.validez ?? "");
-  return f !== null && `${f[3]}-${f[2]}-${f[1]}` < hoy;
+  const f = /hasta (?:el )?(\d{1,2})[/-](\d{2}|[a-z]{3,4})[/-](\d{4})/i.exec(tarifa.info?.validez ?? "");
+  if (!f) return false;
+  const mes = /\d/.test(f[2]!) ? Number(f[2]) : MESES.indexOf(f[2]!.slice(0, 3).toLowerCase()) + 1;
+  return mes > 0 && `${f[3]}-${String(mes).padStart(2, "0")}-${f[1]!.padStart(2, "0")}` < hoy;
 }
 
 /** "Por revisar": sin comprobar, caducada, con más de 45 días o, si se lee cada día, con más de 7 sin poder leerla. */

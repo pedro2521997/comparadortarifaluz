@@ -970,23 +970,23 @@
       "nombre": "Tarifa Fácil Plus 36 Meses (hasta 5.000 kWh/año)",
       "tipo": "fijo",
       "potencia": {
-        "p1": 0.112498,
-        "p2": 0.112498
+        "p1": 0.111111,
+        "p2": 0.111111
       },
       "energia": {
-        "p1": 0.089992,
-        "p2": 0.089992,
-        "p3": 0.089992
+        "p1": 0.129999,
+        "p2": 0.129999,
+        "p3": 0.129999
       },
       "cuota_fija_mes": 0,
       "servicio_mes": 0,
       "permanencia_meses": 0,
       "servicios_obligatorios": [],
       "url_fuente": "https://eniplenitude.es/hogar/tarifas-luz/facil-plus-36-meses/",
-      "fecha_comprobacion": "2026-12-31",
+      "fecha_comprobacion": "2027-01-01",
       "comision": false,
       "url_contratar": "https://eniplenitude.es/hogar/tarifas-luz/facil-plus-36-meses/",
-      "notas": "Oferta para HOGAR con tarifa 2.0TD. El precio del término de potencia es en el periodo 1 41,061770 €/kW año, en el periodo 2 41,061770 €/kW año. El precio del término de energía es igual en todos los períodos: 0,089992 €/kWh. El coste regulado asociado al mecanismo de financiación del bono social, establecido en 0,024688 €/día conforme a la Orden TED/634/2026, de 17 de junio, se encuentra ya incluido en los precios indicados, por lo que no supone ningún importe adicional.",
+      "notas": "Oferta para HOGAR con tarifa 2.0TD. El precio del término de potencia es en el periodo 1 40,555515 €/kW año, en el periodo 2 40,555515 €/kW año. El precio del término de energía es igual en todos los períodos: 0,129999 €/kWh. El coste regulado asociado al mecanismo de financiación del bono social, establecido en 0,024688 €/día conforme a la Orden TED/634/2026, de 17 de junio, se encuentra ya incluido en los precios indicados, por lo que no supone ningún importe adicional.",
       "origen": "manual",
       "info": {
         "incluye_bono_social": true,

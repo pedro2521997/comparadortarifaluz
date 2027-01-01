@@ -84,4 +84,14 @@ describe("por revisar", () => {
     expect(porRevisar(t, "2026-12-31")).toBe(false);
     expect(porRevisar(t, "2027-01-01")).toBe(true);
   });
+  it("las de la CNMC, también, aunque escriba la fecha de otra forma", () => {
+    const t = (validez: string) => ({ ...base, origen: "cnmc" as const, lectura_diaria: false, info: { validez } });
+    const diciembre = t("Oferta válida desde 24-sept-2026 hasta 31-dic-2026");
+    expect(porRevisar(diciembre, "2026-12-31")).toBe(false);
+    expect(porRevisar(diciembre, "2027-01-01")).toBe(true);
+    const enero = t("Oferta válida desde 03-nov-2026 hasta 11-ene-2027");
+    expect(porRevisar(enero, "2027-01-11")).toBe(false);
+    expect(porRevisar(enero, "2027-01-12")).toBe(true);
+    expect(porRevisar(t("Oferta válida desde 01-dic-2026 hasta 30-sept-2026"), "2026-12-21")).toBe(true);
+  });
 });
