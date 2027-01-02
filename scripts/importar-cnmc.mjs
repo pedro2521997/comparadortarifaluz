@@ -12,12 +12,14 @@
 // Los precios así obtenidos coinciden con los publicados por cada comercializadora (ver tests).
 //
 // Uso: node scripts/importar-cnmc.mjs [--diario]
-//   --diario  no cambia la foto del mes si ya existe (data/catalogos/): el informe publicado se queda como está
+//   --diario  no cambia la foto del mes si ya existe (data/catalogos/): el informe publicado se queda como está.
+//             Tampoco la hace mientras falten por renovar muchas ofertas caducadas: saldría un mes incompleto
 // API pública no documentada: peticiones en serie, con pausa y reintentos.
 
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
-import { calcularTarifa, distinguirNombres } from "./lib/cnmc.mjs";
+import { calcularTarifa, conservarCaducadas, distinguirNombres } from "./lib/cnmc.mjs";
 import { archivarCatalogo } from "./archivar-catalogo.mjs";
+import { MAX_BAJAS } from "./controlar-catalogo.mjs";
 
 const API = "https://comparador.cnmc.gob.es/api/publico";
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -122,13 +124,15 @@ const actual = JSON.parse(readFileSync(fichero, "utf8"));
 // Se conservan la PVPC y las tarifas añadidas a mano que no vienen de la CNMC.
 // Las tarifas a mano viven en data/tarifas-manuales.json; aquí solo se conserva la PVPC.
 const manuales = actual.tarifas.filter((t) => t.tipo === "pvpc");
-tarifas.sort((a, b) => a.comercializadora.localeCompare(b.comercializadora) || a.nombre.localeCompare(b.nombre));
+const conservadas = conservarCaducadas(actual.tarifas, tarifas, hoy);
+const catalogo = [...tarifas, ...conservadas];
+catalogo.sort((a, b) => a.comercializadora.localeCompare(b.comercializadora) || a.nombre.localeCompare(b.nombre));
 writeFileSync(
   fichero,
   JSON.stringify({
     _nota: "Precios SIN impuestos. Las tarifas cnmc-* se generan con scripts/importar-cnmc.mjs a partir del comparador oficial de la CNMC (precios del segundo año, sin promociones). Las demás se mantienen a mano. Una tarifa con más de 45 días sin comprobar se marca 'por revisar'.",
     actualizado: hoy,
-    tarifas: [...manuales, ...tarifas],
+    tarifas: [...manuales, ...catalogo],
   }, null, 1) + "\n",
 );
 writeFileSync(new URL("descartadas-ultima.json", dir), JSON.stringify(descartadas, null, 1));
@@ -136,6 +140,8 @@ writeFileSync(new URL("descartadas-ultima.json", dir), JSON.stringify(descartada
 // pueden haber citado las cifras del informe y no deben cambiar cada día.
 if (process.argv.includes("--diario") && existsSync(new URL(`../data/catalogos/${hoy.slice(0, 7)}.json`, import.meta.url))) {
   console.log(`Foto del mes: ya existe la de ${hoy.slice(0, 7)}, no se cambia`);
+} else if (process.argv.includes("--diario") && conservadas.length > MAX_BAJAS * catalogo.length) {
+  console.log(`Foto del mes: se deja para cuando se renueven las ofertas caducadas (${conservadas.length} de ${catalogo.length})`);
 } else {
   const foto = archivarCatalogo(
     { actualizado: hoy, tarifas: [...manuales, ...tarifas] },
@@ -144,4 +150,5 @@ if (process.argv.includes("--diario") && existsSync(new URL(`../data/catalogos/$
   console.log(`Foto del mes: ${foto.n} tarifas → ${foto.fichero}`);
 }
 console.log(`${tarifas.length} tarifas de ${new Set(tarifas.map((t) => t.comercializadora)).size} comercializadoras → data/tarifas.json`);
+console.log(`${conservadas.length} caducadas que se guardan unos días como «por revisar»`);
 console.log(`${descartadas.length} descartadas (ver data/cnmc/descartadas-ultima.json)`);

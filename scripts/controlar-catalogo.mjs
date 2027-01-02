@@ -6,8 +6,9 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { haCaducado } from "./lib/cnmc.mjs";
 
-/** Parte del catálogo que puede desaparecer de un día para otro (el 1/11/2026 la CNMC perdió 30 de 67 y luego volvieron). */
+/** Parte del catálogo que puede desaparecer de un día para otro sin haber caducado (el 1/11/2026 la CNMC perdió 30 de 67 y luego volvieron). */
 export const MAX_BAJAS = 0.2;
 /** Cambio de precio a partir del cual lo mira una persona. */
 export const MAX_CAMBIO = 0.25;
@@ -30,6 +31,10 @@ export function controlar(anterior, nuevo, descartadas = [], manuales = []) {
   const antes = deCnmc(anterior), ahora = deCnmc(nuevo);
   const altas = [...ahora.values()].filter((t) => !antes.has(t.id));
   const bajas = [...antes.values()].filter((t) => !ahora.has(t.id));
+  // Que se vaya una oferta a la que se le ha pasado la fecha es lo normal; que se vaya una vigente, no.
+  const hoy = nuevo.actualizado ?? "";
+  const vigentes = [...ahora.values()].filter((t) => !haCaducado(t, hoy));
+  const raras = bajas.filter((t) => !haCaducado(t, hoy));
   const cambios = [], motivos = [];
 
   for (const [id, t] of ahora) {
@@ -44,9 +49,10 @@ export function controlar(anterior, nuevo, descartadas = [], manuales = []) {
   const avisos = [];
   const siguen = new Set([...ahora.values(), ...manuales].map(compania)), enWebs = new Set(manuales.map(compania));
   for (const c of new Set(bajas.filter((t) => !siguen.has(compania(t))).map((t) => t.comercializadora))) avisos.push(`${c} ya no tiene ninguna tarifa en la CNMC: mira si las sigue vendiendo en su web`);
-  for (const t of altas) if (enWebs.has(compania(t))) avisos.push(`${t.comercializadora} · ${t.nombre} entra en la CNMC y ya leemos la web de esa compañía: mira si sale repetida`);
-  if (ahora.size < MIN_TARIFAS) motivos.push(`Solo hay ${ahora.size} tarifas de la CNMC`);
-  if (antes.size && bajas.length / antes.size > MAX_BAJAS) motivos.push(`Desaparecen ${bajas.length} de ${antes.size} tarifas (${pct(bajas.length / antes.size)})`);
+  const ficha = (t) => `${t.comercializadora}|${t.nombre}`, renovadas = new Set(bajas.map(ficha));
+  for (const t of altas) if (!renovadas.has(ficha(t)) && enWebs.has(compania(t))) avisos.push(`${t.comercializadora} · ${t.nombre} entra en la CNMC y ya leemos la web de esa compañía: mira si sale repetida`);
+  if (vigentes.length < MIN_TARIFAS) motivos.push(`Solo hay ${vigentes.length} tarifas de la CNMC`);
+  if (antes.size && raras.length / antes.size > MAX_BAJAS) motivos.push(`Desaparecen ${raras.length} de ${antes.size} tarifas sin haber caducado (${pct(raras.length / antes.size)})`);
   const sinRespuesta = descartadas.filter((d) => d.problemas.some((p) => /no responde/i.test(p)));
   if (sinRespuesta.length) motivos.push(`La CNMC no ha dado el detalle de ${sinRespuesta.length} ofertas`);
   return { altas, bajas, cambios, motivos, avisos };

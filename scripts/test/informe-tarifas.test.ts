@@ -5,6 +5,10 @@ import { aCsv, calcular, compararFotos, mediana, resumir, usoDe, type DatosPreci
 import { sumarDias } from "../../apps/web/src/lib/formato";
 import { contratable } from "../../apps/web/src/lib/uso";
 import { fotoDe } from "../archivar-catalogo.mjs";
+// @ts-expect-error módulo .mjs sin tipos
+import { MAX_BAJAS } from "../controlar-catalogo.mjs";
+// @ts-expect-error módulo .mjs sin tipos
+import { haCaducado } from "../lib/cnmc.mjs";
 
 const D = new URL("../../data/", import.meta.url);
 const leer = (r: string) => JSON.parse(readFileSync(new URL(r, D), "utf8"));
@@ -99,6 +103,11 @@ describe("fotos guardadas", () => {
     const f = fotoDe({ actualizado: "2026-11-15", tarifas: [{ ...pvpc, fecha_comprobacion: "2026-10-21" }] }, { tarifas: [mano("vieja", "2026-10-21"), mano("al-dia", "2026-11-03")] });
     expect(f.tarifas.map((t: any) => t.id)).toEqual(["pvpc", "al-dia"]);
   });
+  it("no entran las ofertas de la CNMC que ya han caducado", () => {
+    const cnmc = (id: string, hasta: string) => oferta(id, 0.1, { origen: "cnmc", info: { validez: `Oferta válida desde 01-dic-2026 hasta ${hasta}` } });
+    const f = fotoDe({ actualizado: "2027-01-02", tarifas: [pvpc, cnmc("caducada", "31-dic-2026"), cnmc("vigente", "31-ene-2027")] }, { tarifas: [] });
+    expect(f.tarifas.map((t: any) => t.id)).toEqual(["pvpc", "vigente"]);
+  });
   it("cada foto está en el fichero de su mes, con PVPC y sin identificadores repetidos", () => {
     const ficheros = readdirSync(new URL("catalogos/", D));
     expect(ficheros.length).toBeGreaterThanOrEqual(2);
@@ -111,6 +120,9 @@ describe("fotos guardadas", () => {
     }
   });
   it("hay foto del catálogo publicado (si falla: node scripts/archivar-catalogo.mjs)", () => {
-    expect(existsSync(new URL(`catalogos/${leer("tarifas.json").actualizado.slice(0, 7)}.json`, D))).toBe(true);
+    const { actualizado, tarifas } = leer("tarifas.json");
+    // Con muchas ofertas caducadas sin renovar, la foto espera (scripts/importar-cnmc.mjs).
+    if (tarifas.filter((t: any) => haCaducado(t, actualizado)).length > MAX_BAJAS * tarifas.length) return;
+    expect(existsSync(new URL(`catalogos/${actualizado.slice(0, 7)}.json`, D))).toBe(true);
   });
 });

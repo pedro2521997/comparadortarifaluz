@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error módulo .mjs sin tipos
-import { distinguirNombres } from "../lib/cnmc.mjs";
+import { conservarCaducadas, distinguirNombres, validaHasta } from "../lib/cnmc.mjs";
 // @ts-expect-error módulo .mjs sin tipos
 import { controlar, resumenMd } from "../controlar-catalogo.mjs";
 // @ts-expect-error módulo .mjs sin tipos
@@ -44,6 +44,32 @@ describe("controles del catálogo diario", () => {
   it("no se publica si la CNMC no contesta o devuelve un catálogo vacío", () => {
     expect(controlar(cat(base), cat(base), [{ problemas: ["La CNMC no responde: oferta"] }]).motivos).toHaveLength(1);
     expect(controlar(cat(base), cat([])).motivos.length).toBeGreaterThan(0);
+  });
+});
+
+describe("ofertas caducadas, como el 1/1/2027", () => {
+  const con = (n: number, hasta: string, extra = {}) => t(n, 0.12, { info: { validez: `Oferta válida desde 01-sept-2026 hasta ${hasta}` }, ...extra });
+  const cad = Array.from({ length: 15 }, (_, i) => con(100 + i, "31-dic-2026"));
+  const ids = (l: any[]) => l.map((x) => x.id);
+  it("entiende la fecha de la CNMC", () => {
+    expect([validaHasta(con(1, "31-dic-2026")), validaHasta(con(1, "30-sept-2026")), validaHasta(t(1))]).toEqual(["2026-12-31", "2026-09-30", null]);
+  });
+  it("se guardan 15 días; no las vigentes que desaparecen ni las que ya se han renovado", () => {
+    expect(conservarCaducadas([...base, ...cad], base, "2027-01-15")).toHaveLength(15);
+    expect(conservarCaducadas([...base, ...cad], base, "2027-01-16")).toHaveLength(0);
+    expect(conservarCaducadas([con(1, "31-ene-2027"), t(2)], [], "2027-01-02")).toEqual([]);
+    expect(ids(conservarCaducadas(cad.slice(0, 2), [t(500, 0.12, { nombre: "TARIFA 100" })], "2027-01-02"))).toEqual(["cnmc-101"]);
+  });
+  it("no paran el catálogo, pero sí que falten ofertas vigentes o que casi todas estén caducadas", () => {
+    const dia = (tarifas: unknown[]) => ({ actualizado: "2027-01-02", tarifas });
+    expect(controlar(cat([...base, ...cad]), dia([...base, ...cad])).motivos).toEqual([]);
+    expect(controlar(cat([...base, ...cad]), dia(base)).motivos).toEqual([]);
+    expect(controlar(cat([...base, ...cad]), dia([...base.slice(0, 25), ...cad])).motivos[0]).toMatch(/Desaparecen 15 de 55/);
+    expect(controlar(cat(cad), dia([...base.slice(0, 10), ...cad])).motivos[0]).toMatch(/Solo hay 10/);
+  });
+  it("una oferta renovada con otro número no es una compañía nueva", () => {
+    const r = controlar(cat([...base, cad[0]]), { actualizado: "2027-01-02", tarifas: [...base, { ...t(900), nombre: cad[0]!.nombre }] }, [], [t(1)]);
+    expect(r.avisos).toEqual([]);
   });
 });
 

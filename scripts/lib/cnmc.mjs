@@ -80,6 +80,31 @@ export function calcularTarifa(o, { A, B, C }, c, hoy) {
 /** El nombre tal como queda en la dirección de la ficha (slug de apps/web/src/lib/ranking.ts): sin mayúsculas, tildes ni signos. */
 const enDireccion = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\+/g, " mas ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+/** Último día de una oferta de la CNMC («Oferta válida desde 01-dic-2026 hasta 31-dic-2026»), como AAAA-MM-DD, o null. */
+export function validaHasta(t) {
+  const m = /hasta (\d{2})-([a-z]{3})[a-z]?-(\d{4})/i.exec(t.info?.validez ?? "");
+  const mes = m ? MESES.indexOf(m[2].toLowerCase()) + 1 : 0;
+  return mes ? `${m[3]}-${String(mes).padStart(2, "0")}-${m[1]}` : null;
+}
+/** ¿Se le ha pasado la fecha a esta oferta? */
+export const haCaducado = (t, hoy) => (validaHasta(t) ?? hoy) < hoy;
+
+/** Días que se guarda una oferta caducada que ya no está en la CNMC, por si la compañía la renueva. */
+export const DIAS_CADUCADAS = 15;
+const claveFicha = (t) => `${t.comercializadora}|${enDireccion(t.nombre)}`;
+
+/**
+ * Ofertas del catálogo anterior que faltan en la CNMC solo porque se les ha pasado la fecha: muchas se renuevan en unos
+ * días (el 1/1/2027 caducaron 35 de 85 a la vez). Se quedan como estaban, y la web las marca «por revisar» y las pone al
+ * final (caducada, en packages/tarifa). Si ya hay otra de la misma compañía con ese nombre, es la renovación.
+ */
+export function conservarCaducadas(anteriores, nuevas, hoy) {
+  const ids = new Set(nuevas.map((t) => t.id)), fichas = new Set(nuevas.map(claveFicha));
+  const limite = new Date(Date.parse(hoy) - DIAS_CADUCADAS * 864e5).toISOString().slice(0, 10);
+  return anteriores.filter((t) => t.origen === "cnmc" && !ids.has(t.id) && !fichas.has(claveFicha(t)) && haCaducado(t, hoy) && validaHasta(t) >= limite);
+}
+
 /**
  * Ofertas de una compañía que se llaman igual, o casi («Luz fija 24h» y «Luz Fija 24h»): se añade al nombre lo que las
  * distingue, para que cada una tenga su propia ficha y no choquen las direcciones /tarifas/<marca>-<nombre>/.

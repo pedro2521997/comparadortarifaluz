@@ -127,13 +127,14 @@ Muchas compañías no publican su oferta en la CNMC. Sus tarifas están en `data
 
 No se publica nada, y queda un PR en la rama `catalogo-por-revisar` con el motivo, si (`scripts/controlar-catalogo.mjs`):
 
-- desaparece más del 20 % de las tarifas;
+- desaparece más del 20 % de las tarifas sin que se les haya pasado la fecha;
 - la energía o la potencia de una tarifa cambia más del 25 %;
 - la CNMC deja ofertas sin contestar o el catálogo viene casi vacío;
 - fallan los tests o el build (por ejemplo, dos tarifas con la misma dirección).
 
 El PR es siempre el mismo y lleva el último catálogo. Fusiónalo si los cambios son correctos; si al día siguiente todo cuadra, se cierra solo. La ejecución acaba en rojo para que GitHub mande un correo.
 
+- **Ofertas caducadas:** si una oferta sale de la CNMC porque se le ha pasado la fecha, se guarda 15 días como «por revisar», al final del ranking, por si la compañía la renueva. Así el resto del catálogo se sigue publicando cuando caducan muchas a la vez (fin de año). Mientras sean más del 20 %, la foto del mes espera.
 - **Fichas que desaparecen:** al construir, `scripts/redirecciones-fichas.mjs` las redirige a su compañía o al listado, y quita la redirección si vuelven. `data/fichas.json` recuerda todas las que ha habido. Las reglas a mano siguen en `apps/web/public/_redirects`.
 - **Informe del mes:** el catálogo diario solo hace la primera foto de cada mes, para que las cifras publicadas no cambien. `npm run tarifas` a mano sí la actualiza.
 - **Compañías nuevas:** salen con sus iniciales hasta ejecutar `node scripts/logos.mjs` y revisar el icono.

@@ -7,6 +7,7 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { haCaducado } from "./lib/cnmc.mjs";
 
 const RAIZ = new URL("../data/", import.meta.url);
 
@@ -20,7 +21,7 @@ function reducir(t) {
 
 /**
  * La foto de un mes. Una tarifa a mano solo entra si su precio se comprobó ese mismo mes: con un precio de un mes
- * anterior, el informe diría «no ha cambiado» sin saberlo.
+ * anterior, el informe diría «no ha cambiado» sin saberlo. Por lo mismo, no entran las de la CNMC que ya han caducado.
  */
 export function fotoDe(tarifas, manuales) {
   const fecha = tarifas.actualizado.slice(0, 10);
@@ -30,7 +31,7 @@ export function fotoDe(tarifas, manuales) {
   return {
     _nota: "Foto del catálogo en esa fecha. Precios SIN impuestos. La genera scripts/archivar-catalogo.mjs; no editar a mano.",
     fecha,
-    tarifas: [...tarifas.tarifas, ...delMes].map(reducir),
+    tarifas: [...tarifas.tarifas.filter((t) => !haCaducado(t, fecha)), ...delMes].map(reducir),
   };
 }
 
