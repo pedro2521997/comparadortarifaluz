@@ -2,6 +2,7 @@
 import Dibujo from "../components/Dibujo.astro";
 import Base from "../layouts/Base.astro";
 import AyudaHerramienta from "../components/AyudaHerramienta.astro";
+import ColaboracionFessa from "../components/ColaboracionFessa.astro";
 import { esquemaFaq } from "../lib/faq";
 import { provincias } from "../lib/datos";
 import { INSTALADOR } from "../config";
@@ -145,6 +146,8 @@ const faqSolar = esquemaFaq(preguntasAyuda);
       <div id="estudio" hidden></div>
     </div>
   </section>
+
+  <ColaboracionFessa />
 
   <script type="application/json" id="datos-solar" set:html={JSON.stringify(datos)} />
 
