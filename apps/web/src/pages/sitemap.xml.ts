@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
     ["/tarifas/", catalogo], ["/comparador/", catalogo], ["/cuanto-gasta/", ultimoDia],
     ["/herramientas/"], ["/precio-luz-ayer/", dias.filter((d) => d.fecha < hoy).at(-1)?.fecha],
     ...HERRAMIENTAS.filter((h) => !["/", "/precio-luz-hoy/", "/precio-luz-manana/", "/precio-luz/historico/", "/tarifas/", "/comparador/", "/cuanto-gasta/"].includes(h.href)).map((h): [string, string?] => [h.href]),
-    ["/guias/", ultimaGuia], ["/telegram/"], ["/insertar/"], ["/como-funciona/"], ["/contacto/"], ["/accesibilidad/"], ["/aviso-legal/"], ["/condiciones-de-uso/"], ["/privacidad/"], ["/cookies/"],
+    ["/guias/", ultimaGuia], ["/telegram/"], ["/insertar/"], ["/como-funciona/"], ["/colaboraciones/"], ["/contacto/"], ["/accesibilidad/"], ["/aviso-legal/"], ["/condiciones-de-uso/"], ["/privacidad/"], ["/cookies/"],
     // Los días sueltos (/precio-luz/AAAA-MM-DD/) no van: llevan noindex.
     ...aparatos.map((a): [string, string] => [`/cuanto-gasta/${a.slug}/`, ultimoDia]),
     ...guias.map((g): [string, string] => [`/guias/${g.slug}/`, g.revisado]),

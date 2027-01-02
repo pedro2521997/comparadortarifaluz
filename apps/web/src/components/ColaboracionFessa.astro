@@ -1,0 +1,44 @@
+---
+// Colaboración con Fessa Solar: nos enlazamos mutuamente, sin pagos (se explica en /colaboraciones/).
+// Si algún día hay pago o comisión: etiqueta «Publicidad» y rel="sponsored" en los enlaces.
+---
+
+<section class="section section--tight colab-seccion" aria-label="Fessa Solar">
+  <div class="wrap">
+    <div class="colab">
+      <div class="colab__texto">
+        <p class="colab__marca"><img src="/fessa/logo.png" alt="Fessa Solar" width="132" height="38" /><a class="colab__etiqueta" href="/colaboraciones/">Colaboración</a></p>
+        <h2>Pide un estudio gratuito para tu tejado</h2>
+        <p>Fessa Solar se dedica a la <a href="https://fessa.es/instalacion-placas-solares-casas/" target="_blank" rel="noopener">instalación de placas solares en casas</a> y empresas de toda España, con equipo propio y sede en Tomelloso (Ciudad Real). Trabajan desde 2020 y el estudio es sin compromiso.</p>
+        <p class="colab__botones">
+          <a class="colab__btn" href="https://fessa.es/datos-estudio-gratuito/" target="_blank" rel="noopener">Pedir estudio gratuito</a>
+          <a class="colab__tel" href="tel:+34682114685">Llamar al 682 11 46 85</a>
+        </p>
+      </div>
+      <img class="colab__foto" src="/fessa/casa.webp" alt="Casa con placas solares en el tejado" width="900" height="720" loading="lazy" />
+    </div>
+  </div>
+</section>
+<style>
+  .colab { display: grid; max-width: 896px; margin-inline: auto; background: #fff; border-radius: 20px; overflow: hidden; color: #0b2e4f; }
+  .colab__texto { display: grid; gap: 16px; align-content: center; padding: 28px 24px; }
+  .colab p, .colab h2 { margin: 0; }
+  .colab h2 { font-size: 28px; line-height: 1.15; color: #0b2e4f; text-wrap: balance; }
+  .colab__marca { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .colab__marca img { width: 132px; height: auto; }
+  .colab__texto p a:not([class]) { color: #0b2e4f; font-weight: 500; }
+  .colab__etiqueta { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; font-size: 13px; color: #535e5d; border: 1px solid #c9d6e3; border-radius: 6px; }
+  .colab__botones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .colab__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #ffc20e; color: #0b2e4f; font-weight: 700; text-decoration: none; }
+  .colab__btn:hover { background: #f0ae00; }
+  .colab__tel { display: inline-flex; align-items: center; min-height: 44px; color: #0b2e4f; font-weight: 500; }
+  .colab a:focus-visible { outline: 3px solid #0b2e4f; outline-offset: 3px; }
+  .colab__foto { width: 100%; height: 200px; object-fit: cover; object-position: 50% 15%; }
+  @media (max-width: 759px) { .colab__foto { order: -1; } }
+  @media (min-width: 760px) {
+    .colab { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+    .colab__texto { padding: 36px; }
+    .colab h2 { font-size: 34px; }
+    .colab__foto { height: 100%; min-height: 100%; object-position: 45% 50%; }
+  }
+</style>
